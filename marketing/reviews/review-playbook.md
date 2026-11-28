@@ -28,7 +28,26 @@ Owners: **Hannah Carter** (profiles), **Rachel Morgan** (requests and tracking) 
 ## What helps reviews rank (ask naturally, never script the customer)
 Customers who mention the **service** and the **neighborhood** ("fixed our boiler in Rogers Park") help local rankings. It's fine to say: "If you mention what we fixed, that helps other people with the same problem."
 
-## Replying to reviews
+## Replying to reviews (owner 2026-11-28: the team replies to every review and rewrites the old replies)
+**Who:** Hannah Carter drafts, Sophia approves. Until the GBP API is approved the owner pastes them; after approval the team posts them through the API.
+
+**What makes a reply good for local SEO without looking spammy:**
+- Name the **service** and the **town or neighborhood** once, the way a person would say it: "glad we got your boiler running again in Rogers Park". Only if the review itself mentions them, or the owner confirms the job. Never invent the job.
+- 2–4 sentences, written to the customer, not to Google. No keyword lists, no links, no "best HVAC company in Chicago".
+- Thank them by first name as shown on the review. Never add details the customer didn't share (address, price, what was in the house).
+- Sign as "The Chicago Aircare Pro team". **Never the founder's name.**
+- Negative reviews: apologize, no arguing, no private details, invite them to call. One reply only.
+- Rewriting old replies: same rules. Keep anything the owner promised in the original reply.
+
+**Templates (adapt every time, never paste the same reply twice):**
+- **5★:** "Thank you, {name}! Glad we could get your {furnace/boiler/AC} working again in {area}. We're here 24/7 if you ever need us. – The Chicago Aircare Pro team"
+- **4★:** "Thanks for the review, {name}! If there's anything we could have done better on your {service}, call us at (773) 644-8227. We'd like to hear it. – The Chicago Aircare Pro team"
+- **1–3★:** "We're sorry, {name}. That's not the experience we want for anyone. Please call us directly at (773) 644-8227 so we can make it right. – The Chicago Aircare Pro team"
+
+### Old replies to rewrite
+Owner: send screenshots of the Google reviews **with your current replies**. Hannah logs each one in `marketing/reviews/reply-rewrites.md` (review date, rating, first name, old reply, new reply) for approval before posting.
+
+## Old templates (kept for reference)
 - **5★:** "Thank you, {name}! Glad we could get your {furnace/boiler/AC} running again in {area}. We're here 24/7 if you ever need us. – The Chicago Aircare Pro team"
 - **4★:** "Thanks for the review, {name}! If there's anything we could have done better, call us at (773) 644-8227. We'd love to hear it."
 - **1–3★:** "We're sorry, {name}. That's not the experience we want for anyone. Please call us directly at (773) 644-8227 so we can make it right." (No arguing, no customer details in public.)
