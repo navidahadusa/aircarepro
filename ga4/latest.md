@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-11-28)
+# Google Analytics 4 snapshot (2026-11-29)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 164 | 0 |
-| totalUsers | 117 | 0 |
-| newUsers | 119 | 0 |
-| engagedSessions | 66 | 0 |
-| screenPageViews | 341 | 0 |
+| sessions | 167 | 0 |
+| totalUsers | 119 | 0 |
+| newUsers | 121 | 0 |
+| engagedSessions | 68 | 0 |
+| screenPageViews | 345 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -30,15 +30,15 @@ _No data yet._
 | Channel | Sessions | Key events |
 |---|---|---|
 | Direct | 134 | 0 |
-| Organic Search | 18 | 0 |
-| Organic Social | 6 | 0 |
+| Organic Search | 19 | 0 |
+| Organic Social | 8 | 0 |
 | Referral | 6 | 0 |
 
 ## Top landing pages
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 125 | 0 |
+| / | 128 | 0 |
 | /contact | 3 | 0 |
 | /how-to-clean-furnace-blower-wheel | 2 | 0 |
 | /hvac-lakeview | 2 | 0 |
@@ -63,15 +63,15 @@ _No data yet._
 
 | City | Sessions |
 |---|---|
-| Chicago | 41 |
-| (not set) | 13 |
+| Chicago | 42 |
+| (not set) | 14 |
 | Warsaw | 12 |
 | Ashburn | 6 |
 | Pune | 6 |
 | Glenview | 5 |
 | Montreal | 5 |
+| New York | 5 |
 | Minneapolis | 4 |
-| New York | 4 |
 | Anyang-si | 3 |
 | Hialeah Gardens | 3 |
 | Los Angeles | 3 |
@@ -83,6 +83,6 @@ _No data yet._
 
 | Device | Sessions |
 |---|---|
-| desktop | 87 |
-| mobile | 80 |
+| desktop | 89 |
+| mobile | 81 |
 

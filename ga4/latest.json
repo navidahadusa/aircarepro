@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-11-28T13:28:57.653Z",
+  "generatedAt": "2026-11-29T13:29:11.065Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 164,
-      "totalUsers": 117,
-      "newUsers": 119,
-      "engagedSessions": 66,
-      "screenPageViews": 341,
+      "sessions": 167,
+      "totalUsers": 119,
+      "newUsers": 121,
+      "engagedSessions": 68,
+      "screenPageViews": 345,
       "keyEvents": 0
     },
     "previous": {
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        18,
+        19,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        6,
+        8,
         0
       ]
     },
@@ -65,7 +65,7 @@
         "/"
       ],
       "vals": [
-        125,
+        128,
         0
       ]
     },
@@ -247,7 +247,7 @@
         "Chicago"
       ],
       "vals": [
-        41
+        42
       ]
     },
     {
@@ -255,7 +255,7 @@
         "(not set)"
       ],
       "vals": [
-        13
+        14
       ]
     },
     {
@@ -300,15 +300,15 @@
     },
     {
       "dims": [
-        "Minneapolis"
+        "New York"
       ],
       "vals": [
-        4
+        5
       ]
     },
     {
       "dims": [
-        "New York"
+        "Minneapolis"
       ],
       "vals": [
         4
@@ -369,7 +369,7 @@
         "desktop"
       ],
       "vals": [
-        87
+        89
       ]
     },
     {
@@ -377,7 +377,7 @@
         "mobile"
       ],
       "vals": [
-        80
+        81
       ]
     }
   ],
