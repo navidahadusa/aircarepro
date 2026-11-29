@@ -1,6 +1,6 @@
 ---
 {
-  "title": "Furnace Installation in Des Plaines, IL",
+  "title": "Central Air & Furnace Installation, Des Plaines",
   "h1": "Furnace Installation in Des Plaines, IL",
   "service": "furnace-installation",
   "city": "des-plaines",

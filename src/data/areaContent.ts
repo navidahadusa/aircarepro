@@ -574,6 +574,7 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
       },
     ],
     faqs: [
+      { q: 'Do you do AC installation and AC maintenance in Logan Square?', a: 'Yes. We install central air on existing ductwork, ductless mini-splits in radiator-heated two-flats and greystones, and do spring AC tune-ups: coil cleaning, electrical checks, refrigerant readings and the condensate drain. New-system estimates are free.' },
       { q: 'Can each unit in my two-flat have its own thermostat?', a: 'Yes, either with separate systems or by zoning a shared boiler, depending on the piping.' },
       { q: 'We’re converting our two-flat into a single-family home. What happens to the heating?', a: 'Usually one of three paths: keep both systems and zone them by floor, keep one boiler or furnace sized for the whole house, or replace both with one new system. We measure the heat loss and trace the piping or ducts before recommending one.' },
       { q: 'Our garden unit is always cold and damp. What helps?', a: 'Its own supply and return air paths, balanced with the rest of the building, and sometimes a dehumidifier.' },
