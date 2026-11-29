@@ -28,7 +28,7 @@ Answer briefly, then offer the visit: "Easiest way to be sure is to have us look
 - Outside the service area
 - An existing customer calling about a job already booked
 
-Write down the time of the call. In LSA, open the lead and **rate it / report it as not a valid lead** within 30 days. Lauren checks the list every week.
+Write down the time of the call. In LSA, open the lead and **rate it** (stars + reason). There's no manual dispute in this account; Google credits invalid leads automatically from these ratings. Lauren checks the list every week.
 
 ## After every call (10 seconds)
 In the LSA leads list, mark the lead **Booked** or **Not booked**. This feeds Google's lead-quality learning and our weekly report.
