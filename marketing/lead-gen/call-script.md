@@ -1,3 +1,5 @@
+**Internal only. Never publish the service call fee (owner 2026-11-29): not on the site, ads or profiles. Reception says it on the phone.**
+
 # Phone script: turning "just asking" callers into booked visits (Olivia Bennett + Lauren Hayes, 2026-11-29)
 
 **Why:** the owner says most LSA calls are low quality: questions, price shopping, or calls that make no sense. Some of these really are junk, and Google should credit them. Many "just asking" callers, though, are homeowners with a problem who haven't decided yet. The aim of this script is to book them, or to sort them out within 60 seconds.
@@ -18,7 +20,6 @@ Don't quote a repair price over the phone. You can't know the cause until you've
 
 - **For replacements:** "New systems get a free estimate. We measure the house and give you options. Want me to book that?"
 - **Service call fee: $85, waived if the customer approves the repair** (owner, 2026-11-29). Say it plainly and early: "The service call is $85, and we waive it if you go ahead with the repair. You get the options with prices before any work starts." This alone filters out pure price shoppers.
-  - TODO(owner): is it the same at night, on weekends and on holidays?
 
 ## When they're "just asking a question"
 Answer briefly, then offer the visit: "Easiest way to be sure is to have us look. I can book it now, or text you the booking link." Then send the Housecall Pro booking link by text.

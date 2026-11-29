@@ -149,7 +149,7 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | License | City of Chicago License #3065598 |
 | Credentials | NATE-certified techs · EPA 608 · BBB accredited · Comfortmaker dealer |
 | Brands serviced | Carrier, Lennox, Trane, Goodman, Rheem, York, Comfortmaker (installs Comfortmaker) |
-| Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29; after-hours price TODO(owner); not yet shown on the site or profiles) · Free estimates on new systems · financing through **Optimus** (subject to credit approval) · **Comfort Club** maintenance plan (pricing TODO) · utility rebate help |
+| Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29: **never publish it anywhere** (site, schema, posts, ads, GBP/Yelp/LSA); reception tells callers by phone; internal call script only) · Free estimates on new systems · financing through **Optimus** (subject to credit approval) · **Comfort Club** maintenance plan (pricing TODO) · utility rebate help |
 | Positioning | "One crew for both seasons." Diagnosis first, options with prices before any work, repair what can be repaired; Chicago two-flat, greystone and bungalow know-how |
 
 ### Service areas (Chicago hub + 36 neighborhoods & suburbs)
