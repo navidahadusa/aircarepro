@@ -17,7 +17,8 @@ Don't quote a repair price over the phone. You can't know the cause until you've
 "It depends on what's actually wrong. We test first and give you the options with prices before any work starts. The earliest I can get someone out is ___. Should I put you down?"
 
 - **For replacements:** "New systems get a free estimate. We measure the house and give you options. Want me to book that?"
-- **Service-call or diagnostic fee:** TODO(owner). If there is one, say it plainly and early. That alone filters out pure price shoppers.
+- **Service call fee: $85** (owner, 2026-11-29). Say it plainly and early: "The service call is $85. That covers the visit and the diagnosis, and you get the repair options with prices before any work starts." This alone filters out pure price shoppers.
+  - TODO(owner): Is the $85 credited toward the repair if they go ahead? Is it the same at night, on weekends and on holidays? Update this line once answered.
 
 ## When they're "just asking a question"
 Answer briefly, then offer the visit: "Easiest way to be sure is to have us look. I can book it now, or text you the booking link." Then send the Housecall Pro booking link by text.
