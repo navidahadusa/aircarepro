@@ -77,3 +77,19 @@ Former names to retire everywhere: `Shad Heating and Cooling LLC`, `Shad Heating
 
 ## Service-area log
 - **2026-11-28:** owner added Lincolnwood, Niles, Park Ridge and Morton Grove to the website (`/hvac-<town>/`, PR #39) **and to the Google Business Profile service area** (owner confirmed in chat). Next: add the same towns on Yelp, Bing Places, Thumbtack and Facebook when each profile is edited.
+
+## NAP problem found (owner screenshot, Google AI answer, 2026-11-29)
+Google's AI answer for "chicago aircare pro" cites **Yelp** and **MapQuest**. It shows:
+- **Wrong phone:** (773) 644-3493 instead of (773) 644-8227. That number sits in a Bandwidth.com block, which is typical of call-tracking numbers. The most likely source is Yelp Ads call tracking showing on the Yelp page.
+- **A street address** is displayed. The rule is a hidden address (service-area business).
+- **"Air duct cleaning"** is listed as a service, but we don't sell duct cleaning. It probably comes from a Yelp category.
+
+Our own site, schema and llms.txt are clean (checked 2026-11-29). MapQuest copies data from Yelp and data aggregators.
+
+**Fixes (owner, in Yelp for Business):**
+1. Business info → phone (773) 644-8227.
+2. Yelp Ads → Settings → turn **call tracking OFF** if available. Otherwise ask Yelp to show the main number.
+3. Hide the address (service-area business).
+4. Remove the "Air Duct Cleaning" category or service.
+
+Then MapQuest: claim the listing or wait for the Yelp update. Recheck the Google AI answer in 1–2 weeks. Status: **open**.
