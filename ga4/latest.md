@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-11-29)
+# Google Analytics 4 snapshot (2026-11-30)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 167 | 0 |
-| totalUsers | 119 | 0 |
-| newUsers | 121 | 0 |
+| sessions | 171 | 0 |
+| totalUsers | 122 | 0 |
+| newUsers | 124 | 0 |
 | engagedSessions | 68 | 0 |
-| screenPageViews | 345 | 0 |
+| screenPageViews | 349 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -29,17 +29,19 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 134 | 0 |
+| Direct | 137 | 0 |
 | Organic Search | 19 | 0 |
 | Organic Social | 8 | 0 |
 | Referral | 6 | 0 |
+| AI Assistant | 1 | 0 |
 
 ## Top landing pages
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 128 | 0 |
+| / | 131 | 0 |
 | /contact | 3 | 0 |
+| /emergency-hvac | 2 | 0 |
 | /how-to-clean-furnace-blower-wheel | 2 | 0 |
 | /hvac-lakeview | 2 | 0 |
 | /hvac-logan-square | 2 | 0 |
@@ -51,7 +53,6 @@ _No data yet._
 | /boiler-repair | 1 | 0 |
 | /chicago-hvac-homeowner-guide | 1 | 0 |
 | /cracked-heat-exchanger-signs | 1 | 0 |
-| /emergency-hvac | 1 | 0 |
 | /financing | 1 | 0 |
 | /furnace-repair | 1 | 0 |
 | /how-often-change-furnace-filter | 1 | 0 |
@@ -63,10 +64,10 @@ _No data yet._
 
 | City | Sessions |
 |---|---|
-| Chicago | 42 |
-| (not set) | 14 |
+| Chicago | 44 |
+| (not set) | 15 |
 | Warsaw | 12 |
-| Ashburn | 6 |
+| Ashburn | 8 |
 | Pune | 6 |
 | Glenview | 5 |
 | Montreal | 5 |
@@ -83,6 +84,6 @@ _No data yet._
 
 | Device | Sessions |
 |---|---|
-| desktop | 89 |
-| mobile | 81 |
+| desktop | 91 |
+| mobile | 83 |
 

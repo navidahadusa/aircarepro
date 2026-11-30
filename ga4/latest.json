@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-11-29T13:29:11.065Z",
+  "generatedAt": "2026-11-30T13:49:19.012Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 167,
-      "totalUsers": 119,
-      "newUsers": 121,
+      "sessions": 171,
+      "totalUsers": 122,
+      "newUsers": 124,
       "engagedSessions": 68,
-      "screenPageViews": 345,
+      "screenPageViews": 349,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        134,
+        137,
         0
       ]
     },
@@ -57,6 +57,15 @@
         6,
         0
       ]
+    },
+    {
+      "dims": [
+        "AI Assistant"
+      ],
+      "vals": [
+        1,
+        0
+      ]
     }
   ],
   "landingPages": [
@@ -65,7 +74,7 @@
         "/"
       ],
       "vals": [
-        128,
+        131,
         0
       ]
     },
@@ -75,6 +84,15 @@
       ],
       "vals": [
         3,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/emergency-hvac"
+      ],
+      "vals": [
+        2,
         0
       ]
     },
@@ -179,15 +197,6 @@
     },
     {
       "dims": [
-        "/emergency-hvac"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/financing"
       ],
       "vals": [
@@ -247,7 +256,7 @@
         "Chicago"
       ],
       "vals": [
-        42
+        44
       ]
     },
     {
@@ -255,7 +264,7 @@
         "(not set)"
       ],
       "vals": [
-        14
+        15
       ]
     },
     {
@@ -271,7 +280,7 @@
         "Ashburn"
       ],
       "vals": [
-        6
+        8
       ]
     },
     {
@@ -369,7 +378,7 @@
         "desktop"
       ],
       "vals": [
-        89
+        91
       ]
     },
     {
@@ -377,7 +386,7 @@
         "mobile"
       ],
       "vals": [
-        81
+        83
       ]
     }
   ],
