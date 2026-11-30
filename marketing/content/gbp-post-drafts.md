@@ -36,7 +36,7 @@ Traveling instead? Don't turn the heat off. Keep it in the mid-50s or higher so 
 
 If the heat goes out on the holiday, we answer calls and texts 24/7, including Thanksgiving. Furnaces, steam and hot-water boilers and heat pumps in Chicago and nearby suburbs.
 
-## Post · Mon Nov 30 · Button: Learn more → https://aircareprohvac.com/carbon-monoxide-safety-tips/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+## ✅ Posted 2026-11-30 by the owner · Mon Nov 30 · Button: Learn more → https://aircareprohvac.com/carbon-monoxide-safety-tips/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-11-30.jpg`
 Heating season is carbon monoxide season. Is your CO alarm working?
 
