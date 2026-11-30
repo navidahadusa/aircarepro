@@ -23,7 +23,7 @@ faqs:
     a: "Turn the boiler off and let it cool before any water is added. Adding cold water to a hot, dry boiler can crack it. Then find out why the water was low, because a boiler that keeps losing water usually has a leak or a feeder problem."
   - q: "Why does steam boiler water get so rusty?"
     a: "Steam systems lose a little water as steam and get fresh water added over the years. Fresh water brings oxygen and minerals, and the old iron pipes and radiators shed rust. The sediment settles in the boiler and in small openings like the gauge glass fittings and the pigtail. Regular flushing and skimming keep it under control."
-related: ["boiler-repair", "boiler-not-heating", "steam-vs-hot-water-boiler", "steam-heat-banging-pipes", "hvac-chicago", "boiler-installation"]
+related: ["boiler-repair", "steam-boiler-repair-chicago", "boiler-not-heating", "steam-vs-hot-water-boiler", "steam-heat-banging-pipes", "hvac-chicago", "boiler-installation"]
 photo: gaugeGlassClogged
 draft: false
 ---
