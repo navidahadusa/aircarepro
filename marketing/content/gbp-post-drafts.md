@@ -1,12 +1,12 @@
 # Google Business Profile posts (Hannah Carter)
 
-**Owner decision (2026-11-28, replaces weekly):** a post **every 3 days**. Until the GBP API is approved the owner posts them (2 minutes each); after approval the team posts them through the API. Earlier rule (2026-11-20/23): one post per week. Image: **same photo and layout every week, the headline on the image changes per post** (owner 2026-11-23). Style: same as the GBP cover (owner's pick 2026-11-23): rooftop/skyline job photo, navy gradient, logo + wordmark, license + Call or text pills; no people. Render with `python3 scripts/gbp-post-image.py "Line one|Line two" "Subline" marketing/gbp/posts/YYYY-MM-DD.jpg` and add the image path to each week below. No phone numbers, prices or offers on the image. The owner deleted the old posts that showed the former company name. The cover photo is `marketing/gbp/gbp-cover-2048x1152.jpg` (set once).
+**Owner decision (2026-11-30, replaces every 3 days):** a post **every 4 days**, each built around 1–2 real search phrases (the main service + a town) used naturally, never stuffed. The 2026-11-28 rule was every 3 days. Until the GBP API is approved the owner posts them (2 minutes each); after approval the team posts them through the API. Earlier rule (2026-11-20/23): one post per week. Image: **same photo and layout every week, the headline on the image changes per post** (owner 2026-11-23). Style: same as the GBP cover (owner's pick 2026-11-23): rooftop/skyline job photo, navy gradient, logo + wordmark, license + Call or text pills; no people. Render with `python3 scripts/gbp-post-image.py "Line one|Line two" "Subline" marketing/gbp/posts/YYYY-MM-DD.jpg` and add the image path to each week below. No phone numbers, prices or offers on the image. The owner deleted the old posts that showed the former company name. The cover photo is `marketing/gbp/gbp-cover-2048x1152.jpg` (set once).
 
 **How to post (2 minutes):** Google Maps or Search → your profile → **Add update** → upload the weekly image → paste the text → button **Call now** (it uses the profile's phone) or **Learn more** with the link → **Post**.
 
 **Rules (Google rejects posts that break them):** no phone number in the text (the Call now button carries it), no prices or "free" offers we haven't confirmed, no "best/#1", no reviews or ratings, ≤ 1,500 characters, the first ~100 characters carry the message. Links use `?utm_source=google&utm_medium=organic&utm_campaign=gbp_post` so GA4 shows GBP traffic.
 
-The daily run keeps **the next 5 posts ready below** (every 3 days); mark a post ✅ once it's live.
+The daily run keeps **the next 5 posts ready below** (every 4 days); mark a post ✅ once it's live.
 
 ---
 
@@ -46,53 +46,52 @@ During every furnace and boiler visit, our technicians check venting, the heat e
 
 Licensed, NATE-certified, 24/7 across Chicago and nearby suburbs.
 
-## Post · Thu Dec 3 · Button: Learn more → https://aircareprohvac.com/boiler-repair/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-03.jpg`
-Banging radiators or a boiler that won't fire? Chicago two-flats and greystones are our specialty.
+## Post · Fri Dec 4 · Keywords: boiler repair Chicago, steam boiler repair · Button: Learn more → https://aircareprohvac.com/boiler-repair/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-04.jpg`
+Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flats, greystones and bungalows.
 
-Steam and hot-water boilers heat a lot of Chicago homes, and they need a crew that knows them: low-water cutoffs, air vents, circulator pumps, zone valves and controls. We repair what can be repaired and explain your options with prices before any work begins.
+Steam and hot-water boilers heat a lot of Chicago homes, and they need a crew that knows them: low-water cutoffs, gauge glasses, air vents, circulator pumps, zone valves and controls. We repair what can be repaired and explain your options with prices before any work begins.
 
 Common winter signs: cold radiators on one floor, clanking pipes, pressure creeping up, water around the boiler. Don't wait for a full no-heat call on the coldest night of the year.
 
-Furnace, boiler and AC service from one Chicago crew, 24/7.
+Boiler repair in Chicago, Evanston, Skokie, Park Ridge and nearby suburbs, 24/7.
 
-## Post · Sun Dec 6 · Button: Learn more → https://aircareprohvac.com/whole-home-humidifiers/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-06.jpg`
-Static shocks, dry skin and cracked woodwork? That's Chicago winter air.
+## Post · Tue Dec 8 · Keywords: whole-home humidifier installation, dry air in winter · Button: Learn more → https://aircareprohvac.com/whole-home-humidifiers/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-08.jpg`
+Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.
 
-Forced-air heat dries a home out fast. A whole-home humidifier connects to your furnace and adds moisture to every room, with no tanks to fill or clean. We install bypass, fan-powered and steam models and set them up so windows don't fog or sweat.
+Forced-air heat dries a house out fast. A whole-home humidifier connects to your furnace and adds moisture to every room, with no tanks to fill or clean. We handle whole-home humidifier installation, bypass, fan-powered and steam models, and set them up so windows don't fog or sweat.
 
 Already have one? Winter is the time to replace the pad and check the water line and controls.
 
-Heating, cooling and indoor air quality for Chicago homes. Calls and texts answered 24/7.
+Humidifier installation and furnace service in Chicago and nearby suburbs. Calls and texts answered 24/7.
 
-## Post · Wed Dec 9 · Button: Learn more → https://aircareprohvac.com/boiler-not-heating/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-09.jpg`
-Boiler running but the radiators stay cold? Here's what to check first.
-
-Look at the thermostat, the boiler's power switch and the breaker. On a hot-water boiler, check the pressure gauge; on a steam boiler, check the water level in the sight glass. If the glass is empty, turn the boiler off and don't add water while it's hot.
-
-If the boiler is hot but the house isn't, the usual causes are a failed circulator pump, a stuck zone valve, trapped air or failed steam vents. Smell gas? Leave the building and call your gas utility from outside.
-
-Steam and hot-water boilers in Chicago two-flats, greystones and bungalows. Calls and texts answered 24/7.
-
-## Post · Sat Dec 12 · Button: Learn more → https://aircareprohvac.com/furnace-not-working-keep-house-warm/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+## Post · Sat Dec 12 · Keywords: boiler not heating, radiator not heating · Button: Learn more → https://aircareprohvac.com/boiler-not-heating/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-12-12.jpg`
-Furnace quit on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set above room temperature, the furnace switch is on, the breaker hasn't tripped, the filter isn't clogged, and on a high-efficiency furnace, the two plastic vent pipes outside aren't covered by snow or ice.
+Boiler not heating, or the radiators stay cold? Here's what to check first.
+
+Look at the thermostat, the boiler's power switch and the breaker. On a hot-water boiler, check the pressure gauge; on a steam boiler, check the water level in the gauge glass. If the glass is empty, turn the boiler off and don't add water while it's hot.
+
+If the boiler is hot but a radiator is not heating, the usual causes are a failed circulator pump, a stuck zone valve, trapped air or failed steam vents. Smell gas? Leave the building and call your gas utility from outside.
+
+Steam and hot-water boiler repair in Chicago, Lincolnwood, Niles and Morton Grove. Calls and texts answered 24/7.
+
+## Post · Wed Dec 16 · Keywords: furnace not working, furnace repair Chicago, no heat · Button: Learn more → https://aircareprohvac.com/furnace-not-working-keep-house-warm/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-16.jpg`
+Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set above room temperature, the furnace switch is on, the breaker hasn't tripped, the filter isn't clogged, and on a high-efficiency furnace, the two plastic vent pipes outside aren't covered by snow or ice.
 
 Still no heat? Keep it in one room: close doors, shut the curtains, and if you use an electric space heater, plug it straight into the wall, keep 3 feet clear around it and turn it off when you sleep. Never heat the house with a gas stove, oven or grill.
 
 Open the cabinet doors under sinks on outside walls and let a faucet drip so the pipes don't freeze.
 
-We answer calls and texts 24/7, nights and holidays included. Furnaces, boilers and heat pumps in Chicago and nearby suburbs.
+Furnace repair in Chicago and nearby suburbs, 24/7, nights and holidays included.
 
-## Post · Tue Dec 15 · Button: Learn more → https://aircareprohvac.com/furnace-inducer-motor-replacement/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-15.jpg`
-Furnace clicks on, a fan runs, then nothing? On a recent call in Lincolnwood, the culprit was the draft inducer motor: the small fan that pushes exhaust out the flue before the burners are allowed to light.
+## Post · Sun Dec 20 · Keywords: furnace inducer motor replacement, furnace repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/furnace-inducer-motor-replacement/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-20.jpg`
+Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft inducer motor: the small fan that pushes exhaust out the flue before the burners are allowed to light.
 
 When an inducer fails, the furnace tries to start, gives up and locks out. Worn ones usually get louder first: a whine or rattle in the first few seconds after the furnace starts.
 
 We test before we replace anything, because a blocked vent, a cracked hose or a bad pressure switch can look the same. You get the diagnosis and the price before any work starts.
 
 Furnace repair in Lincolnwood, Skokie, Niles, Park Ridge, Morton Grove and across Chicago, 24/7.
-
