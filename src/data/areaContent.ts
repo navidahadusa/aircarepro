@@ -245,7 +245,7 @@ ${glance('Lincoln Park', [
   'lincoln-square': {
     h1: 'Furnace, Boiler & AC Repair in Lincoln Square, Chicago',
     title: 'Furnace Repair & HVAC in Lincoln Square | Chicago Aircare Pro',
-    meta: 'Furnace and boiler repair, bungalow attic cooling and two-flat zoning in Lincoln Square. Local HVAC contractor, options with prices first. 24/7.',
+    meta: 'Furnace repair in Lincoln Square bungalows, two-flats and courtyard buildings, plus boiler repair and attic cooling. Options with prices first. 24/7.',
     intro: `${business.displayName} repairs and installs heating and cooling systems in Lincoln Square, including its brick bungalows, two-flats and courtyard buildings. The most common request we hear: a finished bungalow attic that’s too hot in summer and too cold in winter.`,
     sections: [
       {
@@ -616,6 +616,7 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
     faqs: [
       { q: 'Is it worth converting from a boiler to forced air?', a: 'It depends on whether you want central air and how much ductwork the building can take. We compare it with keeping the boiler and adding mini-splits.' },
       { q: 'Does a basement apartment need its own ductwork?', a: 'It needs its own supply and return air paths. Leftover airflow from the main system usually isn’t enough.' },
+      { q: 'Do you do furnace repair in Logan Square at night?', a: 'Yes. We answer calls and texts 24/7, including nights and holidays. In Logan Square two- and three-flats with a furnace per unit, we check whether one unit or both are out, then diagnose and give you the price before any work starts.' },
       { q: 'My furnace is over 20 years old. Should I replace it?', a: 'Not automatically. If the heat exchanger, venting and controls check out, repair can make sense. We show both options with prices.' },
       { q: "Can you plan HVAC for our two-flat renovation?", a: "Yes. We plan duct routes to fit existing walls and chases, size each furnace to its unit and plan the venting. It works best before the walls are closed." },
       emergencyFaq('Avondale'),

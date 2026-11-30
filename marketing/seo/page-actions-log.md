@@ -34,3 +34,6 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-11-28 | /hvac-andersonville-edgewater/ | "heat pump maintenance in edgewater" pos 42.1, "24 hour hvac service edgewater" 52.1, "furnace repair edgewater" 56.6 | 57.4 · 142 | Title "Furnace Repair & 24-Hour HVAC in Edgewater & Andersonville"; H1 furnace-first; heat pump maintenance FAQ | 2026-12-12 | | |
 | 2026-11-29 | /hvac-logan-square/ | "ac installation in logan square" pos 4, "ac maintenance in logan square" 5.8 | 4 · 4 impr. | AC installation + maintenance FAQ | 2026-12-13 | | |
 | 2026-11-29 | /furnace-installation-des-plaines/ | "des plaines central air installation" pos 13.5 | 13.5 · 4 | Title "Central Air & Furnace Installation, Des Plaines" | 2026-12-13 | | |
+| 2026-11-30 | /hvac-logan-square/ | "furnace repair in logan square" 8 impr. pos 44.5 (AC installation still pos 4) | 4 impr. pos 4 (AC) | Night furnace repair FAQ for two- and three-flats | 2026-12-14 | | |
+| 2026-11-30 | /hvac-lincoln-square/ | "furnace repair in lincoln square" pos 6, "furnace repair lincoln square il" pos 42.5 | 6 · 2 | Meta now leads with "Furnace repair in Lincoln Square" | 2026-12-14 | | |
+| 2026-11-30 | /free-estimate/ | Coverage moved from "URL is unknown" to "Discovered, currently not indexed" | n/a | New internal link from /steam-boiler-repair-chicago/ | 2026-12-14 | | |
