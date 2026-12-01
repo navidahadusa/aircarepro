@@ -35,6 +35,8 @@ import pigtailCleaned from '../assets/photos/jobs/steam-boiler-pigtail-cleaned.j
 import blowerWheelWashing from '../assets/photos/jobs/furnace-blower-wheel-washing.jpg';
 import inducerInstalled from '../assets/photos/jobs/furnace-inducer-motor-installed.jpg';
 import inducerRemoved from '../assets/photos/jobs/furnace-inducer-assembly-removed.jpg';
+import thermostatModule from '../assets/photos/jobs/wireless-thermostat-equipment-module-furnace.jpg';
+import wirelessThermostat from '../assets/photos/jobs/honeywell-wireless-thermostat-installed.jpg';
 import newCondenserRoof from '../assets/photos/jobs/new-ac-condenser-rooftop.jpg';
 import dirtyCondenserCoil from '../assets/photos/jobs/condenser-coil-before-cleaning.jpg';
 import nitrogenTest from '../assets/photos/jobs/nitrogen-pressure-test.jpg';
@@ -64,6 +66,8 @@ export const photos = {
   gaugeGlassValve: { src: gaugeGlassValve, alt: 'Lower gauge glass valve on a steam boiler, its opening packed with rust sediment' },
   pigtailCleaned: { src: pigtailCleaned, alt: 'Technician holding a rust-packed fitting removed from a steam boiler during cleaning, with the water-level plate behind' },
   inducerInstalled: { src: inducerInstalled, alt: 'Replacement draft inducer motor mounted on a gas furnace next to the flue pipe' },
+  thermostatModule: { src: thermostatModule, alt: 'Honeywell Home wireless equipment interface module wired to a high-efficiency gas furnace during a wireless thermostat installation' },
+  wirelessThermostat: { src: wirelessThermostat, alt: 'Newly installed Honeywell Home wireless thermostat on a wall, set to heat and calling for heat' },
   inducerRemoved: { src: inducerRemoved, alt: 'Furnace draft inducer assembly with its blower wheel, removed from the furnace during an inducer replacement' },
   blowerWheelWashing: { src: blowerWheelWashing, alt: 'Furnace blower wheel and housing being rinsed outdoors with a hose during a blower cleaning' },
   corrodedFlue: { src: corrodedFlue, alt: 'Section of rusted, corroded flue vent pipe removed from a heating system' },

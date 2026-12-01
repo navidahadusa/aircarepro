@@ -71,4 +71,5 @@ Owner: "Topics must be real, the ones that bring leads and customers." Every top
 | Sun Dec 13 | Repair | Boiler Leaking Water: What It Means and How It's Fixed | boiler leaking water repair · boiler leaking water how to fix | /boiler-repair/, /emergency-hvac/ | manufacturer manual / energy.gov | ☐ |
 | Mon Dec 14 | Repair | Furnace Leaking Water: Causes and Repair | furnace leaking water how to fix · furnace leaking water repair cost | /furnace-repair/ | manufacturer manual | ☐ |
 | Later | Area post | Heating Courtyard Buildings in Rogers Park and Edgewater | rogers park heating | /hvac-rogers-park/ | | **O** (actual jobs there) |
+| Later (next free slot) | Job story | Wireless Thermostat Installation on a High-Efficiency Furnace | can you install a wireless thermostat yourself · honeywell smart thermostat installation | /thermostat-installation/, /furnace-repair/ | Owner photos 2026-11-30 (`thermostatModule`, `wirelessThermostat`); town TODO(owner); manufacturer install guide | ☐ |
 | Later | Job story | Furnace replacement in a Chicago bungalow | furnace replacement chicago | /furnace-installation/ | | **O** (photos, area, findings) |
