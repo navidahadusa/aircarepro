@@ -3,6 +3,7 @@
 Free. Gives the team a daily read-only report: calls from the profile, website clicks, direction requests, Maps/Search views, the search keywords that showed the profile, and reviews (with "needs a reply" flags). Output: `seo-data` branch → `gbp/latest.md`.
 
 ## Status
+- **2026-12-01: APPROVED by Google** for project `952241976468` (default quota 300 QPM). Next: owner does Step 2 → 5 below. Policy reminder from Google: no public statements suggesting a Google partnership or endorsement.
 - **2026-11-28:** owner restarted the setup and **submitted the API access request** (Application for Basic API Access) for CHICAGO AIRCARE PRO (Verified, service-area business).
   - Google Cloud project: **My First Project** (number `952241976468`) on the Google account that manages the Business Profile. This is a different project from the Search Console one (`aircarepro-data`, other account); that's fine.
   - Support case ID **1-7727000041480**. Google says review takes about 7–10 business days. **Submit only one request** (duplicates slow it down).
