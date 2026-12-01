@@ -1130,6 +1130,7 @@ ${glance('Evanston', [
         h2: 'Common heating and cooling issues in Evanston',
         html: `<h3>Boiler homes adding cooling</h3>
 <p>Ductless mini-splits and high-velocity systems add cooling to radiator-heated homes with minimal disruption. Ductless heads need only a small wall opening for the line set; high-velocity systems run small flexible ducts through closets and attics.</p>
+<p>Already have central air that isn't cooling? See <a href="/ac-repair-evanston/">AC repair in Evanston</a>.</p>
 <h3>Large older homes</h3>
 <p>Bigger homes may need multiple zones or systems for even comfort. A three-story house rarely heats or cools evenly from a single thermostat.</p>
 <h3>Condo units</h3>

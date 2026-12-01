@@ -92,5 +92,6 @@ Our own site, schema and llms.txt are clean (checked 2026-11-29). MapQuest copie
 3. Hide the address (service-area business).
 4. Remove the "Air Duct Cleaning" category or service.
 
-Then MapQuest: claim the listing or wait for the Yelp update. Recheck the Google AI answer in 1–2 weeks. Status: **open**.
+Then MapQuest: claim the listing or wait for the Yelp update. Recheck the Google AI answer in 1–2 weeks. Status: **fixed by the owner 2026-11-30** (AI answer recheck due 2026-12-14).
+- 2026-11-30: **owner confirmed: Yelp phone corrected to (773) 644-8227, "duct cleaning" removed, MapQuest fixed, LinkedIn name corrected.** Google's AI answer and data aggregators can take days to weeks to pick it up; Elena rechecks on 2026-12-14.
 - 2026-11-29: the owner **doesn't recognize** (773) 644-3493. Next step: call it from another phone. If it rings the owner's phone, it's a forwarding/tracking number (Yelp Ads). If someone else answers, a wrong number was attached to our listing; report it to Yelp support.

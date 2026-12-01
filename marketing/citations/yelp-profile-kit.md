@@ -60,8 +60,8 @@ Same rules as Google (`marketing/reviews/review-playbook.md`). Yelp shows owner 
 ## Checklist status
 | Section | Checked | Notes |
 |---|---|---|
-| Basic info | ☐ | waiting for owner screenshots |
-| Categories | ☐ | |
+| Basic info | ✅ | phone (773) 644-8227 and hidden address confirmed by owner 2026-11-30 |
+| Categories | ✅ | "duct cleaning" removed by owner 2026-11-30 |
 | Service area | ☐ | |
 | Specialties | ☐ | |
 | History / owner | ☐ | |
