@@ -23,7 +23,7 @@ faqs:
     a: "Once a year, before the heating season. A steam tune-up covers the burner, the low-water cutoff, the gauge glass, the pigtail and pressure control, the main and radiator vents, the water condition and a carbon monoxide check. Float-type low-water cutoffs also need regular blowdowns between visits; the manufacturer's instructions say how often."
   - q: "Is a steam boiler with no heat an emergency in Chicago?"
     a: "When it's below freezing, yes, especially with kids, older adults or someone sick in the house, or in a rental building where tenants are counting on the heat. If you smell gas, leave the building and call the gas utility from outside. If a carbon monoxide alarm goes off, get everyone out and call 911."
-related: ["boiler-repair", "boiler-not-heating", "hvac-chicago", "steam-boiler-not-working-clogged-gauge-glass", "steam-heat-banging-pipes", "emergency-hvac"]
+related: ["boiler-repair", "boiler-not-heating", "hvac-chicago", "radiator-not-heating-up", "steam-boiler-not-working-clogged-gauge-glass", "steam-heat-banging-pipes", "emergency-hvac"]
 photo: steamBoiler
 draft: false
 ---
@@ -75,12 +75,12 @@ On the burner side, the boiler can have a weak pilot or thermocouple on older bo
 
 ## Rentals: the heat is the owner's job
 
-If you own a two-flat or a courtyard building, keep the City's rules in mind. Chicago's Department of Housing guide says rental units must be kept at [68°F during the day and 66°F at night](https://www.chicago.gov/content/dam/city/depts/doh/RenterRights/RentingRightBooklet/Current/DOHRentingRight.pdf) during the heating season, and space heaters don't count toward it. A boiler that goes down on a January night is a call to make right away, not in the morning.
+If you own a two-flat or a courtyard building, keep the City's rules in mind. Chicago's Department of Housing guide says rental units must be kept at [68°F during the day and 66°F at night](https://www.chicago.gov/content/dam/city/depts/doh/RenterRights/RentingRightBooklet/Current/DOHRentingRight.pdf) during the heating season, and space heaters don't count toward it. More in our [Chicago heat ordinance guide](/chicago-heat-ordinance/). A boiler that goes down on a January night is a call to make right away, not in the morning.
 
 ## When it's an emergency
 
 - **You smell gas.** Leave the building and follow Peoples Gas's [emergency steps](https://www.peoplesgasdelivery.com/safety/emergency): don't flip switches or use your phone inside, call from outside.
-- **A carbon monoxide alarm is sounding.** Get everyone out and call 911.
+- **A carbon monoxide alarm is sounding.** Get everyone out and call 911. Here's more on [carbon monoxide safety](/carbon-monoxide-safety/).
 - **No heat below freezing**, with kids, older adults or anyone sick at home, or tenants without heat.
 - **Water pouring from the boiler** or relief valve.
 
