@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-11-30)
+# Google Analytics 4 snapshot (2026-12-01)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 171 | 0 |
-| totalUsers | 122 | 0 |
-| newUsers | 124 | 0 |
-| engagedSessions | 68 | 0 |
-| screenPageViews | 349 | 0 |
+| sessions | 177 | 0 |
+| totalUsers | 126 | 0 |
+| newUsers | 128 | 0 |
+| engagedSessions | 70 | 0 |
+| screenPageViews | 357 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -29,9 +29,9 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 137 | 0 |
+| Direct | 142 | 0 |
 | Organic Search | 19 | 0 |
-| Organic Social | 8 | 0 |
+| Organic Social | 9 | 0 |
 | Referral | 6 | 0 |
 | AI Assistant | 1 | 0 |
 
@@ -39,8 +39,9 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 131 | 0 |
+| / | 136 | 0 |
 | /contact | 3 | 0 |
+| /boiler-repair | 2 | 0 |
 | /emergency-hvac | 2 | 0 |
 | /how-to-clean-furnace-blower-wheel | 2 | 0 |
 | /hvac-lakeview | 2 | 0 |
@@ -50,7 +51,6 @@ _No data yet._
 | /air-in-boiler-system | 1 | 0 |
 | /air-purifiers | 1 | 0 |
 | /boiler-installation | 1 | 0 |
-| /boiler-repair | 1 | 0 |
 | /chicago-hvac-homeowner-guide | 1 | 0 |
 | /cracked-heat-exchanger-signs | 1 | 0 |
 | /financing | 1 | 0 |
@@ -64,26 +64,26 @@ _No data yet._
 
 | City | Sessions |
 |---|---|
-| Chicago | 44 |
+| Chicago | 45 |
 | (not set) | 15 |
 | Warsaw | 12 |
 | Ashburn | 8 |
 | Pune | 6 |
 | Glenview | 5 |
+| Minneapolis | 5 |
 | Montreal | 5 |
 | New York | 5 |
-| Minneapolis | 4 |
 | Anyang-si | 3 |
 | Hialeah Gardens | 3 |
 | Los Angeles | 3 |
 | San Francisco | 3 |
 | Springfield | 3 |
-| Des Moines | 2 |
+|  | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| desktop | 91 |
-| mobile | 83 |
+| desktop | 94 |
+| mobile | 86 |
 
