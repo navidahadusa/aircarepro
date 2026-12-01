@@ -37,3 +37,6 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-11-30 | /hvac-logan-square/ | "furnace repair in logan square" 8 impr. pos 44.5 (AC installation still pos 4) | 4 impr. pos 4 (AC) | Night furnace repair FAQ for two- and three-flats | 2026-12-14 | | |
 | 2026-11-30 | /hvac-lincoln-square/ | "furnace repair in lincoln square" pos 6, "furnace repair lincoln square il" pos 42.5 | 6 · 2 | Meta now leads with "Furnace repair in Lincoln Square" | 2026-12-14 | | |
 | 2026-11-30 | /free-estimate/ | Coverage moved from "URL is unknown" to "Discovered, currently not indexed" | n/a | New internal link from /steam-boiler-repair-chicago/ | 2026-12-14 | | |
+| 2026-12-01 | /chicago-heat-ordinance/ | Discovered, not indexed | n/a | Contextual links from 2 boiler articles | 2026-12-15 | | |
+| 2026-12-01 | /carbon-monoxide-safety/ | Discovered, not indexed | n/a | Contextual link from /steam-boiler-repair-chicago/ | 2026-12-15 | | |
+| 2026-12-01 | /ac-repair-evanston/ | Discovered, not indexed | n/a | Contextual link in /hvac-evanston/ body | 2026-12-15 | | |
