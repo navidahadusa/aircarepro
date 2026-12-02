@@ -1,0 +1,10 @@
+{
+  "approved": "owner 2026-12-02: remove West Loop, add the north suburbs",
+  "remove": [
+    "West Loop, Chicago, IL, USA",
+    "Avondale, Chicago, IL, USA",
+    "Bucktown, Chicago, IL, USA",
+    "Wicker Park, Chicago, IL, USA"
+  ],
+  "_note": "Avondale, Bucktown and Wicker Park stay covered by 'Chicago, IL' and on the website; removed only to free 4 of Google's 20 slots for Lincolnwood, Niles, Park Ridge and Morton Grove, which the owner adds in the GBP app (the API needs Google place IDs)."
+}

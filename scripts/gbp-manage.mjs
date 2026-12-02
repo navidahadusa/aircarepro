@@ -87,6 +87,24 @@ async function applyProfile() {
   say(`profile: updated ${masks.join(', ')}`);
 }
 
+// --- service area: owner-approved removals only (adding needs Google place IDs; the owner adds in the app) ----
+async function serviceArea() {
+  const f = 'marketing/gbp/service-area.json';
+  if (!existsSync(f)) { say('service area: no change file'); return; }
+  const want = JSON.parse(readFileSync(f, 'utf8'));
+  if (!/^owner \d{4}-\d{2}-\d{2}/.test(want.approved ?? '')) throw new Error('service-area.json needs "approved": "owner YYYY-MM-DD ..."');
+  const cur = await loadProfile();
+  const places = cur.serviceArea?.places?.placeInfos ?? [];
+  const rm = new Set((want.remove ?? []).map((x) => x.toLowerCase()));
+  const keep = places.filter((p) => !rm.has(p.placeName.toLowerCase()));
+  if (keep.length === places.length) { say('service area: nothing to remove'); return; }
+  if (!keep.some((p) => /^Chicago, IL/.test(p.placeName))) throw new Error('refusing: Chicago must stay in the service area');
+  const body = { serviceArea: { ...cur.serviceArea, places: { placeInfos: keep } } };
+  if (DRY) { say(`service area (dry run): remove ${places.length - keep.length}`); return; }
+  await call('PATCH', `${BI}/${location.name}?updateMask=serviceArea`, body);
+  say(`service area: removed ${places.filter((p) => rm.has(p.placeName.toLowerCase())).map((p) => p.placeName).join('; ')}`);
+}
+
 // --- today's post from the drafts file --------------------------------------------------------------------
 function draftPosts() {
   const md = readFileSync('marketing/content/gbp-post-drafts.md', 'utf8');
@@ -173,6 +191,7 @@ async function audit() {
 }
 
 if (MODE === 'profile') await applyProfile();
+if (MODE === 'service-area') await serviceArea();
 if (MODE === 'auto') {
   for (const [k, fn] of [['post', postToday], ['photo', photoToday], ['replies', replies]]) {
     try { await fn(); } catch (e) { say(`${k}: ERROR ${e.message}`); }
