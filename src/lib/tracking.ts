@@ -7,6 +7,7 @@
 declare global {
   interface Window {
     dataLayer: Record<string, unknown>[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -23,10 +24,18 @@ export type TrackEvent =
   | 'form_start'
   | 'form_error';
 
+const ADS_CONVERSION = 'AW-17854617709/i8luCNykmeUcEO2w38FC';
+const ADS_CONVERSION_EVENTS = new Set<TrackEvent>(['click_book_online', 'click_to_call', 'click_to_sms']);
+
 export function track(event: TrackEvent, params: Record<string, unknown> = {}): void {
   if (typeof window === 'undefined') return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params, page_path: location.pathname });
+  // Google Ads conversion (owner 2026-12-02, AW-17854617709). Leads go to Housecall Pro booking, phone and text,
+  // so those clicks are the conversions. window.gtag only exists on production (loaded with GTM).
+  if (ADS_CONVERSION_EVENTS.has(event) && typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', { send_to: ADS_CONVERSION });
+  }
   if (import.meta.env.DEV) console.info('[track]', event, params);
 }
 

@@ -28,6 +28,8 @@ const brandSuffix = ` | ${business.displayName}`;
 const pageTitle = title.length > 62 && title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? business.url).toString();
 const gtmId = import.meta.env.PUBLIC_GTM_ID;
+/** Google Ads tag (owner 2026-12-02). Production only: it loads with GTM, on the first interaction. */
+const googleAdsId = 'AW-17854617709';
 const base = business.url.replace(/\/$/, '');
 const website = {
   '@context': 'https://schema.org',
@@ -63,7 +65,7 @@ const website = {
     <meta property="og:site_name" content={business.displayName} />
     <meta name="theme-color" content="#0e2648" />
     {gtmId && (
-      <script is:inline define:vars={{ gtmId }}>
+      <script is:inline define:vars={{ gtmId, googleAdsId }}>
         /* Rachel Morgan + Elena Brooks: GTM loads on the visitor's first interaction (scroll, touch, click,
            key or mouse move), so its ~180 KiB never competes with the first render (owner 2026-11-28:
            PageSpeed "reduce unused JavaScript" on gtm.js). dataLayer exists from the start, so every
@@ -71,6 +73,11 @@ const website = {
            who leaves without touching or scrolling at all isn't counted in GA4. */
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        /* Google Ads tag (gtag.js): gtag() queues into dataLayer right away, so a conversion fired before
+           the script arrives is still sent. Conversions fire from src/lib/tracking.ts on booking, call and text clicks. */
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', googleAdsId);
         (function () {
           var loaded = false;
           function load() {
@@ -78,6 +85,9 @@ const website = {
             var j = document.createElement('script'); j.async = true;
             j.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
             document.head.appendChild(j);
+            var a = document.createElement('script'); a.async = true;
+            a.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleAdsId;
+            document.head.appendChild(a);
           }
           ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'].forEach(function (e) {
             window.addEventListener(e, load, { once: true, passive: true });

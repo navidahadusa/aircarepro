@@ -45,3 +45,8 @@ Placements include `mobile_bar`, `emergency_banner`, `emergency_banner_mobile`, 
 3. **Tags** → New → *Google Analytics: GA4 Event*, Measurement ID `G-J25SG73ES5`, Event name `{{Event}}`, Event parameter `placement` = `{{placement}}`. Trigger: "ACP clicks". Save.
 4. **Preview** on aircareprohvac.com, tap Call / Text / Book, confirm the tag fires → **Submit / Publish**.
 5. GA4 → Admin → **Events** (after the events show up, usually within 24 h) → mark `click_to_call`, `click_to_sms` and `click_book_online` as **Key events**.
+
+## Google Ads tag (owner 2026-12-02)
+- Tag `AW-17854617709` loads with GTM on production (first interaction), from `src/layouts/BaseLayout.astro`.
+- Conversion `AW-17854617709/i8luCNykmeUcEO2w38FC` (named "Contact form submission" in Google Ads) fires from `src/lib/tracking.ts` on `click_book_online`, `click_to_call` and `click_to_sms`, because leads go to Housecall Pro, phone and text (forms are off). Verified locally: gtag config, viewthrough and conversion requests to googleadservices.com.
+- Suggestion for Grace Whitman: in Google Ads, rename that action to "Lead: call/text/booking click", or create separate actions per type.
