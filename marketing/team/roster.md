@@ -15,5 +15,6 @@ All team members are she/her. Portrait references go in `marketing/team/portrait
 | 9 | **Grace Whitman** | Google Ads Expert | `.claude/agents/google-ads-expert.md` | Google Search / call ads | Portrait: `portraits/grace-whitman.jpg` (pending) · badge blue `#1a73e8` |
 | 10 | **Lauren Hayes** | Google Local Services Ads Expert | `.claude/agents/google-lsa-expert.md` | Local Services Ads (Google Guaranteed/Screened) | Portrait: `portraits/lauren-hayes.jpg` (pending) · badge gold `#b8860b` |
 | 11 | **Ava Martinez** | Meta Ads Expert | `.claude/agents/meta-ads-expert.md` | Facebook/Instagram ads for planned work | Portrait: `portraits/ava-martinez.jpg` (pending) · badge pink `#c2185b` |
+| 12 | **Roya Kostoplian** | Accounting Manager | `.claude/agents/accounting-manager.md` | QuickBooks books, reconciliation, monthly money report (owner 2026-12-02) | Portrait: `portraits/roya-kostoplian.jpg` (pending) · badge slate `#455a64` |
 
 **Reporting line:** everyone reports to Sophia Reynolds; Grace, Lauren and Ava also report to Olivia Bennett for lead work (added by the owner 2026-11-23). Sophia reports to the owner through the Daily Executive Report (`marketing/daily-reports/YYYY-MM-DD.md`).

@@ -76,7 +76,8 @@ async function applyProfile() {
   if (Array.isArray(want.services) && want.services.length) {
     const cat = cur.categories?.primaryCategory?.name; // e.g. categories/gcid:hvac_contractor
     const structured = (cur.serviceItems ?? []).filter((s) => s.structuredServiceItem); // keep Google's predefined ones
-    const free = want.services.map((s) => ({ freeFormServiceItem: { category: cat, label: { displayName: s.name, description: s.description, languageCode: 'en' } } }));
+    const allowed = new Set([cat, ...(cur.categories?.additionalCategories ?? []).map((c) => c.name)]);
+    const free = want.services.map((s) => ({ freeFormServiceItem: { category: allowed.has(s.category) ? s.category : cat, label: { displayName: s.name, description: s.description, languageCode: 'en' } } }));
     for (const s of want.services) if (s.name.length > 140 || (s.description ?? '').length > 250) throw new Error(`service too long: ${s.name}`);
     masks.push('serviceItems'); body.serviceItems = [...structured, ...free];
   }

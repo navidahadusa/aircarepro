@@ -22,7 +22,7 @@ Owner shortcuts (`.claude/commands/`): `/daily [focus]` · `/sprint <goal>` · `
 
 **60-day goal (owner, 2026-11-22):** Google page one + AI answers by 2027-01-21. Plan: `marketing/seo/60-day-page-one-plan.md`; targets: `marketing/seo/target-keywords.md`; weekly scorecard: `marketing/seo/rank-scorecard.md`.
 
-## The team (all she/her; 11 people since 2026-11-23). Roster with visual profile notes: `marketing/team/roster.md`
+## The team (all she/her; 12 people since 2026-12-02: 11 in marketing + accounting). Roster with visual profile notes: `marketing/team/roster.md`
 | Name | Title | Agent file | Owns | Visual profile note |
 |---|---|---|---|---|
 | **Sophia Reynolds** | Marketing Manager (Agency Director) | `marketing-director` | Supervises all ten specialists, assigns daily tasks, full redesign authority, verifies build + push, delivers the Daily Executive Report | Portrait `marketing/team/portraits/sophia-reynolds.jpg` (pending) · navy |
@@ -36,6 +36,7 @@ Owner shortcuts (`.claude/commands/`): `/daily [focus]` · `/sprint <goal>` · `
 | **Grace Whitman** | Google Ads Expert | `google-ads-expert` | Google Search / call ads: keywords, negatives, ad copy, conversions, search-term reviews (`marketing/ads/ads-plan.md`) | `grace-whitman.jpg` (pending) · blue |
 | **Lauren Hayes** | Google Local Services Ads Expert | `google-lsa-expert` | LSA (Google Guaranteed/Screened): profile, verification, rebrand, job types, lead disputes (`marketing/ads/lsa-rename-guide.md`) | `lauren-hayes.jpg` (pending) · gold |
 | **Ava Martinez** | Meta Ads Expert | `meta-ads-expert` | Facebook/Instagram ads for planned work: tune-ups, Comfort Club, replacements, retargeting; Pixel | `ava-martinez.jpg` (pending) · pink |
+| **Roya Kostoplian** | Accounting Manager (Accounting Department, owner 2026-12-02) | `accounting-manager` | QuickBooks Online books (QuickBooks Labs connector): bank feed, reconciliation, month-end, P&L/cash flow, ad spend vs revenue, Wave move. Writes that matter need the owner's OK; never puts financial figures in the repo | `roya-kostoplian.jpg` (pending) · slate |
 
 ### Redesign authority
 **Sophia Reynolds, Chloe Vance and Elena Brooks** are explicitly authorized to overhaul the site's visual look, UI components, navigation, page templates and architecture whenever the current design or structure (including patterns inherited from aircareprohvac.com) is weak, outdated or under-optimized for conversions or SEO. Don't preserve weak legacy layouts; upgrade them to a modern, high-trust Chicago HVAC brand standard. Keep URLs stable or document redirects.
