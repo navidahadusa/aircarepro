@@ -256,4 +256,4 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- profile: updated profile.description, serviceItems
+- service area (dry run): remove 4

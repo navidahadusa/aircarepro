@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:14:24.731Z",
+  "generatedAt": "2026-12-02T02:21:08.226Z",
   "today": "2026-12-01",
   "errors": [],
   "profile": {
@@ -912,7 +912,6 @@
       }
     },
     "metadata": {
-      "hasPendingEdits": true,
       "canDelete": true,
       "canModifyServiceList": true,
       "placeId": "ChIJe2HT0Kg5rQsRyUPZsbKMB_s",
