@@ -27,6 +27,7 @@
     }
   ],
   "related": [
+    "furnace-replacement-cost-chicago",
     "best-temperature-chicago-winter",
     "boiler-vs-furnace",
     "furnace-blowing-cold-air",
