@@ -1,0 +1,62 @@
+{
+  "_note": "Applied by gbp-manage.yml mode=profile. Only description and free-form services; never name, phone, address, categories, hours or service area.",
+  "description": "CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems, financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer.",
+  "services": [
+    {
+      "name": "Furnace repair",
+      "description": "No heat, short-cycling, ignition, inducer and pressure switch problems on gas furnaces, 24/7. We test before we replace parts."
+    },
+    {
+      "name": "Furnace installation",
+      "description": "Furnaces sized with a load calculation, including venting and condensate work. Free estimates and financing for qualified buyers."
+    },
+    {
+      "name": "Furnace tune-up",
+      "description": "Yearly safety and efficiency check: igniter, flame sensor, inducer, venting, condensate drain and a carbon monoxide test."
+    },
+    {
+      "name": "Boiler repair",
+      "description": "Steam and hot-water boilers: no heat, cold radiators, banging pipes, low water, pressure, gauge glass and circulator problems."
+    },
+    {
+      "name": "Boiler installation",
+      "description": "New hot-water and steam boilers for Chicago homes and two-flats. Free estimates."
+    },
+    {
+      "name": "Heat pump repair",
+      "description": "Heat pumps and dual-fuel systems that won't heat, defrost or switch to the furnace in deep cold."
+    },
+    {
+      "name": "Heat pump installation",
+      "description": "Ducted, ductless and dual-fuel heat pump systems sized for Chicago winters."
+    },
+    {
+      "name": "AC repair",
+      "description": "Warm air, frozen coils, leaks, capacitors and compressors. Leaks found and fixed, not just topped off."
+    },
+    {
+      "name": "AC installation",
+      "description": "Central air systems matched and sized to the house. Free estimates."
+    },
+    {
+      "name": "Ductless mini-split installation",
+      "description": "Heating and cooling for rooms and homes without ductwork, including boiler-heated homes."
+    },
+    {
+      "name": "Thermostat installation",
+      "description": "Smart and wireless thermostat installation, plus zoning for uneven floors."
+    },
+    {
+      "name": "Whole-home humidifier installation",
+      "description": "Humidifiers connected to the furnace for dry winter air, plus dehumidifiers, air purifiers and UV sanitizers."
+    },
+    {
+      "name": "Carbon monoxide safety check",
+      "description": "CO testing at the furnace or boiler and in the living space during service."
+    },
+    {
+      "name": "Emergency HVAC service",
+      "description": "Calls and texts answered 24/7 for no heat, no cooling and boiler problems, nights and holidays included."
+    }
+  ]
+}
