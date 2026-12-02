@@ -40,3 +40,5 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-01 | /chicago-heat-ordinance/ | Discovered, not indexed | n/a | Contextual links from 2 boiler articles | 2026-12-15 | | |
 | 2026-12-01 | /carbon-monoxide-safety/ | Discovered, not indexed | n/a | Contextual link from /steam-boiler-repair-chicago/ | 2026-12-15 | | |
 | 2026-12-01 | /ac-repair-evanston/ | Discovered, not indexed | n/a | Contextual link in /hvac-evanston/ body | 2026-12-15 | | |
+| 2026-12-02 | /furnace-installation/ | Lead page; new cost guide to support it | n/a | Contextual link to /furnace-replacement-cost-chicago/ | 2026-12-16 | | |
+| 2026-12-02 | /free-estimate/ | Still Discovered, not indexed | n/a | Linked from the new cost guide (CTA + body) | 2026-12-16 | | |
