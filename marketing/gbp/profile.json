@@ -3,60 +3,484 @@
   "description": "CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems, financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer.",
   "services": [
     {
-      "name": "Furnace repair",
-      "description": "No heat, short-cycling, ignition, inducer and pressure switch problems on gas furnaces, 24/7. We test before we replace parts."
-    },
-    {
-      "name": "Furnace installation",
+      "name": "Furnace Installation",
+      "category": "categories/gcid:hvac_contractor",
       "description": "Furnaces sized with a load calculation, including venting and condensate work. Free estimates and financing for qualified buyers."
     },
     {
-      "name": "Furnace tune-up",
-      "description": "Yearly safety and efficiency check: igniter, flame sensor, inducer, venting, condensate drain and a carbon monoxide test."
+      "name": "Indoor Air Quality Service",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Indoor Air Quality Service for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
     },
     {
-      "name": "Boiler repair",
-      "description": "Steam and hot-water boilers: no heat, cold radiators, banging pipes, low water, pressure, gauge glass and circulator problems."
+      "name": "Smart Thermostat Installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Smart Thermostat Installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
     },
     {
-      "name": "Boiler installation",
-      "description": "New hot-water and steam boilers for Chicago homes and two-flats. Free estimates."
+      "name": "Air conditioning repair",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Air conditioning repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
     },
     {
-      "name": "Heat pump repair",
-      "description": "Heat pumps and dual-fuel systems that won't heat, defrost or switch to the furnace in deep cold."
+      "name": "Air handler installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Air handler installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Air quality testing",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Air quality testing for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Blower motor replacement",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Blower motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Commercial HVAC services",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Commercial HVAC services for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Dehumidifier installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Dehumidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Duct repair",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Duct repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Ductwork installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Ductwork installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Emergency HVAC service",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Calls and texts answered 24/7 for no heat, no cooling and boiler problems, nights and holidays included."
+    },
+    {
+      "name": "Furnace replacement",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Furnace replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Gas furnace installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Gas furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
     },
     {
       "name": "Heat pump installation",
+      "category": "categories/gcid:hvac_contractor",
       "description": "Ducted, ductless and dual-fuel heat pump systems sized for Chicago winters."
     },
     {
-      "name": "AC repair",
-      "description": "Warm air, frozen coils, leaks, capacitors and compressors. Leaks found and fixed, not just topped off."
+      "name": "Heat pump repair",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Heat pumps and dual-fuel systems that won't heat, defrost or switch to the furnace in deep cold."
     },
     {
-      "name": "AC installation",
-      "description": "Central air systems matched and sized to the house. Free estimates."
+      "name": "Humidifier installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Humidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
     },
     {
-      "name": "Ductless mini-split installation",
-      "description": "Heating and cooling for rooms and homes without ductwork, including boiler-heated homes."
+      "name": "HVAC inspection",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "HVAC inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "HVAC maintenance",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "HVAC maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Mini-split repair",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Mini-split repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
     },
     {
       "name": "Thermostat installation",
+      "category": "categories/gcid:hvac_contractor",
       "description": "Smart and wireless thermostat installation, plus zoning for uneven floors."
     },
     {
+      "name": "Ventilation system installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Ventilation system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Duct sealing",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Duct sealing for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "HVAC installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "HVAC installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "HVAC replacement",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "HVAC replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Mini split installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Mini split installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Zoned HVAC systems",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Zoned HVAC systems for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "HVAC repair",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "HVAC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC Installation",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "Central air systems matched and sized to the house. Free estimates."
+    },
+    {
+      "name": "AC capacitor replacement",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC capacitor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC coil cleaning",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC coil cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "AC compressor repair",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC compressor repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC drain line cleaning",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC drain line cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "AC fan motor replacement",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC fan motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC leak repair",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC leak repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC filter replacement",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC filter replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC maintenance",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "AC troubleshooting",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC troubleshooting for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC tune up",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "AC tune up for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Central air conditioning installation",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "Central air conditioning installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Emergency AC repair",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "Emergency AC repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included."
+    },
+    {
+      "name": "Evaporator coil replacement",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "Evaporator coil replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Freon recharge",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "Freon recharge for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "High efficiency AC units",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "High efficiency AC units for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Whole house air filtration",
+      "category": "categories/gcid:air_conditioning_contractor",
+      "description": "Whole house air filtration for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC compressor replacement",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "AC compressor replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "AC condenser repair",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "AC condenser repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC contactor replacement",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "AC contactor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "AC service contracts",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "AC service contracts for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Air conditioner replacement",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "Air conditioner replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Air handler repair",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "Air handler repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Commercial AC repair",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "Commercial AC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Condensate pump replacement",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "Condensate pump replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Residential AC repair",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "Residential AC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Thermostat repair",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "Thermostat repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "UV light installation",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "UV light installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "AC inspection",
+      "category": "categories/gcid:air_conditioning_repair_service",
+      "description": "AC inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Electric furnace repair",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Electric furnace repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Emergency furnace repair",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Emergency furnace repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included."
+    },
+    {
+      "name": "Flame sensor cleaning",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Flame sensor cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Furnace capacitor replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace capacitor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace cleaning",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Furnace control board replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace control board replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace filter replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace filter replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace flue repair",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace flue repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace gas valve replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace gas valve replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace inspection",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Furnace leak repair",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace leak repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace maintenance",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Furnace vent cleaning",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Furnace vent cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Gas furnace repair",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Gas furnace repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Heat exchanger replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Heat exchanger replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Ignitor replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Ignitor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Inducer motor replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Inducer motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Pressure switch replacement",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Pressure switch replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Furnace tune-up",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "Yearly safety and efficiency check: igniter, flame sensor, inducer, venting, condensate drain and a carbon monoxide test."
+    },
+    {
+      "name": "Baseboard heater installation",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Baseboard heater installation for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Baseboard heater repair",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Baseboard heater repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Boiler replacement",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Boiler replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Carbon monoxide testing",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Carbon monoxide testing for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Combustion analysis",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Combustion analysis for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Electric furnace installation",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Electric furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Emergency boiler repair",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Emergency boiler repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included."
+    },
+    {
+      "name": "Heat pump maintenance",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Heat pump maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found."
+    },
+    {
+      "name": "Hydronic heating system installation",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Hydronic heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Radiant floor heating installation",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Radiant floor heating installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Radiator repair",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Radiator repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Boiler installation",
+      "category": "categories/gcid:heating_contractor",
+      "description": "New hot-water and steam boilers for Chicago homes and two-flats. Free estimates."
+    },
+    {
+      "name": "Boiler repair",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Steam and hot-water boilers: no heat, cold radiators, banging pipes, low water, pressure, gauge glass and circulator problems."
+    },
+    {
+      "name": "Emergency heating repair",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Emergency heating repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included."
+    },
+    {
+      "name": "Heating repair",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Heating repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts."
+    },
+    {
+      "name": "Heating system installation",
+      "category": "categories/gcid:heating_contractor",
+      "description": "Heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers."
+    },
+    {
+      "name": "Ductless mini-split installation",
+      "category": "categories/gcid:hvac_contractor",
+      "description": "Heating and cooling for rooms and homes without ductwork, including boiler-heated homes."
+    },
+    {
       "name": "Whole-home humidifier installation",
+      "category": "categories/gcid:hvac_contractor",
       "description": "Humidifiers connected to the furnace for dry winter air, plus dehumidifiers, air purifiers and UV sanitizers."
     },
     {
       "name": "Carbon monoxide safety check",
+      "category": "categories/gcid:hvac_contractor",
       "description": "CO testing at the furnace or boiler and in the living space during service."
     },
     {
-      "name": "Emergency HVAC service",
-      "description": "Calls and texts answered 24/7 for no heat, no cooling and boiler problems, nights and holidays included."
+      "name": "Furnace repair",
+      "category": "categories/gcid:furnace_repair_service",
+      "description": "No heat, short-cycling, ignition, inducer and pressure switch problems on gas furnaces, 24/7. We test before we replace parts."
     }
   ]
 }
