@@ -3,6 +3,7 @@
 Free. Gives the team a daily read-only report: calls from the profile, website clicks, direction requests, Maps/Search views, the search keywords that showed the profile, and reviews (with "needs a reply" flags). Output: `seo-data` branch → `gbp/latest.md`.
 
 ## Status
+- **2026-12-02: CONNECTED.** All 4 APIs enabled, OAuth app published (In production), client created, the 3 GitHub secrets set (Client ID corrected once after an `invalid_client` error). First snapshot on `seo-data` → `gbp/latest.md`: 56 reviews, average 5, 0 unanswered of the last 50; 28-day calls from profile 4, website clicks 7. Next: build the posting/reply script (team posts every 3 days through the API, owner rule).
 - **2026-12-01: APPROVED by Google** for project `952241976468` (default quota 300 QPM). Next: owner does Step 2 → 5 below. Policy reminder from Google: no public statements suggesting a Google partnership or endorsement.
 - **2026-11-28:** owner restarted the setup and **submitted the API access request** (Application for Basic API Access) for CHICAGO AIRCARE PRO (Verified, service-area business).
   - Google Cloud project: **My First Project** (number `952241976468`) on the Google account that manages the Business Profile. This is a different project from the Search Console one (`aircarepro-data`, other account); that's fine.
