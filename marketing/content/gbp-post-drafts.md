@@ -46,9 +46,8 @@ During every furnace and boiler visit, our technicians check venting, the heat e
 
 Licensed, NATE-certified, 24/7 across Chicago and nearby suburbs.
 
-## Post · Thu Dec 3 · Keywords: boiler repair Chicago, steam boiler repair · Button: Learn more → https://aircareprohvac.com/boiler-repair/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-03.jpg`
-Owner posts this one manually (API posting starts Dec 6).
+## Post · Wed Dec 2 · Keywords: boiler repair Chicago, steam boiler repair · Button: Learn more → https://aircareprohvac.com/boiler-repair/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-02.jpg`
 Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flats, greystones and bungalows.
 
 Steam and hot-water boilers heat a lot of Chicago homes, and they need a crew that knows them: low-water cutoffs, gauge glasses, air vents, circulator pumps, zone valves and controls. We repair what can be repaired and explain your options with prices before any work begins.
