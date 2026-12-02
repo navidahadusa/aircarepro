@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:21:08.226Z",
+  "generatedAt": "2026-12-02T02:22:28.743Z",
   "today": "2026-12-01",
   "errors": [],
   "profile": {
@@ -871,10 +871,6 @@
             "placeId": "ChIJ3aZj7LHTD4gRnjrglt6J2c0"
           },
           {
-            "placeName": "West Loop, Chicago, IL, USA",
-            "placeId": "ChIJ3baIM9osDogRVpFwiwqSLJQ"
-          },
-          {
             "placeName": "Highland Park, IL 60035, USA",
             "placeId": "ChIJn_Ntc4PBD4gRAeQkrZgk1Ko"
           },
@@ -912,6 +908,7 @@
       }
     },
     "metadata": {
+      "hasPendingEdits": true,
       "canDelete": true,
       "canModifyServiceList": true,
       "placeId": "ChIJe2HT0Kg5rQsRyUPZsbKMB_s",
