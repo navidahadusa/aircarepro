@@ -1,0 +1,151 @@
+{
+  "generatedAt": "2026-12-02T01:59:08.981Z",
+  "errors": [],
+  "profile": {
+    "title": "CHICAGO AIRCARE PRO",
+    "website": "https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+    "phone": "(773) 644-8227",
+    "primaryCategory": "HVAC contractor",
+    "mapsUri": "https://maps.google.com/maps?cid=18088581127472759753",
+    "newReviewUri": "https://search.google.com/local/writereview?placeid=ChIJe2HT0Kg5rQsRyUPZsbKMB_s"
+  },
+  "period": {
+    "current": [
+      {
+        "year": 2026,
+        "month": 11,
+        "day": 1
+      },
+      {
+        "year": 2026,
+        "month": 11,
+        "day": 29
+      }
+    ],
+    "previous": [
+      {
+        "year": 2026,
+        "month": 10,
+        "day": 4
+      },
+      {
+        "year": 2026,
+        "month": 10,
+        "day": 31
+      }
+    ]
+  },
+  "performance": {
+    "current": {
+      "CALL_CLICKS": 4,
+      "WEBSITE_CLICKS": 7,
+      "BUSINESS_DIRECTION_REQUESTS": 0,
+      "BUSINESS_CONVERSATIONS": 0,
+      "BUSINESS_BOOKINGS": 0,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 80,
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 38,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 16,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 32
+    },
+    "previous": {
+      "CALL_CLICKS": 3,
+      "WEBSITE_CLICKS": 8,
+      "BUSINESS_DIRECTION_REQUESTS": 0,
+      "BUSINESS_CONVERSATIONS": 0,
+      "BUSINESS_BOOKINGS": 0,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 105,
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 45,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 14,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 26
+    }
+  },
+  "searchKeywords": [
+    {
+      "keyword": "hvac",
+      "impressions": 48
+    },
+    {
+      "keyword": "heating companies near me",
+      "impressions": "<15"
+    },
+    {
+      "keyword": "hvac near me",
+      "impressions": "<15"
+    },
+    {
+      "keyword": "shad heating and cooling, chicago, il",
+      "impressions": "<15"
+    },
+    {
+      "keyword": "shads",
+      "impressions": "<15"
+    }
+  ],
+  "reviews": {
+    "average": 5,
+    "total": 56,
+    "recent": [
+      {
+        "stars": 5,
+        "date": "2026-11-11",
+        "replied": true,
+        "comment": "Mo came to our house in north of Chicago at Sunday night and he fix the boiler same day with very fair price. I highly recommend"
+      },
+      {
+        "stars": 5,
+        "date": "2026-11-09",
+        "replied": true,
+        "comment": "This guys came to my house in Chicago north at the Sunday night and fix my furnace same day with very fair price. I highly recommend"
+      },
+      {
+        "stars": 5,
+        "date": "2026-10-05",
+        "replied": true,
+        "comment": "very friendly stuff and reasonable price,they came to fix my cooling system i thought maybe they charge me alot but the stuff explained to me what is the problem in a simple way and fixed it for a che"
+      },
+      {
+        "stars": 5,
+        "date": "2026-10-05",
+        "replied": true,
+        "comment": "Excellent HVAC service! Fast, professional, and reliable. Highly recommend!"
+      },
+      {
+        "stars": 5,
+        "date": "2026-10-05",
+        "replied": true,
+        "comment": "Great HVAC service! Professional, reliable, and quick. Highly recommended!"
+      },
+      {
+        "stars": 5,
+        "date": "2026-09-18",
+        "replied": true,
+        "comment": "Good price, profesional technicians thanks shad heating and cooling"
+      },
+      {
+        "stars": 4,
+        "date": "2026-09-18",
+        "replied": true,
+        "comment": ""
+      },
+      {
+        "stars": 5,
+        "date": "2026-09-18",
+        "replied": true,
+        "comment": ""
+      },
+      {
+        "stars": 5,
+        "date": "2026-09-18",
+        "replied": true,
+        "comment": "Great experience with Shad Heating & Cooling! They were professional, responsive, and knowledgeable. The work was done efficiently, and everything was explained clearly. I’m very happy with the servic"
+      },
+      {
+        "stars": 5,
+        "date": "2026-09-10",
+        "replied": true,
+        "comment": "Our AC stopped cooling properly and Shad Heating & Cooling came out quickly. Professional service and clear communication from start to finish."
+      }
+    ],
+    "unanswered": 0
+  }
+}
