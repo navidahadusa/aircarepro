@@ -1,4 +1,4 @@
-# Google Analytics 4 snapshot (2026-12-01)
+# Google Analytics 4 snapshot (2026-12-02)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
@@ -65,7 +65,7 @@ _No data yet._
 | City | Sessions |
 |---|---|
 | Chicago | 45 |
-| (not set) | 15 |
+| (not set) | 17 |
 | Warsaw | 12 |
 | Ashburn | 8 |
 | Pune | 6 |
@@ -78,7 +78,7 @@ _No data yet._
 | Los Angeles | 3 |
 | San Francisco | 3 |
 | Springfield | 3 |
-|  | 2 |
+| Des Moines | 2 |
 
 ## Devices
 

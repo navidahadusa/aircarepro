@@ -1,7 +1,7 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-01T14:34:16.517Z",
+  "generatedAt": "2026-12-02T01:53:39.131Z",
   "errors": [],
   "totals": {
     "current": {
@@ -264,7 +264,7 @@
         "(not set)"
       ],
       "vals": [
-        15
+        17
       ]
     },
     {
@@ -365,7 +365,7 @@
     },
     {
       "dims": [
-        ""
+        "Des Moines"
       ],
       "vals": [
         2
