@@ -1,4 +1,4 @@
-# GBP audit (2026-12-01)
+# GBP audit (2026-12-02)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
@@ -256,61 +256,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-01
+- post: none scheduled for 2026-12-02
 - photo: nothing queued
-- reply: posted for AbFvOqn3usDEbBs2XXBS-S5b0aG0N4aE7W2mN1nAHwc8WH5TxdTvakdihaC6rSNPEGm0P2QeAday
-- reply: posted for AbFvOqkGAiNhTZLZB1ui9Cfo0x9sbISWc_89isyh9gNi7GSETgiIjyEakfp3rQFzjuUyoepN45RBow
-- reply: posted for AbFvOqmcDo8xPQNleNWP-oDOyWl7fFA-3dE1PTHPUEqvNqvHDfN7c77mQxNV-Aags_B43xgmRdMaYw
-- reply: posted for AbFvOqkXeyDdZVdrVteHYeCCECgN2jijc2ZQf2ZwUFFLQrpGXzPeGquRb-XJ5ep23KLVqZhu4nSR0Q
-- reply: posted for AbFvOqniHe9RQE8JPyLUfbeVsg8ciMPUHWnX2pqvm05Mq3mvNOla1F6LLgnaze3QbS8YNjdpZZJ6ww
-- reply: posted for AbFvOqlefrcsYkhTqGhJDZp9uEm0klQ4iYgfMg1pOlL4SBHsRmt9jAu82HoO-UN0cH-FcqGLqHc1Tg
-- reply: posted for AbFvOqkK2FEUgL6mCgo3Plwan1vZgDXIZ8wC9ogFN9CGzylSQSU04glI1m6ixVR5eOekd8BdcHNdgg
-- reply: posted for AbFvOqlhdpqr8xvlBwbrixW2DA_JqbdYJ1Z74akpqzthIgQc7oROE9bkv-SwYlvScZDl01-Ud4z5
-- reply: posted for AbFvOqnwTG1AeKV_1D-n5bcUYy4AcQ9Aba1yuQ53vgM1OJBG-w_gavi78oF6nwV4BRGmATI5s9otqg
-- reply: posted for AbFvOqkfYQlm75bQMbdMc2D9CV3STwEUXcRVKx4JfWkGiQ84EB93CiErpHyICfz2S1enlafursGc
-- reply: posted for AbFvOqneG3UvJx2HZyXLUweuiE-j66UjU-gVzIin65-lwjXqgmazh2vbrbE5glhJH7A5sV4N5G5q
-- reply: posted for AbFvOqm2fZ2SQuct-Eg4_xx2h06UaKf0maoP2e2Knx7R34Go4avy4d9sFl_wBJK9RQqDWn8erSDC-Q
-- reply: posted for AbFvOqlqo4y7Sn6IKGIHELeDH1CAEY7rDhXx4xJB4uclyU3u3Fs-t1cHKmbHaYVDt84FMb2I9_iuXQ
-- reply: posted for AbFvOqllfBp7HaIAo4mHZ9Mcf_vBj73D8Tr3MmH6h2uvdurIVjTzHn-uLINz062VfUc4MEUe-vxZKA
-- reply: posted for AbFvOqkuulnP5_e1Vw7Dj0iYGT2HHmf92bU399i3ZCmuFdB9u0IQRVgmLhCBI3ZQUolEqtCL9pCSVQ
-- reply: posted for AbFvOql_fPf6oB5wdnWVfHS_Z_t6vHlrLiUw5hN2Y9JicOS8qfN3mNeLBBQNurvvH7SD_ZRcHzT-xg
-- reply: posted for AbFvOqkJSW59yiUkuMw0N1T0s1NrJ1RxSS6mir02ITmrqE6RP-qOE6XHVFH3BnGLI1i8xKCL8vcw
-- reply: posted for AbFvOqlq0qlgTiNem4hqgCC9ZUprjk2ouVRCgRPmTmBQOvWzHUkUcOBvOdrBCazJYdT4Tebdjph2
-- reply: posted for AbFvOql7XPGddmulcwJLkWoY2uTOrgu4dJsg1Q1ukXQSSFbz6_sQD6o-KQATL6YCNZFsRZpIrAmwew
-- reply: posted for AbFvOqlfnGN9oNSLAry6n36Dz0Po0v3OxJHX605VxaJuoQNZMjedkuTt_MwXqnv4U6sd61KiwARNCQ
-- reply: posted for AbFvOqkWTMUMAVTBjtO-SmiTivcyXQgmOTA13MUL6VRF4cKf5ZFY2VpiPooxDbRhrun98_WqEt-oCQ
-- reply: posted for AbFvOqk_tRm_mYMQeceI8xus891JTp5mNzd0xZcYuVqmKwshz7JsvbDrAjvgAHwuA05JqXqO6LxcGg
-- reply: posted for AbFvOqkYom2AKqk-IU5booz8rGZiVMW4LNI4Gn8nXF7zuLdfjUNJATIG-bEy25PGabMdzBvN1Lvy
-- reply: posted for AbFvOqkLlk7XqgiT3NCqpw7JZnwg3Xhz67o2dAkCBRyqr3wu5EMVgEEDX7KCxED5er3lVDAtl3ZVqA
-- reply: posted for AbFvOqn11ld8ADA784yaD1eqqvsG87zb3HcB2fMG8pgeiAPPcZ5ugxUEui6aEHy_XYM94_wnAqXSAA
-- reply: posted for AbFvOqnIf9CYJGs9H-99vyxO4jNTvRllqCO9hqyAeTBxhAcQ79xod-Amk93kF0kBslrk-u55lGSDhA
-- reply: posted for AbFvOqn8qW7RAw20EBCSLNIfZm8Vl5Ouc03R41B4TRq2cemn-O734Bs-hYhmfvEnaAILPIuBJTX1lg
-- reply: posted for AbFvOqkJ_GRdASeCtf5kEh-UD4UORza-PTayJI7r8hevlVWoLNEE2ZbL_jyI3PDHq-3_mhu4jHl6JA
-- reply: posted for AbFvOqn83eURDAPgpUv1nmM85TXDNPa0j__zdmSrkuvRIK8-9TdCPqVGiIWI8PLzUSnSDU-4EReFxg
-- reply: posted for AbFvOqlrDmIjuZX04V9dA7r_GKOhloynmL10VI2Bfq6sJh-QUpcCcC_VbKxkEkzA-opQTnAcKligOw
-- reply: posted for AbFvOqmYyzRtqodKhZHBwLPMMob6spsE9_RS2PZzJkAIsTF1nQ3hWHH3x9dkK_GNgm8NKnMmbunBeQ
-- reply: posted for AbFvOqneBsA6Tt_ByzfeAVrb09PJ1pchPKwu-C949qfIHwjzmP0QzVO8Od2pBjK-VBzHXYZBR5VpIA
-- reply: posted for AbFvOqlM7EwkAFRlPCJbIRahfnxYEb9BCnrC8KBoMXTwrGWj5E8-fzGnnBCJE1ydJOM6fqjQ53gLzQ
-- reply: posted for AbFvOqn5yngZnnPIavd8XHvMr9uJOaZ0KA9SSoLJuCV6wVOCCg0Wz1tvX8Kv-qP31oSobA7AKWZTNQ
-- reply: posted for AbFvOqmxObInf5THPAThv2rnhA0MnRPi83zuaZ0SgEskcwIhDYzOdSl02KTdhkilk6zB93C0UeDc
-- reply: posted for AbFvOqm2GwrIuQpZiEFW7oUbj7YvsCHXza6tCNeljb0do1d9Z11hAhn6oqVGgkqbRnWHmVRxaUvZ
-- reply: posted for AbFvOql9uk2OpDOZoX1lZqkHUApui-o9Q3nZmA2PeRxsXIOpKmY9ueeoJyN3w7hN4zCfzZeqS2t9cQ
-- reply: posted for AbFvOqmL3WGwMWLO2UKTU7nAOcXE7AOHexeyuMAe_h4ttm__Nj67NJ9VbYV7CT4BWmcfpV9PUPEF
-- reply: posted for AbFvOqm5RjbXAb_M9SU-EEtpjaW4CcwBkJFudRtaW85gvEb49AGrjbcKk7xDf91kknGd4tilEDaMDQ
-- reply: posted for AbFvOqn5vfAgKU3bUTKZBGrF1hrvjF-Fo-EA7zNQEZPiFSrKBXDiDty-gTiXuEhc_UwT7VRMTWjrxg
-- reply: posted for AbFvOqkDbAEY-kkqFJTbTszKrQJMtRQ2J6vLkv3YlSfmvwrmWUsSDxZbOT2bwxl8T0aaeYIkDeNjew
-- reply: posted for AbFvOqmYP1DrxirAz8H7dK1egY2-YUnrwo_Vw8lRcj56dgPoq_NXTd9mwjN8opaYgmmYS8_hUU2d
-- reply: posted for AbFvOqmHgFUBgx1219K5UNQC6Bw4FTS9pVgrEAmK-F6hp2kiTqHkLB-DkFResatHVSy8ESUBYStSbQ
-- reply: posted for AbFvOqlFSWvacYL5UHjI0jHWF9rdHCew_T6cubnvea-HWkMa1xMcWzHw7bxtTs6HHeLi4eNFA4oonA
-- reply: posted for AbFvOqm4q-NXzN0JXtT7SKH-peDHqvT7faniI4LMutNn5IUoasiR_RkoMj720RIC_BldDsSFdDb5Ew
-- reply: posted for AbFvOqle0uj_SxgtQLRdxfpdAaA-KBWHaS6r2gna2g6kTDQPmLLWz0BLY5tkQIyuF7soJgER4sZj_Q
-- reply: posted for AbFvOqmgfAks3wIxYk6c71WmtmowDKOCAG6YwtZrjC0mwiRnizxaU9QCJlUBfRUA1ZYBCQYF2KYUGw
-- reply: posted for AbFvOqkTa-GgH4meJyScKmOTpkdLDPwXDWyspaZoL83eimMEebG6SaM2JjLzv8irpo-AACIIkDpK
-- reply: posted for AbFvOqm4QpuNHoUKtEprLmHx9SE7aFYyhrQYKQ2MWkZ1SDUjd8cnN_0aFRBJyv0xt-cV6aPnfCRE5A
-- reply: posted for AbFvOqlo_t_FRl5uG0NBN3eNIya7pQvGbmCBalPeFCv4yA-vBhDi-iFkXMHdvWN2wfwQlY229sY7
-- reply: posted for AbFvOqmO9a9612HH9MIe0dprHbfh9vRE-i6AQDlkVjrK8DDpRMLKGpfvYrXtOBxTAZCp3TglTbcUYg
-- reply: posted for AbFvOqmpziwIkGxdrK8vcFAwJ9r1QNBl51LWIfHbzICGGLVXDBzv8_zlSdLjxkSFl7xqfUTb4jzp3g
-- reply: posted for AbFvOqkPSRaKWzs5cwfzFCPttid6oNI-4VV911PdbXtLVyZntpG4INbNO0mbsTi2swtRn-izCRMgmQ
-- reply: posted for AbFvOqlGS0HP2ZSn5ztBWt0s9gAJl5gVyke1dMSPiezqQrSbvf0fub1hzpVfZcumwONF0rKE-bbE
-- reply: posted for AbFvOqlTh0eTtwK_BPwKCNjNKBzfV-C9ZoYwuQtpSZs5mMAreXOehCOTYpdkC8c23vW-6TMd0GhlZw
-- reply: posted for AbFvOqkBLXOfD843GUtS9ZgK2T1zkKqsI-MlDhO6mJerz_h1CmeTBbeJVEr406S8TQsIFFcu6LJK
