@@ -32,3 +32,19 @@ Only 14 search terms with cost are visible (Google hides low-volume terms), but 
 6. **Conversions:** the Google Ads tag (AW-17854617709) went live on the site 2026-12-02 and records booking, call and text clicks. Also add Google's call-from-ad conversion (call assets) so phone leads count.
 7. **Landing pages:** send ads to the matching service page (/furnace-repair/, /boiler-repair/, /emergency-hvac/), not the homepage.
 8. **LSA:** keep rating every lead, and dispute or report spam inside the lead (see `lsa-leads-2026-11-29.md`). Consider turning off maintenance job types in winter.
+
+## Update (owner 2026-12-02): Shad is gone; work on the new Aircare campaigns
+Campaigns now: "Aircare pro search" (Search, paused, $50/day, Maximize conversions), "aircare pro max" (Performance Max, paused, $25/day, Maximize conversion value), LSA (enabled, $107.14/day budget). "Shad HVAC | High Value Search" is paused; the two other Shad campaigns are already removed. The API has no delete, so the owner removes the last Shad campaign in the Google Ads UI. Owner location rule: **no further south than downtown**.
+
+Done by Grace Whitman (campaigns still paused, no spend):
+- **Aircare pro search:**
+  - Added 36 campaign negatives: competitors, other cities including Naperville (south), DIY, window/portable, jobs, parts, commercial.
+  - Paused the 25 broad keywords, which included competitor-style terms ("comfort/quality/care/air care heating and cooling", "best heating and cooling", "furnace guys").
+  - Added 28 phrase/exact lead keywords (furnace/boiler/heating repair, no heat, emergency, replacement, plus city terms), paused until launch.
+
+Blocked / needs the owner:
+- **EU political ads question:** Google refuses location and settings changes until each campaign answers "Does this campaign have EU political ads?" (answer: No). This is a one-time click in the UI per campaign. After that, the team sets the location: Loop and north (ZIPs 60601–60661 north of Roosevelt), North/Northwest/West Side ZIPs, Evanston, Skokie, Wilmette, Lincolnwood, Niles, Morton Grove, Park Ridge, Des Plaines, Highland Park, Arlington Heights, Schaumburg. The team also sets "Presence" only.
+- **Bidding** (Google treats this as a change that can raise spend, so it needs the owner's OK): PMax from Maximize conversion **value** (wrong for leads with no values) to Maximize conversions. Search to Maximize clicks with a CPC cap until conversions build up.
+- **Budgets:** Search $50 + PMax $25 a day, plus LSA $107/day, is far above the $1,000/month plan. The owner should pick the split.
+- **PMax images:** both are Google "free stock image". Replace them with the owner's real job photos (house rule: no stock photos). Ad strength: Poor.
+- **Search ads:** no responsive search ad is visible in the data yet. Create one with 15 headlines and 4 descriptions after the EU confirmation.
