@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:13:53.255Z",
+  "generatedAt": "2026-12-02T02:14:24.731Z",
   "today": "2026-12-01",
   "errors": [],
   "profile": {
@@ -912,6 +912,7 @@
       }
     },
     "metadata": {
+      "hasPendingEdits": true,
       "canDelete": true,
       "canModifyServiceList": true,
       "placeId": "ChIJe2HT0Kg5rQsRyUPZsbKMB_s",
@@ -920,7 +921,7 @@
       "hasVoiceOfMerchant": true
     },
     "profile": {
-      "description": "CHICAGO AIRCARE PRO is a licensed (City of Chicago License #3065598), BBB accredited heating and cooling company serving Chicago homes and nearby suburbs 24 hours a day, 7 days a week, nights and holidays included. Our NATE and EPA 608 certified technicians repair, install and maintain gas furnaces, steam and hot-water boilers, central air conditioners, heat pumps and ductless mini-splits, plus humidifiers and air purifiers. We know the greystone, two-flat and bungalow heating systems common in Chicago. Every visit starts with a diagnosis, and you approve the price before any work begins. Free estimates on new systems, financing through Optimus for qualified buyers and the Comfort Club maintenance plan. Authorized Comfortmaker dealer."
+      "description": "CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems, financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer."
     },
     "serviceItems": [
       {
@@ -928,7 +929,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Furnace Installation",
-            "description": "New furnace setup gives homeowners reliable heat through cold winter months. Our crew sizes the unit correctly and handles venting and wiring here in Bellwood. You get even heating, lower energy bills, and a system built to last right away.",
+            "description": "Furnaces sized with a load calculation, including venting and condensate work. Free estimates and financing for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -938,7 +939,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Indoor Air Quality Service",
-            "description": "This service improves the air families and workers breathe each day. We test pollutant levels and recommend filters or purifiers for Bellwood-area homes/offices. Cleaner air means fewer allergy flare-ups and better sleep.",
+            "description": "Indoor Air Quality Service for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -948,7 +949,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Smart Thermostat Installation",
-            "description": "A smart thermostat helps homeowners control heating and cooling from their phone. We mount the device, connect it to your system, and set schedules throughout Bellwood. You save money while keeping rooms comfortable automatically.",
+            "description": "Smart Thermostat Installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -958,7 +959,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Air conditioning repair",
-            "description": "Broken air conditioners leave homes hot and uncomfortable fast. Our technicians diagnose the problem and fix parts like coils or wiring across Bellwood. Cool air returns quickly without a full system replacement, saving you time and money on repairs.",
+            "description": "Air conditioning repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -968,7 +969,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Air handler installation",
-            "description": "An air handler moves cooled or heated air through ductwork efficiently. We install the unit and connect it properly to existing ducts in Bellwood, checking airflow and connections along the way. Your system runs quieter and distributes air more evenly.",
+            "description": "Air handler installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -978,7 +979,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Air quality testing",
-            "description": "Testing checks for dust, mold spores, and chemical buildup indoors. A technician samples air in different rooms and reviews results with you. This service works anywhere in Bellwood, giving clear answers about air safety.",
+            "description": "Air quality testing for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -988,7 +989,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Blower motor replacement",
-            "description": "Here in Bellwood, a failing blower motor makes heating and cooling uneven or noisy. We remove the old motor and install a matching replacement part, testing it under load before we finish. Airflow returns to normal and noise disappears for good.",
+            "description": "Blower motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -998,7 +999,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Commercial HVAC services",
-            "description": "Businesses need reliable heating and cooling to keep operations running smoothly. We service rooftop units, large ductwork, and multi-zone systems for offices and shops. This coverage extends across Bellwood for retail and office spaces alike.",
+            "description": "Commercial HVAC services for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1008,7 +1009,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Dehumidifier installation",
-            "description": "Excess moisture causes mold and musty smells inside homes and basements. We install a whole-home dehumidifier connected to your existing ductwork in Bellwood, setting it to the right humidity level. Rooms feel drier and air quality improves noticeably.",
+            "description": "Dehumidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1018,7 +1019,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Duct repair",
-            "description": "Leaky or damaged ducts waste energy and lower comfort in every room. We locate gaps, seal cracks, and patch damaged sections throughout the system, checking airflow after each fix. This service runs across Bellwood, cutting energy waste fast.",
+            "description": "Duct repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1028,7 +1029,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Ductwork installation",
-            "description": "New ductwork carries heated and cooled air to every room properly. We design the layout, size the ducts, and install them to code. This installation works anywhere in Bellwood, fixing weak airflow problems permanently and improving overall comfort.",
+            "description": "Ductwork installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1038,7 +1039,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Emergency HVAC service",
-            "description": "Sudden breakdowns during extreme weather need fast attention from a technician. We respond quickly, diagnose the issue, and get your system running again. This emergency response covers across Bellwood day or night, any day of the year.",
+            "description": "Calls and texts answered 24/7 for no heat, no cooling and boiler problems, nights and holidays included.",
             "languageCode": "en"
           }
         }
@@ -1048,7 +1049,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Furnace replacement",
-            "description": "An aging furnace that keeps breaking down often costs more to repair than replace. We remove the old unit and install a properly sized new one around Bellwood, checking ductwork and airflow along the way. You get lower bills and dependable heat again.",
+            "description": "Furnace replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1058,7 +1059,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Gas furnace installation",
-            "description": "Gas furnaces provide efficient, steady heat for homes and small businesses. We connect gas lines safely and test the system before finishing the job for Bellwood-area homes/offices. Warm, consistent heat follows right away.",
+            "description": "Gas furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1068,7 +1069,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Heat pump installation",
-            "description": "Heat pumps give year-round comfort that Bellwood families and businesses rely on for heating and cooling. We size the unit, install the lines, and test performance fully before finishing the job. One system now handles both seasons efficiently and reliably.",
+            "description": "Ducted, ductless and dual-fuel heat pump systems sized for Chicago winters.",
             "languageCode": "en"
           }
         }
@@ -1078,7 +1079,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Heat pump repair",
-            "description": "A struggling heat pump can leave rooms too cold or too warm. We check refrigerant levels, electrical parts, and the compressor to find the issue, then make the needed fix. Repairs in Bellwood get your comfort back the same day, most of the time.",
+            "description": "Heat pumps and dual-fuel systems that won't heat, defrost or switch to the furnace in deep cold.",
             "languageCode": "en"
           }
         }
@@ -1088,7 +1089,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Humidifier installation",
-            "description": "Dry winter air causes dry skin, static, and irritated sinuses indoors. We install a whole-house humidifier connected directly to your HVAC system and set it to the right level. Homes in Bellwood stay comfortable with balanced humidity all season.",
+            "description": "Humidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1098,7 +1099,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC inspection",
-            "description": "Regular inspections catch small problems before they turn into costly repairs. A technician checks filters, electrical connections, and refrigerant levels thoroughly in Bellwood. You get a clear report on your system's condition.",
+            "description": "HVAC inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1108,7 +1109,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC maintenance",
-            "description": "Routine maintenance keeps heating and cooling systems running the way that Bellwood families and businesses rely on each season. We clean components, check pressures, and tighten connections during each visit. Your system lasts longer and runs more efficiently.",
+            "description": "HVAC maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1118,7 +1119,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Mini-split repair",
-            "description": "Here in Bellwood, mini-split systems sometimes develop refrigerant leaks or sensor faults. We diagnose the exact issue and repair or replace the faulty part, testing the unit before we leave. Quiet, efficient cooling and heating return to your space.",
+            "description": "Mini-split repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1128,7 +1129,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Thermostat installation",
-            "description": "Here in Bellwood, outdated thermostats waste energy and make temperature control difficult. We install a new unit, wire it correctly, and test its response under real conditions. You get accurate temperature readings and easier controls throughout your home.",
+            "description": "Smart and wireless thermostat installation, plus zoning for uneven floors.",
             "languageCode": "en"
           }
         }
@@ -1138,7 +1139,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Ventilation system installation",
-            "description": "Proper ventilation removes stale air and brings in fresh air continuously. We design and install ductwork and fans suited to your building's layout around Bellwood, matching output to room size. Indoor air stays fresher with less moisture buildup.",
+            "description": "Ventilation system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1148,7 +1149,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Duct sealing",
-            "description": "Around Bellwood, leaky ducts can waste a large share of heating and cooling energy. We locate leaks with testing equipment and seal them with durable materials, checking airflow afterward. Your energy bills drop and comfort improves noticeably.",
+            "description": "Duct sealing for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1158,7 +1159,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC installation",
-            "description": "A full HVAC installation gives your property reliable heating and cooling for years. We size equipment properly, install ductwork, and test the whole system. This service runs throughout Bellwood for homes and businesses alike.",
+            "description": "HVAC installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1168,7 +1169,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC replacement",
-            "description": "Older HVAC systems lose efficiency and break down more often throughout Bellwood. We remove the outdated equipment and install a modern, correctly sized system. Lower energy bills and steadier comfort follow immediately.",
+            "description": "HVAC replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1178,7 +1179,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Mini split installation",
-            "description": "Mini split systems bring targeted heating and cooling without ductwork needed in Bellwood. We mount the indoor and outdoor units, connect the refrigerant lines, and test each zone. Each room gets its own comfort control and steady temperature.",
+            "description": "Mini split installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1188,7 +1189,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Zoned HVAC systems",
-            "description": "Zoned systems let different rooms reach different temperatures at the same time. We install dampers, sensors, and separate thermostats connected to one main system. This setup works anywhere in Bellwood for multi-story homes.",
+            "description": "Zoned HVAC systems for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1198,7 +1199,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC repair",
-            "description": "HVAC repair covers the heating and cooling fixes that Bellwood families and businesses rely on every season. We diagnose electrical, mechanical, and airflow problems quickly and accurately. Comfort returns without needing a full replacement.",
+            "description": "HVAC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1208,7 +1209,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC Installation",
-            "description": "A new air conditioner keeps homes cool through hot summer months reliably. We size the unit correctly and install it anywhere in Bellwood with care, checking ductwork and airflow before finishing. You get steady cooling and lower energy costs year after year.",
+            "description": "Central air systems matched and sized to the house. Free estimates.",
             "languageCode": "en"
           }
         }
@@ -1218,7 +1219,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC capacitor replacement",
-            "description": "A failing capacitor often stops the air conditioner from starting at all for Bellwood-area homes/offices. We test the part and swap in a matching replacement quickly, checking the start cycle after. Your system starts up and cools normally again.",
+            "description": "AC capacitor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1228,7 +1229,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC coil cleaning",
-            "description": "Dirty coils force air conditioners to work harder and cool less effectively. We clean both the evaporator and condenser coils thoroughly during each visit, checking airflow once finished. This service works anywhere in Bellwood for better efficiency.",
+            "description": "AC coil cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1238,7 +1239,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC compressor repair",
-            "description": "A faulty compressor can shut down your whole cooling system unexpectedly. We diagnose electrical and mechanical issues and repair the compressor when possible. This repair serves for Bellwood-area homes/offices needing fast cooling fixes.",
+            "description": "AC compressor repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1248,7 +1249,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC drain line cleaning",
-            "description": "Clogged drain lines cause water leaks and potential damage around the unit. We clear the blockage and flush the line to prevent backups, checking the flow before we leave. Here in Bellwood, this stops water damage before it starts and protects floors.",
+            "description": "AC drain line cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1258,7 +1259,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC fan motor replacement",
-            "description": "A worn fan motor makes your air conditioner noisy or stops airflow entirely. We remove the damaged motor and install a properly matched replacement part in Bellwood, testing speed and balance. Smooth, quiet airflow returns right away.",
+            "description": "AC fan motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1268,7 +1269,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC leak repair",
-            "description": "Refrigerant leaks reduce cooling power and can damage system components over time. We locate the leak, seal it, and recharge the refrigerant properly. This repair happens in Bellwood with lasting results and a full check of system pressure.",
+            "description": "AC leak repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1278,7 +1279,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC filter replacement",
-            "description": "Clogged filters reduce airflow and make your system work harder than needed. We remove old filters and install fresh ones sized for your unit throughout Bellwood, checking fit and seal. Cleaner air and better efficiency follow immediately.",
+            "description": "AC filter replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1288,7 +1289,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC maintenance",
-            "description": "Seasonal maintenance keeps cooling systems running the way that Bellwood families and businesses rely on every summer. We inspect coils, refrigerant levels, and electrical connections during each visit. Your system lasts longer with fewer breakdowns.",
+            "description": "AC maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1298,7 +1299,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC troubleshooting",
-            "description": "Unclear cooling problems need careful diagnosis before any repair work begins. We check electrical, mechanical, and refrigerant systems to pinpoint the exact issue. This diagnostic service works anywhere in Bellwood for any AC brand.",
+            "description": "AC troubleshooting for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1308,7 +1309,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "AC tune up",
-            "description": "Across Bellwood, a yearly tune up keeps air conditioners running efficiently all summer long. We clean components, check refrigerant levels, and test overall performance from top to bottom. Your system runs smoother and uses less energy all season.",
+            "description": "AC tune up for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1318,7 +1319,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "Central air conditioning installation",
-            "description": "Central air gives whole-home cooling that Bellwood families and businesses rely on during summer heat. We install the outdoor unit, indoor coil, and connect them to ductwork, checking airflow in every room. Even cooling spreads through every room.",
+            "description": "Central air conditioning installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1328,7 +1329,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "Emergency AC repair",
-            "description": "A broken air conditioner during a heat wave needs immediate attention from a technician. We respond fast and fix the problem on the first visit, carrying common parts on the truck. This emergency service runs around Bellwood any time of day.",
+            "description": "Emergency AC repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.",
             "languageCode": "en"
           }
         }
@@ -1338,7 +1339,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "Evaporator coil replacement",
-            "description": "A damaged evaporator coil reduces cooling power and can leak refrigerant steadily. We remove the old coil and install a matching replacement unit, checking refrigerant levels afterward. This service runs throughout Bellwood for all major AC brands.",
+            "description": "Evaporator coil replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1348,7 +1349,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "Freon recharge",
-            "description": "Low refrigerant levels mean your air conditioner can't cool properly anymore. We check for leaks first, then recharge the system to the correct level across Bellwood, testing pressure before we finish. Cooling power returns to full strength quickly.",
+            "description": "Freon recharge for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1358,7 +1359,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "High efficiency AC units",
-            "description": "High efficiency units lower energy bills and give the steady cooling that Bellwood families and businesses rely on. We size and install the unit based on your home's exact needs, checking ductwork compatibility first. You save money every month on cooling.",
+            "description": "High efficiency AC units for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1368,7 +1369,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "Whole house air filtration",
-            "description": "Whole house filtration removes dust, pollen, and particles from every room's air. We install the filtration system directly into your existing ductwork for even coverage. Air stays noticeably cleaner in homes across Bellwood.",
+            "description": "Whole house air filtration for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1378,7 +1379,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "AC compressor replacement",
-            "description": "A failed compressor usually signals the air conditioner needs major repair work. We evaluate the system and install a properly matched compressor for Bellwood-area homes/offices. Full cooling power returns after the replacement.",
+            "description": "AC compressor replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1388,7 +1389,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "AC condenser repair",
-            "description": "Condenser issues reduce how well your system releases heat outdoors throughout Bellwood. We inspect fan motors, coils, and refrigerant lines to locate the problem. Proper heat exchange and cooling efficiency return quickly.",
+            "description": "AC condenser repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1398,7 +1399,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "AC contactor replacement",
-            "description": "A failing contactor prevents your air conditioner from starting up reliably at all. We test the electrical component and install a new matching contactor for Bellwood-area homes/offices. Your system powers on consistently afterward.",
+            "description": "AC contactor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1408,7 +1409,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "AC service contracts",
-            "description": "Here in Bellwood, service contracts give homeowners scheduled maintenance without having to keep track of calling. We handle seasonal checkups, filter changes, and priority scheduling automatically. Your system stays reliable with less effort from you.",
+            "description": "AC service contracts for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1418,7 +1419,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Air conditioner replacement",
-            "description": "An aging unit that breaks down often costs more to repair than replace. We remove the old system and install a correctly sized new one in Bellwood, checking ductwork and connections along the way. Lower energy bills and better cooling follow quickly.",
+            "description": "Air conditioner replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1428,7 +1429,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Air handler repair",
-            "description": "Air handler problems disrupt airflow throughout the whole cooling system that Bellwood families and businesses rely on daily. We inspect the blower motor, coils, and wiring for faults. Even, steady airflow returns to every room.",
+            "description": "Air handler repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1438,7 +1439,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Commercial AC repair",
-            "description": "Business cooling failures disrupt daily operations and customer comfort quickly. We repair rooftop units, large compressors, and zoned systems for offices and retail stores for Bellwood-area homes/offices. Operations resume with minimal downtime involved.",
+            "description": "Commercial AC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1448,7 +1449,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Condensate pump replacement",
-            "description": "A broken condensate pump leads to water leaks and possible flooring damage nearby. We remove the failed pump and install a properly draining replacement unit, testing it before we go. This service happens around Bellwood without leaving a mess.",
+            "description": "Condensate pump replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1458,7 +1459,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Residential AC repair",
-            "description": "Home cooling breakdowns need fast, accurate repairs to restore comfort quickly across Bellwood. We diagnose compressor, coil, and electrical problems with precise testing tools. Your home stays cool without needing full replacement.",
+            "description": "Residential AC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1468,7 +1469,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Thermostat repair",
-            "description": "A malfunctioning thermostat causes the temperature swings that Bellwood families and businesses rely on being steady. We check wiring, sensors, and programming settings for the actual fault. Accurate, consistent temperature control returns afterward.",
+            "description": "Thermostat repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1478,7 +1479,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "UV light installation",
-            "description": "UV lights installed near the coil reduce mold and bacteria buildup inside ductwork here in Bellwood. We mount the fixture where moisture collects most inside the system, checking placement carefully. Cleaner air and fewer musty odors follow.",
+            "description": "UV light installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1488,7 +1489,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "AC inspection",
-            "description": "Here in Bellwood, a detailed inspection catches small AC issues before they turn into costly failures. We check refrigerant charge, electrical connections, and airflow thoroughly. You receive a clear picture of system condition.",
+            "description": "AC inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1498,7 +1499,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Electric furnace repair",
-            "description": "Electric furnace faults can leave homes without heat during cold weather anywhere in Bellwood. We check heating elements, wiring, and the control board for issues, testing the system before we leave. Warm, steady heat returns after the repair.",
+            "description": "Electric furnace repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1508,7 +1509,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Emergency furnace repair",
-            "description": "Here in Bellwood, a furnace that stops working during winter needs immediate attention from a technician. We respond quickly and diagnose the issue on arrival, carrying common parts on the truck. Heat returns to your home the same visit.",
+            "description": "Emergency furnace repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.",
             "languageCode": "en"
           }
         }
@@ -1518,7 +1519,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Flame sensor cleaning",
-            "description": "A dirty flame sensor often causes the furnace to shut off unexpectedly. We remove the sensor, clean it thoroughly, and test the ignition sequence afterward. This service runs throughout Bellwood for consistent furnace performance.",
+            "description": "Flame sensor cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1528,7 +1529,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace capacitor replacement",
-            "description": "Throughout Bellwood, a weak capacitor can stop the furnace blower from starting properly. We test the part and install a matching replacement capacitor quickly, checking the start cycle once done. Your furnace starts reliably and runs smoothly again.",
+            "description": "Furnace capacitor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1538,7 +1539,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace cleaning",
-            "description": "Regular cleaning keeps furnaces running efficiently the way that Bellwood families and businesses rely on each winter. We clear dust, debris, and soot from burners and internal components. Your system runs cleaner and lasts longer.",
+            "description": "Furnace cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1548,7 +1549,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace control board replacement",
-            "description": "A damaged control board can cause erratic furnace behavior or complete shutdowns. We test the board thoroughly and install a matching replacement part anywhere in Bellwood. Your furnace responds correctly to thermostat commands again.",
+            "description": "Furnace control board replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1558,7 +1559,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace filter replacement",
-            "description": "Clogged filters restrict airflow and force the furnace to work harder than needed. We remove old filters and install properly sized new ones throughout Bellwood, checking the fit and seal carefully. Airflow and efficiency improve right away.",
+            "description": "Furnace filter replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1568,7 +1569,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace flue repair",
-            "description": "A damaged flue can let dangerous gases build up inside your home. We inspect the flue pipe and repair cracks or blockages found across Bellwood, checking the draft and seal before finishing. Safe venting returns along with peace of mind.",
+            "description": "Furnace flue repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1578,7 +1579,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace gas valve replacement",
-            "description": "A faulty gas valve can prevent the furnace from igniting safely at all anywhere in Bellwood. We test the valve and install a properly matched replacement part, checking ignition afterward. Reliable ignition and steady heat return right away.",
+            "description": "Furnace gas valve replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1588,7 +1589,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace inspection",
-            "description": "Yearly inspections catch small furnace issues before they become expensive breakdowns around Bellwood. We check burners, heat exchangers, and electrical connections during each visit. You get a clear report on system condition.",
+            "description": "Furnace inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1598,7 +1599,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace leak repair",
-            "description": "Gas or water leaks near a furnace need the quick attention that Bellwood families and businesses rely on for safety. We locate the source and seal it using proper repair techniques. Your furnace runs safely again afterward.",
+            "description": "Furnace leak repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1608,7 +1609,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace maintenance",
-            "description": "Routine maintenance keeps heating systems reliable through the coldest winter months. We clean components, check connections, and test safety features during each visit for Bellwood-area homes/offices. Your furnace lasts longer with fewer surprise breakdowns.",
+            "description": "Furnace maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1618,7 +1619,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace vent cleaning",
-            "description": "Blocked vents reduce airflow and can create unsafe exhaust conditions indoors across Bellwood. We clear debris and buildup from vents to restore proper airflow, checking the draft before we leave. Safer operation and better heating follow the cleaning.",
+            "description": "Furnace vent cleaning for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1628,7 +1629,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Gas furnace repair",
-            "description": "Gas furnace problems can leave homes cold during the coldest months for Bellwood-area homes/offices. We check burners, ignition systems, and gas valves to find the fault, testing the unit before we go. Reliable heat returns after the repair.",
+            "description": "Gas furnace repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1638,7 +1639,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Heat exchanger replacement",
-            "description": "A cracked heat exchanger poses a safety risk and needs prompt replacement across Bellwood. We remove the damaged part and install a properly fitted new exchanger, checking the seal and airflow. Safe, efficient heating returns to your home.",
+            "description": "Heat exchanger replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1648,7 +1649,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Ignitor replacement",
-            "description": "A failed ignitor stops the furnace from lighting at all during startup. We test the component and install a matching replacement part quickly, checking the ignition cycle before we leave. This repair works anywhere in Bellwood for most furnace models.",
+            "description": "Ignitor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1658,7 +1659,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Inducer motor replacement",
-            "description": "A failing inducer motor can prevent the furnace from starting its heating cycle for Bellwood-area homes/offices. We test the motor and install a properly matched replacement part. Reliable startup and steady heat follow.",
+            "description": "Inducer motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1668,7 +1669,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Pressure switch replacement",
-            "description": "A faulty pressure switch often stops the furnace from running safely at all. We test the switch and install a correctly matched replacement part for Bellwood-area homes/offices. Your furnace cycles normally again afterward.",
+            "description": "Pressure switch replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1678,7 +1679,7 @@
           "category": "categories/gcid:furnace_repair_service",
           "label": {
             "displayName": "Furnace tune-up",
-            "description": "A yearly tune-up keeps your furnace running efficiently through the whole winter here in Bellwood. We clean burners, check gas pressure, and test safety controls carefully, checking the thermostat response too. Lower bills and steady heat follow.",
+            "description": "Yearly safety and efficiency check: igniter, flame sensor, inducer, venting, condensate drain and a carbon monoxide test.",
             "languageCode": "en"
           }
         }
@@ -1688,7 +1689,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Baseboard heater installation",
-            "description": "Baseboard heaters give targeted warmth without needing ductwork installed in your home in Bellwood. We mount the units, connect electrical wiring, and test each zone. Consistent room-by-room heating follows the installation.",
+            "description": "Baseboard heater installation for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1698,7 +1699,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Baseboard heater repair",
-            "description": "A malfunctioning baseboard heater can leave rooms cold or pose safety risks. We check wiring, elements, and thermostats to find the actual problem, testing the heater once repaired. This repair works anywhere in Bellwood for most heater brands.",
+            "description": "Baseboard heater repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1708,7 +1709,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Boiler replacement",
-            "description": "An old, inefficient boiler often costs more to run than a new one. We remove the outdated unit and install a correctly sized replacement around Bellwood, checking piping and pressure before we finish. Lower bills and steadier heat follow quickly.",
+            "description": "Boiler replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1718,7 +1719,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Carbon monoxide testing",
-            "description": "Carbon monoxide testing protects families and workers from an invisible, dangerous gas for Bellwood-area homes/offices. We test levels near furnaces, boilers, and vents using calibrated equipment. You get clear results and safety recommendations.",
+            "description": "Carbon monoxide testing for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1728,7 +1729,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Combustion analysis",
-            "description": "Combustion analysis checks how efficiently and safely your heating system burns fuel the way that Bellwood families and businesses rely on. We measure exhaust gases and adjust settings for proper combustion. Your system runs safer and more efficiently.",
+            "description": "Combustion analysis for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1738,7 +1739,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Electric furnace installation",
-            "description": "Electric furnaces give reliable heat without needing a gas line connection. We size the unit, wire it correctly, and test performance before finishing in Bellwood, checking airflow through the ductwork. Consistent, dependable heat follows right away.",
+            "description": "Electric furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1748,7 +1749,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Emergency boiler repair",
-            "description": "A failed boiler during winter needs immediate attention to restore heat fast. We diagnose the problem and repair it quickly, working around Bellwood day or night, carrying common parts on the truck. Heat returns without long delays.",
+            "description": "Emergency boiler repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.",
             "languageCode": "en"
           }
         }
@@ -1758,7 +1759,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Heat pump maintenance",
-            "description": "Regular maintenance keeps heat pumps running efficiently through both summer and winter around Bellwood. We check refrigerant levels, electrical connections, and defrost cycles during each visit. Your system lasts longer with fewer breakdowns.",
+            "description": "Heat pump maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.",
             "languageCode": "en"
           }
         }
@@ -1768,7 +1769,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Hydronic heating system installation",
-            "description": "Here in Bellwood, hydronic systems use heated water to warm homes evenly through radiators or floors. We design and install the piping, boiler, and controls carefully, testing water flow and temperature. Consistent, quiet heating follows the installation.",
+            "description": "Hydronic heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1778,7 +1779,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Radiant floor heating installation",
-            "description": "Radiant floor heating warms rooms evenly from the ground up without vents or radiators. We install heating elements or tubing beneath the flooring around Bellwood. Comfortable, consistent warmth follows throughout the space.",
+            "description": "Radiant floor heating installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
             "languageCode": "en"
           }
         }
@@ -1788,7 +1789,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Radiator repair",
-            "description": "Around Bellwood, a leaking or cold radiator usually points to a trapped air or valve issue. We bleed the system, check valves, and repair leaks found, testing the heat output once finished. Even heat returns to the affected room quickly.",
+            "description": "Radiator repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1798,7 +1799,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Boiler installation",
-            "description": "A new boiler gives reliable, even heat for homes and small businesses alike. We size the unit correctly and connect piping and controls safely across Bellwood, checking pressure and flow before finishing. Consistent warmth follows once the system runs.",
+            "description": "New hot-water and steam boilers for Chicago homes and two-flats. Free estimates.",
             "languageCode": "en"
           }
         }
@@ -1808,7 +1809,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Boiler repair",
-            "description": "Boiler problems can leave homes without heat during the coldest days of winter. We diagnose issues with pressure, pilot lights, and valves accurately and quickly, testing the system once fixed. This repair service runs throughout Bellwood year-round.",
+            "description": "Steam and hot-water boilers: no heat, cold radiators, banging pipes, low water, pressure, gauge glass and circulator problems.",
             "languageCode": "en"
           }
         }
@@ -1818,7 +1819,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Emergency heating repair",
-            "description": "A heating system failure during cold weather needs an immediate response from a technician. We arrive quickly and work to restore heat the same visit, carrying common parts on the truck. This emergency coverage runs throughout Bellwood any time.",
+            "description": "Emergency heating repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.",
             "languageCode": "en"
           }
         }
@@ -1828,7 +1829,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Heating repair",
-            "description": "Heating repair covers the furnace, boiler, and heat pump fixes that Bellwood families and businesses rely on every winter. We diagnose electrical, mechanical, and airflow problems accurately and quickly. Warm, steady heat returns without full replacement.",
+            "description": "Heating repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.",
             "languageCode": "en"
           }
         }
@@ -1838,7 +1839,47 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Heating system installation",
-            "description": "A new heating system gives dependable warmth suited to your home's exact size. We size the equipment properly and install it with care and testing. This installation service covers homes and businesses throughout Bellwood.",
+            "description": "Heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "languageCode": "en"
+          }
+        }
+      },
+      {
+        "freeFormServiceItem": {
+          "category": "categories/gcid:hvac_contractor",
+          "label": {
+            "displayName": "Ductless mini-split installation",
+            "description": "Heating and cooling for rooms and homes without ductwork, including boiler-heated homes.",
+            "languageCode": "en"
+          }
+        }
+      },
+      {
+        "freeFormServiceItem": {
+          "category": "categories/gcid:hvac_contractor",
+          "label": {
+            "displayName": "Whole-home humidifier installation",
+            "description": "Humidifiers connected to the furnace for dry winter air, plus dehumidifiers, air purifiers and UV sanitizers.",
+            "languageCode": "en"
+          }
+        }
+      },
+      {
+        "freeFormServiceItem": {
+          "category": "categories/gcid:hvac_contractor",
+          "label": {
+            "displayName": "Carbon monoxide safety check",
+            "description": "CO testing at the furnace or boiler and in the living space during service.",
+            "languageCode": "en"
+          }
+        }
+      },
+      {
+        "freeFormServiceItem": {
+          "category": "categories/gcid:furnace_repair_service",
+          "label": {
+            "displayName": "Furnace repair",
+            "description": "No heat, short-cycling, ignition, inducer and pressure switch problems on gas furnaces, 24/7. We test before we replace parts.",
             "languageCode": "en"
           }
         }
