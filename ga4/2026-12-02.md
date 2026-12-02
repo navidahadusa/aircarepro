@@ -4,11 +4,11 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 177 | 0 |
-| totalUsers | 126 | 0 |
-| newUsers | 128 | 0 |
+| sessions | 187 | 0 |
+| totalUsers | 136 | 0 |
+| newUsers | 138 | 0 |
 | engagedSessions | 70 | 0 |
-| screenPageViews | 357 | 0 |
+| screenPageViews | 367 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -29,17 +29,18 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 142 | 0 |
-| Organic Search | 19 | 0 |
+| Direct | 144 | 0 |
+| Organic Search | 22 | 0 |
 | Organic Social | 9 | 0 |
 | Referral | 6 | 0 |
+| Paid Search | 5 | 0 |
 | AI Assistant | 1 | 0 |
 
 ## Top landing pages
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 136 | 0 |
+| / | 146 | 0 |
 | /contact | 3 | 0 |
 | /boiler-repair | 2 | 0 |
 | /emergency-hvac | 2 | 0 |
@@ -68,6 +69,7 @@ _No data yet._
 | (not set) | 17 |
 | Warsaw | 12 |
 | Ashburn | 8 |
+|  | 7 |
 | Pune | 6 |
 | Glenview | 5 |
 | Minneapolis | 5 |
@@ -78,12 +80,11 @@ _No data yet._
 | Los Angeles | 3 |
 | San Francisco | 3 |
 | Springfield | 3 |
-| Des Moines | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| desktop | 94 |
-| mobile | 86 |
+| desktop | 102 |
+| mobile | 88 |
 

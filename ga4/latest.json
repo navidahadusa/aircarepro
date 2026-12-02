@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-02T01:59:06.082Z",
+  "generatedAt": "2026-12-02T14:45:08.771Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 177,
-      "totalUsers": 126,
-      "newUsers": 128,
+      "sessions": 187,
+      "totalUsers": 136,
+      "newUsers": 138,
       "engagedSessions": 70,
-      "screenPageViews": 357,
+      "screenPageViews": 367,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        142,
+        144,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        19,
+        22,
         0
       ]
     },
@@ -60,6 +60,15 @@
     },
     {
       "dims": [
+        "Paid Search"
+      ],
+      "vals": [
+        5,
+        0
+      ]
+    },
+    {
+      "dims": [
         "AI Assistant"
       ],
       "vals": [
@@ -74,7 +83,7 @@
         "/"
       ],
       "vals": [
-        136,
+        146,
         0
       ]
     },
@@ -285,6 +294,14 @@
     },
     {
       "dims": [
+        ""
+      ],
+      "vals": [
+        7
+      ]
+    },
+    {
+      "dims": [
         "Pune"
       ],
       "vals": [
@@ -362,14 +379,6 @@
       "vals": [
         3
       ]
-    },
-    {
-      "dims": [
-        "Des Moines"
-      ],
-      "vals": [
-        2
-      ]
     }
   ],
   "devices": [
@@ -378,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        94
+        102
       ]
     },
     {
@@ -386,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        86
+        88
       ]
     }
   ],
