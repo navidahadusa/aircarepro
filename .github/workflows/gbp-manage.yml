@@ -1,0 +1,76 @@
+# Google Business Profile manager (Hannah Carter). Owner-approved use 2026-11-28 / 2026-12-02:
+# posts every 3 days, daily real job photos, review replies, description/services. Never edits name, phone,
+# address, categories, hours or service area, and never deletes anything (enforced in scripts/gbp-manage.mjs).
+name: GBP manage
+
+on:
+  schedule:
+    - cron: '40 14 * * *'   # daily ~8:40 AM Chicago (after the site deploy that publishes post images)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'audit = read only · auto = post/photo/replies due today · profile = apply marketing/gbp/profile.json'
+        required: true
+        default: audit
+        type: choice
+        options: [audit, auto, profile]
+      dry_run:
+        description: 'Dry run (show what would change, write nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gbp-manage
+  cancel-in-progress: false
+
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_GBP: ${{ secrets.GBP_REFRESH_TOKEN != '' }}
+    steps:
+      - name: GBP secrets not configured
+        if: env.HAS_GBP != 'true'
+        run: echo "::notice::Add the GBP secrets (marketing/citations/gbp-api-setup.md)."
+      - uses: actions/checkout@v4
+        if: env.HAS_GBP == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_GBP == 'true'
+        with:
+          node-version: 22
+      - name: Load done markers
+        if: env.HAS_GBP == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/done"
+          if git fetch origin seo-data 2>/dev/null; then
+            git archive origin/seo-data gbp/done 2>/dev/null | tar -x -C "$RUNNER_TEMP" 2>/dev/null && cp -r "$RUNNER_TEMP"/gbp/done/. "$RUNNER_TEMP/done/" 2>/dev/null || true
+          fi
+      - name: Run
+        if: env.HAS_GBP == 'true'
+        env:
+          GBP_OAUTH_CLIENT_ID: ${{ secrets.GBP_OAUTH_CLIENT_ID }}
+          GBP_OAUTH_CLIENT_SECRET: ${{ secrets.GBP_OAUTH_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          GBP_LOCATION: ${{ vars.GBP_LOCATION }}
+          MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          OUT_DIR: ${{ runner.temp }}/out
+          DONE_DIR: ${{ runner.temp }}/done
+        run: node scripts/gbp-manage.mjs
+      - name: Save audit and done markers to seo-data
+        if: env.HAS_GBP == 'true' && always()
+        run: |
+          git config user.name "agency-seo-bot"
+          git config user.email "agency-seo-bot@users.noreply.github.com"
+          git fetch origin seo-data
+          git checkout -B seo-data origin/seo-data
+          mkdir -p gbp/done
+          cp "$RUNNER_TEMP"/out/audit.* gbp/ 2>/dev/null || true
+          cp -r "$RUNNER_TEMP"/done/. gbp/done/ 2>/dev/null || true
+          git add gbp
+          git commit -m "GBP manage $(date -u +%F)" || echo "no changes"
+          git push origin seo-data
