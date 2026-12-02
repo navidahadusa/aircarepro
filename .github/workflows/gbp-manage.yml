@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'audit = read only · auto = post/photo/replies due today · profile = apply marketing/gbp/profile.json'
+        description: 'audit = read only · auto = post/photo/replies due today · profile = apply marketing/gbp/profile.json · service-area = owner-approved removals'
         required: true
         default: audit
         type: choice
-        options: [audit, auto, profile]
+        options: [audit, auto, profile, service-area]
       dry_run:
         description: 'Dry run (show what would change, write nothing)'
         type: boolean

@@ -1,0 +1,5 @@
+{
+  "approved": "owner 2026-12-02: remove West Loop",
+  "remove": ["West Loop, Chicago, IL, USA"],
+  "_note": "Owner adds Lincolnwood, Niles, Park Ridge and Morton Grove in the GBP app (the API needs Google place IDs). Google allows 20 areas; any other removal needs the owner's explicit OK."
+}
