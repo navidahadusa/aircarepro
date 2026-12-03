@@ -20,7 +20,7 @@ faqs:
     a: "It applies to rental units where the owner supplies the heat, which includes many two-flats and small apartment buildings. If you rent out a unit and the heat comes from your boiler or furnace, keeping it running is your responsibility."
   - q: "Can Chicago Aircare Pro repair heat for a rental building at night?"
     a: "Yes. We answer calls and texts 24/7, including nights and holidays, for furnaces and steam and hot-water boilers in Chicago and nearby suburbs."
-related: ["boiler-repair", "furnace-repair", "hvac-chicago", "boiler-not-heating"]
+related: ["boiler-repair", "furnace-repair", "hvac-chicago", "boiler-not-heating", "no-heat-two-flat-landlord-checklist"]
 photo: steamBoiler
 draft: false
 ---
@@ -49,7 +49,7 @@ For owners, heat season is a responsibility. Older Chicago buildings often run o
 
 - **Tune up the system every fall.** On a boiler, that means checking the burner, the controls, the low-water cutoff, the gauge glass on steam systems, the air vents, and the pumps and zone valves on hot-water systems. On a furnace, it means the igniter, flame sensor, venting and safety controls, plus a carbon monoxide check.
 - **Know the warning signs.** Cold radiators on one floor, banging pipes, a boiler that keeps locking out, pressure creeping up, or water around the boiler all mean it's time to call before a cold night turns them into a full outage.
-- **Have a plan for nights and weekends.** Keep a 24/7 HVAC number where you and your tenants can find it, and answer tenant heat complaints quickly. A documented, fast response matters.
+- **Have a plan for nights and weekends.** Keep a 24/7 HVAC number where you and your tenants can find it, and answer tenant heat complaints quickly. A documented, fast response matters. Our [landlord's same-day no-heat checklist](/no-heat-two-flat-landlord-checklist/) walks through the first hour.
 - **Keep the system's paperwork.** Service records show when equipment was last checked and help a technician diagnose problems faster.
 
 ## What happens when you call us
