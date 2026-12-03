@@ -4,5 +4,35 @@
     "file": "public/gbp/photos/wireless-thermostat-equipment-module-furnace.jpg",
     "category": "AT_WORK",
     "description": "Wireless thermostat equipment module wired to a high-efficiency furnace"
+  },
+  {
+    "date": "2026-12-04",
+    "file": "public/gbp/photos/furnace-service-blower-removed-cabinet.jpg",
+    "category": "AT_WORK",
+    "description": "Furnace cabinet opened during service, with the blower assembly removed for cleaning"
+  },
+  {
+    "date": "2026-12-05",
+    "file": "public/gbp/photos/furnace-inducer-gas-valve-service.jpg",
+    "category": "AT_WORK",
+    "description": "Gas furnace inducer motor, pressure switch and gas valve during a furnace service"
+  },
+  {
+    "date": "2026-12-06",
+    "file": "public/gbp/photos/furnace-control-board-blower-housing.jpg",
+    "category": "AT_WORK",
+    "description": "Furnace control board on the blower housing during a furnace service"
+  },
+  {
+    "date": "2026-12-07",
+    "file": "public/gbp/photos/furnace-blower-wheel-dust.jpg",
+    "category": "AT_WORK",
+    "description": "Furnace blower wheel with dust on the blades, before cleaning"
+  },
+  {
+    "date": "2026-12-08",
+    "file": "public/gbp/photos/furnace-inducer-motor-closeup.jpg",
+    "category": "AT_WORK",
+    "description": "Close-up of a furnace draft inducer motor during service"
   }
 ]
