@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-02)
+# Google Analytics 4 snapshot (2026-12-03)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 187 | 0 |
-| totalUsers | 136 | 0 |
-| newUsers | 138 | 0 |
-| engagedSessions | 70 | 0 |
-| screenPageViews | 367 | 0 |
+| sessions | 189 | 0 |
+| totalUsers | 137 | 0 |
+| newUsers | 139 | 0 |
+| engagedSessions | 71 | 0 |
+| screenPageViews | 371 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -29,7 +29,7 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 144 | 0 |
+| Direct | 146 | 0 |
 | Organic Search | 22 | 0 |
 | Organic Social | 9 | 0 |
 | Referral | 6 | 0 |
@@ -40,7 +40,7 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 146 | 0 |
+| / | 148 | 0 |
 | /contact | 3 | 0 |
 | /boiler-repair | 2 | 0 |
 | /emergency-hvac | 2 | 0 |
@@ -65,11 +65,10 @@ _No data yet._
 
 | City | Sessions |
 |---|---|
-| Chicago | 45 |
-| (not set) | 17 |
+| Chicago | 46 |
+| (not set) | 24 |
 | Warsaw | 12 |
-| Ashburn | 8 |
-|  | 7 |
+| Ashburn | 9 |
 | Pune | 6 |
 | Glenview | 5 |
 | Minneapolis | 5 |
@@ -80,11 +79,12 @@ _No data yet._
 | Los Angeles | 3 |
 | San Francisco | 3 |
 | Springfield | 3 |
+| Des Moines | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
 | desktop | 102 |
-| mobile | 88 |
+| mobile | 90 |
 

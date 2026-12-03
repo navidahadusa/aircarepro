@@ -1,13 +1,13 @@
-# Search Console snapshot (2026-12-02)
+# Search Console snapshot (2026-12-03)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-02 → 2026-11-29 vs 2026-10-05 → 2026-11-01
+Property: `https://aircareprohvac.com/` · Period 2026-11-03 → 2026-11-30 vs 2026-10-06 → 2026-11-02
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| Clicks | 1 | — |
-| Impressions | 3997 | — |
+| Clicks | 2 | — |
+| Impressions | 4245 | — |
 | CTR | 0.0% | — |
-| Avg position | 54.5 | — |
+| Avg position | 54.0 | — |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
@@ -19,7 +19,7 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-02 → 2026-11-29 vs 2
 | 24 hour furnace repair west chicago | /hvac-west-town/ | 0 | 1 | 84.0 |
 | 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 1 | 71.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 75.0 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 27 | 51.6 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 32 | 52.5 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 79.0 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 73.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 8 | 31.6 |
@@ -57,4 +57,4 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-02 → 2026-11-29 vs 2
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-02, 150 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-03, 152 URLs)
