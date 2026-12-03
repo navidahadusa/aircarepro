@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T22:10:14.734Z",
-  "today": "2026-12-02",
+  "generatedAt": "2026-12-03T16:47:02.405Z",
+  "today": "2026-12-03",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2470,7 +2470,7 @@
   "posts": [
     {
       "date": "2026-12-02",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flat",
       "cta": "https://aircareprohvac.com/boiler-repair/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2493,5 +2493,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 170
+  "mediaCount": 171
 }
