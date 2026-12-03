@@ -1497,7 +1497,7 @@ ${glance('Lincolnwood', [['The median Lincolnwood home was built in 1959 (ACS da
 
   niles: {
     h1: 'Niles HVAC Service for Condos, Townhomes and Houses',
-    title: 'HVAC Niles, IL | Heating and Cooling for Condos & Homes',
+    title: 'Furnace & AC Repair Niles, IL | 24/7 Heating and Cooling',
     meta: 'Furnace and AC repair in Niles, IL for houses, condos and townhomes: shared condenser pads, closet furnaces, aging 1970s–90s systems. 24/7.',
     intro: `About half of the homes in Niles are detached houses; the rest are condos, townhomes and apartments. That split shapes most of our calls here: closet furnaces and air handlers in condo units, condensers on shared pads in townhome rows, and houses on systems that are on their second or third replacement.`,
     sections: [
