@@ -1,7 +1,7 @@
 ---
 {
   "title": "The Best Thermostat Setting for a Chicago Winter",
-  "description": "Recommended thermostat settings for Chicago winters to balance comfort and gas bills, plus tips for humidity and smart thermostats. Call (773) 644-8227.",
+  "description": "Recommended thermostat settings for Chicago winters to balance comfort and gas bills, plus humidity and smart thermostat tips from a Chicago HVAC crew.",
   "pubDate": "2026-11-15",
   "updatedDate": "2026-11-15",
   "category": "heating",

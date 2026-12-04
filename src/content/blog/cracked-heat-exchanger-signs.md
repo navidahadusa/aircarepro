@@ -36,6 +36,7 @@
     }
   ],
   "related": [
+    "furnace-smells-like-burning",
     "furnace-repair",
     "furnace-installation",
     "furnace-tune-up",
