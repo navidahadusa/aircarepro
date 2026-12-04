@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-03)
+# Google Analytics 4 snapshot (2026-12-04)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 189 | 0 |
-| totalUsers | 137 | 0 |
-| newUsers | 139 | 0 |
-| engagedSessions | 71 | 0 |
-| screenPageViews | 371 | 0 |
+| sessions | 199 | 0 |
+| totalUsers | 146 | 0 |
+| newUsers | 148 | 0 |
+| engagedSessions | 74 | 0 |
+| screenPageViews | 381 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -29,24 +29,25 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 146 | 0 |
-| Organic Search | 22 | 0 |
+| Direct | 152 | 0 |
+| Organic Search | 25 | 0 |
 | Organic Social | 9 | 0 |
+| Paid Search | 6 | 0 |
 | Referral | 6 | 0 |
-| Paid Search | 5 | 0 |
 | AI Assistant | 1 | 0 |
 
 ## Top landing pages
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 148 | 0 |
+| / | 156 | 0 |
 | /contact | 3 | 0 |
+| /how-to-clean-furnace-blower-wheel | 3 | 0 |
 | /boiler-repair | 2 | 0 |
 | /emergency-hvac | 2 | 0 |
-| /how-to-clean-furnace-blower-wheel | 2 | 0 |
 | /hvac-lakeview | 2 | 0 |
 | /hvac-logan-square | 2 | 0 |
+| /thermostat-installation | 2 | 0 |
 | (not set) | 1 | 0 |
 | /ac-repair | 1 | 0 |
 | /air-in-boiler-system | 1 | 0 |
@@ -59,15 +60,14 @@ _No data yet._
 | /how-often-change-furnace-filter | 1 | 0 |
 | /hvac-andersonville-edgewater | 1 | 0 |
 | /hvac-arlington-heights | 1 | 0 |
-| /hvac-austin | 1 | 0 |
 
 ## Cities
 
 | City | Sessions |
 |---|---|
-| Chicago | 46 |
+| Chicago | 47 |
 | (not set) | 24 |
-| Warsaw | 12 |
+| Warsaw | 13 |
 | Ashburn | 9 |
 | Pune | 6 |
 | Glenview | 5 |
@@ -79,12 +79,13 @@ _No data yet._
 | Los Angeles | 3 |
 | San Francisco | 3 |
 | Springfield | 3 |
-| Des Moines | 2 |
+| Council Bluffs | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| desktop | 102 |
-| mobile | 90 |
+| desktop | 109 |
+| mobile | 92 |
+| tablet | 1 |
 

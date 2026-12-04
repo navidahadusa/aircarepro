@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T14:48:33.715Z",
+  "generatedAt": "2026-12-04T13:45:56.461Z",
   "errors": [],
   "profile": {
     "title": "CHICAGO AIRCARE PRO",
@@ -14,24 +14,24 @@
       {
         "year": 2026,
         "month": 11,
-        "day": 2
+        "day": 3
       },
       {
         "year": 2026,
-        "month": 11,
-        "day": 30
+        "month": 12,
+        "day": 1
       }
     ],
     "previous": [
       {
         "year": 2026,
         "month": 10,
-        "day": 5
+        "day": 6
       },
       {
         "year": 2026,
         "month": 11,
-        "day": 1
+        "day": 2
       }
     ]
   },
@@ -43,9 +43,9 @@
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
       "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 82,
-      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 38,
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 47,
       "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 17,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 32
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 35
     },
     "previous": {
       "CALL_CLICKS": 3,
@@ -54,15 +54,19 @@
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
       "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 99,
-      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 45,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 10,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 26
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 43,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 9,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 28
     }
   },
   "searchKeywords": [
     {
       "keyword": "hvac",
       "impressions": 48
+    },
+    {
+      "keyword": "deaf hvac service in illinois",
+      "impressions": "<15"
     },
     {
       "keyword": "heating companies near me",
@@ -73,11 +77,23 @@
       "impressions": "<15"
     },
     {
+      "keyword": "is hvac in wriggley closed",
+      "impressions": "<15"
+    },
+    {
       "keyword": "shad heating and cooling, chicago, il",
       "impressions": "<15"
     },
     {
+      "keyword": "shad illinois",
+      "impressions": "<15"
+    },
+    {
       "keyword": "shads",
+      "impressions": "<15"
+    },
+    {
+      "keyword": "shedder heating & air conditioning",
       "impressions": "<15"
     }
   ],

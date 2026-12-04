@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-03T14:48:22.028Z",
+  "generatedAt": "2026-12-04T13:45:52.640Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 189,
-      "totalUsers": 137,
-      "newUsers": 139,
-      "engagedSessions": 71,
-      "screenPageViews": 371,
+      "sessions": 199,
+      "totalUsers": 146,
+      "newUsers": 148,
+      "engagedSessions": 74,
+      "screenPageViews": 381,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        146,
+        152,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        22,
+        25,
         0
       ]
     },
@@ -51,7 +51,7 @@
     },
     {
       "dims": [
-        "Referral"
+        "Paid Search"
       ],
       "vals": [
         6,
@@ -60,10 +60,10 @@
     },
     {
       "dims": [
-        "Paid Search"
+        "Referral"
       ],
       "vals": [
-        5,
+        6,
         0
       ]
     },
@@ -83,13 +83,22 @@
         "/"
       ],
       "vals": [
-        148,
+        156,
         0
       ]
     },
     {
       "dims": [
         "/contact"
+      ],
+      "vals": [
+        3,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/how-to-clean-furnace-blower-wheel"
       ],
       "vals": [
         3,
@@ -116,15 +125,6 @@
     },
     {
       "dims": [
-        "/how-to-clean-furnace-blower-wheel"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/hvac-lakeview"
       ],
       "vals": [
@@ -135,6 +135,15 @@
     {
       "dims": [
         "/hvac-logan-square"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/thermostat-installation"
       ],
       "vals": [
         2,
@@ -248,15 +257,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/hvac-austin"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        46
+        47
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Warsaw"
       ],
       "vals": [
-        12
+        13
       ]
     },
     {
@@ -374,7 +374,7 @@
     },
     {
       "dims": [
-        "Des Moines"
+        "Council Bluffs"
       ],
       "vals": [
         2
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        102
+        109
       ]
     },
     {
@@ -395,7 +395,15 @@
         "mobile"
       ],
       "vals": [
-        90
+        92
+      ]
+    },
+    {
+      "dims": [
+        "tablet"
+      ],
+      "vals": [
+        1
       ]
     }
   ],

@@ -1,17 +1,18 @@
-# Search Console snapshot (2026-12-03)
+# Search Console snapshot (2026-12-04)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-03 → 2026-11-30 vs 2026-10-06 → 2026-11-02
+Property: `https://aircareprohvac.com/` · Period 2026-11-04 → 2026-12-01 vs 2026-10-07 → 2026-11-03
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
 | Clicks | 2 | — |
-| Impressions | 4245 | — |
+| Impressions | 4533 | — |
 | CTR | 0.0% | — |
-| Avg position | 54.0 | — |
+| Avg position | 53.5 | — |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
 |---|---|---|---|---|
+| "chicago heating & cooling" "chicago" | /about/ | 0 | 1 | 44.0 |
 | -site:facebook.com -site:fb.me -site:youtube.com -site:youtu.be -site:youtube.be -site:twitter.com -site:instagram.com -site:tiktok.com -site:vm.tiktok.com -site:t.co -site:x.com -site:reddit.com "heat pump" and ("il" or "illinois" or "chicago") | / | 0 | 1 | 7.0 |
 | 24 hour ac repair arlington heights | /ac-repair-arlington-heights/ | 0 | 1 | 83.0 |
 | 24 hour ac repair west chicago | /hvac-west-town/ | 0 | 1 | 78.0 |
@@ -19,7 +20,7 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-03 → 2026-11-30 vs 2
 | 24 hour furnace repair west chicago | /hvac-west-town/ | 0 | 1 | 84.0 |
 | 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 1 | 71.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 75.0 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 32 | 52.5 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 36 | 52.7 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 79.0 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 73.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 8 | 31.6 |
@@ -36,7 +37,6 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-03 → 2026-11-30 vs 2
 | ac install in rogers park | /?utm_source=google&utm_medium=organic&utm_campaign=gbp | 0 | 2 | 1.0 |
 | ac install in rogers park | /hvac-norwood-park/ | 0 | 1 | 84.0 |
 | ac install in rogers park | /hvac-portage-park/ | 0 | 2 | 80.5 |
-| ac install in rogers park | /hvac-rogers-park/ | 0 | 3 | 52.0 |
 
 ## Index status of key pages
 | URL | Verdict | Coverage | Last crawl |
@@ -52,9 +52,9 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-03 → 2026-11-30 vs 2
 | /hvac-evanston/ | PASS | Submitted and indexed | 2026-11-16 |
 | /hvac-skokie/ | PASS | Submitted and indexed | 2026-11-16 |
 | /blog/ | PASS | Submitted and indexed | 2026-11-18 |
-| /free-estimate/ | NEUTRAL | Discovered - currently not indexed | — |
+| /free-estimate/ | NEUTRAL | URL is unknown to Google | — |
 | /maintenance-plan/ | PASS | Submitted and indexed | 2026-11-16 |
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-03, 152 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-04, 152 URLs)
