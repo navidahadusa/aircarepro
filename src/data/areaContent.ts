@@ -206,7 +206,7 @@ ${glance('Lincoln Park', [
 
   'old-town-gold-coast': {
     h1: 'HVAC Repair in Old Town & Gold Coast, Chicago',
-    title: 'HVAC Repair Old Town & Gold Coast | Chicago Aircare Pro',
+    title: 'Furnace & Boiler Repair Old Town & Gold Coast | 24/7 HVAC',
     meta: 'Boiler, furnace, ductless and condo HVAC service for Old Town rowhouses and Gold Coast greystones and condos. Careful work in historic homes. 24/7.',
     intro: `${business.displayName} provides heating and cooling service for rowhouses, townhomes, single-family homes and condo units with their own equipment in Old Town and the Gold Coast. Historic homes here often pair an old boiler with cooling added later, and the job is to keep both working without disturbing plaster and trim.`,
     sections: [

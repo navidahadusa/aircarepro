@@ -45,3 +45,6 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-03 | /chicago-heat-ordinance/ | Landlord intent; supports the new no-heat checklist | n/a | Contextual link + related card to /no-heat-two-flat-landlord-checklist/ | 2026-12-17 | | |
 | 2026-12-03 | /steam-boiler-repair-chicago/ | New post, crawl priority | n/a | Related link to /no-heat-two-flat-landlord-checklist/ | 2026-12-17 | | |
 | 2026-12-03 | /hvac-niles/ | Page avg position 12.3, 6 impr (28d) | 12.3 · 6 | Title now leads with "Furnace & AC Repair Niles, IL" (winter lead terms) | 2026-12-17 | | |
+| 2026-12-04 | /hvac-old-town-gold-coast/ | Page avg position 17.2, 10 impr (28d) | 17.2 · 10 | Title now leads with "Furnace & Boiler Repair Old Town & Gold Coast" | 2026-12-18 | | |
+| 2026-12-04 | /best-temperature-chicago-winter/ | Position 6.9, 11 impr, 0 clicks | 6.9 · 11 | Meta rewritten; removed hard-coded phone number (NAP rule) | 2026-12-18 | | |
+| 2026-12-04 | /cracked-heat-exchanger-signs/, /how-often-change-furnace-filter/ | New post, crawl priority | n/a | Related links to /furnace-smells-like-burning/ | 2026-12-18 | | |

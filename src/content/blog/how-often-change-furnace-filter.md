@@ -27,6 +27,7 @@
     }
   ],
   "related": [
+    "furnace-smells-like-burning",
     "air-purifiers",
     "carbon-monoxide-safety-tips",
     "cracked-heat-exchanger-signs",
