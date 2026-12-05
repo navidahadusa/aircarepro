@@ -63,8 +63,8 @@ Owner shortcuts (`.claude/commands/`): `/daily [focus]` · `/sprint <goal>` · `
 - Legal rebrand **"Shad Heating and Cooling LLC" → "CHICAGO AIRCARE PRO": APPROVED.**
 - **Google Business Profile: name UPDATED, live as CHICAGO AIRCARE PRO (2026-11-20).** URL in `sameAs` + `reviewProfiles`: https://www.google.com/maps?cid=18088581127472759753 (if Google later asks for proof: `marketing/citations/gbp-rename-evidence.md`).
 - **Yelp: owner opened a NEW page as CHICAGO AIRCARE PRO (2026-11-20).** The old "Shad Heating and Cooling" Yelp page must be merged into it or closed via Yelp support (duplicates hurt NAP consistency). **New page live, URL from the owner 2026-11-23: https://www.yelp.com/biz/chicago-aircare-pro-chicago-2** (in `sameAs` + `reviewProfiles`). **Old "Shad" page merged into the new one: owner resolved it by phone with Yelp (confirmed 2026-11-24).**
-- **BBB: name change requested by the owner (2026-11-20), pending BBB.**
-- `sameAs` / `reviewProfiles`: GBP and Yelp done; BBB stays `TODO` until the owner provides its live URL.
+- **BBB: name UPDATED, live as CHICAGO AIRCARE PRO (BBB ID 1000136232, owner screenshots 2026-12-05).** Profile URL in `sameAs` + `reviewProfiles` (owner 2026-12-05): https://www.bbb.org/us/il/chicago/profile/air-conditioning-contractor/chicago-aircare-pro-0654-1000136232
+- `sameAs` / `reviewProfiles`: GBP, Yelp and BBB done (BBB 2026-12-05).
 - **New citations: rollout STARTED (owner, 2026-11-25)** (`business.rebrand.newCitationsBlocked = false`). GBP, Yelp and the site match; BBB is updated when its rename lands. Owner submits, Hannah prepares each listing: `marketing/citations/directory-rollout-2026-11.md`.
 - Code source of truth: `business.rebrand` in `src/data/business.ts`; tracker: `marketing/citations-tracker.md`.
 
@@ -172,7 +172,7 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 |---|---|---|
 | Google Business Profile | **Renamed to CHICAGO AIRCARE PRO (live 2026-11-20)** | https://www.google.com/maps?cid=18088581127472759753 |
 | Yelp | **New page live (URL 2026-11-23)**; old Shad page **merged** (owner, by phone, 2026-11-24) | https://www.yelp.com/biz/chicago-aircare-pro-chicago-2 |
-| BBB | Existing, accredited · **name change requested 2026-11-20** | TODO(owner) after BBB updates it |
+| BBB | Accredited · **renamed to CHICAGO AIRCARE PRO (2026-12-05, ID 1000136232)** | https://www.bbb.org/us/il/chicago/profile/air-conditioning-contractor/chicago-aircare-pro-0654-1000136232 · review link https://www.bbb.org/chicago/customer-reviews/air-conditioning-contractor/chicago-aircare-pro-in-chicago-il-1000136232/add/ |
 | Facebook | Existing (found in live-site schema) | https://www.facebook.com/Aircareprohvac/ |
 | Next: Bing Places, Apple Business Connect, Nextdoor, Comfortmaker locator, Angi/HomeAdvisor, Thumbtack, Houzz, aggregators, Andersonville/Edgewater chambers | **Rollout started 2026-11-25 (owner OK).** Order and paste-ready fields: `marketing/citations/directory-rollout-2026-11.md` | |
 
