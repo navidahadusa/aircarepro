@@ -145,7 +145,7 @@ export const business: Business = {
     listings: {
       'Google Business Profile': 'name-updated', // live as CHICAGO AIRCARE PRO (verified from the owner's Maps link 2026-11-20)
       Yelp: 'name-updated', // NEW Yelp page live as CHICAGO AIRCARE PRO; URL from the owner 2026-11-23. old 'Shad' page merged into it (owner, by phone with Yelp, 2026-11-24)
-      BBB: 'submitted-under-review', // owner requested the BBB name change (2026-11-20)
+      BBB: 'name-updated', // BBB portal shows CHICAGO AIRCARE PRO, BBB ID 1000136232 (owner screenshots 2026-12-05)
     },
     newCitationsBlocked: false, // owner 2026-11-25: start the directory rollout (GBP + Yelp + site match; BBB updated when it lands)
   },
@@ -225,13 +225,13 @@ export const business: Business = {
     'https://www.yelp.com/biz/chicago-aircare-pro-chicago-2',
     // Instagram: owner's account @aircareprohvac (screenshot 2026-11-26).
     'https://www.instagram.com/aircareprohvac/',
-    // TODO(owner): add ONLY after the BBB name update to CHICAGO AIRCARE PRO is live:
-    // BBB  → 'https://www.bbb.org/us/il/chicago/profile/…'
+    // BBB: name change live (2026-12-05, BBB ID 1000136232). TODO(owner): add the public profile URL
+    // (BBB portal → View Your BBB Business Profile) here and as BBB reviewProfiles.url.
   ],
   // TODO(owner): set each url once that listing shows CHICAGO AIRCARE PRO (also add to sameAs).
   // Google write-review link from the owner (2026-11-19).
   googleReviewUrl: 'https://g.page/r/CclD2bGyjAf7EBE/review',
-  reviewProfiles: [{ platform: 'Google', url: 'https://www.google.com/maps?cid=18088581127472759753', writeReviewUrl: 'https://g.page/r/CclD2bGyjAf7EBE/review' }, { platform: 'Yelp', url: 'https://www.yelp.com/biz/chicago-aircare-pro-chicago-2' }, { platform: 'BBB' }],
+  reviewProfiles: [{ platform: 'Google', url: 'https://www.google.com/maps?cid=18088581127472759753', writeReviewUrl: 'https://g.page/r/CclD2bGyjAf7EBE/review' }, { platform: 'Yelp', url: 'https://www.yelp.com/biz/chicago-aircare-pro-chicago-2' }, { platform: 'BBB', writeReviewUrl: 'https://www.bbb.org/chicago/customer-reviews/air-conditioning-contractor/chicago-aircare-pro-in-chicago-il-1000136232/add/' }],
   licenseNumber: '3065598', // City of Chicago
   credentials: [
     'NATE-certified technicians',
