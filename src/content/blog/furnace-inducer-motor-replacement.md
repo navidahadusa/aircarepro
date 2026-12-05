@@ -23,7 +23,7 @@ faqs:
     a: "It depends on the furnace brand and model, whether the motor is sold alone or only as a full assembly, and how easy the furnace is to get to (a basement furnace is easier than one in a tight attic). We diagnose first and give you the price before any work starts."
   - q: "Should I replace the inducer or the whole furnace?"
     a: "On a furnace that's in good shape otherwise, replacing the inducer is a normal repair. If the furnace is near the end of its life, needs other major repairs, or has a cracked heat exchanger, it's worth comparing the repair with a replacement. We'll give you both prices."
-related: ["furnace-repair", "furnace-wont-turn-on", "furnace-noises", "furnace-short-cycling", "furnace-vent-blocked-by-snow", "repair-or-replace-furnace"]
+related: ["furnace-repair", "furnace-repair-cost", "furnace-wont-turn-on", "furnace-noises", "furnace-short-cycling", "furnace-vent-blocked-by-snow", "repair-or-replace-furnace"]
 photo: inducerInstalled
 draft: false
 ---
