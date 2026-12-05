@@ -34,5 +34,23 @@
     "file": "public/gbp/photos/furnace-inducer-motor-closeup.jpg",
     "category": "AT_WORK",
     "description": "Close-up of a furnace draft inducer motor during service"
+  },
+  {
+    "date": "2026-12-09",
+    "file": "public/gbp/photos/zone-damper-new-honeywell-actuator.jpg",
+    "category": "AT_WORK",
+    "description": "New Honeywell zone damper actuator installed on a round zone damper"
+  },
+  {
+    "date": "2026-12-10",
+    "file": "public/gbp/photos/zone-damper-actuator-old-vs-new.jpg",
+    "category": "AT_WORK",
+    "description": "Zone damper repair: the old damper motor next to the new Honeywell actuator"
+  },
+  {
+    "date": "2026-12-11",
+    "file": "public/gbp/photos/uv-air-treatment-install-prep.jpg",
+    "category": "AT_WORK",
+    "description": "Fresh-Aire APCO-X UV air treatment system ready to install at the furnace"
   }
 ]
