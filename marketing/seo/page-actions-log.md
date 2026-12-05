@@ -50,3 +50,4 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-04 | /cracked-heat-exchanger-signs/, /how-often-change-furnace-filter/ | New post, crawl priority | n/a | Related links to /furnace-smells-like-burning/ | 2026-12-18 | | |
 | 2026-12-05 | /reviews/ | Position 17.1, 11 impr (28d) | 17.1 · 11 | Title "Chicago Aircare Pro Reviews \| Furnace, Boiler & AC Service"; H1 now names the company | 2026-12-19 | | |
 | 2026-12-05 | /repair-or-replace-furnace/, /furnace-inducer-motor-replacement/ | New post, crawl priority | n/a | Related links to /furnace-repair-cost/ | 2026-12-19 | | |
+| 2026-12-05 | /free-estimate/ | Discovered, not indexed | n/a | Owner clicked Request indexing in Search Console | 2026-12-12 | | |
