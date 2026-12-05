@@ -11,7 +11,7 @@ Rows: `citations/citation-tracker.csv` · Rules: `citations/nap-standard.md` · 
 | Yelp name update | ✅ **New page live**: https://www.yelp.com/biz/chicago-aircare-pro-chicago-2 (URL from the owner 2026-11-23) · old Shad page **merged** (owner, by phone with Yelp, 2026-11-24) |
 | BBB name update (business name / DBA on the accredited profile) | ✅ **Live 2026-12-05** as CHICAGO AIRCARE PRO (BBB ID 1000136232) |
 | Housecall Pro public booking name (still "Shad Heating and Cooling") | ⏳ Pending: owner can change it in HCP settings |
-| `sameAs` / review links for GBP, Yelp, BBB | ✅ GBP · ✅ Yelp (2026-11-23) · 🟡 BBB: write-review link live; profile URL TODO(owner) |
+| `sameAs` / review links for GBP, Yelp, BBB | ✅ GBP · ✅ Yelp (2026-11-23) · ✅ BBB (2026-12-05) |
 | New citations (Bing, Apple, Nextdoor, aggregators, directories) | 🔒 **Blocked** until all three existing listings show the new name |
 
 **Why we wait:** if new directories go live while Google, Yelp and BBB still show the old name, the aggregators spread two competing names, which is the NAP inconsistency that suppresses local rankings. Rename the core three first, then roll out.
