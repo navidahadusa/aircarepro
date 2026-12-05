@@ -6,6 +6,9 @@
  */
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/inter';
+// Chloe Vance: preload the two Latin font files used above the fold, so the hero H1 (the mobile LCP element) renders in its real font sooner.
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -46,6 +49,8 @@ const website = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
