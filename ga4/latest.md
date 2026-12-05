@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-04)
+# Google Analytics 4 snapshot (2026-12-05)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 199 | 0 |
-| totalUsers | 146 | 0 |
-| newUsers | 148 | 0 |
+| sessions | 203 | 0 |
+| totalUsers | 150 | 0 |
+| newUsers | 152 | 0 |
 | engagedSessions | 74 | 0 |
-| screenPageViews | 381 | 0 |
+| screenPageViews | 385 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -29,8 +29,8 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 152 | 0 |
-| Organic Search | 25 | 0 |
+| Direct | 154 | 0 |
+| Organic Search | 27 | 0 |
 | Organic Social | 9 | 0 |
 | Paid Search | 6 | 0 |
 | Referral | 6 | 0 |
@@ -40,7 +40,7 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 156 | 0 |
+| / | 160 | 0 |
 | /contact | 3 | 0 |
 | /how-to-clean-furnace-blower-wheel | 3 | 0 |
 | /boiler-repair | 2 | 0 |
@@ -66,8 +66,8 @@ _No data yet._
 | City | Sessions |
 |---|---|
 | Chicago | 47 |
-| (not set) | 24 |
-| Warsaw | 13 |
+| (not set) | 25 |
+| Warsaw | 15 |
 | Ashburn | 9 |
 | Pune | 6 |
 | Glenview | 5 |
@@ -79,13 +79,13 @@ _No data yet._
 | Los Angeles | 3 |
 | San Francisco | 3 |
 | Springfield | 3 |
-| Council Bluffs | 2 |
+|  | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| desktop | 109 |
-| mobile | 92 |
+| desktop | 110 |
+| mobile | 95 |
 | tablet | 1 |
 

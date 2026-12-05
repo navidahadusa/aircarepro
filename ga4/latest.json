@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-04T13:45:52.640Z",
+  "generatedAt": "2026-12-05T13:33:28.211Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 199,
-      "totalUsers": 146,
-      "newUsers": 148,
+      "sessions": 203,
+      "totalUsers": 150,
+      "newUsers": 152,
       "engagedSessions": 74,
-      "screenPageViews": 381,
+      "screenPageViews": 385,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        152,
+        154,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        25,
+        27,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        156,
+        160,
         0
       ]
     },
@@ -273,7 +273,7 @@
         "(not set)"
       ],
       "vals": [
-        24
+        25
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Warsaw"
       ],
       "vals": [
-        13
+        15
       ]
     },
     {
@@ -374,7 +374,7 @@
     },
     {
       "dims": [
-        "Council Bluffs"
+        ""
       ],
       "vals": [
         2
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        109
+        110
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        92
+        95
       ]
     },
     {
