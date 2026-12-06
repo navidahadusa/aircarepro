@@ -258,3 +258,5 @@ details.card summary { cursor: pointer; font-weight: 600; }
 .itemimg { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; float: left; margin: 0 .6rem .4rem 0; }
 .incl li { overflow: hidden; }
 @media (max-width: 720px) { .linkrow { grid-template-columns: 1fr auto auto; } .linkrow span { grid-column: 1 / -1; font-weight: 600; } }
+.linkbox { display: grid; gap: .6rem; margin: .5rem 0 .75rem; }
+.linkbox input, .linkbox textarea { font-size: .8125rem; background: #f6f8fb; }
