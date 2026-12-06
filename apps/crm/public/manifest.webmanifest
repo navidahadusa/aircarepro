@@ -1,0 +1,14 @@
+{
+  "name": "Aircare CRM",
+  "short_name": "Aircare CRM",
+  "description": "CHICAGO AIRCARE PRO jobs, schedule, estimates and customers.",
+  "start_url": "/crm/#/today",
+  "scope": "/crm/",
+  "display": "standalone",
+  "background_color": "#0e2648",
+  "theme_color": "#0e2648",
+  "icons": [
+    { "src": "/crm/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/crm/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

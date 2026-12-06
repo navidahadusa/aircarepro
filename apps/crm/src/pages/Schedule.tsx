@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useMemo, useState } from 'react';
 import { customerName, list, type Customer, type Job, type Staff } from '../lib/db';
 
@@ -32,6 +33,7 @@ export default function Schedule() {
           <button className="ghost" onClick={() => shift(1)} aria-label="Next week">→</button>
         </div>
       </div>
+      <Help>The week at a glance. Each job is colored by technician. Tap a job to open it; jobs without a time are listed at the top.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       {!!unscheduled.length && (
         <div className="card">

@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -48,6 +49,7 @@ export default function MapPage() {
   return (
     <section>
       <div className="bar"><h1>Technician map</h1></div>
+      <Help>Where each technician was last seen. Updates every 30 seconds while they have the app open.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       <div ref={el} className="map" role="region" aria-label="Map of technicians" />
       <ul className="list compact">
