@@ -240,3 +240,21 @@ details.card summary { cursor: pointer; font-weight: 600; }
 .danger { border-color: #f3c4c1; }
 .danger-btn { background: #fff; color: var(--red); border-color: var(--red); }
 .danger-btn:hover { background: #fdecec; }
+
+/* v4b: booking, photos */
+.book form { max-width: 760px; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.linkrow { display: grid; grid-template-columns: 170px 1fr auto auto; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.linkrow input { font-size: .8125rem; }
+.pill.online { background: #e8f4ff; color: var(--blue); margin-left: .4rem; vertical-align: middle; }
+.match.withimg { grid-template-columns: 44px 1fr; display: grid; column-gap: .6rem; align-items: center; }
+.match.withimg img, .match.withimg .noimg { grid-row: span 2; width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+.noimg { display: inline-block; width: 44px; height: 44px; border-radius: 6px; background: #eef2f6; }
+.noimg.big { width: 120px; height: 90px; display: grid; place-items: center; color: var(--muted); font-size: .75rem; }
+.itemcell { display: flex; gap: .6rem; align-items: flex-start; }
+.itemcell img, .itemcell .noimg { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; flex: none; }
+.photo-edit { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.photo-edit img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.itemimg { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; float: left; margin: 0 .6rem .4rem 0; }
+.incl li { overflow: hidden; }
+@media (max-width: 720px) { .linkrow { grid-template-columns: 1fr auto auto; } .linkrow span { grid-column: 1 / -1; font-weight: 600; } }

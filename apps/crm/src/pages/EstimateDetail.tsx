@@ -7,7 +7,7 @@ import ItemPicker from '../components/ItemPicker';
 import { SignatureView, SignDialog } from '../components/Sign';
 import { Help } from '../components/Help';
 import { go, isManager, useMe } from '../App';
-import { AC_TONS, buildTemplate, FURNACE_LABEL, FURNACE_SIZES, TEMPLATE_LABEL, templateLines, type TemplateKind } from '../lib/templates';
+import { AC_TONS, buildTemplate, FURNACE_LABEL, FURNACE_SIZES, STEAM_SIZES, TEMPLATE_LABEL, templateLines, WATER_SIZES, type TemplateKind } from '../lib/templates';
 
 type Line = Omit<EstimateItem, 'id' | 'estimate_id'> & { id?: string };
 const OPT_LABEL: Record<Opt, string> = { good: 'Good', better: 'Better', best: 'Best' };
@@ -26,7 +26,7 @@ export default function EstimateDetail({ id }: { id: string }) {
   const [sigs, setSigs] = useState<Signature[]>([]);
   const [signing, setSigning] = useState<Opt | 'single' | null>(null);
   const [presenting, setPresenting] = useState(false);
-  const [tpl, setTpl] = useState<{ kind: TemplateKind; furnace: string; tons: string }>({ kind: 'ac-furnace', furnace: '070', tons: '36' });
+  const [tpl, setTpl] = useState<{ kind: TemplateKind; furnace: string; tons: string; steam: string; water: string }>({ kind: 'ac-furnace', furnace: '070', tons: '36', steam: '35', water: '100' });
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
@@ -68,7 +68,7 @@ export default function EstimateDetail({ id }: { id: string }) {
   function applyTemplate() {
     if (lines.length && !confirm('Replace the current items with this template?')) return;
     for (const l of lines) if (l.id) setRemoved((r) => [...r, l.id!]);
-    const spec = buildTemplate(tpl.kind, tpl.furnace, tpl.tons);
+    const spec = buildTemplate(tpl.kind, tpl.furnace, tpl.tons, tpl.kind === 'boiler-steam' ? tpl.steam : tpl.water);
     const next: Line[] = [];
     for (const o of OPTS) next.push(...templateLines(spec[o], prices, o));
     setLines(next);
@@ -152,11 +152,13 @@ export default function EstimateDetail({ id }: { id: string }) {
         {!locked && (
           <div className="card noprint tplbox">
             <h2>Start from a ready proposal</h2>
-            <Help>Pick the job type and size. Good / Better / Best fill in with Comfortmaker equipment, labor, permit and removal from your price book. Then adjust anything.</Help>
+            <Help>Pick the job type and size. Good / Better / Best fill in with Comfortmaker (furnaces, AC, heat pumps) or Weil-McLain (boilers) equipment, labor, permit and removal from your price book. Then adjust anything.</Help>
             <div className="grid">
               <label>Job type<select value={tpl.kind} onChange={(e) => setTpl({ ...tpl, kind: e.target.value as TemplateKind })}>{Object.entries(TEMPLATE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
               {(tpl.kind === 'furnace' || tpl.kind === 'ac-furnace') && <label>Furnace size (input)<select value={tpl.furnace} onChange={(e) => setTpl({ ...tpl, furnace: e.target.value })}>{FURNACE_SIZES.map((f) => <option key={f} value={f}>{FURNACE_LABEL[f]}</option>)}</select></label>}
               {(tpl.kind === 'ac' || tpl.kind === 'ac-furnace') && <label>AC / heat pump size<select value={tpl.tons} onChange={(e) => setTpl({ ...tpl, tons: e.target.value })}>{Object.entries(AC_TONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+              {tpl.kind === 'boiler-steam' && <label>Steam radiation (EDR)<select value={tpl.steam} onChange={(e) => setTpl({ ...tpl, steam: e.target.value })}>{Object.entries(STEAM_SIZES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+              {tpl.kind === 'boiler-water' && <label>Boiler size needed<select value={tpl.water} onChange={(e) => setTpl({ ...tpl, water: e.target.value })}>{Object.entries(WATER_SIZES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
               <div className="actions"><button type="button" onClick={applyTemplate}>Use this template</button></div>
             </div>
           </div>

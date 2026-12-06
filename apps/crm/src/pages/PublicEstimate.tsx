@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { money, OPTS, publicApprove, publicEstimate, type Opt, type PublicEstimate } from '../lib/db';
+import { imageUrl, money, OPTS, publicApprove, publicEstimate, type Opt, type PublicEstimate } from '../lib/db';
 import { SignaturePad } from '../components/Sign';
 
 const OPT_LABEL: Record<Opt, string> = { good: 'Good', better: 'Better', best: 'Best' };
@@ -39,7 +39,7 @@ export default function PublicEstimatePage({ token }: { token: string }) {
   }
 
   const list = (items: PublicEstimate['items']) => (
-    <ul className="incl">{items.map((i, k) => <li key={k}><b>{i.name}</b>{Number(i.qty) !== 1 ? ` × ${Number(i.qty)}` : ''}{i.description && <small className="desc">{i.description}</small>}</li>)}</ul>
+    <ul className="incl">{items.map((i, k) => <li key={k}>{i.image && <img className="itemimg" src={imageUrl(i.image)} alt="" loading="lazy" />}<b>{i.name}</b>{Number(i.qty) !== 1 ? ` × ${Number(i.qty)}` : ''}{i.description && <small className="desc">{i.description}</small>}</li>)}</ul>
   );
 
   return (
