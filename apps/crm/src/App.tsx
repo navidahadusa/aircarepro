@@ -37,6 +37,7 @@ export default function App() {
   const [recovery, setRecovery] = useState(/type=(recovery|invite)/.test(location.hash));
   const [me, setMe] = useState<Staff | null>(null);
   const [meLoaded, setMeLoaded] = useState(false);
+  const [meErr, setMeErr] = useState('');
 
   useEffect(() => {
     const on = () => setRoute(parse(location.hash));
@@ -53,7 +54,7 @@ export default function App() {
 
   useEffect(() => {
     if (!DEMO && !session) { setMe(null); setMeLoaded(false); return; }
-    loadMe().then((m) => { setMe(m); setMeLoaded(true); }).catch(() => setMeLoaded(true));
+    loadMe().then((m) => { setMe(m); setMeErr(''); setMeLoaded(true); }).catch((e) => { setMeErr(e?.message ?? String(e)); setMeLoaded(true); });
   }, [session]);
 
   const gps = useLocationSharing(me);
@@ -67,6 +68,8 @@ export default function App() {
       <div className="login"><div className="card">
         <h1>Waiting for access</h1>
         <p>Your login works, but an admin hasn't turned on your access yet. Ask the owner to activate you on the Team page.</p>
+        <p className="hint">Signed in as {session?.user.email ?? ''}. {me ? `Staff record: role ${me.role}, access ${me.active ? 'on' : 'off'}.` : 'No staff record found for this login.'}</p>
+        {meErr && <p className="err" role="alert">Database error: {meErr}</p>}
         {supabase && <button onClick={() => supabase!.auth.signOut()}>Sign out</button>}
       </div></div>
     );
