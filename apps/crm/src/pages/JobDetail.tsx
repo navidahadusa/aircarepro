@@ -7,7 +7,7 @@ import type { GpsState } from '../lib/gps';
 import { go, isManager, useMe } from '../App';
 import ItemPicker from '../components/ItemPicker';
 import EquipmentList from '../components/EquipmentList';
-import { SignatureView, SignDialog } from '../components/Sign';
+import { IL_ACK_TEXT, IL_PAMPHLET_URL, SignatureView, SignDialog } from '../components/Sign';
 import { Help, JobSteps } from '../components/Help';
 
 type Line = Omit<JobItem, 'id' | 'job_id'> & { id?: string };
@@ -28,7 +28,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   const [photos, setPhotos] = useState<JobPhoto[]>([]);
   const [sigs, setSigs] = useState<Signature[]>([]);
   const [settings, setSettings] = useState<Settings | null>(null);
-  const [signing, setSigning] = useState<null | 'work_authorization' | 'completion'>(null);
+  const [signing, setSigning] = useState<null | 'work_authorization' | 'completion' | 'consumer_rights'>(null);
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
 
@@ -54,6 +54,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   const tech = staff.find((s) => s.id === job.tech_id);
   const authSig = sigs.find((s) => s.doc_type === 'work_authorization');
   const doneSig = sigs.find((s) => s.doc_type === 'completion');
+  const rightsSig = sigs.find((s) => s.doc_type === 'consumer_rights');
   const total = jobTotal(lines);
   const myJob = me?.role === 'tech' && job.tech_id === me.id;
   const addr = job.address || (cust ? [cust.street, cust.unit, cust.city, cust.zip].filter(Boolean).join(', ') : '');
@@ -91,12 +92,23 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   async function signed(s: Signature) {
     const kind = signing; setSigning(null); await loadSigs();
     if (kind === 'work_authorization') { flash('Work authorized and signed'); if (job!.status !== 'in-progress') await persist({ ...job!, status: 'in-progress', started_at: job!.started_at ?? s.signed_at }); }
+    if (kind === 'consumer_rights') flash('Consumer rights acknowledgment signed');
     if (kind === 'completion') { await persist({ ...job!, status: 'completed', completed_at: s.signed_at }); flash('Job finished and signed'); }
   }
   async function newEstimate() {
     try {
       const e = await save<Partial<Estimate>>('estimates', { customer_id: job!.customer_id, job_id: null, title: job!.title, status: 'draft', message: '', created_by: me?.id ?? null });
       go({ page: 'estimate', id: e.id });
+    } catch (x) { setErr((x as Error).message); }
+  }
+  async function deleteJob() {
+    const typed = prompt(`Delete job ${job!.number ? '#' + job!.number : ''} "${job!.title}" permanently? Its items and photos are deleted too; signatures stay on record. Type DELETE to confirm.`);
+    if (typed !== 'DELETE') return;
+    try {
+      for (const l of lines) if (l.id) await remove('job_items', l.id);
+      for (const p of photos) await remove('job_photos', p.id);
+      await remove('jobs', id);
+      go({ page: 'today' });
     } catch (x) { setErr((x as Error).message); }
   }
   async function markPaid() { try { await persist({ ...job!, payment_status: 'paid', paid_at: new Date().toISOString() }); flash('Marked paid'); } catch (x) { setErr((x as Error).message); } }
@@ -157,7 +169,8 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
               </>
             )}
             <button type="button" className={job.status === 'on-the-way' ? '' : 'ghost'} onClick={onMyWay}>2 · On my way</button>
-            {!authSig && <button type="button" className="ghost" onClick={async () => { await persist({ ...job! }); setSigning('work_authorization'); }}>3 · Customer authorizes work (signature)</button>}
+            {!rightsSig && <button type="button" className="ghost" onClick={() => setSigning('consumer_rights')}>3a · Illinois consumer rights (signature)</button>}
+            {!authSig && <button type="button" className="ghost" onClick={async () => { await persist({ ...job! }); setSigning('work_authorization'); }}>3b · Customer authorizes work (signature)</button>}
             <button type="button" className={job.status === 'in-progress' ? '' : 'ghost'} onClick={startJob}>4 · Start job</button>
             {!doneSig && <button type="button" className="ghost" onClick={async () => { await persist({ ...job! }); setSigning('completion'); }}>5 · Finish: customer confirms (signature)</button>}
           </div>
@@ -201,6 +214,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
         <h2>Signatures</h2>
         <Help>Permanent record: who signed, when, the items and total, and the exact terms shown. Signatures can't be edited or deleted.</Help>
         {authSig ? <><h3>Work authorization</h3><SignatureView s={authSig} /></> : <p className="empty">Work authorization not signed yet.</p>}
+        {rightsSig ? <><h3>Illinois consumer rights pamphlet received</h3><SignatureView s={rightsSig} /></> : <p className="empty">Illinois consumer rights acknowledgment not signed yet. <a href={IL_PAMPHLET_URL} target="_blank" rel="noopener">Pamphlet (PDF)</a></p>}
         {doneSig ? <><h3>Work completed</h3><SignatureView s={doneSig} /></> : <p className="empty">Completion not signed yet.</p>}
         {!settings?.terms_authorization && mgr && <p className="notice">No terms set yet. Admin: add them in Settings (have your attorney review).</p>}
       </div>
@@ -250,9 +264,17 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
         </div>
       </div>
 
+      {me?.role === 'admin' && (
+        <div className="card danger noprint">
+          <h2>Delete job</h2>
+          <Help>Admin only. Removes the job, its items and photos. Signatures are kept as a legal record.</Help>
+          <button type="button" className="danger-btn" onClick={deleteJob}>Delete this job</button>
+        </div>
+      )}
+
       {signing && (
-        <SignDialog docType={signing} docId={id} items={lines} defaultName={customerName(cust)}
-          terms={(signing === 'work_authorization' ? settings?.terms_authorization : settings?.terms_completion) ?? ''}
+        <SignDialog docType={signing} docId={id} items={signing === 'consumer_rights' ? [] : lines} defaultName={customerName(cust)}
+          terms={signing === 'consumer_rights' ? IL_ACK_TEXT : (signing === 'work_authorization' ? settings?.terms_authorization : settings?.terms_completion) ?? ''}
           onDone={signed} onCancel={() => setSigning(null)} />
       )}
     </section>

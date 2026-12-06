@@ -16,6 +16,7 @@ import Today from './pages/Today';
 import Estimates from './pages/Estimates';
 import EstimateDetail from './pages/EstimateDetail';
 import SettingsPage from './pages/SettingsPage';
+import PublicEstimatePage from './pages/PublicEstimate';
 
 export type Route =
   | { page: 'today' } | { page: 'schedule' } | { page: 'leads' } | { page: 'customers' } | { page: 'new-job' } | { page: 'price-book' }
@@ -65,6 +66,8 @@ export default function App() {
 
   const gps = useLocationSharing(me);
 
+  const publicToken = location.hash.match(/^#\/p\/([0-9a-f-]{36})/i)?.[1];
+  if (publicToken) return <PublicEstimatePage token={publicToken} />;
   if (!ready) return null;
   if (!DEMO && !session) return <Login />;
   if (!DEMO && recovery) return <SetPassword done={() => { setRecovery(false); location.hash = '#/today'; }} />;

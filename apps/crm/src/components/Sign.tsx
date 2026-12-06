@@ -34,7 +34,12 @@ const TITLES: Record<Signature['doc_type'], string> = {
   estimate: 'Approve estimate',
   work_authorization: 'Authorize work',
   completion: 'Confirm work completed',
+  consumer_rights: 'Illinois consumer rights',
 };
+
+/** Illinois Attorney General pamphlet (Home Repair and Remodeling Act). */
+export const IL_PAMPHLET_URL = 'https://illinoisattorneygeneral.gov/Page-Attachments/HomeRepairKnowYourConsumerRights.pdf';
+export const IL_ACK_TEXT = 'I acknowledge that I received the Illinois Attorney General\'s pamphlet "Home Repair: Know Your Consumer Rights" (printed or by link) before signing a contract for this work.';
 
 /** Full-screen signing step the technician hands to the customer. Saves a permanent signature record. */
 export function SignDialog({ docType, docId, items, terms, defaultName, onDone, onCancel }: {
@@ -73,12 +78,13 @@ export function SignDialog({ docType, docId, items, terms, defaultName, onDone, 
     <div className="sheet" role="dialog" aria-modal="true" aria-label={TITLES[docType]}>
       <div className="sheet-body">
         <h1>{TITLES[docType]}</h1>
-        {!!items.length && (
+        {!!items.length && docType !== 'consumer_rights' && (
           <table className="table doc">
             <tbody>{items.map((i, k) => <tr key={k}><td>{i.name}</td><td className="num">{Number(i.qty)} × {money(Number(i.unit_price))}</td><td className="num">{money(Number(i.qty) * Number(i.unit_price))}</td></tr>)}</tbody>
             <tfoot><tr><td colSpan={2}>Total</td><td className="num"><b>{money(total)}</b></td></tr></tfoot>
           </table>
         )}
+        {docType === 'consumer_rights' && <p><a href={IL_PAMPHLET_URL} target="_blank" rel="noopener">Open the pamphlet: Home Repair: Know Your Consumer Rights (Illinois Attorney General, PDF)</a></p>}
         {terms && <div className="terms" tabIndex={0}>{terms}</div>}
         {terms && <label className="check"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I have read and agree to the terms above.</label>}
         <label>Customer full name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>

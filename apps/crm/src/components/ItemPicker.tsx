@@ -26,7 +26,9 @@ export default function ItemPicker({ prices, lines, setLines, onRemove }: {
     <div className="items">
       {lines.map((l, i) => (
         <div key={l.id ?? i} className="line">
-          <input aria-label="Item" value={l.name} onChange={(e) => upd(i, 'name', e.target.value)} />
+          {l.name.length > 40
+            ? <textarea aria-label="Item" rows={2} value={l.name} onChange={(e) => upd(i, 'name', e.target.value)} />
+            : <input aria-label="Item" value={l.name} onChange={(e) => upd(i, 'name', e.target.value)} />}
           <input aria-label="Quantity" type="number" min="0" step="0.25" value={l.qty} onChange={(e) => upd(i, 'qty', e.target.value)} />
           <input aria-label="Unit price" type="number" min="0" step="0.01" value={l.unit_price} onChange={(e) => upd(i, 'unit_price', e.target.value)} />
           <span className="amt">{money(Number(l.qty) * Number(l.unit_price))}</span>
