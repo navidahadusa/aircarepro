@@ -1,6 +1,6 @@
 ---
 title: "How to Clean a Furnace Blower Wheel (and How Often)"
-description: "Why a furnace blower wheel gets packed with dust, the signs it needs cleaning, how we clean one, what you can do yourself, and how often it really needs it."
+description: "Dirty furnace blower wheel? Signs it needs cleaning (weak airflow, noise, overheating), how a technician cleans it, what you can do yourself and how often."
 pubDate: 2026-11-27
 updatedDate: 2026-11-27
 category: heating
