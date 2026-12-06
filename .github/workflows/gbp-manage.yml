@@ -5,7 +5,7 @@ name: GBP manage
 
 on:
   schedule:
-    - cron: '40 14 * * *'   # daily ~8:40 AM Chicago (after the site deploy that publishes post images)
+    - cron: '5 13 * * *'    # daily ~7:05 AM Chicago in winter (8:05 in summer); GitHub often starts it 1–2 h late. Post images are deployed days ahead.
   workflow_dispatch:
     inputs:
       mode:
