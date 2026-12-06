@@ -1,34 +1,30 @@
-# Google Business Profile snapshot (2026-12-05)
+# Google Business Profile snapshot (2026-12-06)
 
 Profile: **CHICAGO AIRCARE PRO** · category: HVAC contractor · phone: (773) 644-8227 · website: https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp
 Maps link: https://maps.google.com/maps?cid=18088581127472759753 · review link: https://search.google.com/local/writereview?placeid=ChIJe2HT0Kg5rQsRyUPZsbKMB_s
 
-Period 2026-11-4 → 2026-12-2 vs previous 28 days
+Period 2026-11-5 → 2026-12-3 vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
 | Calls from profile | 4 | 3 |
-| Website clicks | 6 | 9 |
+| Website clicks | 6 | 10 |
 | Direction requests | 0 | 0 |
 | Messages | 0 | 0 |
 | Bookings | 0 | 0 |
-| Views: mobile Search | 79 | 97 |
+| Views: mobile Search | 80 | 95 |
 | Views: desktop Search | 46 | 44 |
-| Views: mobile Maps | 17 | 9 |
-| Views: desktop Maps | 35 | 28 |
+| Views: mobile Maps | 16 | 10 |
+| Views: desktop Maps | 38 | 28 |
 
 ## Search keywords that showed the profile
 
 | Keyword | Impressions |
 |---|---|
-| hvac | 48 |
 | deaf hvac service in illinois | <15 |
-| heating companies near me | <15 |
-| hvac near me | <15 |
+| hvac | <15 |
 | is hvac in wriggley closed | <15 |
-| shad heating and cooling, chicago, il | <15 |
 | shad illinois | <15 |
-| shads | <15 |
 | shedder heating & air conditioning | <15 |
 
 ## Reviews

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:33:32.996Z",
+  "generatedAt": "2026-12-06T13:28:43.767Z",
   "errors": [],
   "profile": {
     "title": "CHICAGO AIRCARE PRO",
@@ -14,24 +14,24 @@
       {
         "year": 2026,
         "month": 11,
-        "day": 4
+        "day": 5
       },
       {
         "year": 2026,
         "month": 12,
-        "day": 2
+        "day": 3
       }
     ],
     "previous": [
       {
         "year": 2026,
         "month": 10,
-        "day": 7
+        "day": 8
       },
       {
         "year": 2026,
         "month": 11,
-        "day": 3
+        "day": 4
       }
     ]
   },
@@ -42,38 +42,30 @@
       "BUSINESS_DIRECTION_REQUESTS": 0,
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
-      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 79,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 80,
       "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 46,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 17,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 35
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 16,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 38
     },
     "previous": {
       "CALL_CLICKS": 3,
-      "WEBSITE_CLICKS": 9,
+      "WEBSITE_CLICKS": 10,
       "BUSINESS_DIRECTION_REQUESTS": 0,
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
-      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 97,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 95,
       "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 44,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 9,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 10,
       "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 28
     }
   },
   "searchKeywords": [
     {
-      "keyword": "hvac",
-      "impressions": 48
-    },
-    {
       "keyword": "deaf hvac service in illinois",
       "impressions": "<15"
     },
     {
-      "keyword": "heating companies near me",
-      "impressions": "<15"
-    },
-    {
-      "keyword": "hvac near me",
+      "keyword": "hvac",
       "impressions": "<15"
     },
     {
@@ -81,15 +73,7 @@
       "impressions": "<15"
     },
     {
-      "keyword": "shad heating and cooling, chicago, il",
-      "impressions": "<15"
-    },
-    {
       "keyword": "shad illinois",
-      "impressions": "<15"
-    },
-    {
-      "keyword": "shads",
       "impressions": "<15"
     },
     {

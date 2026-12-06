@@ -1,13 +1,13 @@
-# Search Console snapshot (2026-12-05)
+# Search Console snapshot (2026-12-06)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-05 → 2026-12-02 vs 2026-10-08 → 2026-11-04
+Property: `https://aircareprohvac.com/` · Period 2026-11-06 → 2026-12-03 vs 2026-10-09 → 2026-11-05
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| Clicks | 2 | — |
-| Impressions | 4814 | — |
-| CTR | 0.0% | — |
-| Avg position | 53.1 | — |
+| Clicks | 3 | — |
+| Impressions | 5109 | — |
+| CTR | 0.1% | — |
+| Avg position | 52.9 | — |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
@@ -20,7 +20,7 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-05 → 2026-12-02 vs 2
 | 24 hour furnace repair west chicago | /hvac-west-town/ | 0 | 1 | 84.0 |
 | 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 1 | 71.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 75.0 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 40 | 51.4 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 46 | 50.0 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 79.0 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 73.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 8 | 31.6 |
@@ -52,9 +52,9 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-05 → 2026-12-02 vs 2
 | /hvac-evanston/ | PASS | Submitted and indexed | 2026-11-16 |
 | /hvac-skokie/ | PASS | Submitted and indexed | 2026-11-16 |
 | /blog/ | PASS | Submitted and indexed | 2026-11-18 |
-| /free-estimate/ | NEUTRAL | Discovered - currently not indexed | — |
+| /free-estimate/ | NEUTRAL | URL is unknown to Google | — |
 | /maintenance-plan/ | PASS | Submitted and indexed | 2026-11-16 |
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-05, 154 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-06, 154 URLs)
