@@ -33,7 +33,11 @@ export default function EstimateDetail({ id }: { id: string }) {
 
   const loadSigs = () => list<Signature>('signatures', { eq: ['doc_id', id], order: 'signed_at' }).then((s) => setSigs(s.filter((x) => x.doc_type === 'estimate')));
   useEffect(() => {
-    get<Estimate>('estimates', id).then((e) => { setEst(e); if (e) get<Customer>('customers', e.customer_id).then(setCust); });
+    get<Estimate>('estimates', id).then((e) => {
+      setEst(e);
+      if (e) get<Customer>('customers', e.customer_id).then(setCust);
+      if (e && !e.public_token) setErr('This estimate has no customer link code. Make sure the v4 database update ran in Supabase, then reload the page.');
+    });
     list<PriceItem>('price_items', { order: 'name', ascending: true }).then((p) => setPrices(p.filter((x) => x.active)));
     list<EstimateItem>('estimate_items', { eq: ['estimate_id', id], order: 'position', ascending: true }).then(setLines);
     getSettings().then(setSettings);
@@ -199,7 +203,16 @@ export default function EstimateDetail({ id }: { id: string }) {
       <div className="card noprint">
         <h2>Send and approve</h2>
         <Help>The text and email include a private link. The customer opens it on their phone, compares the options, chooses one and signs. You'll see it here as Approved.</Help>
-        {!est.public_token && <p className="notice">Run the v4 database update in Supabase to turn on customer links.</p>}
+        {est.public_token ? (
+          <div className="linkbox">
+            <label>Customer link
+              <input readOnly value={publicLink(est.public_token)} onFocus={(e) => e.target.select()} />
+            </label>
+            <label>Text message that will be sent
+              <textarea readOnly rows={3} value={message()} />
+            </label>
+          </div>
+        ) : <p className="notice">No customer link yet: run the v4 database update in Supabase, then reload this page.</p>}
         <div className="row">
           {proposal && !locked && <button onClick={async () => { await persist(); setPresenting(true); }}>Show options to customer</button>}
           {!proposal && !locked && <button onClick={async () => { await persist(); setSigning('single'); }} disabled={!lines.length}>Customer approves and signs</button>}
