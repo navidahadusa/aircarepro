@@ -96,4 +96,4 @@ We test before we replace anything, because a blocked vent, a cracked hose or a 
 
 Furnace repair in Lincolnwood, Skokie, Niles, Park Ridge, Morton Grove and across Chicago, 24/7.
 
-> **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 8:40 AM Chicago. Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
+> **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
