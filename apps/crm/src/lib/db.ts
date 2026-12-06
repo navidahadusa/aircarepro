@@ -21,15 +21,22 @@ export interface Job {
   job_type: 'repair' | 'maintenance' | 'install' | 'estimate' | 'warranty' | 'other'; status: JobStatus;
   scheduled_start: string | null; scheduled_end: string | null; tech_id: string | null; address: string;
   description: string; work_notes: string; source: string; created_at: string;
-  payment_status: 'unpaid' | 'invoiced' | 'paid' | 'void'; payment_link: string; paid_at: string | null; started_at: string | null; completed_at: string | null;
+  payment_status: 'unpaid' | 'invoiced' | 'paid' | 'void'; payment_link: string; equipment_id?: string | null; paid_at: string | null; started_at: string | null; completed_at: string | null;
 }
 export interface Staff { id: string; full_name: string; email: string; phone: string; role: Role; color: string; active: boolean }
 export interface PriceItem { id: string; kind: 'service' | 'part' | 'material' | 'equipment'; category: string; name: string; sku: string; description: string; unit: string; price: number | null; cost: number | null; taxable: boolean; active: boolean }
 export interface JobItem { id: string; job_id: string; price_item_id: string | null; kind: string; name: string; description: string; qty: number; unit_price: number; taxable: boolean; position: number }
+export interface Equipment { id: string; customer_id: string; kind: string; brand: string; model: string; serial: string; install_year: string; location: string; notes: string; created_at: string }
+export type Opt = 'good' | 'better' | 'best';
+export const OPTS: Opt[] = ['good', 'better', 'best'];
+export interface Estimate { id: string; number?: number; customer_id: string; job_id: string | null; title: string; status: 'draft' | 'sent' | 'approved' | 'declined'; message: string; valid_until: string | null; created_by: string | null; sent_at: string | null; approved_at: string | null; created_at: string; options?: Record<Opt, { title: string; description: string }> | null; selected_option?: Opt | null }
+export interface EstimateItem extends Omit<JobItem, 'job_id'> { estimate_id: string; option?: Opt | null }
+export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
+export interface Settings { id: number; company_name: string; company_phone: string; company_email: string; license: string; terms_estimate: string; terms_authorization: string; terms_completion: string; msg_scheduled: string; msg_on_the_way: string; msg_estimate: string; msg_invoice: string }
 export interface TechLocation { staff_id: string; lat: number; lng: number; accuracy: number | null; job_id: string | null; recorded_at: string }
 export interface JobPhoto { id: string; job_id: string; storage_path: string; kind: 'before' | 'after' | 'other'; caption: string; ok_for_marketing: boolean; created_at: string; url?: string }
 
-type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos' | 'price_items' | 'job_items' | 'tech_locations';
+type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos' | 'price_items' | 'job_items' | 'tech_locations' | 'equipment' | 'estimates' | 'estimate_items' | 'signatures' | 'settings';
 type Row = { id: string; created_at?: string };
 
 export const LEAD_SOURCES: Record<LeadSource, string> = {
@@ -47,13 +54,28 @@ export const DEMO = !supabase;
 
 /* ---------- Demo mode: everything stays in this browser (localStorage). For trying the app before Supabase exists. ---------- */
 const LS = 'aircare-crm-demo-v2';
-const DEMO_PRICE = ['Diagnostic: heating system', 'Furnace tune-up', 'AC tune-up', 'Flame sensor', 'Hot surface igniter', 'Run capacitor', 'Inducer motor', 'Furnace filter 1"']
-  .map((name, i) => ({ id: 'p' + i, kind: i < 3 ? 'service' : i < 7 ? 'part' : 'material', category: '', name, sku: '', description: '', unit: 'each', price: null, cost: null, taxable: false, active: true }));
+const DEMO_PRICE = ([
+  ['service', 'Diagnostic: heating system', 'Full check of the furnace or heating system to find the cause of the problem.'],
+  ['service', 'Furnace tune-up', 'Seasonal furnace maintenance and safety checks.'],
+  ['part', 'Flame sensor', 'New flame sensor.'],
+  ['part', 'Run capacitor', 'New run capacitor.'],
+  ['equipment', 'Gas furnace 80% AFUE: installed', '80% efficiency gas furnace, installed.'],
+  ['equipment', 'Gas furnace 96% AFUE single-stage: installed', 'High-efficiency gas furnace, installed.'],
+  ['equipment', 'Gas furnace 96%+ AFUE two-stage / variable-speed: installed', 'High-efficiency two-stage or modulating furnace, installed.'],
+  ['service', 'Permit', 'City or village permit and inspection, where required.'],
+] as const).map(([kind, name, description], i) => ({ id: 'p' + i, kind, category: '', name, sku: '', description, unit: 'each', price: null, cost: null, taxable: false, active: true }));
 function demoLoad(): Record<Table, Row[]> {
   const empty: Record<Table, Row[]> = {
     customers: [], leads: [], jobs: [], job_photos: [], job_items: [], tech_locations: [],
     staff: [{ id: 'demo-admin', full_name: 'Owner (demo)', email: '', phone: '', role: 'admin', color: '#1d4373', active: true }, { id: 'demo-tech', full_name: 'Scott (demo)', email: '', phone: '', role: 'tech', color: '#d7261e', active: true }] as unknown as Row[],
     price_items: DEMO_PRICE as unknown as Row[],
+    equipment: [], estimates: [], estimate_items: [], signatures: [],
+    settings: [{ id: 1, company_name: 'CHICAGO AIRCARE PRO', company_phone: '(773) 644-8227', company_email: 'info@aircareprohvac.com', license: 'City of Chicago License #3065598',
+      terms_estimate: '', terms_authorization: '', terms_completion: '',
+      msg_scheduled: 'Hi {customer}, this is {company}. Your appointment is set for {date} between {window}. Your technician will be {tech}. Reply to this text with any questions.',
+      msg_on_the_way: 'Hi {customer}, {tech} from {company} is on the way to your home now.',
+      msg_estimate: 'Hi {customer}, here is your estimate #{number} from {company}: {items}. Total {total}. Reply to approve, or call us with any questions.',
+      msg_invoice: 'Hi {customer}, thank you for choosing {company}. Your invoice total is {total}. Secure payment link: {link}' }] as unknown as Row[],
   };
   try { const raw = localStorage.getItem(LS); if (raw) return { ...empty, ...JSON.parse(raw) }; } catch { /* empty */ }
   return empty;
@@ -124,6 +146,21 @@ export async function saveLocation(loc: TechLocation): Promise<void> {
   d.tech_locations = [...d.tech_locations.filter((r) => (r as unknown as TechLocation).staff_id !== loc.staff_id), { ...loc, id: loc.staff_id } as unknown as Row];
   demoSave(d);
 }
+
+export async function getSettings(): Promise<Settings | null> {
+  if (supabase) { const { data } = await supabase.from('settings').select('*').eq('id', 1).maybeSingle(); return data as Settings | null; }
+  return (demoLoad().settings[0] as unknown as Settings) ?? null;
+}
+export async function saveSettings(patch: Partial<Settings>): Promise<void> {
+  if (supabase) { const { error } = await supabase.from('settings').update(patch).eq('id', 1); if (error) throw error; return; }
+  const d = demoLoad(); d.settings[0] = { ...d.settings[0], ...patch } as unknown as Row; demoSave(d);
+}
+
+/** Fill {placeholders} in a message template. */
+export const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+/** Phone number usable in sms:/tel: links. */
+export const smsLink = (phone: string, body: string) => `sms:${phone.replace(/[^\d+]/g, '')}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
+export const mailLink = (email: string, subject: string, body: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 export const money = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }));
 export const jobTotal = (items: Pick<JobItem, 'qty' | 'unit_price'>[]) => items.reduce((t, i) => t + Number(i.qty) * Number(i.unit_price), 0);

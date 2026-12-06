@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useMemo, useState } from 'react';
 import { customerName, jobTotal, LEAD_SOURCES, list, money, save, type Customer, type Job, type JobItem, type PriceItem, type Staff } from '../lib/db';
 import { go } from '../App';
@@ -59,6 +60,7 @@ export default function NewJob() {
   return (
     <section>
       <div className="bar"><h1>New job</h1><a className="btn ghost" href="#/schedule">Cancel</a></div>
+      <Help>Fill in the customer, the time and the technician, add the work from the price book, and save. You can send the customer a confirmation from the job page.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       <form onSubmit={submit} className="newjob">
         <div className="card">

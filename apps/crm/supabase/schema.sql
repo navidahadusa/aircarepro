@@ -234,6 +234,16 @@ create policy loc_self on public.tech_locations for all using (staff_id = auth.u
 drop policy if exists loc_admin on public.tech_locations;
 create policy loc_admin on public.tech_locations for select using (public.is_admin());
 
+-- ---------- Table privileges for signed-in users ----------
+-- New Supabase projects don't expose new tables to the API by default ("permission denied for table ...").
+-- Grant to signed-in users only (never anon); row-level security above still decides what each role sees.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public grant usage, select on sequences to authenticated;
+
 -- ---------- Private bucket for job photos ----------
 insert into storage.buckets (id, name, public) values ('job-photos', 'job-photos', false) on conflict (id) do nothing;
 drop policy if exists job_photos_staff on storage.objects;

@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useState } from 'react';
 import { list, money, save, type PriceItem } from '../lib/db';
 import { isManager, useMe } from '../App';
@@ -31,6 +32,7 @@ export default function PriceBook() {
   return (
     <section>
       <div className="bar"><h1>Price book</h1>{canEdit && <button onClick={() => setEdit({ ...blank })}>+ New item</button>}</div>
+      <Help>Your services, parts and materials with prices. Jobs and estimates pull items from here. Tap an item to edit it; “set price” means no price yet.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       {canEdit && missing > 0 && <p className="notice">{missing} items have no price yet. Tap an item to set its price.</p>}
       {edit && (
@@ -58,7 +60,7 @@ export default function PriceBook() {
           {shown.map((i) => (
             <tr key={i.id} className={i.active ? '' : 'inactive'} onClick={canEdit ? () => setEdit(i) : undefined} tabIndex={canEdit ? 0 : undefined}
               onKeyDown={canEdit ? (e) => { if (e.key === 'Enter') setEdit(i); } : undefined}>
-              <td><strong>{i.name}</strong>{i.sku && <small> · {i.sku}</small>}</td>
+              <td><strong>{i.name}</strong>{i.sku && <small> · {i.sku}</small>}{i.description && <small className="desc">{i.description}</small>}</td>
               <td>{i.kind}</td><td>{i.category}</td>
               <td className="num">{i.price == null ? <span className="missing">set price</span> : `${money(i.price)}/${i.unit}`}</td>
               {canEdit && <td className="num">{money(i.cost)}</td>}
