@@ -23,7 +23,7 @@ faqs:
     a: "The City of Chicago says to call 311 if you have no heat. They can connect you to a warming center or arrange transportation, and 311 also takes reports of inadequate heat in rental buildings."
   - q: "What should I check before calling for furnace repair?"
     a: "Thermostat mode and setting, the thermostat batteries, the furnace power switch (it looks like a light switch near the furnace), the breaker, the filter, and on a high-efficiency furnace, the two plastic vent pipes outside for snow or ice. If the furnace has a small window, note the blinking light code; it helps the technician."
-related: ["furnace-repair", "emergency-hvac", "furnace-wont-turn-on", "carbon-monoxide-safety-tips", "furnace-vent-blocked-by-snow", "furnace-inducer-motor-replacement"]
+related: ["frozen-pipes-furnace-out-chicago", "furnace-repair", "emergency-hvac", "furnace-wont-turn-on", "carbon-monoxide-safety-tips", "furnace-vent-blocked-by-snow", "furnace-inducer-motor-replacement"]
 photo: carrierFurnace
 draft: false
 ---

@@ -31,6 +31,7 @@
     }
   ],
   "related": [
+    "frozen-pipes-furnace-out-chicago",
     "best-temperature-chicago-winter",
     "boiler-vs-furnace",
     "furnace-blowing-cold-air",

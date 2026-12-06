@@ -51,3 +51,5 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-05 | /reviews/ | Position 17.1, 11 impr (28d) | 17.1 · 11 | Title "Chicago Aircare Pro Reviews \| Furnace, Boiler & AC Service"; H1 now names the company | 2026-12-19 | | |
 | 2026-12-05 | /repair-or-replace-furnace/, /furnace-inducer-motor-replacement/ | New post, crawl priority | n/a | Related links to /furnace-repair-cost/ | 2026-12-19 | | |
 | 2026-12-05 | /free-estimate/ | Discovered, not indexed | n/a | Owner clicked Request indexing in Search Console | 2026-12-12 | | |
+| 2026-12-06 | /how-to-clean-furnace-blower-wheel/ | 116 impressions, 1 click, position 27.9 | 27.9 · 116 | Meta rewritten to lead with the problem ("Dirty furnace blower wheel?") and symptoms | 2026-12-20 | | |
+| 2026-12-06 | /furnace-not-working-keep-house-warm/, /frozen-furnace-condensate/ | New post, crawl priority | n/a | Related links to /frozen-pipes-furnace-out-chicago/ | 2026-12-20 | | |
