@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../config';
 
 export type LeadSource = 'google-ads' | 'lsa' | 'gbp' | 'website' | 'yelp' | 'meta' | 'referral' | 'repeat' | 'nextdoor' | 'phone' | 'other';
 export type LeadStatus = 'new' | 'contacted' | 'booked' | 'won' | 'lost';
@@ -33,8 +34,9 @@ export const LEAD_SOURCES: Record<LeadSource, string> = {
 export const LEAD_STATUSES: LeadStatus[] = ['new', 'contacted', 'booked', 'won', 'lost'];
 export const JOB_STATUSES: JobStatus[] = ['unscheduled', 'scheduled', 'on-the-way', 'in-progress', 'completed', 'canceled'];
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const env = import.meta.env;
+const url = (env.VITE_SUPABASE_URL ?? SUPABASE_URL) as string;
+const key = (env.VITE_SUPABASE_ANON_KEY ?? SUPABASE_PUBLISHABLE_KEY) as string;
 export const supabase: SupabaseClient | null = url && key ? createClient(url, key) : null;
 export const DEMO = !supabase;
 

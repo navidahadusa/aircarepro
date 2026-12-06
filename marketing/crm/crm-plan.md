@@ -21,7 +21,7 @@ Team: Sophia Reynolds (owner of the plan), Rachel Morgan (booking, tracking, lea
 | 5. Switch-off | Two weeks side by side, then the owner cancels Housecall Pro | Owner's decision |
 
 ## Supabase project (owner, 2026-12-06)
-Project URL `https://psancmlklgssvbhbtkeu.supabase.co`, publishable key in `apps/crm/.env.production` (public by design). Security comes from row-level security plus: public sign-ups OFF, and new logins inactive until activated.
+Project URL `https://psancmlklgssvbhbtkeu.supabase.co`, publishable key in `apps/crm/src/config.ts` (public by design). Security comes from row-level security plus: public sign-ups OFF, and new logins inactive until activated.
 
 ## Owner steps for Phase 1 (done: project created)
 1. Go to supabase.com → Sign up (free) with the company Google account.
