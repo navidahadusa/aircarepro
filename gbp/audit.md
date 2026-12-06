@@ -1,9 +1,9 @@
-# GBP audit (2026-12-05)
+# GBP audit (2026-12-06)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 173
+**Hours:** 7 periods · **Photos/videos:** 174
 
 ## Description (727/750)
 
@@ -126,8 +126,11 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - attributes/url_text_messaging: [{"uri":"sms:+17736448227"}]
 - attributes/languages_spoken: {"setValues":["english_spoken","american_sign_language_used"],"unsetValues":["arabic_spoken","portuguese_spoken","mandarin_spoken","korean_spoken","romanian_spoken","cantonese_spoken","vietnamese_spoken","french_spoken","hindi_spoken","haitian_creole_spoken","italian_spoken","filipino_spoken","spanish_spoken","german_spoken","ukrainian_spoken","russian_spoken","polish_spoken"]}
 
-## Posts (last 4)
+## Posts (last 5)
 
+- 2026-12-06 PROCESSING: Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.
+
+Forced-air heat dries a house ou
 - 2026-12-02 LIVE: Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flat
 - 2026-11-30 LIVE: Heating season is carbon monoxide season. Is your CO alarm working?
 
@@ -257,5 +260,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-05
-- photo: uploaded public/gbp/photos/furnace-inducer-gas-valve-service.jpg
+- post: published 2026-12-06 (PROCESSING)
+- photo: uploaded public/gbp/photos/furnace-control-board-blower-housing.jpg
