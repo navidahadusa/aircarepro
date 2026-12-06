@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useState } from 'react';
 import { list, save, type Role, type Staff } from '../lib/db';
 import { useMe } from '../App';
@@ -19,6 +20,7 @@ export default function Team() {
   return (
     <section>
       <div className="bar"><h1>Team</h1></div>
+      <Help>Who can log in and what they can do. Turn on Access for new people and choose their role.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       <div className="card">
         <h2>Add a person</h2>

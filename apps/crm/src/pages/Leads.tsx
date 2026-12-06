@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useState } from 'react';
 import { LEAD_SOURCES, LEAD_STATUSES, list, save, type Customer, type Job, type Lead, type LeadStatus } from '../lib/db';
 import { go } from '../App';
@@ -31,6 +32,7 @@ export default function Leads() {
   return (
     <section>
       <div className="bar"><h1>Pipeline</h1><button onClick={() => setForm({ ...blank })}>+ New lead</button></div>
+      <Help>Every call, text or web request that hasn’t become a job yet. Record where they found us (this feeds cost per lead), move them along, and tap “Book job” when they say yes.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       {form && (
         <form className="card grid" onSubmit={submit}>

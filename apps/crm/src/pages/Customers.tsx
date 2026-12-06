@@ -1,3 +1,4 @@
+import { Help } from '../components/Help';
 import { useEffect, useState } from 'react';
 import { customerName, list, save, type Customer } from '../lib/db';
 import { go } from '../App';
@@ -19,6 +20,7 @@ export default function Customers() {
   return (
     <section>
       <div className="bar"><h1>Customers</h1><button onClick={add}>+ New customer</button></div>
+      <Help>Search any customer by name, phone or address. Open one to see their equipment, estimates and job history.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       <input className="search" type="search" placeholder="Search name, phone, address…" aria-label="Search customers" value={q} onChange={(e) => setQ(e.target.value)} />
       <ul className="list">

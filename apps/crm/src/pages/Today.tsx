@@ -1,0 +1,48 @@
+import { useEffect, useState } from 'react';
+import { customerName, list, type Customer, type Job } from '../lib/db';
+import { isManager, useMe } from '../App';
+import { Help } from '../components/Help';
+
+const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+const STATUS: Record<Job['status'], string> = { unscheduled: 'Needs a time', scheduled: 'Scheduled', 'on-the-way': 'On the way', 'in-progress': 'Working', completed: 'Finished', canceled: 'Canceled' };
+
+/** Home screen: today's jobs. Technicians see their own; office and admin see everyone's. */
+export default function Today() {
+  const me = useMe();
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [cust, setCust] = useState<Record<string, Customer>>({});
+  const [err, setErr] = useState('');
+
+  useEffect(() => {
+    Promise.all([list<Job>('jobs', { order: 'scheduled_start', ascending: true }), list<Customer>('customers')])
+      .then(([j, c]) => { setJobs(j); setCust(Object.fromEntries(c.map((x) => [x.id, x]))); })
+      .catch((e) => setErr(e.message));
+  }, []);
+
+  const now = new Date();
+  const mine = (j: Job) => isManager(me) || j.tech_id === me?.id;
+  const today = jobs.filter((j) => mine(j) && j.scheduled_start && sameDay(new Date(j.scheduled_start), now) && j.status !== 'canceled');
+  const open = jobs.filter((j) => mine(j) && ['on-the-way', 'in-progress'].includes(j.status) && !today.includes(j));
+  const unpaid = isManager(me) ? jobs.filter((j) => j.status === 'completed' && j.payment_status !== 'paid') : [];
+  const unscheduled = isManager(me) ? jobs.filter((j) => j.status === 'unscheduled') : [];
+
+  const card = (j: Job) => (
+    <li key={j.id}><a href={`#/job/${j.id}`} className="jobcard">
+      <b>{j.scheduled_start ? new Date(j.scheduled_start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '—'}</b>
+      <span><strong>{j.title || 'Job'}</strong><br />{customerName(cust[j.customer_id])} · {j.address}</span>
+      <small className={`pill s-${j.status}`}>{STATUS[j.status]}</small>
+    </a></li>
+  );
+
+  return (
+    <section>
+      <div className="bar"><h1>Today</h1><span className="hint">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span></div>
+      <Help>{isManager(me) ? 'Today\'s jobs for the whole team, plus jobs that need a time or a payment.' : 'Your jobs for today. Tap a job to call the customer, get directions, and move it forward step by step.'}</Help>
+      {err && <p className="err" role="alert">{err}</p>}
+      <ul className="list">{today.map(card)}{!today.length && <li className="empty">No jobs scheduled today.</li>}</ul>
+      {!!open.length && <><h2>Still open</h2><ul className="list">{open.map(card)}</ul></>}
+      {!!unscheduled.length && <><h2>Needs a time ({unscheduled.length})</h2><ul className="list">{unscheduled.map(card)}</ul></>}
+      {!!unpaid.length && <><h2>Finished, not paid ({unpaid.length})</h2><ul className="list">{unpaid.map(card)}</ul></>}
+    </section>
+  );
+}
