@@ -33,3 +33,11 @@ Project URL `https://psancmlklgssvbhbtkeu.supabase.co`, publishable key in `apps
 - Customer data lives only in the CRM database, never in this repo or in reports.
 - Row-level security on every table: only logged-in staff can read or write. Technicians see the jobs assigned to them (phase 1 starts with one staff role; roles added before techs log in).
 - No founder name, no service call fee and no invented prices anywhere in the app's public booking page.
+
+## Owner update 2026-12-06 (second message)
+- **Users:** owner = admin (main user); Scott = technician; one part-time technician. The company will grow, so roles are built in from the start: admin, office, tech. New logins have no access until an admin turns it on (Team page).
+- **GPS:** admin-only map of technicians' last position. Web limitation: a phone shares its position only while the CRM is open; tracking with the phone locked needs the installable app (later phase). Employees must be told in writing.
+- **Price book:** every service, part and material. QuickBooks has no item list yet (only "Services"), so the CRM starts with a list of common HVAC items **with no prices**; the owner sets each price.
+- **New job, like Housecall Pro:** one screen with customer (search or new: name, phone, email, address), schedule, technician, job details and price-book line items.
+- **Payments through QuickBooks (Roya Kostoplian checked, 2026-12-06):** QuickBooks Payments is available on the account (US); Affirm is on; card acceptance shows as not confirmed, so the owner should check QuickBooks → Settings → Payments. No payment links exist yet. Phase 2 now: the office creates the QuickBooks invoice, pastes its payment link into the job, and the CRM opens it or texts it to the customer. Later: the CRM creates the QuickBooks invoice and link automatically (needs an Intuit developer app and a small server function).
+- **Pipeline:** new → contacted → estimate sent → booked → won / lost, each with its lead source (the dashboard phase uses it for cost per lead).

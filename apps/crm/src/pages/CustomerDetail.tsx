@@ -18,7 +18,7 @@ export default function CustomerDetail({ id }: { id: string }) {
   async function submit(e: React.FormEvent) { e.preventDefault(); await save('customers', c!); setSaved('Saved'); setTimeout(() => setSaved(''), 1500); }
   async function newJob() {
     const address = [c!.street, c!.unit, c!.city, c!.zip].filter(Boolean).join(', ');
-    const j = await save<Partial<Job>>('jobs', { customer_id: c!.id, title: 'Service call', job_type: 'repair', status: 'unscheduled', address });
+    const j = await save<Partial<Job>>('jobs', { customer_id: c!.id, title: 'Service call', job_type: 'repair', status: 'unscheduled', address, payment_status: 'unpaid', payment_link: '' });
     go({ page: 'job', id: j.id });
   }
 

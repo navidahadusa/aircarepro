@@ -2,12 +2,13 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../config';
 
 export type LeadSource = 'google-ads' | 'lsa' | 'gbp' | 'website' | 'yelp' | 'meta' | 'referral' | 'repeat' | 'nextdoor' | 'phone' | 'other';
-export type LeadStatus = 'new' | 'contacted' | 'booked' | 'won' | 'lost';
+export type LeadStatus = 'new' | 'contacted' | 'estimate-sent' | 'booked' | 'won' | 'lost';
+export type Role = 'admin' | 'office' | 'tech';
 export type JobStatus = 'unscheduled' | 'scheduled' | 'on-the-way' | 'in-progress' | 'completed' | 'canceled';
 
 export interface Customer {
   id: string; first_name: string; last_name: string; company: string; phone: string; email: string;
-  street: string; unit: string; city: string; zip: string; property_type: string; equipment: string;
+  street: string; unit: string; city: string; state: string; zip: string; property_type: string; equipment: string;
   notes: string; source: string; created_at: string;
 }
 export interface Lead {
@@ -16,22 +17,26 @@ export interface Lead {
   value_estimate: number | null; notes: string; created_at: string;
 }
 export interface Job {
-  id: string; customer_id: string; lead_id: string | null; title: string;
+  id: string; number?: number; customer_id: string; lead_id: string | null; title: string;
   job_type: 'repair' | 'maintenance' | 'install' | 'estimate' | 'warranty' | 'other'; status: JobStatus;
   scheduled_start: string | null; scheduled_end: string | null; tech_id: string | null; address: string;
-  description: string; work_notes: string; created_at: string;
+  description: string; work_notes: string; source: string; created_at: string;
+  payment_status: 'unpaid' | 'invoiced' | 'paid' | 'void'; payment_link: string; paid_at: string | null; started_at: string | null; completed_at: string | null;
 }
-export interface Staff { id: string; full_name: string; role: 'owner' | 'office' | 'tech'; color: string; active: boolean }
+export interface Staff { id: string; full_name: string; email: string; phone: string; role: Role; color: string; active: boolean }
+export interface PriceItem { id: string; kind: 'service' | 'part' | 'material' | 'equipment'; category: string; name: string; sku: string; description: string; unit: string; price: number | null; cost: number | null; taxable: boolean; active: boolean }
+export interface JobItem { id: string; job_id: string; price_item_id: string | null; kind: string; name: string; description: string; qty: number; unit_price: number; taxable: boolean; position: number }
+export interface TechLocation { staff_id: string; lat: number; lng: number; accuracy: number | null; job_id: string | null; recorded_at: string }
 export interface JobPhoto { id: string; job_id: string; storage_path: string; kind: 'before' | 'after' | 'other'; caption: string; ok_for_marketing: boolean; created_at: string; url?: string }
 
-type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos';
+type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos' | 'price_items' | 'job_items' | 'tech_locations';
 type Row = { id: string; created_at?: string };
 
 export const LEAD_SOURCES: Record<LeadSource, string> = {
   'google-ads': 'Google Ads', lsa: 'Local Services Ads', gbp: 'Google Business Profile', website: 'Website',
   yelp: 'Yelp', meta: 'Facebook / Instagram', referral: 'Referral', repeat: 'Repeat customer', nextdoor: 'Nextdoor', phone: 'Phone (unknown)', other: 'Other',
 };
-export const LEAD_STATUSES: LeadStatus[] = ['new', 'contacted', 'booked', 'won', 'lost'];
+export const LEAD_STATUSES: LeadStatus[] = ['new', 'contacted', 'estimate-sent', 'booked', 'won', 'lost'];
 export const JOB_STATUSES: JobStatus[] = ['unscheduled', 'scheduled', 'on-the-way', 'in-progress', 'completed', 'canceled'];
 
 const env = import.meta.env;
@@ -41,10 +46,17 @@ export const supabase: SupabaseClient | null = url && key ? createClient(url, ke
 export const DEMO = !supabase;
 
 /* ---------- Demo mode: everything stays in this browser (localStorage). For trying the app before Supabase exists. ---------- */
-const LS = 'aircare-crm-demo-v1';
+const LS = 'aircare-crm-demo-v2';
+const DEMO_PRICE = ['Diagnostic: heating system', 'Furnace tune-up', 'AC tune-up', 'Flame sensor', 'Hot surface igniter', 'Run capacitor', 'Inducer motor', 'Furnace filter 1"']
+  .map((name, i) => ({ id: 'p' + i, kind: i < 3 ? 'service' : i < 7 ? 'part' : 'material', category: '', name, sku: '', description: '', unit: 'each', price: null, cost: null, taxable: false, active: true }));
 function demoLoad(): Record<Table, Row[]> {
-  try { const raw = localStorage.getItem(LS); if (raw) return JSON.parse(raw); } catch { /* empty */ }
-  return { customers: [], leads: [], jobs: [], staff: [{ id: 'demo-owner', full_name: 'Owner (demo)', role: 'owner', color: '#1d4373', active: true } as unknown as Row], job_photos: [] };
+  const empty: Record<Table, Row[]> = {
+    customers: [], leads: [], jobs: [], job_photos: [], job_items: [], tech_locations: [],
+    staff: [{ id: 'demo-admin', full_name: 'Owner (demo)', email: '', phone: '', role: 'admin', color: '#1d4373', active: true }, { id: 'demo-tech', full_name: 'Scott (demo)', email: '', phone: '', role: 'tech', color: '#d7261e', active: true }] as unknown as Row[],
+    price_items: DEMO_PRICE as unknown as Row[],
+  };
+  try { const raw = localStorage.getItem(LS); if (raw) return { ...empty, ...JSON.parse(raw) }; } catch { /* empty */ }
+  return empty;
 }
 function demoSave(d: Record<Table, Row[]>) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch { /* storage full or blocked */ } }
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
@@ -96,6 +108,25 @@ export async function save<T extends { id?: string }>(table: Table, row: T): Pro
   demoSave(d);
   return created;
 }
+
+/** Current signed-in staff member (demo: the admin). */
+export async function me(): Promise<Staff | null> {
+  if (!supabase) return demoLoad().staff[0] as unknown as Staff;
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return null;
+  return get<Staff>('staff', data.user.id);
+}
+
+/** Upsert the technician's last known position (one row per person). */
+export async function saveLocation(loc: TechLocation): Promise<void> {
+  if (supabase) { const { error } = await supabase.from('tech_locations').upsert(loc); if (error) throw error; return; }
+  const d = demoLoad();
+  d.tech_locations = [...d.tech_locations.filter((r) => (r as unknown as TechLocation).staff_id !== loc.staff_id), { ...loc, id: loc.staff_id } as unknown as Row];
+  demoSave(d);
+}
+
+export const money = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }));
+export const jobTotal = (items: Pick<JobItem, 'qty' | 'unit_price'>[]) => items.reduce((t, i) => t + Number(i.qty) * Number(i.unit_price), 0);
 
 export async function remove(table: Table, id: string): Promise<void> {
   if (supabase) {

@@ -3,7 +3,7 @@ import { LEAD_SOURCES, LEAD_STATUSES, list, save, type Customer, type Job, type 
 import { go } from '../App';
 
 const blank: Partial<Lead> = { name: '', phone: '', email: '', city: '', service: '', urgency: 'normal', source: 'phone', status: 'new', notes: '' };
-const label: Record<LeadStatus, string> = { new: 'New', contacted: 'Contacted', booked: 'Booked', won: 'Won', lost: 'Lost' };
+const label: Record<LeadStatus, string> = { new: 'New', contacted: 'Contacted', 'estimate-sent': 'Estimate sent', booked: 'Booked', won: 'Won', lost: 'Lost' };
 
 export default function Leads() {
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -21,7 +21,7 @@ export default function Leads() {
   async function convert(l: Lead) {
     const [first, ...rest] = l.name.trim().split(' ');
     const c = await save<Partial<Customer>>('customers', { first_name: first ?? '', last_name: rest.join(' '), phone: l.phone, email: l.email, city: l.city || 'Chicago', source: l.source });
-    const j = await save<Partial<Job>>('jobs', { customer_id: c.id, lead_id: l.id, title: l.service || 'Service call', job_type: 'repair', status: 'unscheduled', description: l.notes });
+    const j = await save<Partial<Job>>('jobs', { customer_id: c.id, lead_id: l.id, title: l.service || 'Service call', job_type: 'repair', status: 'unscheduled', description: l.notes, source: l.source, payment_status: 'unpaid', payment_link: '', address: l.city });
     await save('leads', { id: l.id, customer_id: c.id, status: 'booked' });
     go({ page: 'job', id: j.id });
   }
@@ -30,7 +30,7 @@ export default function Leads() {
 
   return (
     <section>
-      <div className="bar"><h1>Leads</h1><button onClick={() => setForm({ ...blank })}>+ New lead</button></div>
+      <div className="bar"><h1>Pipeline</h1><button onClick={() => setForm({ ...blank })}>+ New lead</button></div>
       {err && <p className="err" role="alert">{err}</p>}
       {form && (
         <form className="card grid" onSubmit={submit}>

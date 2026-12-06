@@ -18,7 +18,7 @@ a { color: var(--blue); }
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; background: var(--navy-900); color: #fff; }
 .brand { display: flex; align-items: center; gap: .5rem; color: #fff; text-decoration: none; font-weight: 600; }
 .top nav { display: flex; gap: .25rem; margin-left: auto; overflow-x: auto; }
-.top nav a { color: #cfe0f2; text-decoration: none; padding: .7rem .8rem; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+.top nav a { white-space: nowrap; color: #cfe0f2; text-decoration: none; padding: .7rem .8rem; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
 .top nav a[aria-current="page"] { background: var(--navy-700); color: #fff; }
 .top .ghost { color: #fff; border-color: #ffffff55; }
 .demo { margin: 0; padding: .5rem 1rem; background: #fff7e6; color: var(--warn); font-size: .875rem; border-bottom: 1px solid #f5d9a8; }
@@ -95,4 +95,54 @@ button:disabled { opacity: .6; cursor: wait; }
   .col { scroll-snap-align: start; }
   .week { grid-template-columns: 1fr; }
   .day:not(.today) .empty { display: none; }
+}
+
+/* v2: new job, price book, team, map, payments */
+.top .new { background: var(--red); border-color: var(--red); }
+.top .new:hover { background: #b51f18; }
+.gps { font-size: .75rem; color: #9fb3c8; min-width: 3.5rem; }
+.gps.on { color: #6ee7a8; }
+.notice { background: #fff7e6; border: 1px solid #f5d9a8; color: var(--warn); padding: .5rem .75rem; border-radius: 8px; }
+.hint { color: var(--muted); font-size: .8125rem; margin: .5rem 0; }
+.picked { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.picked div, .match { display: grid; gap: .15rem; text-align: left; }
+.picked span, .match span { color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.match { width: 100%; background: #fff; color: var(--ink); border: 1px solid var(--line); justify-content: start; }
+.match:hover { background: #eef4fb; }
+.matches { margin: .5rem 0; }
+.newjob .card { margin-bottom: 1rem; }
+.sticky { position: sticky; bottom: 0; background: var(--bg); padding: .75rem 0; }
+.items { display: grid; gap: .5rem; }
+.line { display: grid; grid-template-columns: 1fr 80px 110px 100px 36px; gap: .5rem; align-items: center; }
+.line .amt { text-align: right; font-variant-numeric: tabular-nums; }
+.adder { display: grid; gap: .5rem; }
+.total { text-align: right; font-size: 1.125rem; margin: .75rem 0 0; }
+.flow { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.gpsbox { flex-basis: 100%; }
+.pay h2 { display: flex; gap: .5rem; align-items: center; }
+.pay label { margin-bottom: .75rem; }
+.pill.p-paid { background: #ecf7f1; color: var(--ok); }
+.pill.p-invoiced { background: #fff5e8; color: var(--warn); }
+.filters { margin-bottom: .75rem; }
+.filters input { max-width: 320px; }
+.filters select { width: auto; }
+.table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .875rem; }
+.table th, .table td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table th { background: #eef2f6; color: var(--muted); font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; }
+.table tbody tr[tabindex] { cursor: pointer; }
+.table tbody tr[tabindex]:hover { background: #f5f8fc; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table tr.inactive { opacity: .5; }
+.table td input, .table td select { min-height: 38px; padding: .35rem .5rem; }
+.table input[type="color"] { width: 48px; padding: 2px; }
+.missing { color: var(--warn); font-weight: 600; }
+.steps { margin: 0; padding-left: 1.25rem; display: grid; gap: .35rem; font-size: .875rem; }
+.map { height: 60vh; min-height: 320px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 1rem; z-index: 0; }
+.board { grid-template-columns: repeat(6, minmax(200px, 1fr)); }
+@media (max-width: 720px) {
+  .line { grid-template-columns: 1fr 64px 90px 32px; }
+  .line .amt { display: none; }
+  .board { grid-template-columns: repeat(6, 80vw); }
+  .table { display: block; overflow-x: auto; }
+  .gps, .top .ghost { display: none; }
 }
