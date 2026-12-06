@@ -10,7 +10,7 @@ create table if not exists public.staff (
   full_name text not null default '',
   role text not null default 'office' check (role in ('owner', 'office', 'tech')),
   color text not null default '#1f6feb',
-  active boolean not null default true,
+  active boolean not null default false,  -- new logins get no access until activated (see the end of this file)
   created_at timestamptz not null default now()
 );
 
@@ -128,3 +128,11 @@ drop policy if exists job_photos_staff on storage.objects;
 create policy job_photos_staff on storage.objects for all
   using (bucket_id = 'job-photos' and public.is_staff())
   with check (bucket_id = 'job-photos' and public.is_staff());
+
+-- Existing logins (the users you created in Authentication → Users before running this file) get access now.
+insert into public.staff (id, full_name, active)
+select id, split_part(email, '@', 1), true from auth.users
+on conflict (id) do update set active = true;
+
+-- Later, to give a NEW user access, run (with their email):
+--   update public.staff set active = true where id = (select id from auth.users where email = 'name@example.com');

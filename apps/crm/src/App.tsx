@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { DEMO, supabase } from './lib/db';
-import Login from './pages/Login';
+import Login, { SetPassword } from './pages/Login';
 import Leads from './pages/Leads';
 import Customers from './pages/Customers';
 import Schedule from './pages/Schedule';
@@ -25,6 +25,7 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(DEMO);
   const [route, setRoute] = useState<Route>(parse(location.hash));
+  const [recovery, setRecovery] = useState(/type=(recovery|invite)/.test(location.hash));
 
   useEffect(() => {
     const on = () => setRoute(parse(location.hash));
@@ -35,18 +36,19 @@ export default function App() {
   useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((e, s) => { setSession(s); if (e === 'PASSWORD_RECOVERY') setRecovery(true); });
     return () => data.subscription.unsubscribe();
   }, []);
 
   if (!ready) return null;
   if (!DEMO && !session) return <Login />;
+  if (!DEMO && recovery) return <SetPassword done={() => { setRecovery(false); location.hash = '#/schedule'; }} />;
 
   const tab = route.page === 'job' ? 'schedule' : route.page === 'customer' ? 'customers' : route.page;
   return (
     <div className="shell">
       <header className="top">
-        <a className="brand" href="#/schedule"><img src="/logo.png" alt="" width="32" height="32" /> <span>Aircare <b>CRM</b></span></a>
+        <a className="brand" href="#/schedule"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="32" height="32" /> <span>Aircare <b>CRM</b></span></a>
         <nav aria-label="Main">
           <a href="#/schedule" aria-current={tab === 'schedule' ? 'page' : undefined}>Schedule</a>
           <a href="#/leads" aria-current={tab === 'leads' ? 'page' : undefined}>Leads</a>
