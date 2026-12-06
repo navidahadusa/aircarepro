@@ -16,6 +16,8 @@ import Today from './pages/Today';
 import Estimates from './pages/Estimates';
 import EstimateDetail from './pages/EstimateDetail';
 import SettingsPage from './pages/SettingsPage';
+import PublicEstimatePage from './pages/PublicEstimate';
+import Book from './pages/Book';
 
 export type Route =
   | { page: 'today' } | { page: 'schedule' } | { page: 'leads' } | { page: 'customers' } | { page: 'new-job' } | { page: 'price-book' }
@@ -65,6 +67,9 @@ export default function App() {
 
   const gps = useLocationSharing(me);
 
+  const publicToken = location.hash.match(/^#\/p\/([0-9a-f-]{36})/i)?.[1];
+  if (publicToken) return <PublicEstimatePage token={publicToken} />;
+  if (/^#\/book/.test(location.hash)) return <Book />;
   if (!ready) return null;
   if (!DEMO && !session) return <Login />;
   if (!DEMO && recovery) return <SetPassword done={() => { setRecovery(false); location.hash = '#/today'; }} />;
@@ -122,7 +127,7 @@ export default function App() {
                 <li><a href="#/price-book"><strong>Price book</strong><span>Services, parts and prices</span></a></li>
                 {admin && <li><a href="#/map"><strong>Technician map</strong><span>Where the team is</span></a></li>}
                 {admin && <li><a href="#/team"><strong>Team</strong><span>Logins, roles and access</span></a></li>}
-                {admin && <li><a href="#/settings"><strong>Settings</strong><span>Terms, messages, company info</span></a></li>}
+                {admin && <li><a href="#/settings"><strong>Settings</strong><span>Terms, messages, company info, booking links</span></a></li>}
                 {supabase && <li><button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button></li>}
               </ul>
               <p className="hint">Install on iPhone: open this page in Safari, tap Share, then “Add to Home Screen”.</p>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { customerName, list, type Customer, type Job } from '../lib/db';
+import { customerName, list, type Customer, type Job, type Lead } from '../lib/db';
 import { isManager, useMe } from '../App';
 import { Help } from '../components/Help';
 
@@ -11,12 +11,14 @@ export default function Today() {
   const me = useMe();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [cust, setCust] = useState<Record<string, Customer>>({});
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [err, setErr] = useState('');
 
   useEffect(() => {
     Promise.all([list<Job>('jobs', { order: 'scheduled_start', ascending: true }), list<Customer>('customers')])
       .then(([j, c]) => { setJobs(j); setCust(Object.fromEntries(c.map((x) => [x.id, x]))); })
       .catch((e) => setErr(e.message));
+    if (isManager(me)) list<Lead>('leads', { order: 'created_at' }).then((l) => setLeads(l.filter((x) => x.status === 'new'))).catch(() => {});
   }, []);
 
   const now = new Date();
@@ -39,6 +41,19 @@ export default function Today() {
       <div className="bar"><h1>Today</h1><span className="hint">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span></div>
       <Help>{isManager(me) ? 'Today\'s jobs for the whole team, plus jobs that need a time or a payment.' : 'Your jobs for today. Tap a job to call the customer, get directions, and move it forward step by step.'}</Help>
       {err && <p className="err" role="alert">{err}</p>}
+      {!!leads.length && (
+        <>
+          <h2>New requests to call back ({leads.length})</h2>
+          <ul className="list">{leads.map((l) => (
+            <li key={l.id}><a href="#/leads" className="jobcard">
+              <b>{l.online ? 'Online' : 'Lead'}</b>
+              <span><strong>{l.name}</strong> · {l.service}<br />{[l.address, l.city].filter(Boolean).join(', ')}{l.preferred_time ? ` · wants ${l.preferred_time}` : ''}</span>
+              <small className={`pill ${l.urgency === 'emergency' ? 's-canceled' : ''}`}>{l.urgency}</small>
+            </a></li>
+          ))}</ul>
+        </>
+      )}
+      <h2>Jobs today</h2>
       <ul className="list">{today.map(card)}{!today.length && <li className="empty">No jobs scheduled today.</li>}</ul>
       {!!open.length && <><h2>Still open</h2><ul className="list">{open.map(card)}</ul></>}
       {!!unscheduled.length && <><h2>Needs a time ({unscheduled.length})</h2><ul className="list">{unscheduled.map(card)}</ul></>}

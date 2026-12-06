@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { money, type JobItem, type PriceItem } from '../lib/db';
+import { imageUrl, money, type JobItem, type PriceItem } from '../lib/db';
 
 type Line = Omit<JobItem, 'id' | 'job_id'> & { id?: string };
 
@@ -26,7 +26,9 @@ export default function ItemPicker({ prices, lines, setLines, onRemove }: {
     <div className="items">
       {lines.map((l, i) => (
         <div key={l.id ?? i} className="line">
-          <input aria-label="Item" value={l.name} onChange={(e) => upd(i, 'name', e.target.value)} />
+          {l.name.length > 40
+            ? <textarea aria-label="Item" rows={2} value={l.name} onChange={(e) => upd(i, 'name', e.target.value)} />
+            : <input aria-label="Item" value={l.name} onChange={(e) => upd(i, 'name', e.target.value)} />}
           <input aria-label="Quantity" type="number" min="0" step="0.25" value={l.qty} onChange={(e) => upd(i, 'qty', e.target.value)} />
           <input aria-label="Unit price" type="number" min="0" step="0.01" value={l.unit_price} onChange={(e) => upd(i, 'unit_price', e.target.value)} />
           <span className="amt">{money(Number(l.qty) * Number(l.unit_price))}</span>
@@ -37,7 +39,8 @@ export default function ItemPicker({ prices, lines, setLines, onRemove }: {
         <input type="search" placeholder="Add from price book: type a service or part" aria-label="Search price book" value={q} onChange={(e) => setQ(e.target.value)} />
         {!!found.length && (
           <ul className="list compact matches">{found.map((p) => (
-            <li key={p.id}><button type="button" className="match" onClick={() => add(p)}>
+            <li key={p.id}><button type="button" className="match withimg" onClick={() => add(p)}>
+              {p.image_path ? <img src={imageUrl(p.image_path)} alt="" loading="lazy" /> : <span className="noimg" />}
               <strong>{p.name}</strong><span>{p.kind} · {p.price == null ? 'no price set' : `${money(p.price)} / ${p.unit}`}</span>
             </button></li>
           ))}</ul>

@@ -55,7 +55,9 @@ export default function Leads() {
               <h2>{label[s]} <span>{col.length}</span></h2>
               {col.map((l) => (
                 <article key={l.id} className={`lead ${l.urgency === 'emergency' ? 'urgent' : ''}`}>
-                  <strong>{l.name}</strong>
+                  <strong>{l.name}{l.online && <span className="pill online">Online</span>}</strong>
+                  {l.address && <span>{l.address}</span>}
+                  {(l.preferred_date || l.preferred_time) && <span>Wants: {l.preferred_date ? new Date(l.preferred_date + 'T12:00:00').toLocaleDateString() : ''} {l.preferred_time}</span>}
                   <span>{l.service || 'No service noted'}{l.city ? ` · ${l.city}` : ''}</span>
                   <small>{LEAD_SOURCES[l.source]} · {new Date(l.created_at).toLocaleDateString()}</small>
                   {l.phone && <a href={`tel:${l.phone}`}>{l.phone}</a>}

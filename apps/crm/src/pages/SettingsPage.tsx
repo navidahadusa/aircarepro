@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getSettings, saveSettings, type Settings } from '../lib/db';
+import { bookingLink, getSettings, saveSettings, type Settings } from '../lib/db';
 
 /* DRAFT starting text only. Not legal advice: the owner's attorney must review before use.
    Illinois: the Home Repair and Remodeling Act requires a written contract and the Attorney General's
@@ -37,6 +37,18 @@ export default function SettingsPage() {
       <div className="bar"><h1>Settings</h1></div>
       {err && <p className="err" role="alert">{err}</p>}
       <form onSubmit={submit}>
+        <div className="card">
+          <h2>Online booking links</h2>
+          <p className="hint">Customers fill in a short form; each request appears in the Pipeline as a new online lead with its source. Put the website link on the site and the Google link in your Google Business Profile (Edit profile → Contact → Appointment link).</p>
+          {[['website', 'Website'], ['gbp', 'Google Business Profile'], ['yelp', 'Yelp'], ['meta', 'Facebook / Instagram']].map(([src, label]) => (
+            <div key={src} className="linkrow">
+              <span>{label}</span>
+              <input readOnly value={bookingLink(src)} onFocus={(e) => e.target.select()} aria-label={`${label} booking link`} />
+              <button type="button" className="ghost small" onClick={() => navigator.clipboard?.writeText(bookingLink(src))}>Copy</button>
+              <a className="btn ghost small" href={bookingLink(src)} target="_blank" rel="noopener">Open</a>
+            </div>
+          ))}
+        </div>
         <div className="card grid">
           <h2 className="wide">Company (prints on estimates and signed documents)</h2>
           <label>Company name<input value={s.company_name} onChange={set('company_name')} /></label>
