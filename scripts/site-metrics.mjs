@@ -12,7 +12,7 @@ const files = [];
 (function walk(dir) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
-    if (statSync(p).isDirectory()) { if (!p.includes('_astro') && !p.includes('.prerender')) walk(p); }
+    if (statSync(p).isDirectory()) { if (!p.includes('_astro') && !p.includes('.prerender') && !p.endsWith('/crm')) walk(p); } /* skip /crm/ (staff CRM app) */
     else if (f === 'index.html') files.push(p);
   }
 })(DIST);
