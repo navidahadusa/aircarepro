@@ -3,3 +3,8 @@
 // VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY in a local .env override these (empty values = demo mode).
 export const SUPABASE_URL = 'https://psancmlklgssvbhbtkeu.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_BlfCPRKVkjTSC4GheDcjrQ_jRW57DC6';
+
+// Company details for public CRM pages. The phone number comes from the website's single source (src/data/contact.ts).
+export { PHONE_DISPLAY, PHONE_E164 } from '../../../src/data/contact';
+export const COMPANY_NAME = 'CHICAGO AIRCARE PRO';
+export const COMPANY_LICENSE = 'City of Chicago License #3065598';

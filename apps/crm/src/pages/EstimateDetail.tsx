@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
-  customerName, fill, get, getSettings, jobTotal, list, mailLink, money, OPTS, remove, save, smsLink,
+  customerName, fill, get, getSettings, jobTotal, list, mailLink, money, OPTS, publicLink, remove, save, smsLink,
   type Customer, type Estimate, type EstimateItem, type Job, type JobItem, type Opt, type PriceItem, type Settings, type Signature,
 } from '../lib/db';
 import ItemPicker from '../components/ItemPicker';
 import { SignatureView, SignDialog } from '../components/Sign';
 import { Help } from '../components/Help';
 import { go, isManager, useMe } from '../App';
+import { AC_TONS, buildTemplate, FURNACE_LABEL, FURNACE_SIZES, STEAM_SIZES, TEMPLATE_LABEL, templateLines, WATER_SIZES, type TemplateKind } from '../lib/templates';
 
 type Line = Omit<EstimateItem, 'id' | 'estimate_id'> & { id?: string };
 const OPT_LABEL: Record<Opt, string> = { good: 'Good', better: 'Better', best: 'Best' };
@@ -25,6 +26,8 @@ export default function EstimateDetail({ id }: { id: string }) {
   const [sigs, setSigs] = useState<Signature[]>([]);
   const [signing, setSigning] = useState<Opt | 'single' | null>(null);
   const [presenting, setPresenting] = useState(false);
+  const [tpl, setTpl] = useState<{ kind: TemplateKind; furnace: string; tons: string; steam: string; water: string }>({ kind: 'ac-furnace', furnace: '070', tons: '36', steam: '35', water: '100' });
+  const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
 
@@ -62,16 +65,34 @@ export default function EstimateDetail({ id }: { id: string }) {
     setLines(lines.map((l) => ({ ...l, option: 'good' })));
     setEst({ ...est!, options: { ...DEFAULT_OPTIONS } });
   }
+  function applyTemplate() {
+    if (lines.length && !confirm('Replace the current items with this template?')) return;
+    for (const l of lines) if (l.id) setRemoved((r) => [...r, l.id!]);
+    const spec = buildTemplate(tpl.kind, tpl.furnace, tpl.tons, tpl.kind === 'boiler-steam' ? tpl.steam : tpl.water);
+    const next: Line[] = [];
+    for (const o of OPTS) next.push(...templateLines(spec[o], prices, o));
+    setLines(next);
+    setEst({ ...est!, title: est!.title || TEMPLATE_LABEL[tpl.kind], options: { good: { title: spec.good.title, description: spec.good.description }, better: { title: spec.better.title, description: spec.better.description }, best: { title: spec.best.title, description: spec.best.description } } });
+    flash('Template added: check sizes and prices, then Save');
+  }
+  async function copyLink() {
+    await persist();
+    try { await navigator.clipboard.writeText(publicLink(est!.public_token)); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { prompt('Copy this link:', publicLink(est!.public_token)); }
+  }
+
   const setOpt = (o: Opt, k: 'title' | 'description', v: string) => setEst({ ...est!, options: { ...(est!.options ?? DEFAULT_OPTIONS), [o]: { ...(est!.options ?? DEFAULT_OPTIONS)[o], [k]: v } } });
 
   const message = () => {
     const items = proposal
       ? OPTS.filter((o) => optLines(o).length).map((o) => `${est.options![o].title} ${money(jobTotal(optLines(o)))}`).join(' / ')
       : lines.map((l) => l.name).join(', ');
-    return fill(settings?.msg_estimate ?? '', {
+    const link = publicLink(est.public_token);
+    const tplText = settings?.msg_estimate ?? '';
+    const text = fill(tplText, {
       customer: cust?.first_name || customerName(cust), company: settings?.company_name ?? '', number: String(est.number ?? ''),
-      items, total: proposal ? 'see options' : money(total),
+      items, total: proposal ? 'see options' : money(total), link,
     });
+    return link && !tplText.includes('{link}') ? `${text} View and approve online: ${link}` : text;
   };
   async function markSent() { try { await persist({ status: 'sent', sent_at: new Date().toISOString() }); } catch (x) { setErr((x as Error).message); } }
 
@@ -89,8 +110,10 @@ export default function EstimateDetail({ id }: { id: string }) {
         description: `From estimate #${est!.number ?? ''}${optTitle}`, payment_status: 'unpaid', payment_link: '',
       });
       for (const [i, l] of chosenLines.entries()) {
-        const { option: _o, id: _id, ...rest } = l;
-        await save<Partial<JobItem>>('job_items', { ...rest, job_id: j.id, position: i });
+        await save<Partial<JobItem>>('job_items', {
+          job_id: j.id, price_item_id: l.price_item_id, kind: l.kind, name: l.name, description: l.description,
+          qty: l.qty, unit_price: l.unit_price, taxable: l.taxable, position: i,
+        });
       }
       await persist({ job_id: j.id });
       go({ page: 'job', id: j.id });
@@ -126,6 +149,21 @@ export default function EstimateDetail({ id }: { id: string }) {
           <label className="wide">Note to the customer<textarea rows={2} value={est.message} disabled={locked} onChange={(e) => setEst({ ...est, message: e.target.value })} /></label>
         </div>
 
+        {!locked && (
+          <div className="card noprint tplbox">
+            <h2>Start from a ready proposal</h2>
+            <Help>Pick the job type and size. Good / Better / Best fill in with Comfortmaker (furnaces, AC, heat pumps) or Weil-McLain (boilers) equipment, labor, permit and removal from your price book. Then adjust anything.</Help>
+            <div className="grid">
+              <label>Job type<select value={tpl.kind} onChange={(e) => setTpl({ ...tpl, kind: e.target.value as TemplateKind })}>{Object.entries(TEMPLATE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+              {(tpl.kind === 'furnace' || tpl.kind === 'ac-furnace') && <label>Furnace size (input)<select value={tpl.furnace} onChange={(e) => setTpl({ ...tpl, furnace: e.target.value })}>{FURNACE_SIZES.map((f) => <option key={f} value={f}>{FURNACE_LABEL[f]}</option>)}</select></label>}
+              {(tpl.kind === 'ac' || tpl.kind === 'ac-furnace') && <label>AC / heat pump size<select value={tpl.tons} onChange={(e) => setTpl({ ...tpl, tons: e.target.value })}>{Object.entries(AC_TONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+              {tpl.kind === 'boiler-steam' && <label>Steam radiation (EDR)<select value={tpl.steam} onChange={(e) => setTpl({ ...tpl, steam: e.target.value })}>{Object.entries(STEAM_SIZES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+              {tpl.kind === 'boiler-water' && <label>Boiler size needed<select value={tpl.water} onChange={(e) => setTpl({ ...tpl, water: e.target.value })}>{Object.entries(WATER_SIZES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+              <div className="actions"><button type="button" onClick={applyTemplate}>Use this template</button></div>
+            </div>
+          </div>
+        )}
+
         {!proposal && (
           <div className="card">
             <h2>Services and parts</h2>
@@ -160,12 +198,15 @@ export default function EstimateDetail({ id }: { id: string }) {
 
       <div className="card noprint">
         <h2>Send and approve</h2>
-        <Help>Save first. Texts and emails open your phone's app with the message ready to send.</Help>
+        <Help>The text and email include a private link. The customer opens it on their phone, compares the options, chooses one and signs. You'll see it here as Approved.</Help>
+        {!est.public_token && <p className="notice">Run the v4 database update in Supabase to turn on customer links.</p>}
         <div className="row">
           {proposal && !locked && <button onClick={async () => { await persist(); setPresenting(true); }}>Show options to customer</button>}
           {!proposal && !locked && <button onClick={async () => { await persist(); setSigning('single'); }} disabled={!lines.length}>Customer approves and signs</button>}
-          {cust?.phone && <a className="btn ghost" href={smsLink(cust.phone, message())} onClick={() => est.status === 'draft' && markSent()}>Text it</a>}
-          {cust?.email && <a className="btn ghost" href={mailLink(cust.email, `Your ${proposal ? 'proposal' : 'estimate'} from ${settings?.company_name ?? ''}`, message())} onClick={() => est.status === 'draft' && markSent()}>Email it</a>}
+          {cust?.phone && <a className="btn ghost" href={smsLink(cust.phone, message())} onClick={() => est.status === 'draft' && markSent()}>Text link to customer</a>}
+          {est.public_token && <button type="button" className="ghost" onClick={copyLink}>{copied ? 'Link copied' : 'Copy customer link'}</button>}
+          {est.public_token && <a className="btn ghost" href={publicLink(est.public_token)} target="_blank" rel="noopener">Preview what the customer sees</a>}
+          {cust?.email && <a className="btn ghost" href={mailLink(cust.email, `Your ${proposal ? 'proposal' : 'estimate'} from ${settings?.company_name ?? ''}`, message())} onClick={() => est.status === 'draft' && markSent()}>Email link to customer</a>}
           {locked && <button onClick={toJob}>{est.job_id ? 'Open job' : 'Turn into a job'}</button>}
           {!locked && est.status !== 'declined' && <button className="ghost" onClick={() => persist({ status: 'declined' })}>Mark declined</button>}
         </div>

@@ -15,6 +15,7 @@ export interface Lead {
   id: string; customer_id: string | null; name: string; phone: string; email: string; city: string; service: string;
   urgency: 'emergency' | 'soon' | 'normal' | 'planned'; source: LeadSource; status: LeadStatus; lost_reason: string;
   value_estimate: number | null; notes: string; created_at: string;
+  address?: string; preferred_date?: string | null; preferred_time?: string; online?: boolean;
 }
 export interface Job {
   id: string; number?: number; customer_id: string; lead_id: string | null; title: string;
@@ -24,14 +25,14 @@ export interface Job {
   payment_status: 'unpaid' | 'invoiced' | 'paid' | 'void'; payment_link: string; equipment_id?: string | null; paid_at: string | null; started_at: string | null; completed_at: string | null;
 }
 export interface Staff { id: string; full_name: string; email: string; phone: string; role: Role; color: string; active: boolean }
-export interface PriceItem { id: string; kind: 'service' | 'part' | 'material' | 'equipment'; category: string; name: string; sku: string; description: string; unit: string; price: number | null; cost: number | null; taxable: boolean; active: boolean }
+export interface PriceItem { id: string; kind: 'service' | 'part' | 'material' | 'equipment'; category: string; name: string; sku: string; description: string; unit: string; price: number | null; cost: number | null; taxable: boolean; active: boolean; image_path?: string }
 export interface JobItem { id: string; job_id: string; price_item_id: string | null; kind: string; name: string; description: string; qty: number; unit_price: number; taxable: boolean; position: number }
 export interface Equipment { id: string; customer_id: string; kind: string; brand: string; model: string; serial: string; install_year: string; location: string; notes: string; created_at: string }
 export type Opt = 'good' | 'better' | 'best';
 export const OPTS: Opt[] = ['good', 'better', 'best'];
-export interface Estimate { id: string; number?: number; customer_id: string; job_id: string | null; title: string; status: 'draft' | 'sent' | 'approved' | 'declined'; message: string; valid_until: string | null; created_by: string | null; sent_at: string | null; approved_at: string | null; created_at: string; options?: Record<Opt, { title: string; description: string }> | null; selected_option?: Opt | null }
+export interface Estimate { id: string; number?: number; customer_id: string; job_id: string | null; title: string; status: 'draft' | 'sent' | 'approved' | 'declined'; message: string; valid_until: string | null; created_by: string | null; sent_at: string | null; approved_at: string | null; created_at: string; options?: Record<Opt, { title: string; description: string }> | null; selected_option?: Opt | null; public_token?: string }
 export interface EstimateItem extends Omit<JobItem, 'job_id'> { estimate_id: string; option?: Opt | null }
-export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
+export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion' | 'consumer_rights'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
 export interface Settings { id: number; company_name: string; company_phone: string; company_email: string; license: string; terms_estimate: string; terms_authorization: string; terms_completion: string; msg_scheduled: string; msg_on_the_way: string; msg_estimate: string; msg_invoice: string }
 export interface TechLocation { staff_id: string; lat: number; lng: number; accuracy: number | null; job_id: string | null; recorded_at: string }
 export interface JobPhoto { id: string; job_id: string; storage_path: string; kind: 'before' | 'after' | 'other'; caption: string; ok_for_marketing: boolean; created_at: string; url?: string }
@@ -53,7 +54,7 @@ export const supabase: SupabaseClient | null = url && key ? createClient(url, ke
 export const DEMO = !supabase;
 
 /* ---------- Demo mode: everything stays in this browser (localStorage). For trying the app before Supabase exists. ---------- */
-const LS = 'aircare-crm-demo-v2';
+const LS = 'aircare-crm-demo-v4';
 const DEMO_PRICE = ([
   ['service', 'Diagnostic: heating system', 'Full check of the furnace or heating system to find the cause of the problem.'],
   ['service', 'Furnace tune-up', 'Seasonal furnace maintenance and safety checks.'],
@@ -63,7 +64,28 @@ const DEMO_PRICE = ([
   ['equipment', 'Gas furnace 96% AFUE single-stage: installed', 'High-efficiency gas furnace, installed.'],
   ['equipment', 'Gas furnace 96%+ AFUE two-stage / variable-speed: installed', 'High-efficiency two-stage or modulating furnace, installed.'],
   ['service', 'Permit', 'City or village permit and inspection, where required.'],
-] as const).map(([kind, name, description], i) => ({ id: 'p' + i, kind, category: '', name, sku: '', description, unit: 'each', price: null, cost: null, taxable: false, active: true }));
+  ['equipment', 'Comfortmaker N80ESN0701712A 80% furnace, 66,000 BTU input, 17-1/2" wide', 'Comfortmaker 80% AFUE single-stage gas furnace.'],
+  ['equipment', 'Comfortmaker N96MSN 96% single-stage furnace (size per load calculation)', 'Comfortmaker 96% AFUE single-stage condensing gas furnace.'],
+  ['equipment', 'Comfortmaker G96VTN 96% two-stage variable-speed furnace (size per load calculation)', 'Comfortmaker 96% two-stage furnace with variable-speed blower.'],
+  ['equipment', 'Comfortmaker N5A5S36AKAWA AC condenser, 3 ton, 14.3 SEER2, R-454B', 'Comfortmaker single-stage AC, 3 ton.'],
+  ['equipment', 'Comfortmaker R5H5S36AKAAA heat pump, 3 ton, 14.3 SEER2, R-454B', 'Comfortmaker single-stage heat pump, 3 ton.'],
+  ['equipment', 'Comfortmaker C5H8T36AKAAA Ion two-stage heat pump, 3 ton, 18 SEER2, R-454B', 'Comfortmaker Ion two-stage heat pump, 3 ton.'],
+  ['equipment', 'Matching cased evaporator coil, R-454B (size per system)', 'Indoor coil matched to the new outdoor unit.'],
+  ['service', 'Furnace installation labor', 'Install the new furnace.'],
+  ['service', 'AC installation labor (condenser, coil, line set)', 'Install the outdoor unit and coil.'],
+  ['service', 'Heat pump installation labor', 'Install the heat pump.'],
+  ['service', 'Removal and disposal of old equipment', 'Remove and haul away the old equipment.'],
+  ['service', 'Thermostat setup and system walkthrough', 'Thermostat setup and walkthrough.'],
+  ['material', 'PVC venting kit for high-efficiency furnace', 'PVC venting and condensate drain.'],
+  ['material', 'Condenser pad and disconnect', 'Outdoor pad and disconnect.'],
+  ['equipment', 'Weil-McLain EG-35 steam boiler, 100 MBH input, 258 sq ft steam', 'Weil-McLain EG Series 7 cast iron steam boiler.'],
+  ['equipment', 'Weil-McLain CGa-4 hot-water boiler, 100 MBH input', 'Weil-McLain CGa Series 4 cast iron boiler.'],
+  ['equipment', 'Weil-McLain Ultra 105 high-efficiency boiler, 105 MBH input', 'Weil-McLain Ultra Series 4 condensing boiler.'],
+  ['equipment', 'Weil-McLain Evergreen Pro 110 high-efficiency boiler, 110 MBH input', 'Weil-McLain Evergreen Pro Series 2 condensing boiler.'],
+  ['service', 'Boiler installation labor', 'Install the new boiler.'],
+  ['part', 'Expansion tank', 'New expansion tank.'],
+] as const).map(([kind, name, description], i) => ({ id: 'p' + i, kind, category: '', name, sku: '', description, unit: 'each', price: null, cost: null, taxable: false, active: true,
+  image_path: name.startsWith('Comfortmaker N80') ? './products/cm-80-furnace.webp' : name.startsWith('Weil-McLain EG') ? './products/wm-eg.webp' : name.startsWith('Weil-McLain Ultra') ? './products/wm-ultra.webp' : name.startsWith('Comfortmaker N5A5S') ? './products/cm-n5a5s.webp' : '' }));
 function demoLoad(): Record<Table, Row[]> {
   const empty: Record<Table, Row[]> = {
     customers: [], leads: [], jobs: [], job_photos: [], job_items: [], tech_locations: [],
@@ -155,6 +177,53 @@ export async function saveSettings(patch: Partial<Settings>): Promise<void> {
   if (supabase) { const { error } = await supabase.from('settings').update(patch).eq('id', 1); if (error) throw error; return; }
   const d = demoLoad(); d.settings[0] = { ...d.settings[0], ...patch } as unknown as Row; demoSave(d);
 }
+
+/* ---------- Customer link (no login): read and approve an estimate by its secret token ---------- */
+export interface PublicEstimate {
+  number: number; title: string; status: Estimate['status']; message: string; valid_until: string | null;
+  options: Estimate['options']; selected_option: Opt | null;
+  customer: { first_name: string; last_name: string; city: string };
+  company: { name: string; phone: string; email: string; license: string; terms: string };
+  items: { name: string; description: string; qty: number; unit_price: number; option: Opt | null; image?: string }[];
+  signed: { name: string; at: string } | null;
+}
+export async function publicEstimate(t: string): Promise<PublicEstimate | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('public_estimate', { t });
+  if (error) throw error;
+  return data as PublicEstimate | null;
+}
+export async function publicApprove(t: string, opt: Opt | null, signer: string, sig: string): Promise<void> {
+  if (!supabase) throw new Error('Not connected');
+  const { error } = await supabase.rpc('public_approve', { t, opt, signer, sig, ua: navigator.userAgent });
+  if (error) throw error;
+}
+/** Public URL of a price-book photo (storage path in the public "price-photos" bucket, or a full URL). */
+export const imageUrl = (path?: string) => (!path ? '' : /^https?:|^data:|^\.\//.test(path) ? path : `${url}/storage/v1/object/public/price-photos/${path}`);
+export async function uploadPriceImage(file: File): Promise<string> {
+  if (!supabase) return shrink(file);
+  const path = `${uid()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+  const { error } = await supabase.storage.from('price-photos').upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw error;
+  return path;
+}
+
+/** Online booking from the public page: creates a new lead in the Pipeline. */
+export interface BookingRequest { name: string; phone: string; email: string; address: string; city: string; service: string; urgency: string; date: string; time: string; notes: string; source: string }
+export async function publicBook(b: BookingRequest): Promise<void> {
+  if (!supabase) {
+    await save<Partial<Lead>>('leads', { name: b.name, phone: b.phone, email: b.email, city: b.city, address: b.address, service: b.service, urgency: b.urgency as Lead['urgency'], source: b.source as LeadSource, status: 'new', notes: b.notes, preferred_date: b.date || null, preferred_time: b.time, online: true, lost_reason: '', value_estimate: null, customer_id: null });
+    return;
+  }
+  const { error } = await supabase.rpc('public_book', {
+    p_name: b.name, p_phone: b.phone, p_email: b.email, p_address: b.address, p_city: b.city, p_service: b.service,
+    p_urgency: b.urgency, p_date: b.date || null, p_time: b.time, p_notes: b.notes, p_source: b.source,
+  });
+  if (error) throw error;
+}
+export const bookingLink = (source = 'website') => `${location.origin}${import.meta.env.BASE_URL}#/book${source !== 'website' ? `?src=${source}` : ''}`;
+
+export const publicLink = (token?: string) => (token ? `${location.origin}${import.meta.env.BASE_URL}#/p/${token}` : '');
 
 /** Fill {placeholders} in a message template. */
 export const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');

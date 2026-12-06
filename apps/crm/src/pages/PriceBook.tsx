@@ -1,6 +1,6 @@
 import { Help } from '../components/Help';
 import { useEffect, useState } from 'react';
-import { list, money, save, type PriceItem } from '../lib/db';
+import { imageUrl, list, money, save, uploadPriceImage, type PriceItem } from '../lib/db';
 import { isManager, useMe } from '../App';
 
 const blank: Partial<PriceItem> = { kind: 'service', category: '', name: '', sku: '', description: '', unit: 'each', price: null, cost: null, taxable: false, active: true };
@@ -45,6 +45,12 @@ export default function PriceBook() {
           <label>Unit<select value={edit.unit} onChange={set('unit')}>{['each', 'hour', 'lb', 'ft'].map((u) => <option key={u}>{u}</option>)}</select></label>
           <label>SKU / part #<input value={edit.sku} onChange={set('sku')} /></label>
           <label className="wide">Description (shows on the invoice)<textarea rows={2} value={edit.description} onChange={set('description')} /></label>
+          <div className="wide photo-edit">
+            {edit.image_path ? <img src={imageUrl(edit.image_path)} alt="" /> : <span className="noimg big">No photo</span>}
+            <label className="btn ghost file">{edit.image_path ? 'Change photo' : '+ Add photo'}<input type="file" accept="image/*" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setEdit({ ...edit, image_path: await uploadPriceImage(f) }); } catch (x) { setErr((x as Error).message); } }} /></label>
+            {edit.image_path && <button type="button" className="link" onClick={() => setEdit({ ...edit, image_path: '' })}>Remove photo</button>}
+            <span className="hint">Use your own photo of the part or unit, or the manufacturer's product image from your dealer resources.</span>
+          </div>
           <label className="check"><input type="checkbox" checked={!!edit.taxable} onChange={set('taxable')} /> Taxable</label>
           <label className="check"><input type="checkbox" checked={edit.active !== false} onChange={set('active')} /> Active</label>
           <div className="wide actions"><button>Save item</button><button type="button" className="ghost" onClick={() => setEdit(null)}>Cancel</button></div>
@@ -60,7 +66,7 @@ export default function PriceBook() {
           {shown.map((i) => (
             <tr key={i.id} className={i.active ? '' : 'inactive'} onClick={canEdit ? () => setEdit(i) : undefined} tabIndex={canEdit ? 0 : undefined}
               onKeyDown={canEdit ? (e) => { if (e.key === 'Enter') setEdit(i); } : undefined}>
-              <td><strong>{i.name}</strong>{i.sku && <small> · {i.sku}</small>}{i.description && <small className="desc">{i.description}</small>}</td>
+              <td className="itemcell">{i.image_path ? <img src={imageUrl(i.image_path)} alt="" loading="lazy" /> : <span className="noimg" />}<div><strong>{i.name}</strong>{i.sku && <small> · {i.sku}</small>}{i.description && <small className="desc">{i.description}</small>}</div></td>
               <td>{i.kind}</td><td>{i.category}</td>
               <td className="num">{i.price == null ? <span className="missing">set price</span> : `${money(i.price)}/${i.unit}`}</td>
               {canEdit && <td className="num">{money(i.cost)}</td>}

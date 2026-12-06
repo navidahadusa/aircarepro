@@ -1,0 +1,27 @@
+# Keeps the CRM's free Supabase project awake (free projects pause after 7 days with no API activity).
+# One harmless read a day with the public (publishable) key; no customer data is read.
+name: CRM keep-alive
+
+on:
+  schedule:
+    - cron: '17 11 * * *'   # daily ~5 AM Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping Supabase
+        env:
+          URL: https://psancmlklgssvbhbtkeu.supabase.co
+          KEY: sb_publishable_BlfCPRKVkjTSC4GheDcjrQ_jRW57DC6
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/rest/v1/rpc/public_estimate" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d '{"t":"00000000-0000-0000-0000-000000000000"}')
+          echo "Supabase answered HTTP $code"
+          if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then echo "::warning::CRM database did not answer (HTTP $code). Check the Supabase project."; fi
