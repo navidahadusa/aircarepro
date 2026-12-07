@@ -21,7 +21,7 @@ faqs:
     a: "No. Steam radiators let air out through an automatic vent on the side, and there's nothing to bleed. If a steam radiator stays cold, the vent may be stuck or the pipe may have lost its pitch. Bleeding applies to hot-water radiators only."
   - q: "Why does it matter which type of boiler I have?"
     a: "The checks are different. Steam systems depend on the water level, the low-water cutoff and working air vents. Hot-water systems depend on pressure, the circulator pump and the expansion tank. Knowing the type also helps you describe a problem when you call."
-related: ["boiler-repair", "boiler-installation", "boiler-not-heating", "air-in-boiler-system", "steam-heat-banging-pipes", "boiler-pressure-guide"]
+related: ["boiler-replacement-cost-chicago", "boiler-repair", "boiler-installation", "boiler-not-heating", "air-in-boiler-system", "steam-heat-banging-pipes", "boiler-pressure-guide"]
 photo: steamBoiler
 draft: false
 ---
