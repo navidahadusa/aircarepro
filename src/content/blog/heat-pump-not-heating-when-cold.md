@@ -1,6 +1,6 @@
 ---
 title: "Heat Pump Not Heating When It's Cold Outside? What to Check"
-description: "Why a heat pump blows cool air or can't keep up in a Chicago cold snap: defrost mode, backup heat, dual-fuel switchover, airflow, and when it's a repair."
+description: "Heat pump blowing cool air in a Chicago cold snap? Check defrost mode, backup heat, dual-fuel switchover and airflow, and know when it needs a repair."
 pubDate: 2026-11-29
 updatedDate: 2026-11-29
 category: heating

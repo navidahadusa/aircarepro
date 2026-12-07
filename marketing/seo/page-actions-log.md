@@ -53,3 +53,6 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-05 | /free-estimate/ | Discovered, not indexed | n/a | Owner clicked Request indexing in Search Console | 2026-12-12 | | |
 | 2026-12-06 | /how-to-clean-furnace-blower-wheel/ | 116 impressions, 1 click, position 27.9 | 27.9 · 116 | Meta rewritten to lead with the problem ("Dirty furnace blower wheel?") and symptoms | 2026-12-20 | | |
 | 2026-12-06 | /furnace-not-working-keep-house-warm/, /frozen-furnace-condensate/ | New post, crawl priority | n/a | Related links to /frozen-pipes-furnace-out-chicago/ | 2026-12-20 | | |
+| 2026-12-07 | /air-in-boiler-system/ | Position 22.9, 63 impr (28d) | 22.9 · 63 | Title "Air in Your Boiler System: Signs and How to Get It Out"; meta leads with symptoms | 2026-12-21 | | |
+| 2026-12-07 | /heat-pump-not-heating-when-cold/ | Position 24.8, 43 impr (28d) | 24.8 · 43 | Meta leads with the problem ("Heat pump blowing cool air…?") | 2026-12-21 | | |
+| 2026-12-07 | /steam-vs-hot-water-boiler/, /steam-boiler-repair-chicago/ | New post, crawl priority | n/a | Related links to /boiler-replacement-cost-chicago/ | 2026-12-21 | | |

@@ -1,9 +1,9 @@
 ---
 {
-  "title": "Air in Your Boiler System: Signs and Solutions",
-  "description": "Gurgling pipes, cold radiator tops and pressure drops can all mean air in a hot water heating system. Learn why air gets in and how bleeding and air vents help.",
+  "title": "Air in Your Boiler System: Signs and How to Get It Out",
+  "description": "Gurgling pipes or radiators cold at the top? How to tell there is air in a hot-water boiler system, how to bleed it out, and when it points to a leak.",
   "pubDate": "2026-11-15",
-  "updatedDate": "2026-11-15",
+  "updatedDate": "2026-12-07",
   "category": "heating",
   "quickAnswer": "Gurgling pipes, radiators that are hot at the bottom but cold at the top and upper floors that won't heat are classic signs of air in a hot water heating system. Bleeding radiators releases trapped air, and automatic air vents remove it continuously. If you have to bleed often or pressure keeps dropping, there's likely a leak, low pressure or a failing vent that needs repair.",
   "takeaways": [

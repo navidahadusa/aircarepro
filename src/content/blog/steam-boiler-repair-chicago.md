@@ -23,7 +23,7 @@ faqs:
     a: "Once a year, before the heating season. A steam tune-up covers the burner, the low-water cutoff, the gauge glass, the pigtail and pressure control, the main and radiator vents, the water condition and a carbon monoxide check. Float-type low-water cutoffs also need regular blowdowns between visits; the manufacturer's instructions say how often."
   - q: "Is a steam boiler with no heat an emergency in Chicago?"
     a: "When it's below freezing, yes, especially with kids, older adults or someone sick in the house, or in a rental building where tenants are counting on the heat. If you smell gas, leave the building and call the gas utility from outside. If a carbon monoxide alarm goes off, get everyone out and call 911."
-related: ["boiler-repair", "boiler-not-heating", "hvac-chicago", "radiator-not-heating-up", "steam-boiler-not-working-clogged-gauge-glass", "steam-heat-banging-pipes", "emergency-hvac", "no-heat-two-flat-landlord-checklist"]
+related: ["boiler-replacement-cost-chicago", "boiler-repair", "boiler-not-heating", "hvac-chicago", "radiator-not-heating-up", "steam-boiler-not-working-clogged-gauge-glass", "steam-heat-banging-pipes", "emergency-hvac", "no-heat-two-flat-landlord-checklist"]
 photo: steamBoiler
 draft: false
 ---
