@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T14:59:00.124Z",
-  "today": "2026-12-06",
+  "generatedAt": "2026-12-07T14:27:22.571Z",
+  "today": "2026-12-07",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2470,7 +2470,7 @@
   "posts": [
     {
       "date": "2026-12-06",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.\n\nForced-air heat dries a house ou",
       "cta": "https://aircareprohvac.com/whole-home-humidifiers/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2499,5 +2499,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 174
+  "mediaCount": 175
 }

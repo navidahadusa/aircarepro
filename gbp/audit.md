@@ -1,9 +1,9 @@
-# GBP audit (2026-12-06)
+# GBP audit (2026-12-07)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 174
+**Hours:** 7 periods · **Photos/videos:** 175
 
 ## Description (727/750)
 
@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 5)
 
-- 2026-12-06 PROCESSING: Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.
+- 2026-12-06 LIVE: Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.
 
 Forced-air heat dries a house ou
 - 2026-12-02 LIVE: Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flat
@@ -260,5 +260,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-06 (PROCESSING)
-- photo: uploaded public/gbp/photos/furnace-control-board-blower-housing.jpg
+- post: none scheduled for 2026-12-07
+- photo: uploaded public/gbp/photos/furnace-blower-wheel-dust.jpg
