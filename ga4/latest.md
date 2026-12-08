@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-07)
+# Google Analytics 4 snapshot (2026-12-08)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 212 | 0 |
-| totalUsers | 158 | 0 |
-| newUsers | 160 | 0 |
-| engagedSessions | 76 | 0 |
-| screenPageViews | 394 | 0 |
+| sessions | 215 | 0 |
+| totalUsers | 160 | 0 |
+| newUsers | 162 | 0 |
+| engagedSessions | 77 | 0 |
+| screenPageViews | 400 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -23,14 +23,16 @@ _No data yet._
 | google.com | 5 |
 | facebook.com | 3 |
 | g.page | 1 |
+| peoplesgasdelivery.com | 1 |
+| weil-mclain.com | 1 |
 | yelp.com | 1 |
 
 ## Channels
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 160 | 0 |
-| Organic Search | 30 | 0 |
+| Direct | 162 | 0 |
+| Organic Search | 31 | 0 |
 | Organic Social | 9 | 0 |
 | Paid Search | 6 | 0 |
 | Referral | 6 | 0 |
@@ -40,7 +42,7 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 166 | 0 |
+| / | 169 | 0 |
 | /how-to-clean-furnace-blower-wheel | 5 | 0 |
 | /contact | 3 | 0 |
 | /boiler-repair | 2 | 0 |
@@ -66,11 +68,11 @@ _No data yet._
 | City | Sessions |
 |---|---|
 | Chicago | 48 |
-| (not set) | 28 |
+| (not set) | 29 |
 | Warsaw | 15 |
 | Ashburn | 10 |
+| Council Bluffs | 6 |
 | Pune | 6 |
-| Council Bluffs | 5 |
 | Glenview | 5 |
 | Minneapolis | 5 |
 | Montreal | 5 |
@@ -85,7 +87,7 @@ _No data yet._
 
 | Device | Sessions |
 |---|---|
-| desktop | 114 |
-| mobile | 100 |
+| desktop | 115 |
+| mobile | 102 |
 | tablet | 1 |
 

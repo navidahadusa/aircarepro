@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-07T13:49:54.728Z",
+  "generatedAt": "2026-12-08T13:45:05.192Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 212,
-      "totalUsers": 158,
-      "newUsers": 160,
-      "engagedSessions": 76,
-      "screenPageViews": 394,
+      "sessions": 215,
+      "totalUsers": 160,
+      "newUsers": 162,
+      "engagedSessions": 77,
+      "screenPageViews": 400,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        160,
+        162,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        30,
+        31,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        166,
+        169,
         0
       ]
     },
@@ -273,7 +273,7 @@
         "(not set)"
       ],
       "vals": [
-        28
+        29
       ]
     },
     {
@@ -294,7 +294,7 @@
     },
     {
       "dims": [
-        "Pune"
+        "Council Bluffs"
       ],
       "vals": [
         6
@@ -302,10 +302,10 @@
     },
     {
       "dims": [
-        "Council Bluffs"
+        "Pune"
       ],
       "vals": [
-        5
+        6
       ]
     },
     {
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        114
+        115
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        100
+        102
       ]
     },
     {
@@ -436,6 +436,22 @@
     {
       "dims": [
         "g.page"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "peoplesgasdelivery.com"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "weil-mclain.com"
       ],
       "vals": [
         1
