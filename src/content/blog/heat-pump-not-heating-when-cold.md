@@ -23,7 +23,7 @@ faqs:
     a: "Only if the heat pump itself has stopped working and you're waiting for repair. Emergency heat turns off the heat pump and runs only the backup heat (electric strips, or the furnace on a dual-fuel system), which keeps the house warm but costs more to run. Switch it back once the heat pump is fixed."
   - q: "How cold is too cold for a heat pump in Chicago?"
     a: "It depends on the model. Cold-climate heat pumps are built to keep heating well below freezing, while older standard models lose a lot of capacity in deep cold. That's why many Chicago-area systems are dual-fuel, with a gas furnace that takes over on the coldest days, or have electric backup heat."
-related: ["heat-pump-repair", "heat-pumps-in-chicago", "heat-pump-vs-furnace", "furnace-repair", "emergency-hvac", "furnace-not-working-keep-house-warm"]
+related: ["emergency-heat-not-working", "heat-pump-repair", "heat-pumps-in-chicago", "heat-pump-vs-furnace", "furnace-repair", "emergency-hvac", "furnace-not-working-keep-house-warm"]
 draft: false
 ---
 
