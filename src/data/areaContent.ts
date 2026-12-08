@@ -409,7 +409,7 @@ ${glance('Lincoln Park', [
   'andersonville-edgewater': {
     h1: 'Furnace, Boiler & AC Repair in Andersonville & Edgewater',
     title: 'Furnace Repair & 24-Hour HVAC in Edgewater & Andersonville',
-    meta: 'Boiler, radiator, furnace and AC service in Andersonville, Edgewater Glen and Lakewood Balmoral. Two-flat zoning, indirect water heaters. 24/7.',
+    meta: '24-hour HVAC service in Edgewater and Andersonville: boiler, radiator, furnace and AC repair in Edgewater Glen and Lakewood Balmoral, nights and holidays.',
     intro: `${business.displayName} repairs and installs heating and cooling systems in Andersonville and Edgewater, including Edgewater Glen and Lakewood Balmoral. Large older homes with hot-water boilers, two-flats with one warm unit and one cold one, and central air that is reaching replacement age are the jobs we see most.`,
     sections: [
       {
@@ -429,6 +429,11 @@ ${glance('Lincoln Park', [
       {
         h2: 'Indirect water heaters for boiler homes',
         html: `<p>If your home already has a hot-water boiler, an indirect water heater can use it to heat your domestic water, replacing a separate gas water heater. The tank has no burner of its own; the boiler heats a coil inside it. When a boiler is due for replacement, we also compare a combination boiler that makes heat and hot water in one unit. See <a href="/boiler-installation/">boiler installation</a>.</p>`,
+      },
+      {
+        h2: '24-hour heating and AC service in Edgewater',
+        html: `<p>We answer calls and texts 24 hours a day, every day, including nights and holidays, for Edgewater, Edgewater Glen, Lakewood Balmoral and Andersonville. The night calls we get here are mostly heating: a hot-water boiler that won’t fire, radiators gone cold on the top floor, a furnace that shuts off after a few minutes, or one unit of a two-flat with no heat.</p>
+<p>When you call, tell us what you have (boiler or furnace, steam or hot water), what it’s doing, and whether you smell gas. If you smell gas, leave the building and call 911 or Peoples Gas from outside first. See <a href="/emergency-hvac/">emergency HVAC service</a>, <a href="/boiler-repair/">boiler repair</a> and <a href="/furnace-repair/">furnace repair</a>.</p>`,
       },
       {
         h2: 'Utilities and rebates in Andersonville & Edgewater',

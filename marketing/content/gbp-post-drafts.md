@@ -96,4 +96,24 @@ We test before we replace anything, because a blocked vent, a cracked hose or a 
 
 Furnace repair in Lincolnwood, Skokie, Niles, Park Ridge, Morton Grove and across Chicago, 24/7.
 
+## Post · Fri Dec 18 · Keywords: boiler replacement, boiler installation Edgewater · Button: Learn more → https://aircareprohvac.com/boiler-replacement-cost-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-18.jpg`
+Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.
+
+A steam boiler is sized by the radiators in the house, not the square footage, and the near-boiler piping has to be built to the manufacturer's specification or the new boiler won't heat evenly. A hot-water boiler can be standard cast iron or a high-efficiency condensing model, which needs PVC venting and a condensate drain.
+
+Before you compare quotes, check that each one names the model, how it was sized, the piping and venting work, the permit and the warranty.
+
+Boiler installation in Edgewater, Andersonville, Rogers Park and across Chicago. Estimates on new systems are free.
+
+## Post · Mon Dec 21 · Keywords: heat pump repair Evanston, emergency heat not working · Button: Learn more → https://aircareprohvac.com/emergency-heat-not-working/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-21.jpg`
+Switched the thermostat to Emergency Heat and the house is still cold?
+
+Emergency Heat turns off the outdoor heat pump and runs only the backup heat: electric heat strips or, in a dual-fuel home, the furnace. If it isn't warming, check that the screen really says Em Heat and is set above room temperature, and look for a tripped breaker. Heat strips often have their own large breaker.
+
+If the blower runs but the air stays cool, the strips, a sequencer or a limit switch has likely failed. Those run on 240 volts, so leave the panel closed.
+
+Heat pump repair in Evanston, Skokie, Wilmette and across Chicago, 24/7.
+
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.

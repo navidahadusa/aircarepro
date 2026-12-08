@@ -56,3 +56,5 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-07 | /air-in-boiler-system/ | Position 22.9, 63 impr (28d) | 22.9 · 63 | Title "Air in Your Boiler System: Signs and How to Get It Out"; meta leads with symptoms | 2026-12-21 | | |
 | 2026-12-07 | /heat-pump-not-heating-when-cold/ | Position 24.8, 43 impr (28d) | 24.8 · 43 | Meta leads with the problem ("Heat pump blowing cool air…?") | 2026-12-21 | | |
 | 2026-12-07 | /steam-vs-hot-water-boiler/, /steam-boiler-repair-chicago/ | New post, crawl priority | n/a | Related links to /boiler-replacement-cost-chicago/ | 2026-12-21 | | |
+| 2026-12-08 | /hvac-andersonville-edgewater/ | 362 impr at 52.4; "24 hour hvac service edgewater" 48 impr at 50.9 | 52.4 · 362 | New 24-hour service section with emergency/boiler/furnace links; meta leads with "24-hour HVAC service in Edgewater" | 2026-12-22 | | |
+| 2026-12-08 | /heat-pump-not-heating-when-cold/ | New post, crawl priority | n/a | Related link to /emergency-heat-not-working/ | 2026-12-22 | | |
