@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 6)
 
-- 2026-12-09 PROCESSING: Boiler not heating, or the radiators stay cold? Here's what to check first.
+- 2026-12-09 LIVE: Boiler not heating, or the radiators stay cold? Here's what to check first.
 
 Look at the thermostat, the boiler's power 
 - 2026-12-06 LIVE: Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.
@@ -263,5 +263,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-09 (PROCESSING)
-- photo: uploaded public/gbp/photos/zone-damper-new-honeywell-actuator.jpg
+- post: 2026-12-09 already published
+- photo: nothing queued
