@@ -350,3 +350,4 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
 }
 @media print { .toast, .fu-banner { display: none !important; } }
 .top .btn.new { white-space: nowrap; }
+.steps-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }

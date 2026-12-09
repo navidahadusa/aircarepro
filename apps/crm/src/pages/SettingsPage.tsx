@@ -37,7 +37,7 @@ export default function SettingsPage() {
 
   return (
     <section>
-      <div className="bar"><h1>Settings</h1></div>
+      <div className="bar"><h1>Settings</h1><a className="btn ghost" href="#/import">Import from Housecall Pro</a></div>
       {err && <p className="err" role="alert">{err}</p>}
       <form onSubmit={submit}>
         <div className="card">

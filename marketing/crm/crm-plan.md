@@ -58,3 +58,4 @@ Shipped as CRM v5 (PR "CRM v5"). Owner step: run `apps/crm/supabase/migration-v5
 | Automatic texts without tapping send | GHL / HCP | Needs a paid SMS provider (e.g. Twilio, about 1 cent per text) and A2P 10DLC registration; owner decision |
 | QuickBooks two-way sync (customers, invoices, payments) | Jobber / HCP | Next: needs an Intuit developer app; planned |
 | Online card payments inside the CRM | HCP | Uses QuickBooks payment links for now |
+| Import from Housecall Pro (customers + job history CSV) | owner 2026-12-09 | v5 (Settings → Import) |

@@ -25,11 +25,12 @@ import FollowUps from './pages/FollowUps';
 import Reports from './pages/Reports';
 import Plans from './pages/Plans';
 import Portal from './pages/Portal';
+import ImportPage from './pages/ImportPage';
 
 export type Route =
   | { page: 'today' } | { page: 'schedule' } | { page: 'leads' } | { page: 'customers' } | { page: 'new-job' } | { page: 'price-book' }
   | { page: 'team' } | { page: 'map' } | { page: 'estimates' } | { page: 'settings' } | { page: 'more' }
-  | { page: 'invoices' } | { page: 'followups' } | { page: 'reports' } | { page: 'plans' }
+  | { page: 'invoices' } | { page: 'followups' } | { page: 'reports' } | { page: 'plans' } | { page: 'import' }
   | { page: 'customer'; id: string } | { page: 'job'; id: string } | { page: 'estimate'; id: string } | { page: 'invoice'; id: string };
 
 function parse(hash: string): Route {
@@ -38,7 +39,7 @@ function parse(hash: string): Route {
   if (p === 'job' && id) return { page: 'job', id };
   if (p === 'estimate' && id) return { page: 'estimate', id };
   if (p === 'invoice' && id) return { page: 'invoice', id };
-  if (['schedule', 'leads', 'customers', 'new-job', 'price-book', 'team', 'map', 'estimates', 'settings', 'more', 'invoices', 'followups', 'reports', 'plans'].includes(p)) return { page: p } as Route;
+  if (['schedule', 'leads', 'customers', 'new-job', 'price-book', 'team', 'map', 'estimates', 'settings', 'more', 'invoices', 'followups', 'reports', 'plans', 'import'].includes(p)) return { page: p } as Route;
   return { page: 'today' };
 }
 export const go = (r: Route) => { location.hash = '#/' + r.page + ('id' in r ? '/' + r.id : ''); };
@@ -139,6 +140,7 @@ export default function App() {
           {route.page === 'followups' && mgr && <FollowUps />}
           {route.page === 'reports' && mgr && <Reports />}
           {route.page === 'plans' && mgr && <Plans />}
+          {route.page === 'import' && admin && <ImportPage />}
           {route.page === 'settings' && admin && <SettingsPage />}
           {route.page === 'more' && (
             <section>
@@ -154,6 +156,7 @@ export default function App() {
                 <li><a href="#/price-book"><strong>Price book</strong><span>Services, parts and prices</span></a></li>
                 {admin && <li><a href="#/map"><strong>Technician map</strong><span>Where the team is</span></a></li>}
                 {admin && <li><a href="#/team"><strong>Team</strong><span>Logins, roles and access</span></a></li>}
+                {admin && <li><a href="#/import"><strong>Import from Housecall Pro</strong><span>Bring customers and job history over from a CSV export</span></a></li>}
                 {admin && <li><a href="#/settings"><strong>Settings</strong><span>Terms, messages, company info, booking links</span></a></li>}
                 {supabase && <li><button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button></li>}
               </ul>

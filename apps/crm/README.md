@@ -19,3 +19,4 @@ Company CRM for CHICAGO AIRCARE PRO: roles (admin/office/tech), Housecall-Pro-st
 - **Job checklists** (furnace, AC, boiler hot water/steam, heat pump, install) with readings; **time clock** (drive/work) per job.
 - **Reports** (`#/reports`): collected, invoiced, owed, average ticket, close rate, leads and revenue by source, cost per lead and return (spend typed in, kept on that device), technician revenue and hours.
 - **Customer portal** (`#/c/<token>`): visits, estimates to approve, invoices to pay, plan, equipment, Book again.
+- **Import from Housecall Pro** (`#/import`, admin): CSV export → column mapping (auto-guessed, editable) → preview → import. Customers are matched by phone, email or name; existing records only get empty fields filled and a "from Housecall Pro" tag. Job history can create paid/open invoices so Reports shows past revenue.
