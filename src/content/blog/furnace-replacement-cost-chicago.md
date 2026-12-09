@@ -23,7 +23,7 @@ faqs:
     a: "If the AC is old or uses R-22 refrigerant, replacing both together often makes sense: the indoor coil sits on the furnace, the equipment is matched, and you pay for one installation. If the AC is newer and working, you can usually keep it. We price both options."
   - q: "Are there rebates for a new furnace in Chicago?"
     a: "Often. Peoples Gas, North Shore Gas and Nicor Gas run rebate programs for high-efficiency furnaces, with rules on efficiency and paperwork. Programs change, so check current eligibility on your utility's site before you buy. We help with the paperwork."
-related: ["furnace-installation", "free-estimate", "hvac-chicago", "repair-or-replace-furnace", "furnace-repair", "financing"]
+related: ["furnace-and-ac-replacement-together", "furnace-installation", "free-estimate", "hvac-chicago", "repair-or-replace-furnace", "furnace-repair", "financing"]
 photo: carrierFurnace
 draft: false
 ---
