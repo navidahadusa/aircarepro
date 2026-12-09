@@ -1,4 +1,4 @@
-# GBP audit (2026-12-08)
+# GBP audit (2026-12-09)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
@@ -260,5 +260,3 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-08
-- photo: uploaded public/gbp/photos/furnace-inducer-motor-closeup.jpg
