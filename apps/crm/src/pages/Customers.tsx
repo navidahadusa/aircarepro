@@ -6,6 +6,7 @@ import { go } from '../App';
 export default function Customers() {
   const [rows, setRows] = useState<Customer[]>([]);
   const [q, setQ] = useState('');
+  const [tag, setTag] = useState('');
   const [err, setErr] = useState('');
   useEffect(() => { list<Customer>('customers', { order: 'created_at' }).then(setRows).catch((e) => setErr(e.message)); }, []);
 
@@ -15,7 +16,8 @@ export default function Customers() {
   }
 
   const s = q.trim().toLowerCase();
-  const shown = s ? rows.filter((c) => [customerName(c), c.phone, c.email, c.street, c.city].join(' ').toLowerCase().includes(s)) : rows;
+  const allTags = [...new Set(rows.flatMap((c) => c.tags ?? []))].sort();
+  const shown = rows.filter((c) => (!s || [customerName(c), c.phone, c.email, c.street, c.city, ...(c.tags ?? [])].join(' ').toLowerCase().includes(s)) && (!tag || (c.tags ?? []).includes(tag)));
 
   return (
     <section>
@@ -23,11 +25,17 @@ export default function Customers() {
       <Help>Search any customer by name, phone or address. Open one to see their equipment, estimates and job history.</Help>
       {err && <p className="err" role="alert">{err}</p>}
       <input className="search" type="search" placeholder="Search name, phone, address…" aria-label="Search customers" value={q} onChange={(e) => setQ(e.target.value)} />
+      {!!allTags.length && (
+        <div className="row filters">
+          <button className={!tag ? 'small' : 'ghost small'} onClick={() => setTag('')}>All</button>
+          {allTags.map((t) => <button key={t} className={tag === t ? 'small' : 'ghost small'} onClick={() => setTag(t)}>{t}</button>)}
+        </div>
+      )}
       <ul className="list">
         {shown.map((c) => (
           <li key={c.id}><a href={`#/customer/${c.id}`}>
             <strong>{customerName(c)}</strong>
-            <span>{[c.street, c.unit, c.city].filter(Boolean).join(', ')}</span>
+            <span>{[c.street, c.unit, c.city].filter(Boolean).join(', ')}{(c.tags ?? []).length ? ' · ' + (c.tags ?? []).join(', ') : ''}</span>
             <small>{c.phone}</small>
           </a></li>
         ))}

@@ -18,18 +18,27 @@ import EstimateDetail from './pages/EstimateDetail';
 import SettingsPage from './pages/SettingsPage';
 import PublicEstimatePage from './pages/PublicEstimate';
 import Book from './pages/Book';
+import Invoices from './pages/Invoices';
+import InvoiceDetail from './pages/InvoiceDetail';
+import PublicInvoicePage from './pages/PublicInvoice';
+import FollowUps from './pages/FollowUps';
+import Reports from './pages/Reports';
+import Plans from './pages/Plans';
+import Portal from './pages/Portal';
 
 export type Route =
   | { page: 'today' } | { page: 'schedule' } | { page: 'leads' } | { page: 'customers' } | { page: 'new-job' } | { page: 'price-book' }
   | { page: 'team' } | { page: 'map' } | { page: 'estimates' } | { page: 'settings' } | { page: 'more' }
-  | { page: 'customer'; id: string } | { page: 'job'; id: string } | { page: 'estimate'; id: string };
+  | { page: 'invoices' } | { page: 'followups' } | { page: 'reports' } | { page: 'plans' }
+  | { page: 'customer'; id: string } | { page: 'job'; id: string } | { page: 'estimate'; id: string } | { page: 'invoice'; id: string };
 
 function parse(hash: string): Route {
   const [p, id] = hash.replace(/^#\/?/, '').split(/[/?]/);
   if (p === 'customer' && id) return { page: 'customer', id };
   if (p === 'job' && id) return { page: 'job', id };
   if (p === 'estimate' && id) return { page: 'estimate', id };
-  if (['schedule', 'leads', 'customers', 'new-job', 'price-book', 'team', 'map', 'estimates', 'settings', 'more'].includes(p)) return { page: p } as Route;
+  if (p === 'invoice' && id) return { page: 'invoice', id };
+  if (['schedule', 'leads', 'customers', 'new-job', 'price-book', 'team', 'map', 'estimates', 'settings', 'more', 'invoices', 'followups', 'reports', 'plans'].includes(p)) return { page: p } as Route;
   return { page: 'today' };
 }
 export const go = (r: Route) => { location.hash = '#/' + r.page + ('id' in r ? '/' + r.id : ''); };
@@ -69,6 +78,10 @@ export default function App() {
 
   const publicToken = location.hash.match(/^#\/p\/([0-9a-f-]{36})/i)?.[1];
   if (publicToken) return <PublicEstimatePage token={publicToken} />;
+  const invoiceToken = location.hash.match(/^#\/i\/([0-9a-z-]{8,})/i)?.[1];
+  if (invoiceToken) return <PublicInvoicePage token={invoiceToken} />;
+  const portalToken = location.hash.match(/^#\/c\/([0-9a-z-]{8,})/i)?.[1];
+  if (portalToken) return <Portal token={portalToken} />;
   if (/^#\/book/.test(location.hash)) return <Book />;
   if (!ready) return null;
   if (!DEMO && !session) return <Login />;
@@ -88,7 +101,7 @@ export default function App() {
 
   const mgr = isManager(me);
   const admin = me.role === 'admin';
-  const tab = route.page === 'job' ? 'today' : route.page === 'customer' ? 'customers' : route.page === 'estimate' ? 'estimates' : route.page;
+  const tab = route.page === 'job' ? 'today' : route.page === 'customer' ? 'customers' : route.page === 'estimate' ? 'estimates' : route.page === 'invoice' ? 'invoices' : route.page;
   const link = (page: string, label: string) => <a href={`#/${page}`} aria-current={tab === page ? 'page' : undefined}>{label}</a>;
 
   return (
@@ -99,10 +112,14 @@ export default function App() {
           <nav aria-label="Main">
             {link('today', 'Today')}
             {link('schedule', 'Schedule')}
+            {mgr && link('followups', 'Follow-ups')}
             {mgr && link('leads', 'Pipeline')}
             {mgr && link('customers', 'Customers')}
             {link('estimates', 'Estimates')}
+            {mgr && link('invoices', 'Invoices')}
+            {mgr && link('reports', 'Reports')}
             {link('price-book', 'Price book')}
+            {mgr && link('plans', 'Comfort Club')}
             {admin && link('map', 'Map')}
             {admin && link('team', 'Team')}
             {admin && link('settings', 'Settings')}
@@ -117,12 +134,22 @@ export default function App() {
           {route.page === 'schedule' && <Schedule />}
           {route.page === 'estimates' && <Estimates />}
           {route.page === 'estimate' && <EstimateDetail id={route.id} />}
+          {route.page === 'invoices' && mgr && <Invoices />}
+          {route.page === 'invoice' && <InvoiceDetail id={route.id} />}
+          {route.page === 'followups' && mgr && <FollowUps />}
+          {route.page === 'reports' && mgr && <Reports />}
+          {route.page === 'plans' && mgr && <Plans />}
           {route.page === 'settings' && admin && <SettingsPage />}
           {route.page === 'more' && (
             <section>
               <div className="bar"><h1>More</h1></div>
               <ul className="list">
+                {mgr && <li><a href="#/followups"><strong>Follow-ups</strong><span>Who to call, text or email today, with the message ready</span></a></li>}
+                {mgr && <li><a href="#/customers"><strong>Customers</strong><span>Contacts, tags, timeline, plans and portal links</span></a></li>}
                 {mgr && <li><a href="#/leads"><strong>Pipeline</strong><span>Leads that aren’t jobs yet</span></a></li>}
+                {mgr && <li><a href="#/invoices"><strong>Invoices</strong><span>Open, overdue and paid</span></a></li>}
+                {mgr && <li><a href="#/reports"><strong>Reports</strong><span>Revenue, close rate, leads by source, cost per lead</span></a></li>}
+                {mgr && <li><a href="#/plans"><strong>Comfort Club</strong><span>Maintenance plan members and visits due</span></a></li>}
                 <li><a href="#/estimates"><strong>Estimates</strong><span>Quotes waiting for approval</span></a></li>
                 <li><a href="#/price-book"><strong>Price book</strong><span>Services, parts and prices</span></a></li>
                 {admin && <li><a href="#/map"><strong>Technician map</strong><span>Where the team is</span></a></li>}
@@ -146,7 +173,7 @@ export default function App() {
           <a href="#/today" aria-current={tab === 'today' ? 'page' : undefined}>Today</a>
           <a href="#/schedule" aria-current={tab === 'schedule' ? 'page' : undefined}>Schedule</a>
           {mgr ? <a href="#/new-job" className="plus" aria-label="New job">+</a> : <a href="#/estimates" aria-current={tab === 'estimates' ? 'page' : undefined}>Estimates</a>}
-          {mgr ? <a href="#/customers" aria-current={tab === 'customers' ? 'page' : undefined}>Customers</a> : <a href="#/price-book" aria-current={tab === 'price-book' ? 'page' : undefined}>Prices</a>}
+          {mgr ? <a href="#/followups" aria-current={tab === 'followups' ? 'page' : undefined}>Follow-ups</a> : <a href="#/price-book" aria-current={tab === 'price-book' ? 'page' : undefined}>Prices</a>}
           <a href="#/more" aria-current={tab === 'more' ? 'page' : undefined}>More</a>
         </nav>
       </div>

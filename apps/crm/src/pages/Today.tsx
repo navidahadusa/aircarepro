@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { customerName, list, type Customer, type Job, type Lead } from '../lib/db';
+import { customerName, getSettings, list, type Customer, type Job, type Lead } from '../lib/db';
+import { computeFollowUps, loadFollowUpData, RULES, type FollowUp } from '../lib/followups';
 import { isManager, useMe } from '../App';
 import { Help } from '../components/Help';
 
@@ -13,12 +14,14 @@ export default function Today() {
   const [cust, setCust] = useState<Record<string, Customer>>({});
   const [leads, setLeads] = useState<Lead[]>([]);
   const [err, setErr] = useState('');
+  const [fus, setFus] = useState<FollowUp[]>([]);
 
   useEffect(() => {
     Promise.all([list<Job>('jobs', { order: 'scheduled_start', ascending: true }), list<Customer>('customers')])
       .then(([j, c]) => { setJobs(j); setCust(Object.fromEntries(c.map((x) => [x.id, x]))); })
       .catch((e) => setErr(e.message));
     if (isManager(me)) list<Lead>('leads', { order: 'created_at' }).then((l) => setLeads(l.filter((x) => x.status === 'new'))).catch(() => {});
+    if (isManager(me)) Promise.all([loadFollowUpData(), getSettings()]).then(([d, s]) => setFus(computeFollowUps(d, s))).catch(() => {});
   }, []);
 
   const now = new Date();
@@ -41,6 +44,12 @@ export default function Today() {
       <div className="bar"><h1>Today</h1><span className="hint">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span></div>
       <Help>{isManager(me) ? 'Today\'s jobs for the whole team, plus jobs that need a time or a payment.' : 'Your jobs for today. Tap a job to call the customer, get directions, and move it forward step by step.'}</Help>
       {err && <p className="err" role="alert">{err}</p>}
+      {!!fus.length && (
+        <a className="card fu-banner" href="#/followups">
+          <b>{fus.length} follow-up{fus.length === 1 ? '' : 's'} to send today</b>
+          <span>{Object.entries(fus.reduce<Record<string, number>>((m, f) => ({ ...m, [f.rule]: (m[f.rule] ?? 0) + 1 }), {})).map(([r, n]) => `${n} ${RULES[r as keyof typeof RULES].label.toLowerCase()}`).join(' · ')}</span>
+        </a>
+      )}
       {!!leads.length && (
         <>
           <h2>New requests to call back ({leads.length})</h2>

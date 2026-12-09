@@ -41,3 +41,20 @@ Project URL `https://psancmlklgssvbhbtkeu.supabase.co`, publishable key in `apps
 - **New job, like Housecall Pro:** one screen with customer (search or new: name, phone, email, address), schedule, technician, job details and price-book line items.
 - **Payments through QuickBooks (Roya Kostoplian checked, 2026-12-06):** QuickBooks Payments is available on the account (US); Affirm is on; card acceptance shows as not confirmed, so the owner should check QuickBooks → Settings → Payments. No payment links exist yet. Phase 2 now: the office creates the QuickBooks invoice, pastes its payment link into the job, and the CRM opens it or texts it to the customer. Later: the CRM creates the QuickBooks invoice and link automatically (needs an Intuit developer app and a small server function).
 - **Pipeline:** new → contacted → estimate sent → booked → won / lost, each with its lead source (the dashboard phase uses it for cost per lead).
+
+## Owner request 2026-12-09: "a mix of Jobber, GoHighLevel and Housecall Pro"
+Shipped as CRM v5 (PR "CRM v5"). Owner step: run `apps/crm/supabase/migration-v5.sql` once in Supabase (SQL Editor → New query → paste all → Run), then add the Google review link in Settings.
+
+| Feature | Like | Status |
+|---|---|---|
+| Invoices + customer invoice page + QuickBooks Pay button | Jobber / HCP | v5 |
+| Follow-ups automation inbox (lead reply, reminder, estimate follow-up, payment reminder, review request, plan due) | GoHighLevel / Jobber | v5 (sent from the owner's phone, no paid SMS) |
+| Customer timeline, notes, tags | GoHighLevel | v5 |
+| Comfort Club memberships with due dates | HCP service plans | v5 |
+| Dispatch board by technician | HCP / Jobber | v5 |
+| Job checklists, time clock | Jobber / HCP | v5 |
+| Reports: revenue, close rate, leads/revenue by source, cost per lead | GoHighLevel / Jobber | v5 |
+| Client hub / customer portal | Jobber | v5 |
+| Automatic texts without tapping send | GHL / HCP | Needs a paid SMS provider (e.g. Twilio, about 1 cent per text) and A2P 10DLC registration; owner decision |
+| QuickBooks two-way sync (customers, invoices, payments) | Jobber / HCP | Next: needs an Intuit developer app; planned |
+| Online card payments inside the CRM | HCP | Uses QuickBooks payment links for now |
