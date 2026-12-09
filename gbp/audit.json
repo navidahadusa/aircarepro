@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:50:35.934Z",
+  "generatedAt": "2026-12-09T13:50:56.996Z",
   "today": "2026-12-09",
   "errors": [],
   "profile": {
@@ -2469,6 +2469,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-09",
+      "state": "PROCESSING",
+      "summary": "Boiler not heating, or the radiators stay cold? Here's what to check first.\n\nLook at the thermostat, the boiler's power ",
+      "cta": "https://aircareprohvac.com/boiler-not-heating/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-06",
       "state": "LIVE",
       "summary": "Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.\n\nForced-air heat dries a house ou",
@@ -2499,5 +2505,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 176
+  "mediaCount": 177
 }
