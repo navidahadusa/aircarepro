@@ -337,8 +337,9 @@ export async function remove(table: Table, id: string): Promise<void> {
 /* ---------- Job photos (private Supabase bucket; data URLs in demo mode) ---------- */
 export async function uploadPhoto(jobId: string, file: File, kind: JobPhoto['kind']): Promise<JobPhoto> {
   if (supabase) {
-    const path = `${jobId}/${uid()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-    const up = await supabase.storage.from('job-photos').upload(path, file, { contentType: file.type });
+    const small = await shrinkForUpload(file);
+    const path = `${jobId}/${uid()}-${file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_')}.jpg`;
+    const up = await supabase.storage.from('job-photos').upload(path, small, { contentType: 'image/jpeg' });
     if (up.error) throw up.error;
     return save<Partial<JobPhoto>>('job_photos', { job_id: jobId, storage_path: path, kind }) as Promise<JobPhoto>;
   }
@@ -350,6 +351,20 @@ export async function photoUrl(p: JobPhoto): Promise<string> {
   if (!supabase) return p.storage_path;
   const { data } = await supabase.storage.from('job-photos').createSignedUrl(p.storage_path, 3600);
   return data?.signedUrl ?? '';
+}
+
+/** Phone photos are 3–6 MB. Resize to 1600 px on the long side at JPEG quality 0.82 (about 250–500 KB),
+ *  still sharp enough to read a nameplate, so storage lasts much longer and uploads are quick on mobile data. */
+async function shrinkForUpload(file: File): Promise<Blob> {
+  try {
+    const img = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.82));
+    return blob && blob.size < file.size ? blob : file;
+  } catch { return file; }  // e.g. a format the browser can't decode: upload the original
 }
 
 async function shrink(file: File): Promise<string> {
