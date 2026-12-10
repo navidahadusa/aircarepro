@@ -453,8 +453,8 @@ ${glance('Lincoln Park', [
 
   'rogers-park': {
     h1: 'Heating & Cooling in Rogers Park, Chicago: Furnace, Steam Boiler & AC',
-    title: 'Heating & Cooling Contractor in Rogers Park | Chicago Aircare Pro',
-    meta: 'Furnace repair, tune-ups and replacement, steam boiler service and AC installation in Rogers Park, near Loyola and the lake. 24/7 HVAC.',
+    title: 'Furnace Installation & AC Service in Rogers Park, Chicago',
+    meta: 'Furnace installation and repair, AC maintenance and installation, and steam boiler service in Rogers Park, near Loyola and the lake. 24/7.',
     intro: `${business.displayName} services heating and cooling equipment in Rogers Park homes and condo units, near Loyola and the lakefront. Steam heat is everywhere here, and so are window AC units, so steam repairs and ductless upgrades are our most common Rogers Park calls.`,
     sections: [
       {
@@ -481,8 +481,9 @@ ${glance('Lincoln Park', [
 <p>When a furnace is near the end of its life, we compare repair and <a href="/furnace-installation/">furnace replacement</a> with prices for both, and size any new furnace to the home rather than to the old unit. New-system estimates are free.</p>`,
       },
       {
-        h2: 'AC installation in Rogers Park',
-        html: `<p>Courtyard condos and vintage buildings here mostly cool with window units, because there's no ductwork to carry central air. <a href="/mini-split-installation/">Ductless mini-splits</a> are the usual upgrade; in a condo, the association approves where the outdoor unit goes. Homes with a furnace and ducts can add central air with a matched condenser and coil. See <a href="/ac-installation/">AC installation</a>.</p>`,
+        h2: 'AC installation and maintenance in Rogers Park',
+        html: `<p>Courtyard condos and vintage buildings here mostly cool with window units, because there's no ductwork to carry central air. <a href="/mini-split-installation/">Ductless mini-splits</a> are the usual upgrade; in a condo, the association approves where the outdoor unit goes. Homes with a furnace and ducts can add central air with a matched condenser and coil. See <a href="/ac-installation/">AC installation</a>.</p>
+<p>For an AC you already have, a spring <a href="/ac-tune-up/">AC tune-up</a> covers the outdoor coil, refrigerant readings, the capacitor and contactor, and the condensate drain, so a weak part gets replaced before the first heat wave instead of during it. Ductless heads also need their filters and coils cleaned.</p>`,
       },
       {
         h2: 'Utilities and rebates in Rogers Park',

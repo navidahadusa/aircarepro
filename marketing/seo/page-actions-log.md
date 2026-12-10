@@ -59,3 +59,5 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-08 | /hvac-andersonville-edgewater/ | 362 impr at 52.4; "24 hour hvac service edgewater" 48 impr at 50.9 | 52.4 · 362 | New 24-hour service section with emergency/boiler/furnace links; meta leads with "24-hour HVAC service in Edgewater" | 2026-12-22 | | |
 | 2026-12-08 | /heat-pump-not-heating-when-cold/ | New post, crawl priority | n/a | Related link to /emergency-heat-not-working/ | 2026-12-22 | | |
 | 2026-12-09 | /furnace-replacement-cost-chicago/ | New post, crawl priority | page not in top 100 | Related link to /furnace-and-ac-replacement-together/ | 2026-12-23 | | |
+| 2026-12-10 | /hvac-rogers-park/ | Home ranks ~1 for "furnace installation rogers park" (9 impr), "ac maintenance in rogers park" 12.6 | page not in top 100 (2026-12-09) | Title/meta name furnace installation + AC service; AC maintenance paragraph with /ac-tune-up/ link | 2026-12-24 | | |
+| 2026-12-10 | /furnace-vent-blocked-by-snow/ | New post, crawl priority | page not in top 100 | Related link to /furnace-not-turning-on-when-cold/ | 2026-12-24 | | |
