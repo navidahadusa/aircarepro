@@ -96,6 +96,7 @@ alter table public.settings add column if not exists msg_estimate_followup text 
 alter table public.settings add column if not exists msg_invoice_reminder text not null default 'Hi {customer}, a friendly reminder from {company}: invoice #{number} for {total} is still open. You can view and pay it here: {link}';
 alter table public.settings add column if not exists msg_review text not null default 'Hi {customer}, thank you for choosing {company}. If {tech} took good care of you, a quick Google review helps our small team a lot: {link}';
 alter table public.settings add column if not exists msg_plan_due text not null default 'Hi {customer}, it''s time for your {plan} visit with {company}. Reply with a day that works, or book online: {link}';
+update public.settings set review_url = 'https://g.page/r/CclD2bGyjAf7EBE/review' where id = 1 and review_url = '';
 update public.settings set msg_invoice = 'Hi {customer}, thank you for choosing {company}. Your invoice #{number} for {total} is ready. View and pay securely: {link}'
 where id = 1 and msg_invoice like 'Hi {customer}, thank you for choosing {company}. Your invoice total is {total}.%';
 

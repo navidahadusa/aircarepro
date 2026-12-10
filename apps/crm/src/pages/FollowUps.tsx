@@ -68,7 +68,7 @@ export default function FollowUps() {
           );
         })}
       </ul>
-      {settings && !settings.review_url && <p className="hint">Review link: using the website's review page. To send people straight to Google, paste your Google review link in Settings.</p>}
+      {settings && !settings.review_url && <p className="hint">Review link: using your Google review link. You can change it in Settings.</p>}
     </section>
   );
 }
