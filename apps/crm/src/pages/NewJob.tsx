@@ -1,7 +1,7 @@
 import { Help } from '../components/Help';
 import { useEffect, useMemo, useState } from 'react';
 import { customerName, jobTotal, LEAD_SOURCES, list, money, save, type Customer, type Job, type JobItem, type PriceItem, type Staff } from '../lib/db';
-import { go } from '../App';
+import { go, isManager, useMe } from '../App';
 import ItemPicker from '../components/ItemPicker';
 
 type Line = Omit<JobItem, 'id' | 'job_id'>;
@@ -9,6 +9,8 @@ const emptyCustomer = { first_name: '', last_name: '', phone: '', email: '', str
 const toIso = (date: string, time: string) => (date && time ? new Date(`${date}T${time}`).toISOString() : null);
 
 export default function NewJob() {
+  const me = useMe();
+  const mgr = isManager(me);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [staff, setStaff] = useState<Staff[]>([]);
   const [prices, setPrices] = useState<PriceItem[]>([]);
@@ -49,7 +51,7 @@ export default function NewJob() {
       const s = toIso(date, start);
       const j = await save<Partial<Job>>('jobs', {
         customer_id: cust.id, title: job.title || 'Service call', job_type: job.job_type, description: job.description, source: job.source,
-        tech_id: job.tech_id || null, scheduled_start: s, scheduled_end: toIso(date, end), status: s ? 'scheduled' : 'unscheduled', address,
+        tech_id: mgr ? job.tech_id || null : me?.id ?? null, scheduled_start: s, scheduled_end: toIso(date, end), status: s ? 'scheduled' : 'unscheduled', address,
         payment_status: 'unpaid', payment_link: '',
       });
       for (const [i, l] of lines.entries()) await save<Partial<JobItem>>('job_items', { ...l, job_id: j.id, position: i });
@@ -102,7 +104,7 @@ export default function NewJob() {
             <label>Date<input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label>
             <label>Arrival from<input type="time" value={start} onChange={(e) => setStart(e.target.value)} /></label>
             <label>To<input type="time" value={end} onChange={(e) => setEnd(e.target.value)} /></label>
-            <label>Technician<select value={job.tech_id} onChange={setJF('tech_id')}><option value="">Unassigned</option>{staff.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}</select></label>
+            {mgr ? <label>Assign to<select value={job.tech_id} onChange={setJF('tech_id')}><option value="">Unassigned</option>{staff.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}</select></label> : <p className="hint">This job is assigned to you.</p>}
           </div>
         </div>
 

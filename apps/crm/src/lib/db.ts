@@ -9,7 +9,7 @@ export type JobStatus = 'unscheduled' | 'scheduled' | 'on-the-way' | 'in-progres
 export interface Customer {
   id: string; first_name: string; last_name: string; company: string; phone: string; email: string;
   street: string; unit: string; city: string; state: string; zip: string; property_type: string; equipment: string;
-  notes: string; source: string; created_at: string; tags?: string[]; portal_token?: string;
+  notes: string; source: string; created_at: string; tags?: string[]; portal_token?: string; qbo_id?: string; created_by?: string | null;
 }
 export interface Lead {
   id: string; customer_id: string | null; name: string; phone: string; email: string; city: string; service: string;
@@ -39,7 +39,7 @@ export interface Settings { id: number; company_name: string; company_phone: str
   review_url?: string; tax_rate?: number; invoice_due_days?: number; estimate_followup_days?: number; invoice_reminder_days?: number; review_delay_days?: number; plan_notice_days?: number;
   msg_lead_reply?: string; msg_reminder?: string; msg_estimate_followup?: string; msg_invoice_reminder?: string; msg_review?: string; msg_plan_due?: string }
 export interface InvoiceLine { name: string; description: string; qty: number; unit_price: number }
-export interface Invoice { id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string }
+export interface Invoice { id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null }
 export type ActivityKind = 'note' | 'call' | 'text' | 'email' | 'followup' | 'system';
 export interface Activity { id: string; customer_id: string | null; lead_id: string | null; job_id: string | null; estimate_id: string | null; invoice_id: string | null; plan_id: string | null; kind: ActivityKind; rule: string; body: string; created_by: string | null; created_at: string }
 export interface ServicePlan { id: string; customer_id: string; name: string; visits_per_year: number; price: number | null; billing: 'yearly' | 'monthly' | 'per-visit'; start_date: string; next_due: string | null; status: 'active' | 'paused' | 'canceled'; covers: string; notes: string; created_at: string }
@@ -171,7 +171,7 @@ export async function save<T extends { id?: string }>(table: Table, row: T): Pro
     demoSave(d);
     return rows[i] as T & Row;
   }
-  const created = { ...(table === 'customers' ? { portal_token: uid(), tags: [] } : {}), ...row, id: uid(), created_at: new Date().toISOString() } as T & Row;
+  const created = { ...(table === 'customers' ? { portal_token: uid(), tags: [], created_by: (demoLoad().staff[0] as unknown as Staff)?.id ?? null } : {}), ...row, id: uid(), created_at: new Date().toISOString() } as T & Row;
   rows.push(created);
   demoSave(d);
   return created;
@@ -366,3 +366,17 @@ export const customerName = (c?: Pick<Customer, 'first_name' | 'last_name' | 'co
 
 /** Copy to the clipboard; ignores browsers that block it (the link is also shown on screen to copy by hand). */
 export const copyText = (t: string) => { try { navigator.clipboard?.writeText(t).catch(() => {}); } catch { /* blocked */ } };
+
+/* ---------- QuickBooks (Supabase Edge Function "qbo"; keys live on the server, never in the app) ---------- */
+export interface QboStatus { connected: boolean; sandbox?: boolean; realm_id?: string; company_name?: string; connected_at?: string; last_sync_at?: string | null; refresh_expires_at?: string | null }
+export async function qbo<T = Record<string, unknown>>(action: string, body: Record<string, unknown> = {}): Promise<T> {
+  if (!supabase) throw new Error('QuickBooks works with the live CRM only (not in demo mode).');
+  const { data, error } = await supabase.functions.invoke('qbo', { body: { action, ...body } });
+  if (error) {
+    let msg = error.message;
+    try { const ctx = (error as { context?: Response }).context; if (ctx && typeof ctx.json === 'function') { const j = await ctx.json(); msg = j.error ?? msg; } } catch { /* keep message */ }
+    if (/Failed to send|not found|404/i.test(msg)) msg = 'QuickBooks connection is not set up yet (the server function is not deployed).';
+    throw new Error(msg);
+  }
+  return data as T;
+}

@@ -1,0 +1,65 @@
+name: CRM functions (QuickBooks)
+
+# Deploys apps/crm/supabase/functions/* to the CRM's Supabase project and sets the QuickBooks keys as function secrets.
+# Needs GitHub repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  (supabase.com → Account → Access Tokens)
+#   QBO_CLIENT_ID, QBO_CLIENT_SECRET  (developer.intuit.com → your app → Keys and credentials, Production)
+# Until they exist, the job explains what is missing and stops without failing.
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/crm/supabase/functions/**', '.github/workflows/crm-functions.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crm-functions
+  cancel-in-progress: false
+
+env:
+  PROJECT_REF: psancmlklgssvbhbtkeu
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        id: check
+        env:
+          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          CID: ${{ secrets.QBO_CLIENT_ID }}
+          SECRET: ${{ secrets.QBO_CLIENT_SECRET }}
+        run: |
+          missing=""
+          [ -z "$TOKEN" ] && missing="$missing SUPABASE_ACCESS_TOKEN"
+          [ -z "$CID" ] && missing="$missing QBO_CLIENT_ID"
+          [ -z "$SECRET" ] && missing="$missing QBO_CLIENT_SECRET"
+          if [ -n "$missing" ]; then
+            echo "::notice::QuickBooks function not deployed yet. Missing GitHub secrets:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: supabase/setup-cli@v1
+        if: steps.check.outputs.ready == 'true'
+        with:
+          version: latest
+      - name: Set function secrets
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/crm
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          QBO_CLIENT_ID: ${{ secrets.QBO_CLIENT_ID }}
+          QBO_CLIENT_SECRET: ${{ secrets.QBO_CLIENT_SECRET }}
+        run: supabase secrets set --project-ref "$PROJECT_REF" QBO_CLIENT_ID="$QBO_CLIENT_ID" QBO_CLIENT_SECRET="$QBO_CLIENT_SECRET" QBO_ENV=production CRM_URL=https://aircareprohvac.com/crm/
+      - name: Deploy qbo function
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/crm
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy qbo --project-ref "$PROJECT_REF" --no-verify-jwt

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import QuickBooksCard from '../components/QuickBooksCard';
 import { bookingLink, getSettings, saveSettings, type Settings, copyText } from '../lib/db';
 
 /* DRAFT starting text only. Not legal advice: the owner's attorney must review before use.
@@ -39,6 +40,7 @@ export default function SettingsPage() {
     <section>
       <div className="bar"><h1>Settings</h1><a className="btn ghost" href="#/import">Import from Housecall Pro</a></div>
       {err && <p className="err" role="alert">{err}</p>}
+      <QuickBooksCard />
       <form onSubmit={submit}>
         <div className="card">
           <h2>Online booking links</h2>
