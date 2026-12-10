@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-09T14:13:52.603Z",
+  "generatedAt": "2026-12-10T14:19:45.122Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 217,
-      "totalUsers": 162,
-      "newUsers": 164,
+      "sessions": 222,
+      "totalUsers": 166,
+      "newUsers": 168,
       "engagedSessions": 77,
-      "screenPageViews": 402,
+      "screenPageViews": 407,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        164,
+        167,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        31,
+        33,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        171,
+        174,
         0
       ]
     },
@@ -197,6 +197,24 @@
     },
     {
       "dims": [
+        "/boiler-not-heating"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/boiler-replacement-cost-chicago"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/chicago-hvac-homeowner-guide"
       ],
       "vals": [
@@ -239,24 +257,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/hvac-andersonville-edgewater"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/hvac-arlington-heights"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        48
+        50
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Warsaw"
       ],
       "vals": [
-        16
+        18
       ]
     },
     {
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        116
+        117
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        103
+        107
       ]
     },
     {

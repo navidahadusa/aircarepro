@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-09)
+# Google Analytics 4 snapshot (2026-12-10)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 217 | 0 |
-| totalUsers | 162 | 0 |
-| newUsers | 164 | 0 |
+| sessions | 222 | 0 |
+| totalUsers | 166 | 0 |
+| newUsers | 168 | 0 |
 | engagedSessions | 77 | 0 |
-| screenPageViews | 402 | 0 |
+| screenPageViews | 407 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -31,8 +31,8 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 164 | 0 |
-| Organic Search | 31 | 0 |
+| Direct | 167 | 0 |
+| Organic Search | 33 | 0 |
 | Organic Social | 9 | 0 |
 | Paid Search | 6 | 0 |
 | Referral | 6 | 0 |
@@ -42,7 +42,7 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 171 | 0 |
+| / | 174 | 0 |
 | /how-to-clean-furnace-blower-wheel | 5 | 0 |
 | /contact | 3 | 0 |
 | /boiler-repair | 2 | 0 |
@@ -55,21 +55,21 @@ _No data yet._
 | /air-in-boiler-system | 1 | 0 |
 | /air-purifiers | 1 | 0 |
 | /boiler-installation | 1 | 0 |
+| /boiler-not-heating | 1 | 0 |
+| /boiler-replacement-cost-chicago | 1 | 0 |
 | /chicago-hvac-homeowner-guide | 1 | 0 |
 | /cracked-heat-exchanger-signs | 1 | 0 |
 | /financing | 1 | 0 |
 | /furnace-repair | 1 | 0 |
 | /how-often-change-furnace-filter | 1 | 0 |
-| /hvac-andersonville-edgewater | 1 | 0 |
-| /hvac-arlington-heights | 1 | 0 |
 
 ## Cities
 
 | City | Sessions |
 |---|---|
-| Chicago | 48 |
+| Chicago | 50 |
 | (not set) | 29 |
-| Warsaw | 16 |
+| Warsaw | 18 |
 | Ashburn | 10 |
 | Council Bluffs | 7 |
 | Pune | 6 |
@@ -87,7 +87,7 @@ _No data yet._
 
 | Device | Sessions |
 |---|---|
-| desktop | 116 |
-| mobile | 103 |
+| desktop | 117 |
+| mobile | 107 |
 | tablet | 1 |
 

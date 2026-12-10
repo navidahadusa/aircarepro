@@ -1,13 +1,13 @@
-# Search Console snapshot (2026-12-09)
+# Search Console snapshot (2026-12-10)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-09 → 2026-12-06 vs 2026-10-12 → 2026-11-08
+Property: `https://aircareprohvac.com/` · Period 2026-11-10 → 2026-12-07 vs 2026-10-13 → 2026-11-09
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| Clicks | 6 | — |
-| Impressions | 5873 | — |
+| Clicks | 9 | — |
+| Impressions | 6153 | — |
 | CTR | 0.1% | — |
-| Avg position | 52.8 | — |
+| Avg position | 52.6 | — |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
@@ -20,7 +20,7 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-09 → 2026-12-06 vs 2
 | 24 hour furnace repair west chicago | /hvac-west-town/ | 0 | 1 | 84.0 |
 | 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 1 | 71.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 75.0 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 53 | 50.3 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 55 | 50.5 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 79.0 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 1 | 73.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 8 | 31.6 |
@@ -29,14 +29,14 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-09 → 2026-12-06 vs 2
 | ac compressor repair skokie il | /ac-repair-skokie/ | 0 | 2 | 39.0 |
 | ac contractor arlington heights il | /ac-repair-arlington-heights/ | 0 | 1 | 80.0 |
 | ac contractor naperville | /ac-repair-naperville/ | 0 | 2 | 38.5 |
-| ac contractor rogers park | /hvac-west-town/ | 0 | 3 | 54.7 |
+| ac contractor rogers park | /hvac-portage-park/ | 0 | 2 | 92.5 |
+| ac contractor rogers park | /hvac-rogers-park/ | 0 | 1 | 79.0 |
+| ac contractor rogers park | /hvac-uptown/ | 0 | 1 | 97.0 |
+| ac contractor rogers park | /hvac-west-town/ | 0 | 5 | 59.4 |
 | ac contractor schaumburg il | /hvac-schaumburg/ | 0 | 2 | 61.0 |
 | ac emergency repair near arlington heights | /ac-repair-arlington-heights/ | 0 | 1 | 13.0 |
 | ac install in bucktown | /hvac-bucktown/ | 0 | 1 | 67.0 |
 | ac install in rogers park | / | 0 | 2 | 1.5 |
-| ac install in rogers park | /?utm_source=google&utm_medium=organic&utm_campaign=gbp | 0 | 3 | 1.3 |
-| ac install in rogers park | /hvac-norwood-park/ | 0 | 1 | 84.0 |
-| ac install in rogers park | /hvac-portage-park/ | 0 | 2 | 80.5 |
 
 ## Index status of key pages
 | URL | Verdict | Coverage | Last crawl |
@@ -52,9 +52,9 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-09 → 2026-12-06 vs 2
 | /hvac-evanston/ | PASS | Submitted and indexed | 2026-11-16 |
 | /hvac-skokie/ | PASS | Submitted and indexed | 2026-11-16 |
 | /blog/ | PASS | Submitted and indexed | 2026-11-18 |
-| /free-estimate/ | NEUTRAL | Discovered - currently not indexed | — |
+| /free-estimate/ | NEUTRAL | URL is unknown to Google | — |
 | /maintenance-plan/ | PASS | Submitted and indexed | 2026-11-16 |
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-09, 158 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-10, 159 URLs)

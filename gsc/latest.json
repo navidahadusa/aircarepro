@@ -1,20 +1,20 @@
 {
   "site": "https://aircareprohvac.com/",
-  "generatedAt": "2026-12-09T14:12:14.879Z",
+  "generatedAt": "2026-12-10T14:18:08.508Z",
   "errors": [],
   "sitemaps": [
     {
       "path": "https://aircareprohvac.com/sitemap-index.xml",
-      "lastSubmitted": "2026-12-09T14:12:14.918Z",
+      "lastSubmitted": "2026-12-10T14:18:08.542Z",
       "isPending": true,
       "isSitemapsIndex": true,
-      "lastDownloaded": "2026-12-08T14:17:17.981Z",
+      "lastDownloaded": "2026-12-09T14:12:16.555Z",
       "warnings": "0",
       "errors": "0",
       "contents": [
         {
           "type": "web",
-          "submitted": "158",
+          "submitted": "159",
           "indexed": "0"
         }
       ]
@@ -22,24 +22,33 @@
   ],
   "period": {
     "current": [
-      "2026-11-09",
-      "2026-12-06"
+      "2026-11-10",
+      "2026-12-07"
     ],
     "previous": [
-      "2026-10-12",
-      "2026-11-08"
+      "2026-10-13",
+      "2026-11-09"
     ]
   },
   "totals": {
     "current": {
-      "clicks": 6,
-      "impressions": 5873,
-      "ctr": 0.001021624382768602,
-      "position": 52.78937510641921
+      "clicks": 9,
+      "impressions": 6153,
+      "ctr": 0.0014627011214041932,
+      "position": 52.61904761904762
     },
     "previous": {}
   },
   "topQueries": [
+    {
+      "keys": [
+        "hvac"
+      ],
+      "clicks": 1,
+      "impressions": 10,
+      "ctr": 0.1,
+      "position": 1.1
+    },
     {
       "keys": [
         "\"chicago heating & cooling\" \"chicago\""
@@ -126,9 +135,9 @@
         "24 hour hvac service edgewater"
       ],
       "clicks": 0,
-      "impressions": 53,
+      "impressions": 55,
       "ctr": 0,
-      "position": 50.320754716981135
+      "position": 50.49090909090909
     },
     {
       "keys": [
@@ -153,63 +162,63 @@
         "247 ac repair portage"
       ],
       "clicks": 0,
-      "impressions": 23,
+      "impressions": 24,
       "ctr": 0,
-      "position": 68.43478260869566
+      "position": 68.16666666666667
     },
     {
       "keys": [
         "247 commercial hvac repairs portage"
       ],
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 11,
       "ctr": 0,
-      "position": 80.3
+      "position": 80.36363636363636
     },
     {
       "keys": [
         "247 furnace installation portage"
       ],
       "clicks": 0,
-      "impressions": 29,
+      "impressions": 30,
       "ctr": 0,
-      "position": 66.41379310344827
+      "position": 66.26666666666667
     },
     {
       "keys": [
         "247 furnace repair portage"
       ],
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 26,
       "ctr": 0,
-      "position": 64.72
+      "position": 64.53846153846155
     },
     {
       "keys": [
         "247 heating and cooling portage"
       ],
       "clicks": 0,
-      "impressions": 29,
+      "impressions": 30,
       "ctr": 0,
-      "position": 66.48275862068965
+      "position": 65.96666666666667
     },
     {
       "keys": [
         "247 heating installation portage"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 8,
       "ctr": 0,
-      "position": 72
+      "position": 74.25
     },
     {
       "keys": [
         "247 heating repair portage"
       ],
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 27,
       "ctr": 0,
-      "position": 55.07692307692308
+      "position": 54.888888888888886
     },
     {
       "keys": [
@@ -225,9 +234,9 @@
         "247 hvac repair portage"
       ],
       "clicks": 0,
-      "impressions": 40,
+      "impressions": 41,
       "ctr": 0,
-      "position": 65.525
+      "position": 65.46341463414635
     },
     {
       "keys": [
@@ -297,9 +306,9 @@
         "ac contractor rogers park"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 8,
       "ctr": 0,
-      "position": 54.666666666666664
+      "position": 70.125
     },
     {
       "keys": [
@@ -711,9 +720,9 @@
         "ac repair elmwood park"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 80
+      "position": 88
     },
     {
       "keys": [
@@ -909,9 +918,9 @@
         "ac repair west chicago"
       ],
       "clicks": 0,
-      "impressions": 31,
+      "impressions": 33,
       "ctr": 0,
-      "position": 77.03225806451613
+      "position": 77.39393939393939
     },
     {
       "keys": [
@@ -930,15 +939,6 @@
       "impressions": 10,
       "ctr": 0,
       "position": 69.7
-    },
-    {
-      "keys": [
-        "ac repair wicker park"
-      ],
-      "clicks": 0,
-      "impressions": 7,
-      "ctr": 0,
-      "position": 71.57142857142857
     }
   ],
   "topPages": [
@@ -947,27 +947,36 @@
         "https://aircareprohvac.com/how-to-clean-furnace-blower-wheel/"
       ],
       "clicks": 3,
-      "impressions": 164,
-      "ctr": 0.018292682926829267,
-      "position": 30.646341463414632
+      "impressions": 186,
+      "ctr": 0.016129032258064516,
+      "position": 30.322580645161292
     },
     {
       "keys": [
         "https://aircareprohvac.com/"
       ],
-      "clicks": 1,
-      "impressions": 213,
-      "ctr": 0.004694835680751174,
-      "position": 4.314553990610328
+      "clicks": 2,
+      "impressions": 215,
+      "ctr": 0.009302325581395349,
+      "position": 4.32093023255814
     },
     {
       "keys": [
         "https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp"
       ],
+      "clicks": 2,
+      "impressions": 117,
+      "ctr": 0.017094017094017096,
+      "position": 4.94017094017094
+    },
+    {
+      "keys": [
+        "https://aircareprohvac.com/heat-pump-not-heating-when-cold/"
+      ],
       "clicks": 1,
-      "impressions": 113,
-      "ctr": 0.008849557522123894,
-      "position": 5.017699115044247
+      "impressions": 102,
+      "ctr": 0.00980392156862745,
+      "position": 29.46078431372549
     },
     {
       "keys": [
@@ -983,9 +992,9 @@
         "https://aircareprohvac.com/about/"
       ],
       "clicks": 0,
-      "impressions": 38,
+      "impressions": 39,
       "ctr": 0,
-      "position": 35.3421052631579
+      "position": 34.64102564102564
     },
     {
       "keys": [
@@ -1064,9 +1073,9 @@
         "https://aircareprohvac.com/air-in-boiler-system/"
       ],
       "clicks": 0,
-      "impressions": 70,
+      "impressions": 75,
       "ctr": 0,
-      "position": 21.15714285714286
+      "position": 20.6
     },
     {
       "keys": [
@@ -1082,9 +1091,9 @@
         "https://aircareprohvac.com/best-temperature-chicago-winter/"
       ],
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 31,
       "ctr": 0,
-      "position": 6.8076923076923075
+      "position": 7.161290322580645
     },
     {
       "keys": [
@@ -1118,9 +1127,9 @@
         "https://aircareprohvac.com/boiler-pressure-guide/"
       ],
       "clicks": 0,
-      "impressions": 218,
+      "impressions": 236,
       "ctr": 0,
-      "position": 64.37614678899082
+      "position": 64.5
     },
     {
       "keys": [
@@ -1145,18 +1154,18 @@
         "https://aircareprohvac.com/chicago-hvac-homeowner-guide/"
       ],
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 17,
       "ctr": 0,
-      "position": 29.454545454545453
+      "position": 33.705882352941174
     },
     {
       "keys": [
         "https://aircareprohvac.com/contact/"
       ],
       "clicks": 0,
-      "impressions": 44,
+      "impressions": 47,
       "ctr": 0,
-      "position": 63.22727272727273
+      "position": 66.7872340425532
     },
     {
       "keys": [
@@ -1166,6 +1175,15 @@
       "impressions": 4,
       "ctr": 0,
       "position": 13.25
+    },
+    {
+      "keys": [
+        "https://aircareprohvac.com/dry-air-in-winter/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 60
     },
     {
       "keys": [
@@ -1208,9 +1226,9 @@
         "https://aircareprohvac.com/furnace-inducer-motor-replacement/"
       ],
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 45,
       "ctr": 0,
-      "position": 26.085714285714285
+      "position": 24.533333333333335
     },
     {
       "keys": [
@@ -1253,9 +1271,9 @@
         "https://aircareprohvac.com/furnace-installation-skokie/"
       ],
       "clicks": 0,
-      "impressions": 160,
+      "impressions": 163,
       "ctr": 0,
-      "position": 43.16875
+      "position": 43.11042944785276
     },
     {
       "keys": [
@@ -1271,9 +1289,9 @@
         "https://aircareprohvac.com/furnace-not-working-keep-house-warm/"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 9,
       "ctr": 0,
-      "position": 21.714285714285715
+      "position": 20.77777777777778
     },
     {
       "keys": [
@@ -1298,9 +1316,9 @@
         "https://aircareprohvac.com/furnace-replacement-cost-chicago/"
       ],
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 21,
       "ctr": 0,
-      "position": 59.142857142857146
+      "position": 55.19047619047619
     },
     {
       "keys": [
@@ -1310,6 +1328,15 @@
       "impressions": 11,
       "ctr": 0,
       "position": 62
+    },
+    {
+      "keys": [
+        "https://aircareprohvac.com/furnace-smells-like-burning/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
     },
     {
       "keys": [
@@ -1337,15 +1364,6 @@
       "impressions": 29,
       "ctr": 0,
       "position": 52.93103448275862
-    },
-    {
-      "keys": [
-        "https://aircareprohvac.com/heat-pump-not-heating-when-cold/"
-      ],
-      "clicks": 0,
-      "impressions": 84,
-      "ctr": 0,
-      "position": 30.083333333333332
     },
     {
       "keys": [
@@ -1406,9 +1424,9 @@
         "https://aircareprohvac.com/hvac-andersonville-edgewater/"
       ],
       "clicks": 0,
-      "impressions": 385,
+      "impressions": 406,
       "ctr": 0,
-      "position": 52.202597402597405
+      "position": 51.95566502463054
     },
     {
       "keys": [
@@ -1424,18 +1442,18 @@
         "https://aircareprohvac.com/hvac-avondale/"
       ],
       "clicks": 0,
-      "impressions": 37,
+      "impressions": 38,
       "ctr": 0,
-      "position": 70.32432432432432
+      "position": 70.6842105263158
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-bucktown/"
       ],
       "clicks": 0,
-      "impressions": 74,
+      "impressions": 76,
       "ctr": 0,
-      "position": 49.71621621621622
+      "position": 49.4078947368421
     },
     {
       "keys": [
@@ -1460,9 +1478,9 @@
         "https://aircareprohvac.com/hvac-edison-park/"
       ],
       "clicks": 0,
-      "impressions": 47,
+      "impressions": 49,
       "ctr": 0,
-      "position": 39.46808510638298
+      "position": 39
     },
     {
       "keys": [
@@ -1478,9 +1496,9 @@
         "https://aircareprohvac.com/hvac-irving-park/"
       ],
       "clicks": 0,
-      "impressions": 74,
+      "impressions": 76,
       "ctr": 0,
-      "position": 77.70270270270271
+      "position": 78.0657894736842
     },
     {
       "keys": [
@@ -1496,18 +1514,18 @@
         "https://aircareprohvac.com/hvac-lakeview/"
       ],
       "clicks": 0,
-      "impressions": 346,
+      "impressions": 365,
       "ctr": 0,
-      "position": 53.554913294797686
+      "position": 53.106849315068494
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-lincoln-park/"
       ],
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 18,
       "ctr": 0,
-      "position": 65.57142857142857
+      "position": 66.5
     },
     {
       "keys": [
@@ -1523,9 +1541,9 @@
         "https://aircareprohvac.com/hvac-lincolnwood/"
       ],
       "clicks": 0,
-      "impressions": 40,
+      "impressions": 48,
       "ctr": 0,
-      "position": 77.65
+      "position": 77.16666666666667
     },
     {
       "keys": [
@@ -1550,27 +1568,27 @@
         "https://aircareprohvac.com/hvac-morton-grove/"
       ],
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 21,
       "ctr": 0,
-      "position": 62.05882352941177
+      "position": 63.38095238095238
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-niles/"
       ],
       "clicks": 0,
-      "impressions": 58,
+      "impressions": 66,
       "ctr": 0,
-      "position": 77.1896551724138
+      "position": 77.57575757575758
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-norwood-park/"
       ],
       "clicks": 0,
-      "impressions": 40,
+      "impressions": 42,
       "ctr": 0,
-      "position": 77.875
+      "position": 78.47619047619048
     },
     {
       "keys": [
@@ -1586,36 +1604,36 @@
         "https://aircareprohvac.com/hvac-park-ridge/"
       ],
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 15,
       "ctr": 0,
-      "position": 60.375
+      "position": 69.06666666666666
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-portage-park/"
       ],
       "clicks": 0,
-      "impressions": 802,
+      "impressions": 843,
       "ctr": 0,
-      "position": 70.15336658354114
+      "position": 70.18742586002372
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-ravenswood/"
       ],
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 12,
       "ctr": 0,
-      "position": 59.875
+      "position": 54
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-rogers-park/"
       ],
       "clicks": 0,
-      "impressions": 40,
+      "impressions": 41,
       "ctr": 0,
-      "position": 65.7
+      "position": 66.02439024390245
     },
     {
       "keys": [
@@ -1631,9 +1649,9 @@
         "https://aircareprohvac.com/hvac-skokie/"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 9,
       "ctr": 0,
-      "position": 62.42857142857143
+      "position": 65.22222222222223
     },
     {
       "keys": [
@@ -1649,27 +1667,27 @@
         "https://aircareprohvac.com/hvac-uptown/"
       ],
       "clicks": 0,
-      "impressions": 43,
+      "impressions": 44,
       "ctr": 0,
-      "position": 67.30232558139535
+      "position": 67.97727272727273
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-west-ridge/"
       ],
       "clicks": 0,
-      "impressions": 54,
+      "impressions": 55,
       "ctr": 0,
-      "position": 73.29629629629629
+      "position": 73.36363636363636
     },
     {
       "keys": [
         "https://aircareprohvac.com/hvac-west-town/"
       ],
       "clicks": 0,
-      "impressions": 187,
+      "impressions": 194,
       "ctr": 0,
-      "position": 67.58823529411765
+      "position": 67.9278350515464
     },
     {
       "keys": [
@@ -1721,9 +1739,9 @@
         "https://aircareprohvac.com/no-heat-two-flat-landlord-checklist/"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 1
+      "position": 4
     },
     {
       "keys": [
@@ -1739,9 +1757,9 @@
         "https://aircareprohvac.com/radiator-not-heating-up/"
       ],
       "clicks": 0,
-      "impressions": 27,
+      "impressions": 48,
       "ctr": 0,
-      "position": 15.148148148148149
+      "position": 12.916666666666666
     },
     {
       "keys": [
@@ -1802,9 +1820,9 @@
         "https://aircareprohvac.com/steam-boiler-repair-chicago/"
       ],
       "clicks": 0,
-      "impressions": 30,
+      "impressions": 31,
       "ctr": 0,
-      "position": 48.7
+      "position": 49.83870967741935
     },
     {
       "keys": [
@@ -1823,24 +1841,6 @@
       "impressions": 189,
       "ctr": 0,
       "position": 40.67195767195767
-    },
-    {
-      "keys": [
-        "https://aircareprohvac.com/thermostat-installation/"
-      ],
-      "clicks": 0,
-      "impressions": 185,
-      "ctr": 0,
-      "position": 52.108108108108105
-    },
-    {
-      "keys": [
-        "https://aircareprohvac.com/uv-air-sanitizers/"
-      ],
-      "clicks": 0,
-      "impressions": 156,
-      "ctr": 0,
-      "position": 40.16025641025641
     }
   ],
   "localQueries": [
@@ -1930,9 +1930,9 @@
         "https://aircareprohvac.com/hvac-andersonville-edgewater/"
       ],
       "clicks": 0,
-      "impressions": 53,
+      "impressions": 55,
       "ctr": 0,
-      "position": 50.320754716981135
+      "position": 50.49090909090909
     },
     {
       "keys": [
@@ -2017,12 +2017,42 @@
     {
       "keys": [
         "ac contractor rogers park",
+        "https://aircareprohvac.com/hvac-portage-park/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 92.5
+    },
+    {
+      "keys": [
+        "ac contractor rogers park",
+        "https://aircareprohvac.com/hvac-rogers-park/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 79
+    },
+    {
+      "keys": [
+        "ac contractor rogers park",
+        "https://aircareprohvac.com/hvac-uptown/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 97
+    },
+    {
+      "keys": [
+        "ac contractor rogers park",
         "https://aircareprohvac.com/hvac-west-town/"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 5,
       "ctr": 0,
-      "position": 54.666666666666664
+      "position": 59.4
     },
     {
       "keys": [
@@ -2850,9 +2880,9 @@
         "https://aircareprohvac.com/hvac-west-town/"
       ],
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 23,
       "ctr": 0,
-      "position": 81.19047619047619
+      "position": 81.34782608695652
     },
     {
       "keys": [
@@ -3607,6 +3637,16 @@
     {
       "keys": [
         "air conditioning repair chicago park",
+        "https://aircareprohvac.com/hvac-edison-park/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+    },
+    {
+      "keys": [
+        "air conditioning repair chicago park",
         "https://aircareprohvac.com/service-areas/"
       ],
       "clicks": 0,
@@ -3653,6 +3693,16 @@
       "impressions": 5,
       "ctr": 0,
       "position": 76.2
+    },
+    {
+      "keys": [
+        "air conditioning repair lincoln park",
+        "https://aircareprohvac.com/hvac-lincoln-park/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 80
     },
     {
       "keys": [
@@ -3760,9 +3810,9 @@
         "https://aircareprohvac.com/hvac-west-ridge/"
       ],
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 15,
       "ctr": 0,
-      "position": 79.92857142857143
+      "position": 79.73333333333333
     },
     {
       "keys": [
@@ -3770,9 +3820,9 @@
         "https://aircareprohvac.com/hvac-west-town/"
       ],
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 17,
       "ctr": 0,
-      "position": 83.375
+      "position": 83.41176470588235
     },
     {
       "keys": [
@@ -3920,9 +3970,9 @@
         "https://aircareprohvac.com/hvac-bucktown/"
       ],
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 11,
       "ctr": 0,
-      "position": 42.55555555555556
+      "position": 41.72727272727273
     },
     {
       "keys": [
@@ -4210,9 +4260,9 @@
         "https://aircareprohvac.com/hvac-lakeview/"
       ],
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 37,
       "ctr": 0,
-      "position": 67.6
+      "position": 66.45945945945945
     },
     {
       "keys": [
@@ -4223,6 +4273,16 @@
       "impressions": 1,
       "ctr": 0,
       "position": 45
+    },
+    {
+      "keys": [
+        "boiler replacement cost chicago",
+        "https://aircareprohvac.com/furnace-replacement-cost-chicago/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
     },
     {
       "keys": [
@@ -4340,9 +4400,9 @@
         "https://aircareprohvac.com/chicago-hvac-homeowner-guide/"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
-      "position": 49
+      "position": 63.666666666666664
     },
     {
       "keys": [
@@ -4850,9 +4910,9 @@
         "https://aircareprohvac.com/hvac-avondale/"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 4,
       "ctr": 0,
-      "position": 75
+      "position": 77.25
     },
     {
       "keys": [
@@ -5080,9 +5140,9 @@
         "https://aircareprohvac.com/furnace-installation-skokie/"
       ],
       "clicks": 0,
-      "impressions": 67,
+      "impressions": 70,
       "ctr": 0,
-      "position": 43.25373134328358
+      "position": 43.114285714285714
     },
     {
       "keys": [
@@ -5233,126 +5293,6 @@
       "impressions": 2,
       "ctr": 0,
       "position": 88.5
-    },
-    {
-      "keys": [
-        "furnace maintenance lakeview",
-        "https://aircareprohvac.com/hvac-lakeview/"
-      ],
-      "clicks": 0,
-      "impressions": 43,
-      "ctr": 0,
-      "position": 53.06976744186046
-    },
-    {
-      "keys": [
-        "furnace maintenance lincoln park",
-        "https://aircareprohvac.com/hvac-lincoln-square/"
-      ],
-      "clicks": 0,
-      "impressions": 3,
-      "ctr": 0,
-      "position": 85.33333333333333
-    },
-    {
-      "keys": [
-        "furnace maintenance lincoln park",
-        "https://aircareprohvac.com/hvac-lincolnwood/"
-      ],
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 85.84615384615384
-    },
-    {
-      "keys": [
-        "furnace maintenance lincoln park",
-        "https://aircareprohvac.com/service-areas/"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 40.5
-    },
-    {
-      "keys": [
-        "furnace maintenance lincoln square il",
-        "https://aircareprohvac.com/hvac-lincoln-square/"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 49
-    },
-    {
-      "keys": [
-        "furnace maintenance skokie",
-        "https://aircareprohvac.com/ac-repair-skokie/"
-      ],
-      "clicks": 0,
-      "impressions": 1,
-      "ctr": 0,
-      "position": 33
-    },
-    {
-      "keys": [
-        "furnace maintenance skokie",
-        "https://aircareprohvac.com/furnace-repair-skokie/"
-      ],
-      "clicks": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 45.5
-    },
-    {
-      "keys": [
-        "furnace maintenance skokie il",
-        "https://aircareprohvac.com/ac-repair-skokie/"
-      ],
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 39
-    },
-    {
-      "keys": [
-        "furnace maintenance skokie il",
-        "https://aircareprohvac.com/furnace-installation-skokie/"
-      ],
-      "clicks": 0,
-      "impressions": 13,
-      "ctr": 0,
-      "position": 57.07692307692308
-    },
-    {
-      "keys": [
-        "furnace maintenance skokie il",
-        "https://aircareprohvac.com/furnace-repair-skokie/"
-      ],
-      "clicks": 0,
-      "impressions": 5,
-      "ctr": 0,
-      "position": 48
-    },
-    {
-      "keys": [
-        "furnace maintenance skokie il",
-        "https://aircareprohvac.com/hvac-skokie/"
-      ],
-      "clicks": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 71.16666666666667
-    },
-    {
-      "keys": [
-        "furnace maintenance ukrainian village il",
-        "https://aircareprohvac.com/hvac-ukrainian-village/"
-      ],
-      "clicks": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 49.75
     }
   ],
   "inspections": [
@@ -5436,7 +5376,7 @@
     {
       "url": "/free-estimate/",
       "verdict": "NEUTRAL",
-      "coverage": "Discovered - currently not indexed",
+      "coverage": "URL is unknown to Google",
       "lastCrawl": null,
       "googleCanonical": null
     },
