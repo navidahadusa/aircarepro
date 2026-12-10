@@ -116,4 +116,14 @@ If the blower runs but the air stays cool, the strips, a sequencer or a limit sw
 
 Heat pump repair in Evanston, Skokie, Wilmette and across Chicago, 24/7.
 
+## Post · Thu Dec 24 · Keywords: furnace not turning on when cold, furnace repair Rogers Park · Button: Learn more → https://aircareprohvac.com/furnace-not-turning-on-when-cold/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-24.jpg`
+Furnace not turning on now that it's cold? Check the two white PVC pipes outside first.
+
+High-efficiency furnaces pull air in and push exhaust out through those pipes. Drifting snow or a cap of ice can block them, and the furnace shuts itself off for safety. Clear them gently by hand; cold PVC cracks easily.
+
+Still nothing? Check the thermostat, the furnace switch, the breaker and the filter. If it starts and shuts off again, stop resetting it and write down the blinking code on the control board.
+
+Furnace repair in Rogers Park, Edgewater, Evanston and across Chicago, 24/7, holidays included.
+
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.

@@ -21,7 +21,7 @@ faqs:
     a: "It can. The pressure switch is designed to stop the furnace before that happens, but safety controls can fail. Keep working CO alarms on every level of the home, and if one sounds, get everyone outside and call 911 before anything else."
   - q: "My furnace still won't start after I cleared the snow. What now?"
     a: "Turn the thermostat off for a few minutes, then back to Heat. If that doesn't work, switch the furnace off at its service switch for a minute and back on. If it still won't run, the pressure switch, inducer motor or condensate drain may need attention, or water may have frozen inside the pipe. Call for service rather than resetting it over and over."
-related: ["furnace-repair", "carbon-monoxide-safety", "emergency-hvac", "frozen-furnace-condensate", "furnace-wont-turn-on", "carbon-monoxide-safety-tips"]
+related: ["furnace-not-turning-on-when-cold", "furnace-repair", "carbon-monoxide-safety", "emergency-hvac", "frozen-furnace-condensate", "furnace-wont-turn-on", "carbon-monoxide-safety-tips"]
 photo: carrierFurnace
 draft: false
 ---
