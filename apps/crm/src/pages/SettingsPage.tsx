@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { bookingLink, getSettings, saveSettings, type Settings } from '../lib/db';
+import { bookingLink, getSettings, saveSettings, type Settings, copyText } from '../lib/db';
 
 /* DRAFT starting text only. Not legal advice: the owner's attorney must review before use.
    Illinois: the Home Repair and Remodeling Act requires a written contract and the Attorney General's
@@ -21,9 +21,12 @@ export default function SettingsPage() {
   if (!s) return <p>{err || 'Loading…'}</p>;
 
   const set = (k: keyof Settings) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setS({ ...s, [k]: e.target.value });
+  const num = (k: keyof Settings) => (e: React.ChangeEvent<HTMLInputElement>) => setS({ ...s, [k]: e.target.value.replace(/[^\d.]/g, '') });  // kept as typed, converted on save
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    try { await saveSettings(s!); setSaved('Saved'); setTimeout(() => setSaved(''), 1500); } catch (x) { setErr((x as Error).message); }
+    const NUMS = ['tax_rate', 'invoice_due_days', 'estimate_followup_days', 'invoice_reminder_days', 'review_delay_days', 'plan_notice_days'] as const;
+    const clean = { ...s! } as Settings; for (const k of NUMS) (clean as unknown as Record<string, number>)[k] = Number(s![k] ?? 0) || 0;
+    try { await saveSettings(clean); setSaved('Saved'); setTimeout(() => setSaved(''), 1500); } catch (x) { setErr((x as Error).message); }
   }
   const term = (k: keyof typeof DRAFT, label: string, help: string) => (
     <label className="wide">{label}<span className="hint">{help}</span>
@@ -34,7 +37,7 @@ export default function SettingsPage() {
 
   return (
     <section>
-      <div className="bar"><h1>Settings</h1></div>
+      <div className="bar"><h1>Settings</h1><a className="btn ghost" href="#/import">Import from Housecall Pro</a></div>
       {err && <p className="err" role="alert">{err}</p>}
       <form onSubmit={submit}>
         <div className="card">
@@ -44,7 +47,7 @@ export default function SettingsPage() {
             <div key={src} className="linkrow">
               <span>{label}</span>
               <input readOnly value={bookingLink(src)} onFocus={(e) => e.target.select()} aria-label={`${label} booking link`} />
-              <button type="button" className="ghost small" onClick={() => navigator.clipboard?.writeText(bookingLink(src))}>Copy</button>
+              <button type="button" className="ghost small" onClick={() => copyText(bookingLink(src))}>Copy</button>
               <a className="btn ghost small" href={bookingLink(src)} target="_blank" rel="noopener">Open</a>
             </div>
           ))}
@@ -70,6 +73,26 @@ export default function SettingsPage() {
           <label className="wide">On my way<textarea rows={2} value={s.msg_on_the_way} onChange={set('msg_on_the_way')} /></label>
           <label className="wide">Estimate<textarea rows={2} value={s.msg_estimate} onChange={set('msg_estimate')} /></label>
           <label className="wide">Invoice / payment<textarea rows={2} value={s.msg_invoice} onChange={set('msg_invoice')} /></label>
+        </div>
+        <div className="card grid">
+          <h2 className="wide">Invoices</h2>
+          <label>Sales tax % (0 if you don't charge it)<input inputMode="decimal" value={s.tax_rate ?? 0} onChange={num('tax_rate')} /></label>
+          <label>Invoice due in (days, 0 = on receipt)<input inputMode="numeric" value={s.invoice_due_days ?? 0} onChange={num('invoice_due_days')} /></label>
+        </div>
+        <div className="card grid">
+          <h2 className="wide">Follow-ups (automations)</h2>
+          <p className="hint wide">The Follow-ups page uses these to decide who to contact and what to say. Extra placeholders: {'{service} {plan}'}; {'{link}'} is the booking, estimate, invoice, review or portal link for that follow-up.</p>
+          <label className="wide">Google review link<span className="hint">Google Business Profile → Ask for reviews → copy the link. Empty = the website's review page.</span><input type="url" value={s.review_url ?? ''} onChange={set('review_url')} placeholder="https://g.page/r/…/review" /></label>
+          <label>Estimate follow-up after (days)<input inputMode="numeric" value={s.estimate_followup_days ?? 2} onChange={num('estimate_followup_days')} /></label>
+          <label>Payment reminder every (days)<input inputMode="numeric" value={s.invoice_reminder_days ?? 3} onChange={num('invoice_reminder_days')} /></label>
+          <label>Ask for a review after (days)<input inputMode="numeric" value={s.review_delay_days ?? 0} onChange={num('review_delay_days')} /></label>
+          <label>Plan visit reminder (days before due)<input inputMode="numeric" value={s.plan_notice_days ?? 30} onChange={num('plan_notice_days')} /></label>
+          <label className="wide">Reply to a new lead<textarea rows={2} value={s.msg_lead_reply ?? ''} onChange={set('msg_lead_reply')} /></label>
+          <label className="wide">Appointment reminder (day before)<textarea rows={2} value={s.msg_reminder ?? ''} onChange={set('msg_reminder')} /></label>
+          <label className="wide">Estimate follow-up<textarea rows={2} value={s.msg_estimate_followup ?? ''} onChange={set('msg_estimate_followup')} /></label>
+          <label className="wide">Payment reminder<textarea rows={2} value={s.msg_invoice_reminder ?? ''} onChange={set('msg_invoice_reminder')} /></label>
+          <label className="wide">Review request<textarea rows={2} value={s.msg_review ?? ''} onChange={set('msg_review')} /></label>
+          <label className="wide">Plan visit due<textarea rows={2} value={s.msg_plan_due ?? ''} onChange={set('msg_plan_due')} /></label>
         </div>
         <div className="actions sticky"><button>Save settings</button><span className="ok" aria-live="polite">{saved}</span></div>
       </form>

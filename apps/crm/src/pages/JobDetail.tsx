@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
-  customerName, fill, get, getSettings, JOB_STATUSES, jobTotal, list, mailLink, money, photoUrl, remove, save, smsLink, uploadPhoto,
-  type Customer, type Estimate, type Job, type JobItem, type JobPhoto, type PriceItem, type Settings, type Signature, type Staff,
+  createInvoice, customerName, fill, get, getSettings, invoiceTotal, JOB_STATUSES, jobTotal, list, mailLink, money, photoUrl, remove, save, smsLink, uploadPhoto,
+  type Customer, type Estimate, type Invoice, type Job, type JobItem, type JobPhoto, type PriceItem, type Settings, type Signature, type Staff,
 } from '../lib/db';
 import type { GpsState } from '../lib/gps';
 import { go, isManager, useMe } from '../App';
@@ -9,6 +9,9 @@ import ItemPicker from '../components/ItemPicker';
 import EquipmentList from '../components/EquipmentList';
 import { IL_ACK_TEXT, IL_PAMPHLET_URL, SignatureView, SignDialog } from '../components/Sign';
 import { Help, JobSteps } from '../components/Help';
+import Checklist from '../components/Checklist';
+import TimeClock from '../components/TimeClock';
+import { advancePlan } from '../components/ServicePlans';
 
 type Line = Omit<JobItem, 'id' | 'job_id'> & { id?: string };
 const toLocal = (iso: string | null) => { if (!iso) return ''; const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
@@ -28,6 +31,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   const [photos, setPhotos] = useState<JobPhoto[]>([]);
   const [sigs, setSigs] = useState<Signature[]>([]);
   const [settings, setSettings] = useState<Settings | null>(null);
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [signing, setSigning] = useState<null | 'work_authorization' | 'completion' | 'consumer_rights'>(null);
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
@@ -43,6 +47,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
     list<PriceItem>('price_items', { order: 'name', ascending: true }).then((p) => setPrices(p.filter((x) => x.active)));
     list<JobItem>('job_items', { eq: ['job_id', id], order: 'position', ascending: true }).then(setLines);
     getSettings().then(setSettings);
+    list<Invoice>('invoices', { eq: ['job_id', id], order: 'created_at' }).then(setInvoices).catch(() => {});
     loadPhotos(); loadSigs();
     gps.setJobId(id);
     return () => gps.setJobId(null);
@@ -68,7 +73,10 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
 
   async function persist(j: Job) {
     if (j.scheduled_start && j.status === 'unscheduled') j.status = 'scheduled';
+    const wasDone = job?.status === 'completed';
+    if (j.status === 'completed' && !j.completed_at) j.completed_at = new Date().toISOString();
     const out = await save('jobs', j);
+    if (j.status === 'completed' && !wasDone && j.plan_id) await advancePlan(j.plan_id).catch(() => {});
     for (const rid of removed) await remove('job_items', rid);
     setRemoved([]);
     const fresh: Line[] = [];
@@ -109,6 +117,19 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
       for (const p of photos) await remove('job_photos', p.id);
       await remove('jobs', id);
       go({ page: 'today' });
+    } catch (x) { setErr((x as Error).message); }
+  }
+  async function makeInvoice() {
+    try {
+      const j = await persist({ ...job! });
+      const days = Number(settings?.invoice_due_days ?? 0);
+      const due = new Date(); due.setDate(due.getDate() + days);
+      const inv = await createInvoice({
+        customer_id: j.customer_id, job_id: j.id, status: 'draft', created_by: me?.id ?? null,
+        items: lines.map((l) => ({ name: l.name, description: l.description, qty: Number(l.qty), unit_price: Number(l.unit_price) })),
+        tax_rate: Number(settings?.tax_rate ?? 0), notes: '', due_date: due.toISOString().slice(0, 10), payment_link: j.payment_link ?? '', paid_at: null, paid_method: '', sent_at: null,
+      });
+      go({ page: 'invoice', id: inv.id });
     } catch (x) { setErr((x as Error).message); }
   }
   async function markPaid() { try { await persist({ ...job!, payment_status: 'paid', paid_at: new Date().toISOString() }); flash('Marked paid'); } catch (x) { setErr((x as Error).message); } }
@@ -202,6 +223,20 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
         <div className="wide actions noprint"><button>Save job</button></div>
       </form>
 
+      <div className="card">
+        <h2>Checklist</h2>
+        <Help>Load a standard checklist (furnace, AC, boiler, heat pump, install), tick items as you go and write readings. It saves with the job and prints with it.</Help>
+        <Checklist items={job.checklist ?? []} onChange={(items) => { const j = { ...job, checklist: items }; setJob(j); save('jobs', { id: job.id, checklist: items }).catch((x) => setErr((x as Error).message)); }} disabled={!mgr && !myJob} />
+      </div>
+
+      {(myJob || mgr) && (
+        <div className="card noprint">
+          <h2>Time clock</h2>
+          <Help>Tap Start drive when you leave, Start work when you arrive, Clock out when you're done. The office sees hours per job and per technician in Reports.</Help>
+          <TimeClock jobId={id} me={me} staff={staff} />
+        </div>
+      )}
+
       {cust && (
         <div className="card">
           <h2>Equipment</h2>
@@ -221,6 +256,13 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
 
       <div className="card pay noprint">
         <h2>Payment <span className={`pill p-${job.payment_status}`}>{job.payment_status}</span></h2>
+        {mgr && (
+          <div className="invoice-box">
+            {invoices.map((i) => <a key={i.id} className="btn ghost" href={`#/invoice/${i.id}`}>Invoice #{i.number} · {money(invoiceTotal(i))} · {i.status}</a>)}
+            {!invoices.some((i) => i.status !== 'void') && <button type="button" onClick={makeInvoice} disabled={!lines.length}>Create invoice from this job</button>}
+            {!lines.length && <span className="hint">Add services and parts first.</span>}
+          </div>
+        )}
         <Help>The customer pays through QuickBooks. The office pastes the QuickBooks payment link here; then text or email it to the customer.</Help>
         {mgr && (
           <label>QuickBooks payment link
