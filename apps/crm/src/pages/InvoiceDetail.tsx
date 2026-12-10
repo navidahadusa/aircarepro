@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  copyText, customerName, fill, get, getSettings, invoiceLink, invoiceSubtotal, invoiceTotal, logActivity, mailLink, money, save, smsLink,
+  copyText, customerName, DEMO, fill, get, qbo, type QboStatus, getSettings, invoiceLink, invoiceSubtotal, invoiceTotal, logActivity, mailLink, money, save, smsLink,
   type Customer, type Invoice, type InvoiceLine, type Job, type Settings,
 } from '../lib/db';
 import { useMe } from '../App';
@@ -18,6 +18,8 @@ export default function InvoiceDetail({ id }: { id: string }) {
   const [method, setMethod] = useState('card');
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const [qb, setQb] = useState<QboStatus | null>(null);
+  const [qbBusy, setQbBusy] = useState(false);
 
   useEffect(() => {
     get<Invoice>('invoices', id).then((i) => {
@@ -25,6 +27,7 @@ export default function InvoiceDetail({ id }: { id: string }) {
       if (i) { get<Customer>('customers', i.customer_id).then(setCust); if (i.job_id) get<Job>('jobs', i.job_id).then(setJob); }
     }).catch((x) => setErr(x.message));
     getSettings().then(setSettings);
+    if (!DEMO) qbo<QboStatus>('status').then(setQb).catch(() => setQb(null));
   }, [id]);
   if (!inv) return <p>{err || 'Loading…'}</p>;
 
@@ -53,6 +56,17 @@ export default function InvoiceDetail({ id }: { id: string }) {
     await persist({ status: 'paid', paid_at: now, paid_method: method }, 'Marked paid');
     if (job) await save('jobs', { id: job.id, payment_status: 'paid', paid_at: now });
     await logActivity({ kind: 'system', customer_id: inv!.customer_id, invoice_id: inv!.id, job_id: inv!.job_id, body: `Invoice #${inv!.number} paid (${method}, ${money(total)})` }, me?.id);
+  }
+  async function toQuickBooks() {
+    setQbBusy(true); setErr('');
+    try {
+      await persist({ items: inv!.items, due_date: inv!.due_date, tax_rate: inv!.tax_rate, notes: inv!.notes });
+      const r = await qbo<{ link: string; doc_number: string; note: string }>('push_invoice', { invoice_id: inv!.id });
+      const fresh = await get<Invoice>('invoices', inv!.id); if (fresh) setInv(fresh);
+      flash(r.link ? `In QuickBooks as #${r.doc_number}; Pay link added` : `In QuickBooks as #${r.doc_number}`);
+      if (r.note) setErr(r.note);
+    } catch (x) { setErr((x as Error).message); }
+    setQbBusy(false);
   }
   async function voidIt() {
     if (!confirm('Void this invoice? It stays on record but no longer counts as owed.')) return;
@@ -109,6 +123,13 @@ export default function InvoiceDetail({ id }: { id: string }) {
         {editable && <div className="wide actions"><button onClick={() => persist({ items: inv.items, due_date: inv.due_date, tax_rate: inv.tax_rate, payment_link: inv.payment_link, notes: inv.notes }, 'Saved')}>Save invoice</button></div>}
       </div>
 
+      {qb?.connected && inv.status !== 'void' && inv.status !== 'paid' && (
+        <div className="card noprint qb">
+          <h2>QuickBooks {inv.qbo_id && <span className="pill pl-active">#{inv.qbo_doc_number || inv.qbo_id}</span>}</h2>
+          <Help>{inv.qbo_id ? 'This invoice is in QuickBooks. If you changed lines or the due date, update it before sending.' : 'Step 1: create this invoice in QuickBooks. Its Pay now link (card or bank) is added here automatically. Step 2: send it below.'}</Help>
+          <button onClick={toQuickBooks} disabled={qbBusy}>{qbBusy ? 'Working…' : inv.qbo_id ? 'Update in QuickBooks' : 'Create in QuickBooks + get Pay link'}</button>
+        </div>
+      )}
       {inv.status !== 'void' && (
         <div className="card noprint">
           <h2>Send</h2>

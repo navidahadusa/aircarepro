@@ -1,0 +1,6 @@
+# Minimal Supabase CLI config, used only to deploy the CRM's edge functions (see .github/workflows/crm-functions.yml).
+project_id = "aircare-crm"
+
+[functions.qbo]
+# Intuit's OAuth redirect has no Supabase login; the function checks the caller's login itself on every other route.
+verify_jwt = false

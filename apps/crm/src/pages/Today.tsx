@@ -44,6 +44,12 @@ export default function Today() {
       <div className="bar"><h1>Today</h1><span className="hint">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span></div>
       <Help>{isManager(me) ? 'Today\'s jobs for the whole team, plus jobs that need a time or a payment.' : 'Your jobs for today. Tap a job to call the customer, get directions, and move it forward step by step.'}</Help>
       {err && <p className="err" role="alert">{err}</p>}
+      {isManager(me) && now.getDate() <= 5 && (
+        <a className="card fu-banner month-banner" href="#/reports?monthly=1">
+          <b>{new Date(now.getFullYear(), now.getMonth() - 1, 15).toLocaleDateString(undefined, { month: 'long' })} report is ready</b>
+          <span>Revenue, jobs, leads by source and close rate for last month. Open it, or print it as a PDF.</span>
+        </a>
+      )}
       {!!fus.length && (
         <a className="card fu-banner" href="#/followups">
           <b>{fus.length} follow-up{fus.length === 1 ? '' : 's'} to send today</b>

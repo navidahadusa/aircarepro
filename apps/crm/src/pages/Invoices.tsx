@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { customerName, invoiceTotal, list, money, type Customer, type Invoice } from '../lib/db';
+import { customerName, DEMO, invoiceTotal, list, money, qbo, type Customer, type Invoice } from '../lib/db';
 import { Help } from '../components/Help';
 
 export const INV_LABEL: Record<Invoice['status'], string> = { draft: 'Draft', sent: 'Sent', paid: 'Paid', void: 'Void' };
@@ -11,11 +11,15 @@ export default function Invoices() {
   const [cust, setCust] = useState<Record<string, Customer>>({});
   const [filter, setFilter] = useState<'open' | 'overdue' | 'paid' | 'all'>('open');
   const [err, setErr] = useState('');
+  const [qbNote, setQbNote] = useState('');
 
+  const load = () => Promise.all([list<Invoice>('invoices', { order: 'created_at' }), list<Customer>('customers')])
+    .then(([i, c]) => { setRows(i); setCust(Object.fromEntries(c.map((x) => [x.id, x]))); })
+    .catch((x) => setErr(x.message));
   useEffect(() => {
-    Promise.all([list<Invoice>('invoices', { order: 'created_at' }), list<Customer>('customers')])
-      .then(([i, c]) => { setRows(i); setCust(Object.fromEntries(c.map((x) => [x.id, x]))); })
-      .catch((x) => setErr(x.message));
+    load();
+    // QuickBooks: pick up payments made through the Pay now links (silently skipped when not connected)
+    if (!DEMO) qbo<{ checked: number; paid: number }>('sync_payments').then((r) => { if (r.paid) { setQbNote(`${r.paid} invoice${r.paid === 1 ? '' : 's'} marked paid from QuickBooks.`); load(); } }).catch(() => {});
   }, []);
 
   const open = rows.filter((r) => r.status === 'sent' || r.status === 'draft');
@@ -29,6 +33,7 @@ export default function Invoices() {
       <div className="bar"><h1>Invoices</h1></div>
       <Help>Create an invoice from a finished job. Send the link by text or email; the customer sees the invoice and pays through your QuickBooks payment link.</Help>
       {err && <p className="err" role="alert">{err}</p>}
+      {qbNote && <p className="ok" role="status">{qbNote}</p>}
       <div className="stats">
         <div className="stat"><span>Open</span><b>{money(sum(open))}</b><small>{open.length} invoices</small></div>
         <div className="stat warn"><span>Overdue</span><b>{money(sum(rows.filter(overdue)))}</b><small>{rows.filter(overdue).length} invoices</small></div>

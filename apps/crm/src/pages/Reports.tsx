@@ -23,8 +23,12 @@ const Bar = ({ v, max, label }: { v: number; max: number; label: string }) => (
 );
 
 /** Sales and lead dashboard: revenue, close rate, leads and revenue by source, cost per lead, technician hours. */
+const ym = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+const monthLabel = (k: string) => new Date(k + '-15T12:00:00').toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+
 export default function Reports() {
-  const [period, setPeriod] = useState<Period>('month');
+  const [period, setPeriod] = useState<Period>(() => (/[?&]monthly=1/.test(location.hash) ? 'last-month' : 'month'));
+  const printMonth = () => { setPeriod('last-month'); setTimeout(() => window.print(), 300); };
   const [d, setD] = useState<{ leads: Lead[]; jobs: Job[]; invoices: Invoice[]; estimates: Estimate[]; eItems: EstimateItem[]; customers: Customer[]; staff: Staff[]; time: TimeEntry[]; plans: ServicePlan[] } | null>(null);
   const [spend, setSpend] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(SPEND_KEY) || '{}'); } catch { return {}; } });
   const [err, setErr] = useState('');
@@ -74,13 +78,35 @@ export default function Reports() {
   const activePlans = d.plans.filter((p) => p.status === 'active');
   const in30 = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
 
+  // Month by month, last 12 months (calendar months, local time)
+  const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); return ym(d); });
+  const inM = (iso: string | null | undefined, k: string) => !!iso && ym(new Date(iso)) === k;
+  const monthly = months.map((k) => {
+    const p = d.invoices.filter((i) => i.status === 'paid' && inM(i.paid_at, k));
+    const coll = p.reduce((t, i) => t + invoiceTotal(i), 0);
+    const se = d.estimates.filter((e) => e.status !== 'draft' && inM(e.sent_at ?? e.created_at, k));
+    return {
+      k, collected: coll, paidCount: p.length, avg: p.length ? coll / p.length : 0,
+      invoiced: d.invoices.filter((i) => i.status !== 'void' && i.status !== 'draft' && inM(i.sent_at ?? i.created_at, k)).reduce((t, i) => t + invoiceTotal(i), 0),
+      jobs: d.jobs.filter((j) => j.status === 'completed' && inM(j.completed_at, k)).length,
+      leads: d.leads.filter((l) => inM(l.created_at, k)).length,
+      customers: d.customers.filter((c) => inM(c.created_at, k)).length,
+      est: se.length, won: se.filter((e) => e.status === 'approved').length,
+    };
+  });
+  const maxColl = Math.max(0, ...monthly.map((m) => m.collected));
+
   return (
     <section>
+      <p className="print-only">Monthly report · {PERIODS[period]} ({from.toLocaleDateString()} – {new Date(to.getTime() - 1).toLocaleDateString()}) · printed {new Date().toLocaleDateString()}</p>
       <div className="bar">
         <h1>Reports</h1>
-        <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value as Period)} className="period">
+        <div className="row">
+        <button className="ghost noprint" onClick={printMonth}>Print last month's report</button>
+        <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value as Period)} className="period noprint">
           {Object.entries(PERIODS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        </div>
       </div>
       <Help>Sales and leads at a glance. Revenue counts invoices marked paid in the CRM; for your official books, use QuickBooks.</Help>
       {err && <p className="err" role="alert">{err}</p>}
@@ -126,6 +152,31 @@ export default function Reports() {
             <label key={k}>{v}<input className="spend" inputMode="decimal" value={spend[k] ?? ''} onChange={(e) => setSpend({ ...spend, [k]: e.target.value })} placeholder="$" /></label>
           ))}</div>
         </details>
+      </div>
+
+      <div className="card">
+        <h2>Month by month (last 12 months)</h2>
+        <Help>Every month on one line, so you can compare. Collected = invoices marked paid that month (including payments QuickBooks reports back).</Help>
+        <div className="table-wrap">
+          <table className="lines report">
+            <thead><tr><th>Month</th><th className="num">Collected</th><th className="barcol" aria-hidden /><th className="num">Invoiced</th><th className="num">Avg ticket</th><th className="num">Jobs done</th><th className="num">New leads</th><th className="num">New customers</th><th className="num">Estimates won</th></tr></thead>
+            <tbody>
+              {monthly.map((m) => (
+                <tr key={m.k}>
+                  <td>{monthLabel(m.k)}</td>
+                  <td className="num">{money(m.collected)}</td>
+                  <td className="barcol"><Bar v={m.collected} max={maxColl} label={`${monthLabel(m.k)}: ${money(m.collected)} collected`} /></td>
+                  <td className="num">{money(m.invoiced)}</td>
+                  <td className="num">{m.paidCount ? money(m.avg) : '—'}</td>
+                  <td className="num">{m.jobs}</td>
+                  <td className="num">{m.leads}</td>
+                  <td className="num">{m.customers}</td>
+                  <td className="num">{m.est ? `${m.won} of ${m.est}` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div className="card">
