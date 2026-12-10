@@ -167,25 +167,63 @@ async function pushInvoice(invoiceId: string) {
   return { qbo_id: saved.Id, doc_number: saved.DocNumber, link, total: saved.TotalAmt, note: link ? '' : (c.email ? 'QuickBooks did not return a Pay link. Check that QuickBooks Payments (card/bank) is turned on.' : 'Add the customer\'s email in the CRM and send again: QuickBooks only makes a Pay link for invoices with an email.') };
 }
 
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+// Payments the customer made online (full, partial, or split across cards) come back as CRM payment rows.
+// Payments recorded in the CRM are also recorded in QuickBooks (record_payment), so QuickBooks' paid amount
+// minus everything the CRM already has = what is new.
 async function syncPayments(userId: string | null) {
-  const { data: open } = await db.from('invoices').select('id, number, qbo_id, job_id, customer_id').in('status', ['sent', 'draft']).neq('qbo_id', '');
-  let paid = 0;
+  const { data: open } = await db.from('invoices').select('id, number, qbo_id, job_id, customer_id').in('status', ['sent', 'draft', 'partial']).neq('qbo_id', '');
+  let paid = 0, partial = 0;
   const rows = open ?? [];
   for (let i = 0; i < rows.length; i += 50) {
     const chunk = rows.slice(i, i + 50);
     const r = await query(`select Id, Balance, TotalAmt from Invoice where Id in (${chunk.map((x) => `'${q(x.qbo_id)}'`).join(',')})`);
     for (const qi of (r.Invoice ?? []) as { Id: string; Balance: number; TotalAmt: number }[]) {
-      if (Number(qi.Balance) !== 0 || Number(qi.TotalAmt) <= 0) continue;
       const inv = chunk.find((x) => x.qbo_id === qi.Id)!;
+      const qboPaid = r2(Number(qi.TotalAmt) - Number(qi.Balance));
+      if (qboPaid <= 0) continue;
+      const { data: pays } = await db.from('invoice_payments').select('amount').eq('invoice_id', inv.id);
+      const crmPaid = r2((pays ?? []).reduce((t, p) => t + Number(p.amount), 0));
+      const fresh = r2(qboPaid - crmPaid);
       const now = new Date().toISOString();
-      await db.from('invoices').update({ status: 'paid', paid_at: now, paid_method: 'QuickBooks' }).eq('id', inv.id);
-      if (inv.job_id) await db.from('jobs').update({ payment_status: 'paid', paid_at: now }).eq('id', inv.job_id);
-      await db.from('activities').insert({ kind: 'system', customer_id: inv.customer_id, invoice_id: inv.id, job_id: inv.job_id, body: `Invoice #${inv.number} paid in QuickBooks`, created_by: userId });
-      paid++;
+      if (fresh > 0.009) {
+        await db.from('invoice_payments').insert({ invoice_id: inv.id, amount: fresh, method: 'quickbooks', reference: 'QuickBooks online', paid_at: now, created_by: userId });
+        await db.from('activities').insert({ kind: 'system', customer_id: inv.customer_id, invoice_id: inv.id, job_id: inv.job_id, body: `Online payment $${fresh.toFixed(2)} on invoice #${inv.number} (QuickBooks). ${Number(qi.Balance) > 0 ? `Balance $${Number(qi.Balance).toFixed(2)}.` : 'Paid in full.'}`, created_by: userId });
+      }
+      if (Number(qi.Balance) === 0 && Number(qi.TotalAmt) > 0) {
+        await db.from('invoices').update({ status: 'paid', paid_at: now }).eq('id', inv.id);
+        if (inv.job_id) await db.from('jobs').update({ payment_status: 'paid', paid_at: now }).eq('id', inv.job_id);
+        paid++;
+      } else {
+        await db.from('invoices').update({ status: 'partial' }).eq('id', inv.id);
+        partial++;
+      }
     }
   }
   await db.from('qbo_connection').update({ last_sync_at: new Date().toISOString() }).eq('id', 1);
-  return { checked: rows.length, paid };
+  return { checked: rows.length, paid, partial };
+}
+
+const QBO_METHOD: Record<string, string> = { cash: 'Cash', check: 'Check', card: 'Credit Card', zelle: 'Zelle', financing: 'Financing', other: 'Other' };
+async function recordPayment(paymentId: string) {
+  const { data: p } = await db.from('invoice_payments').select('*').eq('id', paymentId).maybeSingle();
+  if (!p) throw new Fail('Payment not found.');
+  if (p.method === 'quickbooks' || p.qbo_payment_id) return { skipped: true };
+  const { data: inv } = await db.from('invoices').select('id, number, qbo_id').eq('id', p.invoice_id).maybeSingle();
+  if (!inv?.qbo_id) return { skipped: true };
+  const qi = (await qbo(`invoice/${inv.qbo_id}`)).Invoice;
+  const body: Record<string, unknown> = {
+    CustomerRef: { value: qi.CustomerRef.value }, TotalAmt: Number(p.amount), TxnDate: String(p.paid_at).slice(0, 10),
+    PrivateNote: `CRM payment on invoice #${inv.number} (${p.method}${p.reference ? ', ' + p.reference : ''})`,
+    Line: [{ Amount: Number(p.amount), LinkedTxn: [{ TxnId: inv.qbo_id, TxnType: 'Invoice' }] }],
+  };
+  if (p.reference) body.PaymentRefNum = String(p.reference).slice(0, 21);
+  const name = QBO_METHOD[p.method];
+  if (name) { const m = (await query(`select Id from PaymentMethod where Name = '${q(name)}'`).catch(() => ({}))) as { PaymentMethod?: { Id: string }[] }; if (m.PaymentMethod?.[0]) body.PaymentMethodRef = { value: m.PaymentMethod[0].Id }; }
+  const saved = (await qbo('payment', { method: 'POST', body: JSON.stringify(body) })).Payment;
+  await db.from('invoice_payments').update({ qbo_payment_id: saved.Id }).eq('id', p.id);
+  return { qbo_payment_id: saved.Id };
 }
 
 async function pushCustomers() {
@@ -246,7 +284,7 @@ Deno.serve(async (req) => {
     }
 
     const me = await requireManager(req);
-    const { action, invoice_id } = await req.json().catch(() => ({}));
+    const { action, invoice_id, payment_id } = await req.json().catch(() => ({}));
     switch (action) {
       case 'status': {
         const { data } = await db.from('qbo_connection').select('realm_id, company_name, connected_at, last_sync_at, refresh_expires_at').eq('id', 1).maybeSingle();
@@ -265,6 +303,7 @@ Deno.serve(async (req) => {
       }
       case 'push_invoice': return json(await pushInvoice(String(invoice_id ?? '')));
       case 'sync_payments': return json(await syncPayments(me.id));
+      case 'record_payment': return json(await recordPayment(String(payment_id ?? '')));
       case 'push_customers': return json(await pushCustomers());
       case 'import_customers': return json(await importCustomers());
       default: throw new Fail('Unknown action.');

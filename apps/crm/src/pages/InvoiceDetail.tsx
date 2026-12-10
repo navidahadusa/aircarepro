@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
-  copyText, customerName, DEMO, fill, get, qbo, type QboStatus, getSettings, invoiceLink, invoiceSubtotal, invoiceTotal, logActivity, mailLink, money, save, smsLink,
+  copyText, customerName, DEMO, invoiceBalance, list, paidAmount, PAY_METHODS, recordPayment, remove, type InvoicePayment, type PayMethod, fill, get, qbo, type QboStatus, getSettings, invoiceLink, invoiceSubtotal, invoiceTotal, logActivity, mailLink, money, save, smsLink,
   type Customer, type Invoice, type InvoiceLine, type Job, type Settings,
 } from '../lib/db';
 import { useMe } from '../App';
 import { Help } from '../components/Help';
 import { INV_LABEL } from './Invoices';
 
-const METHODS = ['card', 'check', 'cash', 'financing', 'other'];
 
 export default function InvoiceDetail({ id }: { id: string }) {
   const me = useMe();
@@ -15,7 +14,11 @@ export default function InvoiceDetail({ id }: { id: string }) {
   const [cust, setCust] = useState<Customer | null>(null);
   const [job, setJob] = useState<Job | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
-  const [method, setMethod] = useState('card');
+  const [method, setMethod] = useState<PayMethod>('card');
+  const [pays, setPays] = useState<InvoicePayment[]>([]);
+  const [amount, setAmount] = useState('');
+  const [ref, setRef] = useState('');
+  const [payBusy, setPayBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [qb, setQb] = useState<QboStatus | null>(null);
@@ -27,12 +30,15 @@ export default function InvoiceDetail({ id }: { id: string }) {
       if (i) { get<Customer>('customers', i.customer_id).then(setCust); if (i.job_id) get<Job>('jobs', i.job_id).then(setJob); }
     }).catch((x) => setErr(x.message));
     getSettings().then(setSettings);
+    list<InvoicePayment>('invoice_payments', { eq: ['invoice_id', id], order: 'paid_at', ascending: true }).then(setPays).catch(() => {});
     if (!DEMO) qbo<QboStatus>('status').then(setQb).catch(() => setQb(null));
   }, [id]);
   if (!inv) return <p>{err || 'Loading…'}</p>;
 
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(''), 2000); };
-  const editable = inv.status === 'draft' || inv.status === 'sent';
+  const editable = (inv.status === 'draft' || inv.status === 'sent') && !pays.length;
+  const balance = invoiceBalance(inv, pays);
+  const paid = paidAmount(pays);
   const link = invoiceLink(inv.public_token);
   const total = invoiceTotal(inv);
   const vars = { customer: cust?.first_name || customerName(cust), company: settings?.company_name ?? '', number: String(inv.number ?? ''), total: money(total), link };
@@ -51,11 +57,31 @@ export default function InvoiceDetail({ id }: { id: string }) {
     await logActivity({ kind: kind === 'email' ? 'email' : 'text', customer_id: inv!.customer_id, invoice_id: inv!.id, job_id: inv!.job_id, rule: 'invoice_sent', body: `Invoice #${inv!.number} sent (${money(total)})` }, me?.id);
     if (job && job.payment_status === 'unpaid') await save('jobs', { id: job.id, payment_status: 'invoiced' });
   }
-  async function markPaid() {
-    const now = new Date().toISOString();
-    await persist({ status: 'paid', paid_at: now, paid_method: method }, 'Marked paid');
-    if (job) await save('jobs', { id: job.id, payment_status: 'paid', paid_at: now });
-    await logActivity({ kind: 'system', customer_id: inv!.customer_id, invoice_id: inv!.id, job_id: inv!.job_id, body: `Invoice #${inv!.number} paid (${method}, ${money(total)})` }, me?.id);
+  async function addPayment(full = false) {
+    const amt = full ? balance : Number(amount);
+    if (!(amt > 0)) { setErr('Enter the amount received.'); return; }
+    if (amt > balance + 0.009 && !confirm(`That's more than the balance (${money(balance)}). Record it anyway?`)) return;
+    setPayBusy(true); setErr('');
+    try {
+      if (inv!.status === 'draft') await persist({ status: 'sent', sent_at: new Date().toISOString() });
+      const r = await recordPayment({ ...inv!, status: inv!.status === 'draft' ? 'sent' : inv!.status }, amt, method, ref, me?.id ?? null);
+      setInv(r.invoice); setPays(r.payments); setAmount(''); setRef('');
+      // keep QuickBooks' balance right: record the same payment on the QuickBooks invoice
+      if (qb?.connected && inv!.qbo_id) await qbo('record_payment', { payment_id: r.payment.id }).catch((x) => setErr(`Saved in the CRM, but QuickBooks didn't record it: ${(x as Error).message}`));
+      flash(r.invoice.status === 'paid' ? 'Paid in full' : `Payment recorded. Balance ${money(invoiceBalance(r.invoice, r.payments))}`);
+    } catch (x) { setErr((x as Error).message); }
+    setPayBusy(false);
+  }
+  async function deletePayment(p: InvoicePayment) {
+    if (!confirm(`Remove the ${money(Number(p.amount))} ${PAY_METHODS[p.method].toLowerCase()} payment? Use this only for a mistake.`)) return;
+    try {
+      await remove('invoice_payments', p.id);
+      const rest = pays.filter((x) => x.id !== p.id);
+      const st: Invoice['status'] = paidAmount(rest) <= 0 ? 'sent' : invoiceBalance(inv!, rest) > 0 ? 'partial' : 'paid';
+      await persist({ status: st, ...(st !== 'paid' ? { paid_at: null } : {}) }, 'Payment removed');
+      if (inv!.job_id) await save('jobs', { id: inv!.job_id, payment_status: st === 'paid' ? 'paid' : 'invoiced' });
+      setPays(rest);
+    } catch (x) { setErr((x as Error).message); }
   }
   async function toQuickBooks() {
     setQbBusy(true); setErr('');
@@ -145,17 +171,44 @@ export default function InvoiceDetail({ id }: { id: string }) {
         </div>
       )}
 
-      {(inv.status === 'sent' || inv.status === 'draft') && (
-        <div className="card noprint">
-          <h2>Payment received?</h2>
-          <div className="row">
-            <label>Paid by<select value={method} onChange={(e) => setMethod(e.target.value)}>{METHODS.map((m) => <option key={m}>{m}</option>)}</select></label>
-            <button onClick={markPaid}>Mark paid</button>
-            <button className="ghost" onClick={voidIt}>Void</button>
-          </div>
+      <div className="card pay-card">
+        <h2>Payments {inv.status === 'partial' && <span className="pill i-sent">partly paid</span>}</h2>
+        <div className="totals">
+          <span>Invoice total</span><b>{money(total)}</b>
+          <span>Paid</span><b>{money(paid)}</b>
+          <span>Balance due</span><b className="grand">{money(balance)}</b>
         </div>
-      )}
-      {inv.status === 'paid' && <p className="card approved-box">✓ Paid {inv.paid_at ? new Date(inv.paid_at).toLocaleDateString() : ''}{inv.paid_method ? ` by ${inv.paid_method}` : ''}.</p>}
+        {!!pays.length && (
+          <table className="lines small-table">
+            <thead><tr><th>Date</th><th>Method</th><th className="num">Amount</th><th className="noprint" /></tr></thead>
+            <tbody>{pays.map((p) => (
+              <tr key={p.id}>
+                <td>{new Date(p.paid_at).toLocaleDateString()}</td>
+                <td>{PAY_METHODS[p.method] ?? p.method}{p.reference ? ` · ${p.reference}` : ''}</td>
+                <td className="num">{money(Number(p.amount))}</td>
+                <td className="noprint">{me?.role === 'admin' && <button className="link" onClick={() => deletePayment(p)} aria-label="Remove payment">✕</button>}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        )}
+        {inv.status !== 'void' && balance > 0 && (
+          <div className="noprint">
+            <Help>Split it any way the customer wants: part cash and part card, two different cards, or a deposit now and the rest later. Record each payment as it comes in; the invoice shows the balance until it reaches zero. Payments made through the QuickBooks Pay link come in by themselves.</Help>
+            <div className="pay-form">
+              <label>Amount<input inputMode="decimal" placeholder={balance.toFixed(2)} value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ''))} /></label>
+              <label>Method<select value={method} onChange={(e) => setMethod(e.target.value as PayMethod)}>{(Object.keys(PAY_METHODS) as PayMethod[]).filter((m) => m !== 'quickbooks').map((m) => <option key={m} value={m}>{PAY_METHODS[m]}</option>)}</select></label>
+              <label>Reference (optional)<input placeholder={method === 'card' ? 'Last 4 digits' : method === 'check' ? 'Check number' : 'Note'} value={ref} onChange={(e) => setRef(e.target.value)} /></label>
+            </div>
+            <div className="row">
+              <button onClick={() => addPayment(false)} disabled={payBusy || !amount}>Record payment</button>
+              <button className="ghost" onClick={() => addPayment(true)} disabled={payBusy}>Paid in full ({money(balance)})</button>
+              <button className="ghost small" onClick={() => setAmount((Math.round(balance * 50) / 100).toFixed(2))}>Half</button>
+              {!pays.length && <button className="ghost" onClick={voidIt}>Void invoice</button>}
+            </div>
+          </div>
+        )}
+        {inv.status === 'paid' && <p className="approved-box">✓ Paid in full{inv.paid_at ? ` ${new Date(inv.paid_at).toLocaleDateString()}` : ''}.</p>}
+      </div>
     </section>
   );
 }
