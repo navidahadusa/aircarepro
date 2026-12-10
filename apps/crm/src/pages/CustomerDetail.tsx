@@ -3,7 +3,7 @@ import {
   copyText, customerName, get, getSettings, invoiceTotal, list, LEAD_SOURCES, logActivity, money, portalLink, save, smsLink,
   type Activity, type ActivityKind, type Customer, type Estimate, type Invoice, type Job, type ServicePlan, type Settings, type Staff,
 } from '../lib/db';
-import { go, useMe } from '../App';
+import { go, isManager, useMe } from '../App';
 import EquipmentList from '../components/EquipmentList';
 import ServicePlans from '../components/ServicePlans';
 import { Help } from '../components/Help';
@@ -17,6 +17,7 @@ type Entry = { at: string; icon: string; title: string; body?: string; href?: st
 export default function CustomerDetail({ id }: { id: string }) {
   const [c, setC] = useState<Customer | null>(null);
   const me = useMe();
+  const mgr = isManager(me);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [ests, setEsts] = useState<Estimate[]>([]);
   const [invs, setInvs] = useState<Invoice[]>([]);
@@ -80,11 +81,11 @@ export default function CustomerDetail({ id }: { id: string }) {
       <Help>Everything about this customer: contact info, tags, Comfort Club plan, equipment, estimates, invoices, jobs and every call, text and note.</Help>
       {err && <p className="err" role="alert">{err}</p>}
 
-      <div className="stats">
+      {mgr && <div className="stats">
         <div className="stat good"><span>Paid to date</span><b>{money(lifetime)}</b><small>{invs.filter((i) => i.status === 'paid').length} invoices</small></div>
         <div className="stat warn"><span>Owed</span><b>{money(owed)}</b><small>{invs.filter((i) => i.status === 'sent').length} open</small></div>
         <div className="stat"><span>Jobs</span><b>{jobs.length}</b><small>{jobs.filter((j) => j.status === 'completed').length} finished</small></div>
-      </div>
+      </div>}
 
       <div className="card">
         <h2>Tags</h2>
@@ -99,7 +100,7 @@ export default function CustomerDetail({ id }: { id: string }) {
         </form>
       </div>
 
-      <form className="card grid" onSubmit={submit}>
+      <form className="card grid" onSubmit={submit}>{!mgr && c.created_by !== me?.id && <p className="notice wide">This customer belongs to the office. You can see them because a job for them is assigned to you; changes to their details go through the office.</p>}
         <h2 className="wide">Contact and address</h2>
         <label>First name<input value={c.first_name} onChange={set('first_name')} /></label>
         <label>Last name<input value={c.last_name} onChange={set('last_name')} /></label>
@@ -120,7 +121,7 @@ export default function CustomerDetail({ id }: { id: string }) {
         </div>
       </form>
 
-      {portal && (
+      {mgr && portal && (
         <div className="card">
           <h2>Customer portal</h2>
           <Help>A private page for this customer: upcoming visits, estimates to approve, invoices to pay, their equipment and Comfort Club plan, and a Book again button. No password; the link is the key.</Help>
@@ -133,10 +134,12 @@ export default function CustomerDetail({ id }: { id: string }) {
         </div>
       )}
 
-      <div className="card">
-        <h2>Comfort Club / service plans</h2>
-        <ServicePlans customerId={c.id} plans={plans} reload={loadPlans} />
-      </div>
+      {mgr && (
+        <div className="card">
+          <h2>Comfort Club / service plans</h2>
+          <ServicePlans customerId={c.id} plans={plans} reload={loadPlans} />
+        </div>
+      )}
 
       <div className="card">
         <h2>Equipment</h2>
@@ -176,13 +179,15 @@ export default function CustomerDetail({ id }: { id: string }) {
         ))}
         {!ests.length && <li className="empty">No estimates yet.</li>}
       </ul>
-      <div className="bar"><h2>Invoices</h2></div>
+      {mgr && <div className="bar"><h2>Invoices</h2></div>}
+      {mgr && (
       <ul className="list">
         {invs.map((i) => (
           <li key={i.id}><a href={`#/invoice/${i.id}`}><strong>#{i.number} · {money(invoiceTotal(i))}</strong><span>{new Date(i.created_at).toLocaleDateString()}</span><small className={`pill i-${i.status}`}>{i.status}</small></a></li>
         ))}
         {!invs.length && <li className="empty">No invoices yet. Create one from a finished job.</li>}
       </ul>
+      )}
       <div className="bar"><h2>Jobs</h2><button onClick={newJob}>+ New job</button></div>
       <ul className="list">
         {jobs.map((j) => (

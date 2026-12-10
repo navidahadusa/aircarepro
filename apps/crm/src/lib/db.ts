@@ -9,7 +9,7 @@ export type JobStatus = 'unscheduled' | 'scheduled' | 'on-the-way' | 'in-progres
 export interface Customer {
   id: string; first_name: string; last_name: string; company: string; phone: string; email: string;
   street: string; unit: string; city: string; state: string; zip: string; property_type: string; equipment: string;
-  notes: string; source: string; created_at: string; tags?: string[]; portal_token?: string; qbo_id?: string;
+  notes: string; source: string; created_at: string; tags?: string[]; portal_token?: string; qbo_id?: string; created_by?: string | null;
 }
 export interface Lead {
   id: string; customer_id: string | null; name: string; phone: string; email: string; city: string; service: string;
@@ -171,7 +171,7 @@ export async function save<T extends { id?: string }>(table: Table, row: T): Pro
     demoSave(d);
     return rows[i] as T & Row;
   }
-  const created = { ...(table === 'customers' ? { portal_token: uid(), tags: [] } : {}), ...row, id: uid(), created_at: new Date().toISOString() } as T & Row;
+  const created = { ...(table === 'customers' ? { portal_token: uid(), tags: [], created_by: (demoLoad().staff[0] as unknown as Staff)?.id ?? null } : {}), ...row, id: uid(), created_at: new Date().toISOString() } as T & Row;
   rows.push(created);
   demoSave(d);
   return created;

@@ -4,6 +4,8 @@ import {
   type Customer, type Estimate, type EstimateItem, type Invoice, type Job, type Lead, type ServicePlan, type Staff, type TimeEntry,
 } from '../lib/db';
 import { Help } from '../components/Help';
+import { getSettings } from '../lib/db';
+import { computeFollowUps, loadFollowUpData, RULES, type FollowUp, type Rule } from '../lib/followups';
 import { hhmm, minutes } from '../components/TimeClock';
 
 type Period = 'month' | 'last-month' | '30' | '90' | 'year';
@@ -32,6 +34,7 @@ export default function Reports() {
   const [d, setD] = useState<{ leads: Lead[]; jobs: Job[]; invoices: Invoice[]; estimates: Estimate[]; eItems: EstimateItem[]; customers: Customer[]; staff: Staff[]; time: TimeEntry[]; plans: ServicePlan[] } | null>(null);
   const [spend, setSpend] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(SPEND_KEY) || '{}'); } catch { return {}; } });
   const [err, setErr] = useState('');
+  const [fus, setFus] = useState<FollowUp[]>([]);
 
   useEffect(() => {
     Promise.all([
@@ -40,6 +43,7 @@ export default function Reports() {
     ]).then(([leads, jobs, invoices, estimates, eItems, customers, staff, time, plans]) => setD({ leads, jobs, invoices, estimates, eItems, customers, staff, time, plans }))
       .catch((x) => setErr(x.message));
   }, []);
+  useEffect(() => { Promise.all([loadFollowUpData(), getSettings()]).then(([fd, st]) => setFus(computeFollowUps(fd, st))).catch(() => {}); }, []);
   useEffect(() => { try { localStorage.setItem(SPEND_KEY, JSON.stringify(spend)); } catch { /* ignore */ } }, [spend]);
   if (!d) return <p>{err || 'Loading…'}</p>;
 
@@ -53,7 +57,13 @@ export default function Reports() {
   const avg = paid.length ? revenue / paid.length : 0;
   const sentEst = d.estimates.filter((e) => e.status !== 'draft' && inP(e.sent_at ?? e.created_at));
   const won = sentEst.filter((e) => e.status === 'approved');
-  const estValue = (e: Estimate) => jobTotal(d.eItems.filter((i) => i.estimate_id === e.id && (!e.options || !e.selected_option || i.option === e.selected_option)));
+  const estValue = (e: Estimate) => {
+    const items = d.eItems.filter((i) => i.estimate_id === e.id);
+    if (!e.options) return jobTotal(items);
+    if (e.selected_option) return jobTotal(items.filter((i) => i.option === e.selected_option));
+    const totals = (['good', 'better', 'best'] as const).map((o) => jobTotal(items.filter((i) => i.option === o))).filter((t) => t > 0);
+    return totals.length ? Math.min(...totals) : 0;  // proposal not chosen yet: count its lowest option
+  };
   const wonValue = won.reduce((t, e) => t + estValue(e), 0);
   const leadsP = d.leads.filter((l) => inP(l.created_at));
 
@@ -72,11 +82,35 @@ export default function Reports() {
     const ids = new Set(jobs.map((j) => j.id));
     const rev = paid.filter((i) => i.job_id && ids.has(i.job_id)).reduce((t, i) => t + invoiceTotal(i), 0);
     const t = d.time.filter((e) => e.staff_id === s.id && inP(e.start_at));
-    return { s, jobs: jobs.length, rev, work: t.filter((e) => e.kind === 'work').reduce((m, e) => m + minutes(e), 0), drive: t.filter((e) => e.kind === 'travel').reduce((m, e) => m + minutes(e), 0) };
-  }).filter((r) => r.jobs || r.work || r.drive || r.rev);
+    const q = d.estimates.filter((e) => e.status !== 'draft' && inP(e.sent_at ?? e.created_at) && e.created_by === s.id);
+    return { s, quotes: q.length, wonQ: q.filter((e) => e.status === 'approved').length, jobs: jobs.length, rev, work: t.filter((e) => e.kind === 'work').reduce((m, e) => m + minutes(e), 0), drive: t.filter((e) => e.kind === 'travel').reduce((m, e) => m + minutes(e), 0) };
+  }).filter((r) => r.jobs || r.work || r.drive || r.rev || r.quotes);
   const maxTech = Math.max(0, ...techRows.map((r) => r.rev));
   const activePlans = d.plans.filter((p) => p.status === 'active');
   const in30 = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+
+  // Sales summary: quotes, wins, invoices, and what needs a follow-up now
+  const quotes = d.estimates.filter((e) => e.status !== 'draft' && inP(e.sent_at ?? e.created_at));
+  const wonP = d.estimates.filter((e) => e.status === 'approved' && inP(e.approved_at ?? e.created_at));
+  const lostP = d.estimates.filter((e) => e.status === 'declined' && inP(e.approved_at ?? e.sent_at ?? e.created_at));
+  const waiting = d.estimates.filter((e) => e.status === 'sent');
+  const issued = d.invoices.filter((i) => i.status !== 'draft' && i.status !== 'void' && inP(i.sent_at ?? i.created_at));
+  const unpaid = d.invoices.filter((i) => i.status === 'sent');
+  const overdueNow = unpaid.filter((i) => i.due_date && new Date(i.due_date + 'T23:59:59') < new Date());
+  const fuCount = (r: Rule) => fus.filter((f) => f.rule === r).length;
+  const sumE = (a: Estimate[]) => a.reduce((t, e) => t + estValue(e), 0);
+  const sumI = (a: Invoice[]) => a.reduce((t, i) => t + invoiceTotal(i), 0);
+  const salesRows: { label: string; n: number; amount?: number; note?: string; href?: string }[] = [
+    { label: 'Quotes given (estimates sent)', n: quotes.length, amount: sumE(quotes), href: '#/estimates' },
+    { label: 'Won (customer approved)', n: wonP.length, amount: sumE(wonP), note: quotes.length ? `${Math.round((wonP.length / quotes.length) * 100)}% of quotes given` : '' },
+    { label: 'Lost (declined)', n: lostP.length, amount: sumE(lostP) },
+    { label: 'Waiting for an answer (now)', n: waiting.length, amount: sumE(waiting), note: `${fuCount('estimate_followup')} need a follow-up today`, href: '#/followups' },
+    { label: 'Invoices issued', n: issued.length, amount: sumI(issued), href: '#/invoices' },
+    { label: 'Invoices paid', n: paid.length, amount: revenue },
+    { label: 'Unpaid invoices (now)', n: unpaid.length, amount: sumI(unpaid), note: `${overdueNow.length} overdue · ${fuCount('invoice_reminder')} reminders due today`, href: '#/followups' },
+    { label: 'New leads', n: leadsP.length, note: `${d.leads.filter((l) => l.status === 'new').length} not answered yet · ${fuCount('lead_new')} to reply today`, href: '#/leads' },
+    { label: 'Leads booked or won', n: leadsP.filter((l) => l.status === 'booked' || l.status === 'won').length },
+  ];
 
   // Month by month, last 12 months (calendar months, local time)
   const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); return ym(d); });
@@ -120,6 +154,29 @@ export default function Reports() {
         <div className="stat"><span>Estimate close rate</span><b>{sentEst.length ? Math.round((won.length / sentEst.length) * 100) + '%' : '—'}</b><small>{won.length} of {sentEst.length} · {money(wonValue)} approved</small></div>
         <div className="stat"><span>New leads</span><b>{leadsP.length}</b><small>{leadsP.filter((l) => l.online).length} booked online</small></div>
         <div className="stat"><span>Comfort Club members</span><b>{activePlans.length}</b><small>{activePlans.filter((p) => p.next_due && p.next_due <= in30).length} visits due in 30 days</small></div>
+      </div>
+
+      <div className="card">
+        <h2>Sales summary ({PERIODS[period].toLowerCase()})</h2>
+        <Help>How many quotes went out, how many were won, invoices issued and paid, and what needs a follow-up right now. Rows marked "now" count everything open today, whatever the period.</Help>
+        <div className="table-wrap">
+          <table className="lines report">
+            <thead><tr><th>What</th><th className="num">How many</th><th className="num">Amount</th><th>Notes</th></tr></thead>
+            <tbody>
+              {salesRows.map((r) => (
+                <tr key={r.label}>
+                  <td>{r.href ? <a href={r.href}>{r.label}</a> : r.label}</td>
+                  <td className="num"><b>{r.n}</b></td>
+                  <td className="num">{r.amount === undefined ? '' : money(r.amount)}</td>
+                  <td className="hint">{r.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {!!fus.length && (
+          <p className="fu-summary"><a className="btn small" href="#/followups">Follow-ups due today: {fus.length}</a> <span className="hint">{(Object.keys(RULES) as Rule[]).filter((r) => fuCount(r)).map((r) => `${fuCount(r)} ${RULES[r].label.toLowerCase()}`).join(' · ')}</span></p>
+        )}
       </div>
 
       <div className="card">
@@ -180,15 +237,15 @@ export default function Reports() {
       </div>
 
       <div className="card">
-        <h2>Technicians ({PERIODS[period].toLowerCase()})</h2>
+        <h2>Team ({PERIODS[period].toLowerCase()})</h2>
         <div className="table-wrap">
           <table className="lines report">
-            <thead><tr><th>Technician</th><th className="num">Jobs finished</th><th className="num">Revenue</th><th className="barcol" aria-hidden /><th className="num">Work time</th><th className="num">Drive time</th></tr></thead>
+            <thead><tr><th>Person</th><th className="num">Quotes given</th><th className="num">Won</th><th className="num">Jobs finished</th><th className="num">Revenue</th><th className="barcol" aria-hidden /><th className="num">Work time</th><th className="num">Drive time</th></tr></thead>
             <tbody>
               {techRows.map((r) => (
-                <tr key={r.s.id}><td>{r.s.full_name}</td><td className="num">{r.jobs}</td><td className="num">{money(r.rev)}</td><td className="barcol"><Bar v={r.rev} max={maxTech} label={`${r.s.full_name}: ${money(r.rev)}`} /></td><td className="num">{hhmm(r.work)}</td><td className="num">{hhmm(r.drive)}</td></tr>
+                <tr key={r.s.id}><td>{r.s.full_name}</td><td className="num">{r.quotes}</td><td className="num">{r.wonQ}</td><td className="num">{r.jobs}</td><td className="num">{money(r.rev)}</td><td className="barcol"><Bar v={r.rev} max={maxTech} label={`${r.s.full_name}: ${money(r.rev)}`} /></td><td className="num">{hhmm(r.work)}</td><td className="num">{hhmm(r.drive)}</td></tr>
               ))}
-              {!techRows.length && <tr><td colSpan={6} className="empty">No finished jobs or clocked time in this period.</td></tr>}
+              {!techRows.length && <tr><td colSpan={8} className="empty">No quotes, finished jobs or clocked time in this period.</td></tr>}
             </tbody>
           </table>
         </div>

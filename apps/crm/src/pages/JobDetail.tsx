@@ -21,7 +21,7 @@ const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString(
 
 export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   const me = useMe();
-  const mgr = isManager(me);
+  const isMgr = isManager(me);
   const [job, setJob] = useState<Job | null>(null);
   const [cust, setCust] = useState<Customer | null>(null);
   const [staff, setStaff] = useState<Staff[]>([]);
@@ -53,6 +53,8 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
     return () => gps.setJobId(null);
   }, [id]);
   if (!job) return <p>Loading…</p>;
+  // technicians may edit details of jobs for customers they added themselves; office/admin edit everything
+  const mgr = isMgr || (!!cust && !!me && cust.created_by === me.id && job.tech_id === me.id);
 
   const flash = (m: string) => { setSaved(m); setTimeout(() => setSaved(''), 2000); };
   const set = (k: keyof Job) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setJob({ ...job, [k]: e.target.value || (k === 'tech_id' || k === 'equipment_id' ? null : '') });
@@ -210,7 +212,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
         <label>Status<select value={job.status} onChange={set('status')}>{JOB_STATUSES.map((t) => <option key={t}>{t}</option>)}</select></label>
         <label>Arrival from<input type="datetime-local" value={toLocal(job.scheduled_start)} disabled={!mgr} onChange={(e) => setJob({ ...job, scheduled_start: fromLocal(e.target.value) })} /></label>
         <label>Arrival to<input type="datetime-local" value={toLocal(job.scheduled_end)} disabled={!mgr} onChange={(e) => setJob({ ...job, scheduled_end: fromLocal(e.target.value) })} /></label>
-        <label>Technician<select value={job.tech_id ?? ''} onChange={set('tech_id')} disabled={!mgr}><option value="">Unassigned</option>{staff.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}</select></label>
+        <label>Technician<select value={job.tech_id ?? ''} onChange={set('tech_id')} disabled={!isMgr}><option value="">Unassigned</option>{staff.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}</select></label>
         <label>Address<input value={addr} onChange={set('address')} disabled={!mgr} /></label>
         <label className="wide">What the customer reported<textarea rows={2} value={job.description} onChange={set('description')} disabled={!mgr} /></label>
         <label className="wide">Technician notes: what you found, parts used, work done<textarea rows={4} value={job.work_notes} onChange={set('work_notes')} /></label>

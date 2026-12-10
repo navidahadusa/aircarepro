@@ -115,7 +115,7 @@ export default function App() {
             {link('schedule', 'Schedule')}
             {mgr && link('followups', 'Follow-ups')}
             {mgr && link('leads', 'Pipeline')}
-            {mgr && link('customers', 'Customers')}
+            {link('customers', mgr ? 'Customers' : 'My customers')}
             {link('estimates', 'Estimates')}
             {mgr && link('invoices', 'Invoices')}
             {mgr && link('reports', 'Reports')}
@@ -125,7 +125,7 @@ export default function App() {
             {admin && link('team', 'Team')}
             {admin && link('settings', 'Settings')}
           </nav>
-          {mgr && <a className="btn new" href="#/new-job">+ New job</a>}
+          <a className="btn new" href="#/new-job">+ New job</a>
           <span className={`gps ${gps.on ? 'on' : ''}`} title={gps.status}>{gps.on ? '● GPS' : ''}</span>
           {supabase && <button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button>}
         </header>
@@ -147,7 +147,7 @@ export default function App() {
               <div className="bar"><h1>More</h1></div>
               <ul className="list">
                 {mgr && <li><a href="#/followups"><strong>Follow-ups</strong><span>Who to call, text or email today, with the message ready</span></a></li>}
-                {mgr && <li><a href="#/customers"><strong>Customers</strong><span>Contacts, tags, timeline, plans and portal links</span></a></li>}
+                <li><a href="#/customers"><strong>{mgr ? 'Customers' : 'My customers'}</strong><span>{mgr ? 'Contacts, tags, timeline, plans and portal links' : 'Customers you added and customers on your jobs'}</span></a></li>
                 {mgr && <li><a href="#/leads"><strong>Pipeline</strong><span>Leads that aren’t jobs yet</span></a></li>}
                 {mgr && <li><a href="#/invoices"><strong>Invoices</strong><span>Open, overdue and paid</span></a></li>}
                 {mgr && <li><a href="#/reports"><strong>Reports</strong><span>Revenue, close rate, leads by source, cost per lead</span></a></li>}
@@ -164,10 +164,10 @@ export default function App() {
             </section>
           )}
           {route.page === 'leads' && mgr && <Leads />}
-          {route.page === 'customers' && mgr && <Customers />}
-          {route.page === 'customer' && mgr && <CustomerDetail id={route.id} />}
+          {route.page === 'customers' && <Customers />}
+          {route.page === 'customer' && <CustomerDetail id={route.id} />}
           {route.page === 'job' && <JobDetail id={route.id} gps={gps} />}
-          {route.page === 'new-job' && mgr && <NewJob />}
+          {route.page === 'new-job' && <NewJob />}
           {route.page === 'price-book' && <PriceBook />}
           {route.page === 'team' && admin && <Team />}
           {route.page === 'map' && admin && <MapPage />}
@@ -175,8 +175,8 @@ export default function App() {
         <nav className="tabbar" aria-label="Quick">
           <a href="#/today" aria-current={tab === 'today' ? 'page' : undefined}>Today</a>
           <a href="#/schedule" aria-current={tab === 'schedule' ? 'page' : undefined}>Schedule</a>
-          {mgr ? <a href="#/new-job" className="plus" aria-label="New job">+</a> : <a href="#/estimates" aria-current={tab === 'estimates' ? 'page' : undefined}>Estimates</a>}
-          {mgr ? <a href="#/followups" aria-current={tab === 'followups' ? 'page' : undefined}>Follow-ups</a> : <a href="#/price-book" aria-current={tab === 'price-book' ? 'page' : undefined}>Prices</a>}
+          <a href="#/new-job" className="plus" aria-label="New job">+</a>
+          {mgr ? <a href="#/followups" aria-current={tab === 'followups' ? 'page' : undefined}>Follow-ups</a> : <a href="#/customers" aria-current={tab === 'customers' ? 'page' : undefined}>Customers</a>}
           <a href="#/more" aria-current={tab === 'more' ? 'page' : undefined}>More</a>
         </nav>
       </div>

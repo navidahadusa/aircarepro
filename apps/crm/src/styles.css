@@ -354,3 +354,4 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
 .month-banner { border-left-color: var(--navy-700); }
 .qb code { font-size: .8125rem; word-break: break-all; background: #eef2f6; padding: .05rem .3rem; border-radius: 4px; }
 @media print { .report input.spend { border: 0; } .add-source { display: none; } }
+.fu-summary { margin: .75rem 0 0; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
