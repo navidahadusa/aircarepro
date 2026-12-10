@@ -26,7 +26,7 @@ const DAY = 86400000;
 const days = (iso: string | null | undefined) => (iso ? (Date.now() - new Date(iso).getTime()) / DAY : Infinity);
 const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : '');
 const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '');
-export const DEFAULT_REVIEW_URL = 'https://aircareprohvac.com/review/';
+export const DEFAULT_REVIEW_URL = 'https://g.page/r/CclD2bGyjAf7EBE/review';  // owner's Google "Ask for reviews" link
 
 export interface FollowUpData { leads: Lead[]; jobs: Job[]; estimates: Estimate[]; invoices: Invoice[]; plans: ServicePlan[]; activities: Activity[]; customers: Customer[]; staff: Staff[] }
 

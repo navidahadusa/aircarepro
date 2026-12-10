@@ -14,3 +14,4 @@ alter table public.settings add column if not exists msg_review text not null de
 alter table public.settings add column if not exists msg_plan_due text not null default 'Hi {customer}, it''s time for your {plan} visit with {company}. Reply with a day that works, or book online: {link}';
 update public.settings set msg_invoice = 'Hi {customer}, thank you for choosing {company}. Your invoice #{number} for {total} is ready. View and pay securely: {link}'
 where id = 1 and msg_invoice like 'Hi {customer}, thank you for choosing {company}. Your invoice total is {total}.%';
+update public.settings set review_url = 'https://g.page/r/CclD2bGyjAf7EBE/review' where id = 1 and review_url = '';

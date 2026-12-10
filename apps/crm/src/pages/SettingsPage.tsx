@@ -82,7 +82,7 @@ export default function SettingsPage() {
         <div className="card grid">
           <h2 className="wide">Follow-ups (automations)</h2>
           <p className="hint wide">The Follow-ups page uses these to decide who to contact and what to say. Extra placeholders: {'{service} {plan}'}; {'{link}'} is the booking, estimate, invoice, review or portal link for that follow-up.</p>
-          <label className="wide">Google review link<span className="hint">Google Business Profile → Ask for reviews → copy the link. Empty = the website's review page.</span><input type="url" value={s.review_url ?? ''} onChange={set('review_url')} placeholder="https://g.page/r/…/review" /></label>
+          <label className="wide">Google review link<span className="hint">Google Business Profile → Ask for reviews → copy the link. Empty = your Google review link (g.page/r/CclD2bGyjAf7EBE).</span><input type="url" value={s.review_url ?? ''} onChange={set('review_url')} placeholder="https://g.page/r/…/review" /></label>
           <label>Estimate follow-up after (days)<input inputMode="numeric" value={s.estimate_followup_days ?? 2} onChange={num('estimate_followup_days')} /></label>
           <label>Payment reminder every (days)<input inputMode="numeric" value={s.invoice_reminder_days ?? 3} onChange={num('invoice_reminder_days')} /></label>
           <label>Ask for a review after (days)<input inputMode="numeric" value={s.review_delay_days ?? 0} onChange={num('review_delay_days')} /></label>
