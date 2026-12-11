@@ -1,4 +1,4 @@
-name: CRM functions (QuickBooks)
+name: CRM functions (QuickBooks, push)
 
 # Deploys apps/crm/supabase/functions/* to the CRM's Supabase project and sets the QuickBooks keys as function secrets.
 # Needs GitHub repository secrets (Settings → Secrets and variables → Actions):
@@ -63,3 +63,9 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy qbo --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: Deploy push function
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/crm
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy push --project-ref "$PROJECT_REF" --no-verify-jwt

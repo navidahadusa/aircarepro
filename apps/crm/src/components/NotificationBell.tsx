@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { listNotifications, markNotificationsRead, type Notif } from '../lib/db';
+import { listNotifications, markNotificationsRead, supabase, type Notif } from '../lib/db';
+import { currentSubscription, disablePush, enablePush, needsHomeScreen, pushSupported, testPush } from '../lib/push';
 
 const POLL_MS = 30000;
-const ALERTS_KEY = 'aircare-desktop-alerts';
-const canAlert = () => typeof Notification !== 'undefined';
 
 function ago(iso: string) {
   const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -26,21 +25,13 @@ export default function NotificationBell() {
   const [items, setItems] = useState<Notif[]>([]);
   const [open, setOpen] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
-  const [alerts, setAlerts] = useState(() => { try { return localStorage.getItem(ALERTS_KEY) === 'on' && canAlert() && Notification.permission === 'granted'; } catch { return false; } });
-  const seen = useRef<Set<string> | null>(null);
+  const [push, setPush] = useState<'on' | 'off' | 'busy'>('off');
+  const [pushMsg, setPushMsg] = useState('');
   const box = useRef<HTMLDivElement>(null);
 
   async function load() {
     try {
-      const rows = await listNotifications(50);
-      if (seen.current && alerts && canAlert() && Notification.permission === 'granted') {
-        for (const n of rows) if (!n.read_at && !seen.current.has(n.id)) {
-          const pop = new Notification(n.title, { body: n.body, tag: n.id, icon: `${import.meta.env.BASE_URL}logo.png` });
-          pop.onclick = () => { window.focus(); location.hash = target(n); pop.close(); };
-        }
-      }
-      seen.current = new Set(rows.map((n) => n.id));
-      setItems(rows);
+      setItems(await listNotifications(50));
     } catch { /* offline or not allowed: try again next round */ }
   }
   useEffect(() => {
@@ -48,8 +39,12 @@ export default function NotificationBell() {
     const t = setInterval(load, POLL_MS);
     const vis = () => { if (document.visibilityState === 'visible') load(); };
     document.addEventListener('visibilitychange', vis);
-    return () => { clearInterval(t); document.removeEventListener('visibilitychange', vis); };
-  }, [alerts]);
+    // a tapped phone alert can ask an open CRM window to go to the right page
+    const msg = (e: MessageEvent) => { const u = (e.data as { open?: string })?.open; if (u) location.href = u; };
+    navigator.serviceWorker?.addEventListener('message', msg);
+    currentSubscription().then((sub) => setPush(sub && Notification.permission === 'granted' ? 'on' : 'off')).catch(() => {});
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', vis); navigator.serviceWorker?.removeEventListener('message', msg); };
+  }, []);
   useEffect(() => {
     if (!open) return;
     const close = (e: MouseEvent | KeyboardEvent) => {
@@ -70,13 +65,17 @@ export default function NotificationBell() {
     setItems((xs) => xs.map((n) => (ids.includes(n.id) ? { ...n, read_at: now } : n)));
     try { await markNotificationsRead(ids); } catch { load(); }
   }
-  async function toggleAlerts() {
-    if (!canAlert()) return;
-    if (alerts) { setAlerts(false); try { localStorage.setItem(ALERTS_KEY, 'off'); } catch { /* blocked */ } return; }
-    const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
-    const on = p === 'granted';
-    setAlerts(on);
-    try { localStorage.setItem(ALERTS_KEY, on ? 'on' : 'off'); } catch { /* blocked */ }
+  async function togglePush() {
+    setPushMsg(''); const was = push; setPush('busy');
+    try {
+      if (was === 'on') { await disablePush(); setPush('off'); setPushMsg('Alerts are off on this device.'); }
+      else { await enablePush(); setPush('on'); const r = await testPush(); setPushMsg(r.sent ? 'Alerts are on. A test alert was sent to this device.' : 'Alerts are on.'); }
+    } catch (x) { setPush(was === 'busy' ? 'off' : was); setPushMsg((x as Error).message); }
+  }
+  async function sendTest() {
+    setPushMsg('');
+    try { const r = await testPush(); setPushMsg(r.sent ? 'Test alert sent. It should appear in a few seconds.' : 'No device got it. Turn alerts off and on again.'); }
+    catch (x) { setPushMsg((x as Error).message); }
   }
 
   const shown = unreadOnly ? unread : items;
@@ -111,10 +110,17 @@ export default function NotificationBell() {
               ))}
             </ul>
           )}
-          {canAlert() && (
+          {supabase && (
             <div className="bell-foot">
-              <button className="link" onClick={toggleAlerts}>{alerts ? 'Desktop alerts: on (turn off)' : 'Turn on desktop alerts'}</button>
-              {!alerts && typeof Notification !== 'undefined' && Notification.permission === 'denied' && <span className="hint">Alerts are blocked in this browser’s settings.</span>}
+              {needsHomeScreen() ? (
+                <p className="hint">Alerts on this iPhone: tap Share, then <b>Add to Home Screen</b>. Open Aircare CRM from the Home Screen, then turn on alerts here.</p>
+              ) : pushSupported() ? (
+                <div className="row">
+                  <button className="small" disabled={push === 'busy'} onClick={togglePush}>{push === 'on' ? 'Turn off alerts on this device' : push === 'busy' ? 'Working…' : 'Turn on phone and computer alerts'}</button>
+                  {push === 'on' && <button className="small ghost" onClick={sendTest}>Send a test</button>}
+                </div>
+              ) : <p className="hint">This browser can’t show alerts. Use Safari on iPhone (Home Screen app) or Chrome.</p>}
+              {pushMsg && <p className="hint" role="status">{pushMsg}</p>}
             </div>
           )}
         </div>

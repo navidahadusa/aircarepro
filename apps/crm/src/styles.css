@@ -386,3 +386,5 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
   .top .bell, .top nav + .bell { margin-left: auto; }
   .bell-panel { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; max-height: calc(100vh - 150px); }
 }
+.bell-foot .row { gap: .5rem; }
+.bell-foot .hint { margin: 0; font-size: .8125rem; color: var(--muted); }
