@@ -32,14 +32,14 @@ export interface JobItem { id: string; job_id: string; price_item_id: string | n
 export interface Equipment { id: string; customer_id: string; kind: string; brand: string; model: string; serial: string; install_year: string; location: string; notes: string; created_at: string }
 export type Opt = 'good' | 'better' | 'best';
 export const OPTS: Opt[] = ['good', 'better', 'best'];
-export interface Estimate { id: string; number?: number; customer_id: string; job_id: string | null; title: string; status: 'draft' | 'sent' | 'approved' | 'declined'; message: string; valid_until: string | null; created_by: string | null; sent_at: string | null; approved_at: string | null; created_at: string; options?: Record<Opt, { title: string; description: string }> | null; selected_option?: Opt | null; public_token?: string }
+export interface Estimate { view_count?: number; first_viewed_at?: string | null; last_viewed_at?: string | null; id: string; number?: number; customer_id: string; job_id: string | null; title: string; status: 'draft' | 'sent' | 'approved' | 'declined'; message: string; valid_until: string | null; created_by: string | null; sent_at: string | null; approved_at: string | null; created_at: string; options?: Record<Opt, { title: string; description: string }> | null; selected_option?: Opt | null; public_token?: string }
 export interface EstimateItem extends Omit<JobItem, 'job_id'> { estimate_id: string; option?: Opt | null }
 export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion' | 'consumer_rights'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
 export interface Settings { id: number; company_name: string; company_phone: string; company_email: string; license: string; terms_estimate: string; terms_authorization: string; terms_completion: string; msg_scheduled: string; msg_on_the_way: string; msg_estimate: string; msg_invoice: string;
   review_url?: string; tax_rate?: number; invoice_due_days?: number; estimate_followup_days?: number; invoice_reminder_days?: number; review_delay_days?: number; plan_notice_days?: number;
   msg_lead_reply?: string; msg_reminder?: string; msg_estimate_followup?: string; msg_invoice_reminder?: string; msg_review?: string; msg_plan_due?: string }
 export interface InvoiceLine { name: string; description: string; qty: number; unit_price: number }
-export interface Invoice { id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'partial' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null }
+export interface Invoice { view_count?: number; first_viewed_at?: string | null; last_viewed_at?: string | null; id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'partial' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null }
 export type PayMethod = 'cash' | 'check' | 'card' | 'zelle' | 'financing' | 'quickbooks' | 'other';
 export interface InvoicePayment { id: string; invoice_id: string; amount: number; method: PayMethod; reference: string; paid_at: string; qbo_payment_id?: string; created_by: string | null; created_at: string }
 export type ActivityKind = 'note' | 'call' | 'text' | 'email' | 'followup' | 'system';
@@ -50,7 +50,7 @@ export interface TechLocation { staff_id: string; lat: number; lng: number; accu
 export interface JobPhoto { id: string; job_id: string; storage_path: string; kind: 'before' | 'after' | 'other'; caption: string; ok_for_marketing: boolean; created_at: string; url?: string }
 
 type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos' | 'price_items' | 'job_items' | 'tech_locations' | 'equipment' | 'estimates' | 'estimate_items' | 'signatures' | 'settings'
-  | 'invoices' | 'activities' | 'service_plans' | 'time_entries' | 'invoice_payments';
+  | 'invoices' | 'activities' | 'service_plans' | 'time_entries' | 'invoice_payments' | 'notifications';
 type Row = { id: string; created_at?: string };
 
 export const LEAD_SOURCES: Record<LeadSource, string> = {
@@ -113,7 +113,7 @@ function demoLoad(): Record<Table, Row[]> {
     customers: [], leads: [], jobs: [], job_photos: [], job_items: [], tech_locations: [],
     staff: [{ id: 'demo-admin', full_name: 'Owner (demo)', email: '', phone: '', role: 'admin', color: '#1d4373', active: true }, { id: 'demo-tech', full_name: 'Scott (demo)', email: '', phone: '', role: 'tech', color: '#d7261e', active: true }] as unknown as Row[],
     price_items: DEMO_PRICE as unknown as Row[],
-    equipment: [], estimates: [], estimate_items: [], signatures: [], invoices: [], activities: [], service_plans: [], time_entries: [], invoice_payments: [],
+    equipment: [], estimates: [], estimate_items: [], signatures: [], invoices: [], activities: [], service_plans: [], time_entries: [], invoice_payments: [], notifications: [],
     settings: [{ id: 1, company_name: 'CHICAGO AIRCARE PRO', company_phone: '(773) 644-8227', company_email: 'info@aircareprohvac.com', license: 'City of Chicago License #3065598',
       terms_estimate: '', terms_authorization: '', terms_completion: '',
       msg_scheduled: 'Hi {customer}, this is {company}. Your appointment is set for {date} between {window}. Your technician will be {tech}. Reply to this text with any questions.',
@@ -426,4 +426,44 @@ export async function qbo<T = Record<string, unknown>>(action: string, body: Rec
     throw new Error(msg);
   }
   return data as T;
+}
+
+/* ---------- Notifications (customer opened an estimate/invoice/portal, approved, paid online, booked online) ---------- */
+export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking';
+export interface Notif { id: string; kind: NotifKind; title: string; body: string; customer_id: string | null; estimate_id: string | null; invoice_id: string | null; lead_id: string | null; created_at: string; read_at: string | null }
+export async function listNotifications(limit = 50): Promise<Notif[]> {
+  if (supabase) {
+    const { data, error } = await supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(limit);
+    if (error) throw error;
+    return data as Notif[];
+  }
+  return (await list<Notif>('notifications', { order: 'created_at' })).slice(0, limit);
+}
+export async function markNotificationsRead(ids: string[]): Promise<void> {
+  if (!ids.length) return;
+  const now = new Date().toISOString();
+  if (supabase) { const { error } = await supabase.from('notifications').update({ read_at: now }).in('id', ids); if (error) throw error; return; }
+  const d = demoLoad();
+  d.notifications = d.notifications.map((n) => (ids.includes(n.id) ? { ...n, read_at: now } : n)) as Row[];
+  demoSave(d);
+}
+/** Called by the customer pages (no login). The server skips staff previews and repeats within 30 minutes. */
+export async function markViewed(kind: 'estimate' | 'invoice' | 'portal', token: string): Promise<void> {
+  try {
+    if (supabase) { await supabase.rpc('public_viewed', { p_kind: kind, t: token }); return; }
+    const d = demoLoad();
+    const tbl = kind === 'estimate' ? d.estimates : kind === 'invoice' ? d.invoices : d.customers;
+    const doc = (tbl as unknown as Record<string, unknown>[]).find((r) => r[kind === 'portal' ? 'portal_token' : 'public_token'] === token);
+    if (!doc || doc.status === 'draft') return;
+    const key = kind === 'estimate' ? 'estimate_id' : kind === 'invoice' ? 'invoice_id' : 'customer_id';
+    if (kind !== 'portal') { doc.view_count = Number(doc.view_count ?? 0) + 1; doc.first_viewed_at ??= new Date().toISOString(); doc.last_viewed_at = new Date().toISOString(); }
+    const recent = (d.notifications as unknown as Notif[]).some((n) => n.kind === `${kind}_viewed` && n[key as keyof Notif] === doc.id && Date.now() - Date.parse(n.created_at) < 30 * 60000);
+    if (!recent) {
+      const c = (d.customers as unknown as Customer[]).find((x) => x.id === (kind === 'portal' ? doc.id : doc.customer_id));
+      const label = kind === 'estimate' ? 'Estimate' : 'Invoice';
+      d.notifications.push({ id: uid(), created_at: new Date().toISOString(), read_at: null, kind: `${kind}_viewed`, estimate_id: kind === 'estimate' ? doc.id : null, invoice_id: kind === 'invoice' ? doc.id : null, lead_id: null,
+        customer_id: c?.id ?? null, title: kind === 'portal' ? 'Portal opened' : `${label} #${doc.number} viewed`, body: kind === 'portal' ? `${customerName(c)} opened their customer portal.` : `${label} #${doc.number} for ${customerName(c)} was viewed.` } as unknown as Row);
+    }
+    demoSave(d);
+  } catch { /* never block the customer page */ }
 }

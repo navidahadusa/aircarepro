@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { bookingLink, money, publicPortal, type PublicPortal } from '../lib/db';
+import { bookingLink, markViewed, money, publicPortal, type PublicPortal } from '../lib/db';
 
 const base = `${location.origin}${import.meta.env.BASE_URL}`;
 const fmt = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -9,7 +9,7 @@ export default function Portal({ token }: { token: string }) {
   const [p, setP] = useState<PublicPortal | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
-  useEffect(() => { publicPortal(token).then((x) => { setP(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); }); }, [token]);
+  useEffect(() => { markViewed('portal', token); publicPortal(token).then((x) => { setP(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); }); }, [token]);
 
   if (loading) return <div className="public"><p>Loading…</p></div>;
   if (!p) return <div className="public"><div className="card"><h1>Page not found</h1><p>This link may be wrong or no longer active. Please call us.</p>{err && <p className="err">{err}</p>}</div></div>;

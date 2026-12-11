@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { imageUrl, money, OPTS, publicApprove, publicEstimate, type Opt, type PublicEstimate } from '../lib/db';
+import { imageUrl, markViewed, money, OPTS, publicApprove, publicEstimate, type Opt, type PublicEstimate } from '../lib/db';
 import { SignaturePad } from '../components/Sign';
 
 const OPT_LABEL: Record<Opt, string> = { good: 'Good', better: 'Better', best: 'Best' };
@@ -17,7 +17,7 @@ export default function PublicEstimatePage({ token }: { token: string }) {
   const [done, setDone] = useState(false);
 
   const load = () => publicEstimate(token).then((x) => { setE(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); });
-  useEffect(() => { load(); }, [token]);
+  useEffect(() => { load(); markViewed('estimate', token); }, [token]);
 
   if (loading) return <div className="public"><p>Loading…</p></div>;
   if (!e) return <div className="public"><div className="card"><h1>Estimate not found</h1><p>This link may be wrong or no longer active. Please call us.</p>{err && <p className="err">{err}</p>}</div></div>;
