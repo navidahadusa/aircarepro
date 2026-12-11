@@ -27,3 +27,6 @@ Why not one fixed payment link: QuickBooks payment links always carry a fixed am
 ## Monthly numbers
 - **CRM → Reports:** month-by-month table for the last 12 months, plus "Print last month's report" (PDF). Today shows a banner on the 1st–5th of each month.
 - **On the 1st of each month** the daily run adds a monthly report in chat: Roya reads QuickBooks (P&L vs the prior month, unpaid invoices) and Olivia adds leads and calls. Figures stay out of the repo.
+
+## Automatic customer sync (2026-12-11)
+Every customer added in the CRM (owner, office, technician or the Housecall Pro import) is created in QuickBooks within a second, matched first by email and then by name so nothing is duplicated. Database trigger `customers_to_qbo` (migration v13) → `qbo` function (`push_customer`, secret header). Customers that came from QuickBooks are skipped. The Settings button "Send CRM customers to QuickBooks" still works as a catch-up.
