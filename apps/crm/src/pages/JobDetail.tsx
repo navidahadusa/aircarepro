@@ -112,8 +112,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
     } catch (x) { setErr((x as Error).message); }
   }
   async function deleteJob() {
-    const typed = prompt(`Delete job ${job!.number ? '#' + job!.number : ''} "${job!.title}" permanently? Its items and photos are deleted too; signatures stay on record. Type DELETE to confirm.`);
-    if (typed !== 'DELETE') return;
+    if (!confirm(`Delete job ${job!.number ? '#' + job!.number : ''} "${job!.title}" for good?\n\nIts items and photos are deleted too. Signatures, estimates and invoices stay on record.`)) return;
     try {
       for (const l of lines) if (l.id) await remove('job_items', l.id);
       for (const p of photos) await remove('job_photos', p.id);
@@ -162,6 +161,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
         <div className="row noprint">
           {cust && (mgr ? <a className="btn ghost" href={`#/customer/${cust.id}`}>{customerName(cust)}</a> : <strong>{customerName(cust)}</strong>)}
           <button className="ghost" onClick={() => window.print()}>Print / PDF</button>
+          {me?.role === 'admin' && <button className="danger-btn" onClick={deleteJob}>Delete job</button>}
         </div>
       </div>
       {err && <p className="err" role="alert">{err}</p>}
