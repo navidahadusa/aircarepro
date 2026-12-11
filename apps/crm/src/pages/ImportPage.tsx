@@ -1,14 +1,38 @@
 import { useState } from 'react';
-import { createInvoice, list, save, type Customer, type Job } from '../lib/db';
+import { createInvoice, list, save, type Customer, type Estimate, type Job, type PriceItem } from '../lib/db';
 import { digits, guessColumn, money, parseCsv, parseDate } from '../lib/csv';
 import { Help } from '../components/Help';
 import { useMe } from '../App';
 
-type Kind = 'customers' | 'jobs';
+type Kind = 'customers' | 'jobs' | 'estimates' | 'pricebook';
 type Field = { key: string; label: string; guess: string[]; required?: boolean };
 
 /* Header names seen in Housecall Pro, Jobber and spreadsheet exports. The owner can fix any guess before importing. */
 const FIELDS: Record<Kind, Field[]> = {
+  pricebook: [
+    { key: 'name', label: 'Item name', guess: ['name', 'item name', 'service name', 'material name', 'title', 'item'], required: true },
+    { key: 'description', label: 'Description', guess: ['description', 'details', 'item description'] },
+    { key: 'price', label: 'Price', guess: ['price', 'unit price', 'retail price', 'rate', 'sell price', 'amount'] },
+    { key: 'cost', label: 'Cost', guess: ['cost', 'unit cost', 'material cost'] },
+    { key: 'category', label: 'Category', guess: ['category', 'industry', 'folder', 'group', 'service category'] },
+    { key: 'type', label: 'Type (service / material)', guess: ['type', 'item type', 'kind'] },
+    { key: 'sku', label: 'SKU / part #', guess: ['sku', 'part number', 'part #', 'item number', 'code'] },
+    { key: 'unit', label: 'Unit', guess: ['unit', 'unit of measure', 'uom'] },
+    { key: 'taxable', label: 'Taxable', guess: ['taxable', 'tax'] },
+  ],
+  estimates: [
+    { key: 'customer', label: 'Customer name', guess: ['customer name', 'customer', 'display name', 'name', 'client'], required: true },
+    { key: 'phone', label: 'Customer phone (helps matching)', guess: ['mobile phone', 'customer phone', 'phone'] },
+    { key: 'email', label: 'Customer email (helps matching)', guess: ['customer email', 'email'] },
+    { key: 'number', label: 'Estimate number', guess: ['estimate #', 'estimate number', 'estimate id', 'number', 'id'] },
+    { key: 'title', label: 'Description / title', guess: ['description', 'estimate description', 'title', 'line items', 'option name', 'service'] },
+    { key: 'date', label: 'Date', guess: ['created at', 'created date', 'sent at', 'date', 'scheduled start'] },
+    { key: 'status', label: 'Status', guess: ['estimate status', 'status', 'option status', 'approval status'] },
+    { key: 'total', label: 'Total amount', guess: ['total amount', 'estimate amount', 'total', 'amount', 'option total'] },
+    { key: 'street', label: 'Address', guess: ['service address', 'address', 'street'] },
+    { key: 'city', label: 'City', guess: ['city'] },
+    { key: 'notes', label: 'Notes', guess: ['notes', 'estimate notes', 'message', 'private notes'] },
+  ],
   customers: [
     { key: 'first', label: 'First name', guess: ['first name', 'firstname', 'customer first name'] },
     { key: 'last', label: 'Last name', guess: ['last name', 'lastname', 'customer last name'] },
@@ -88,7 +112,8 @@ export default function ImportPage() {
       const byPhone = new Map(existing.filter((c) => digits(c.phone).length >= 10).map((c) => [digits(c.phone), c]));
       const byEmail = new Map(existing.filter((c) => c.email).map((c) => [c.email.toLowerCase(), c]));
       const byName = new Map(existing.map((c) => [`${c.first_name} ${c.last_name}`.trim().toLowerCase(), c]));
-      let added = 0, updated = 0, skipped = 0, jobs = 0, invs = 0;
+      let added = 0, updated = 0, skipped = 0, jobs = 0, invs = 0, ests = 0;
+      const priceByName = new Map(kind === 'pricebook' ? (await list<PriceItem>('price_items')).map((p) => [p.name.trim().toLowerCase(), p] as const) : []);
 
       const splitName = (full: string) => { const p = full.trim().split(/\s+/); return { first: p.slice(0, -1).join(' ') || p[0] || '', last: p.length > 1 ? p[p.length - 1] : '' }; };
       const findCustomer = (name: string, phone: string, email: string) =>
@@ -119,6 +144,45 @@ export default function ImportPage() {
             }) as Customer;
             remember(c); added++;
           }
+        } else if (kind === 'pricebook') {
+          const name = cell(r, 'name');
+          if (!name) { skipped++; continue; }
+          const t = cell(r, 'type').toLowerCase();
+          const k: PriceItem['kind'] = /material|part/.test(t) ? (/part/.test(t) ? 'part' : 'material') : /equip/.test(t) ? 'equipment' : 'service';
+          const price = cell(r, 'price') ? money(cell(r, 'price')) : null, cost = cell(r, 'cost') ? money(cell(r, 'cost')) : null;
+          const found = priceByName.get(name.toLowerCase());
+          if (found) {
+            const patch: Partial<PriceItem> = { id: found.id };
+            if (cell(r, 'description') && !found.description) patch.description = cell(r, 'description');
+            if (price != null && found.price == null) patch.price = price;
+            if (cost != null && found.cost == null) patch.cost = cost;
+            if (cell(r, 'category') && !found.category) patch.category = cell(r, 'category');
+            if (cell(r, 'sku') && !found.sku) patch.sku = cell(r, 'sku');
+            await save('price_items', patch); updated++;
+          } else {
+            const it = await save<Partial<PriceItem>>('price_items', { kind: k, category: cell(r, 'category'), name, sku: cell(r, 'sku'), description: cell(r, 'description'), unit: cell(r, 'unit') || 'each', price, cost, taxable: /^(yes|true|1|y|taxable)/i.test(cell(r, 'taxable')), active: true }) as PriceItem;
+            priceByName.set(name.toLowerCase(), it); added++;
+          }
+        } else if (kind === 'estimates') {
+          const name = cell(r, 'customer');
+          if (!name && !cell(r, 'phone')) { skipped++; continue; }
+          let c = findCustomer(name, cell(r, 'phone'), cell(r, 'email'));
+          if (!c) {
+            const { first, last } = splitName(name);
+            c = await save<Partial<Customer>>('customers', { first_name: first, last_name: last, phone: cell(r, 'phone'), email: cell(r, 'email'), street: cell(r, 'street'), city: cell(r, 'city'), state: 'IL', tags: ['from Housecall Pro'], notes: '', source: '', company: '', unit: '', zip: '', property_type: '', equipment: '' }) as Customer;
+            remember(c); added++;
+          }
+          const when = parseDate(cell(r, 'date')) ?? new Date().toISOString();
+          const st = cell(r, 'status').toLowerCase();
+          const status: Estimate['status'] = /(await|pending|waiting|sent|open|not )/.test(st) ? 'sent' : /(approv|accept|won|convert)/.test(st) ? 'approved' : /(declin|reject|lost|expired|cancel)/.test(st) ? 'declined' : /draft/.test(st) ? 'draft' : 'sent';
+          const total = money(cell(r, 'total'));
+          const est = await save<Partial<Estimate>>('estimates', {
+            customer_id: c.id, job_id: null, title: cell(r, 'title') || 'Estimate (imported)', status,
+            message: [cell(r, 'number') && `Housecall Pro estimate #${cell(r, 'number')}`, cell(r, 'notes')].filter(Boolean).join('\n'),
+            valid_until: null, created_by: me?.id ?? null, sent_at: status === 'draft' ? null : when, approved_at: status === 'approved' ? when : null, created_at: when,
+          }) as Estimate;
+          if (total > 0) await save<Record<string, unknown>>('estimate_items', { estimate_id: est.id, price_item_id: null, kind: 'service', name: cell(r, 'title') || 'Estimate total', description: 'Imported from Housecall Pro (total only)', qty: 1, unit_price: total, taxable: false, position: 0, option: null });
+          ests++;
         } else {
           const name = cell(r, 'customer');
           if (!name && !cell(r, 'phone')) { skipped++; continue; }
@@ -151,6 +215,8 @@ export default function ImportPage() {
       }
       setResult(kind === 'customers'
         ? `Done: ${added} new customers, ${updated} existing customers updated (only empty fields filled), ${skipped} empty rows skipped.`
+        : kind === 'pricebook' ? `Done: ${added} new price book items, ${updated} existing items matched by name (only empty fields filled), ${skipped} empty rows skipped.`
+        : kind === 'estimates' ? `Done: ${ests} estimates imported, ${added} new customers created for names not found, ${skipped} empty rows skipped.`
         : `Done: ${jobs} jobs imported${invs ? `, ${invs} invoices for revenue history` : ''}, ${added} new customers created for names not found, ${skipped} empty rows skipped.`);
     } catch (x) { setErr(`Stopped at an error: ${(x as Error).message}. Rows before it were imported; run the same file again and existing customers won't be duplicated.`); }
     setProgress(''); setBusy(false);
@@ -159,13 +225,15 @@ export default function ImportPage() {
   return (
     <section>
       <div className="bar"><h1>Import from Housecall Pro</h1></div>
-      <Help>Bring your customers and past jobs over. Export a CSV from Housecall Pro, pick it here, check the columns, and import. Customers already in the CRM are matched by phone, email or name and are never duplicated or overwritten.</Help>
+      <Help>Bring your customers, price book, estimates and past jobs over. Export a CSV from Housecall Pro, pick it here, check the columns, and import. Customers already in the CRM are matched by phone, email or name and are never duplicated or overwritten.</Help>
       {err && <p className="err" role="alert">{err}</p>}
 
       <div className="card">
         <h2>1 · Export from Housecall Pro</h2>
         <ol className="steps-list">
           <li><b>Customers:</b> in Housecall Pro open <b>Customers</b>, select all, and use <b>Export</b> (CSV). Import this file first.</li>
+          <li><b>Price book:</b> open <b>Price book</b> (Settings → Price book), and use <b>Export</b> for services and for materials (one CSV each is fine).</li>
+          <li><b>Estimates:</b> open <b>Estimates</b>, filter to all or open estimates, and <b>Export</b> (CSV). Each one comes in with its total, so open quotes keep getting follow-ups.</li>
           <li><b>Job history (optional):</b> open <b>Reporting</b> (or the Jobs list), filter to the dates you want, and export the jobs or invoices report as CSV.</li>
           <li>Menu names change from time to time; if you can't find Export, ask Housecall Pro support for a "customer list and job history CSV export". Your data belongs to you.</li>
         </ol>
@@ -177,6 +245,8 @@ export default function ImportPage() {
           <div className="seg" role="group" aria-label="What is in the file">
             <button className={kind === 'customers' ? 'small' : 'ghost small'} onClick={() => { setKind('customers'); if (rows.length) setMap(autoMap('customers', headers)); }}>Customers</button>
             <button className={kind === 'jobs' ? 'small' : 'ghost small'} onClick={() => { setKind('jobs'); if (rows.length) setMap(autoMap('jobs', headers)); }}>Jobs / invoices</button>
+            <button className={kind === 'estimates' ? 'small' : 'ghost small'} onClick={() => { setKind('estimates'); if (rows.length) setMap(autoMap('estimates', headers)); }}>Estimates</button>
+            <button className={kind === 'pricebook' ? 'small' : 'ghost small'} onClick={() => { setKind('pricebook'); if (rows.length) setMap(autoMap('pricebook', headers)); }}>Price book</button>
           </div>
           <label className="btn ghost file">Choose CSV file<input type="file" accept=".csv,text/csv" onChange={onFile} /></label>
           {fileName && <span className="hint">{fileName}: {data.length} rows</span>}
@@ -210,7 +280,7 @@ export default function ImportPage() {
               </table>
             </div>
             <div className="actions">
-              <button onClick={run} disabled={busy || (kind === 'jobs' && map.customer < 0)}>{busy ? `Importing ${progress}` : `Import ${data.length} ${kind}`}</button>
+              <button onClick={run} disabled={busy || ((kind === 'jobs' || kind === 'estimates') && map.customer < 0) || (kind === 'pricebook' && map.name < 0)}>{busy ? `Importing ${progress}` : `Import ${data.length} ${kind === 'pricebook' ? 'price book items' : kind}`}</button>
             </div>
             {result && <p className="card approved-box" role="status">{result}</p>}
           </div>
