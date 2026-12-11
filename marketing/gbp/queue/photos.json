@@ -70,5 +70,17 @@
   "file": "public/gbp/photos/rusted-vent-pipe-chimney-connection.jpg",
   "category": "AT_WORK",
   "description": "Rust at a vent pipe joint where it connects to the chimney, found during a heating inspection in Lincoln Park"
+ },
+ {
+  "date": "2026-12-15",
+  "file": "public/gbp/photos/leaking-boiler-feed-valve-corrosion.jpg",
+  "category": "AT_WORK",
+  "description": "Old boiler feed valve leaking at a corroded fitting, found on a Highland Park boiler job"
+ },
+ {
+  "date": "2026-12-16",
+  "file": "public/gbp/photos/corroded-boiler-pipe-circulator-flange.jpg",
+  "category": "AT_WORK",
+  "description": "Corroded boiler pipe and fitting above the circulator pump, found on a Highland Park boiler job"
  }
 ]
