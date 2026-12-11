@@ -4,3 +4,7 @@ project_id = "aircare-crm"
 [functions.qbo]
 # Intuit's OAuth redirect has no Supabase login; the function checks the caller's login itself on every other route.
 verify_jwt = false
+
+[functions.push]
+# Called by the database trigger with a secret header (no Supabase login); CRM calls are checked inside the function.
+verify_jwt = false
