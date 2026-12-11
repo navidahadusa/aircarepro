@@ -1,15 +1,15 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-10T14:19:45.122Z",
+  "generatedAt": "2026-12-11T14:06:42.832Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 222,
-      "totalUsers": 166,
-      "newUsers": 168,
+      "sessions": 223,
+      "totalUsers": 167,
+      "newUsers": 169,
       "engagedSessions": 77,
-      "screenPageViews": 407,
+      "screenPageViews": 408,
       "keyEvents": 0
     },
     "previous": {
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        167,
+        168,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        174,
+        175,
         0
       ]
     },
@@ -281,7 +281,7 @@
         "Warsaw"
       ],
       "vals": [
-        18
+        19
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        107
+        108
       ]
     },
     {

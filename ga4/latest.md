@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-10)
+# Google Analytics 4 snapshot (2026-12-11)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 222 | 0 |
-| totalUsers | 166 | 0 |
-| newUsers | 168 | 0 |
+| sessions | 223 | 0 |
+| totalUsers | 167 | 0 |
+| newUsers | 169 | 0 |
 | engagedSessions | 77 | 0 |
-| screenPageViews | 407 | 0 |
+| screenPageViews | 408 | 0 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -31,7 +31,7 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 167 | 0 |
+| Direct | 168 | 0 |
 | Organic Search | 33 | 0 |
 | Organic Social | 9 | 0 |
 | Paid Search | 6 | 0 |
@@ -42,7 +42,7 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 174 | 0 |
+| / | 175 | 0 |
 | /how-to-clean-furnace-blower-wheel | 5 | 0 |
 | /contact | 3 | 0 |
 | /boiler-repair | 2 | 0 |
@@ -69,7 +69,7 @@ _No data yet._
 |---|---|
 | Chicago | 50 |
 | (not set) | 29 |
-| Warsaw | 18 |
+| Warsaw | 19 |
 | Ashburn | 10 |
 | Council Bluffs | 7 |
 | Pune | 6 |
@@ -88,6 +88,6 @@ _No data yet._
 | Device | Sessions |
 |---|---|
 | desktop | 117 |
-| mobile | 107 |
+| mobile | 108 |
 | tablet | 1 |
 
