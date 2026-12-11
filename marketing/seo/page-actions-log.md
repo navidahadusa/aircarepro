@@ -61,3 +61,7 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-09 | /furnace-replacement-cost-chicago/ | New post, crawl priority | page not in top 100 | Related link to /furnace-and-ac-replacement-together/ | 2026-12-23 | | |
 | 2026-12-10 | /hvac-rogers-park/ | Home ranks ~1 for "furnace installation rogers park" (9 impr), "ac maintenance in rogers park" 12.6 | page not in top 100 (2026-12-09) | Title/meta name furnace installation + AC service; AC maintenance paragraph with /ac-tune-up/ link | 2026-12-24 | | |
 | 2026-12-10 | /furnace-vent-blocked-by-snow/ | New post, crawl priority | page not in top 100 | Related link to /furnace-not-turning-on-when-cold/ | 2026-12-24 | | |
+| 2026-12-11 | /ac-repair-arlington-heights/ | "ac emergency repair near arlington heights" avg position 13 (28d to 12-07) | 13.0 · 1 | Title was over 70 chars and fell back to a generic one; now "24/7 AC & Heat Pump Repair, Arlington Heights" | 2026-12-25 | | |
+| 2026-12-11 | /ac-repair-skokie/ | "ac capacitor replacement skokie il" avg position 31.6, 8 impr | 31.6 · 8 | New FAQ "Can you replace an AC capacitor in Skokie?" (visible + FAQPage schema) | 2026-12-25 | | |
+| 2026-12-11 | /hvac-rogers-park/ | "ac contractor rogers park" lands on West Town / Portage Park pages (pos 59–97) | n/a | Natural "AC contractor in Rogers Park" sentence + link to mini-split installation | 2026-12-25 | | |
+| 2026-12-11 | /free-estimate/ | Still "URL is unknown to Google" | n/a | Linked twice from the new article /furnace-repair-free-estimate/ | 2026-12-25 | | |

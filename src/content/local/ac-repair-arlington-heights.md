@@ -1,6 +1,6 @@
 ---
 {
-  "title": "AC & Heat Pump Repair in Arlington Heights, IL",
+  "title": "24/7 AC & Heat Pump Repair, Arlington Heights",
   "h1": "AC and Heat Pump Repair in Arlington Heights, IL",
   "service": "ac-repair",
   "city": "arlington-heights",

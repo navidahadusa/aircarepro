@@ -24,6 +24,10 @@
       "a": "Common causes are a failed capacitor, a dirty or frozen coil, low refrigerant from a leak or a compressor problem."
     },
     {
+      "q": "Can you replace an AC capacitor in Skokie?",
+      "a": "Yes. A failed capacitor is one of the most common reasons an outdoor unit hums but won't start. We test it, and when we have the right part on the truck we replace it on the same visit. You get the price before any work starts."
+    },
+    {
       "q": "Do you fix refrigerant leaks?",
       "a": "Yes. We locate and repair leaks rather than just topping off the system."
     }

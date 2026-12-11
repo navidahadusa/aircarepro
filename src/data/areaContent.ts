@@ -467,7 +467,7 @@ ${glance('Lincoln Park', [
         html: `<h3>Steam systems</h3>
 <p>Banging pipes, uneven heat and failed radiator vents are common steam issues; most come down to vents, pipe pitch and boiler water level. A radiator that never heats often has a vent stuck closed; one that hisses and spits has a vent stuck open. Main vents in the basement matter just as much.</p>
 <h3>Replacing window units</h3>
-<p>Ductless systems give condo and single-family owners quieter cooling and supplemental heat. Condo installs need association approval for the outdoor unit.</p>
+<p>Ductless systems give condo and single-family owners quieter cooling and supplemental heat. Condo installs need association approval for the outdoor unit. If you're looking for an AC contractor in Rogers Park, we install and repair <a href="/mini-split-installation/">ductless mini-splits</a> and central air, and new-system estimates are free.</p>
 <h3>Older single-family furnaces</h3>
 <p>Single-family homes with aging furnaces benefit from a safety check of heat exchangers and venting. A cracked heat exchanger or a blocked flue can let combustion gases into the house, which is why we also recommend working carbon monoxide alarms. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
       },
