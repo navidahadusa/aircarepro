@@ -162,7 +162,10 @@ export default function InvoiceDetail({ id }: { id: string }) {
         <div className="card noprint">
           <h2>Send</h2>
           <Help>The link opens the invoice for the customer, with a Pay button that goes to your QuickBooks payment page. Sending marks the invoice "Sent".</Help>
-          {!inv.payment_link && inv.status !== 'paid' && <p className="notice">No QuickBooks payment link yet. The customer can still see the invoice; add the link so they can pay online.</p>}
+          {!inv.payment_link && inv.status !== 'paid' && (qb?.connected
+            ? <div className="notice"><p><b>No Pay link yet.</b> Create the invoice in QuickBooks first, then send it, so the customer gets a Pay button (card or bank).</p>
+                <button onClick={toQuickBooks} disabled={qbBusy}>{qbBusy ? 'Working…' : inv.qbo_id ? 'Update in QuickBooks + get Pay link' : 'Create in QuickBooks + get Pay link'}</button></div>
+            : <p className="notice">No QuickBooks payment link yet. The customer can still see the invoice; add the link so they can pay online.</p>)}
           <div className="row">
             {cust?.phone && <a className="btn" href={smsLink(cust.phone, text)} onClick={() => markSent('text')}>Text invoice</a>}
             {cust?.email && <a className="btn ghost" href={mailLink(cust.email, `Invoice #${inv.number} from ${settings?.company_name ?? ''}`, text)} onClick={() => markSent('email')}>Email invoice</a>}
