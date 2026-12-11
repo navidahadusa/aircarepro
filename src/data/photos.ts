@@ -47,6 +47,10 @@ import coilCleanerSpray from '../assets/photos/jobs/technician-coil-cleaner-spra
 import miniSplitInstall from '../assets/photos/jobs/technicians-mini-split-install.jpg';
 import zoneHumidifierWiring from '../assets/photos/jobs/furnace-zone-humidifier-wiring.jpg';
 import blowerMotor from '../assets/photos/jobs/ecm-blower-motor-replacement.jpg';
+// Owner's job photos sent 2026-12-11 (resized, location metadata stripped)
+import boilerFeedValve from '../assets/photos/jobs/boiler-feed-valve-shutoff-valves.jpg';
+import rustedVentChimney from '../assets/photos/jobs/rusted-vent-pipe-chimney-connection.jpg';
+import crawlSpaceFurnace from '../assets/photos/jobs/crawl-space-horizontal-furnace-service.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -71,6 +75,9 @@ export const photos = {
   inducerRemoved: { src: inducerRemoved, alt: 'Furnace draft inducer assembly with its blower wheel, removed from the furnace during an inducer replacement' },
   blowerWheelWashing: { src: blowerWheelWashing, alt: 'Furnace blower wheel and housing being rinsed outdoors with a hose during a blower cleaning' },
   corrodedFlue: { src: corrodedFlue, alt: 'Section of rusted, corroded flue vent pipe removed from a heating system' },
+  boilerFeedValve: { src: boilerFeedValve, alt: 'Boiler water feed valve with a fast-fill lever on the supply line, between two ball shutoff valves' },
+  rustedVentChimney: { src: rustedVentChimney, alt: 'Rust around a metal vent pipe joint where it connects to the chimney, seen during a heating inspection' },
+  crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a crawl space with the access panel off during a service call, rust on the cabinet floor' },
   burnersCleaning: { src: burnersCleaning, alt: 'Boiler burner tubes removed and laid out for cleaning during a tune-up' },
   blowerWheel: { src: blowerWheel, alt: 'Furnace blower assembly removed and cleaned during maintenance' },
   zoneValves: { src: zoneValves, alt: 'Row of hydronic zone valves on boiler piping in a basement mechanical room' },

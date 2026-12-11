@@ -1,56 +1,74 @@
 [
-  {
-    "date": "2026-12-03",
-    "file": "public/gbp/photos/wireless-thermostat-equipment-module-furnace.jpg",
-    "category": "AT_WORK",
-    "description": "Wireless thermostat equipment module wired to a high-efficiency furnace"
-  },
-  {
-    "date": "2026-12-04",
-    "file": "public/gbp/photos/furnace-service-blower-removed-cabinet.jpg",
-    "category": "AT_WORK",
-    "description": "Furnace cabinet opened during service, with the blower assembly removed for cleaning"
-  },
-  {
-    "date": "2026-12-05",
-    "file": "public/gbp/photos/furnace-inducer-gas-valve-service.jpg",
-    "category": "AT_WORK",
-    "description": "Gas furnace inducer motor, pressure switch and gas valve during a furnace service"
-  },
-  {
-    "date": "2026-12-06",
-    "file": "public/gbp/photos/furnace-control-board-blower-housing.jpg",
-    "category": "AT_WORK",
-    "description": "Furnace control board on the blower housing during a furnace service"
-  },
-  {
-    "date": "2026-12-07",
-    "file": "public/gbp/photos/furnace-blower-wheel-dust.jpg",
-    "category": "AT_WORK",
-    "description": "Furnace blower wheel with dust on the blades, before cleaning"
-  },
-  {
-    "date": "2026-12-08",
-    "file": "public/gbp/photos/furnace-inducer-motor-closeup.jpg",
-    "category": "AT_WORK",
-    "description": "Close-up of a furnace draft inducer motor during service"
-  },
-  {
-    "date": "2026-12-09",
-    "file": "public/gbp/photos/zone-damper-new-honeywell-actuator.jpg",
-    "category": "AT_WORK",
-    "description": "New Honeywell zone damper actuator installed on a round zone damper"
-  },
-  {
-    "date": "2026-12-10",
-    "file": "public/gbp/photos/zone-damper-actuator-old-vs-new.jpg",
-    "category": "AT_WORK",
-    "description": "Zone damper repair: the old damper motor next to the new Honeywell actuator"
-  },
-  {
-    "date": "2026-12-11",
-    "file": "public/gbp/photos/uv-air-treatment-install-prep.jpg",
-    "category": "AT_WORK",
-    "description": "Fresh-Aire APCO-X UV air treatment system ready to install at the furnace"
-  }
+ {
+  "date": "2026-12-03",
+  "file": "public/gbp/photos/wireless-thermostat-equipment-module-furnace.jpg",
+  "category": "AT_WORK",
+  "description": "Wireless thermostat equipment module wired to a high-efficiency furnace"
+ },
+ {
+  "date": "2026-12-04",
+  "file": "public/gbp/photos/furnace-service-blower-removed-cabinet.jpg",
+  "category": "AT_WORK",
+  "description": "Furnace cabinet opened during service, with the blower assembly removed for cleaning"
+ },
+ {
+  "date": "2026-12-05",
+  "file": "public/gbp/photos/furnace-inducer-gas-valve-service.jpg",
+  "category": "AT_WORK",
+  "description": "Gas furnace inducer motor, pressure switch and gas valve during a furnace service"
+ },
+ {
+  "date": "2026-12-06",
+  "file": "public/gbp/photos/furnace-control-board-blower-housing.jpg",
+  "category": "AT_WORK",
+  "description": "Furnace control board on the blower housing during a furnace service"
+ },
+ {
+  "date": "2026-12-07",
+  "file": "public/gbp/photos/furnace-blower-wheel-dust.jpg",
+  "category": "AT_WORK",
+  "description": "Furnace blower wheel with dust on the blades, before cleaning"
+ },
+ {
+  "date": "2026-12-08",
+  "file": "public/gbp/photos/furnace-inducer-motor-closeup.jpg",
+  "category": "AT_WORK",
+  "description": "Close-up of a furnace draft inducer motor during service"
+ },
+ {
+  "date": "2026-12-09",
+  "file": "public/gbp/photos/zone-damper-new-honeywell-actuator.jpg",
+  "category": "AT_WORK",
+  "description": "New Honeywell zone damper actuator installed on a round zone damper"
+ },
+ {
+  "date": "2026-12-10",
+  "file": "public/gbp/photos/zone-damper-actuator-old-vs-new.jpg",
+  "category": "AT_WORK",
+  "description": "Zone damper repair: the old damper motor next to the new Honeywell actuator"
+ },
+ {
+  "date": "2026-12-11",
+  "file": "public/gbp/photos/uv-air-treatment-install-prep.jpg",
+  "category": "AT_WORK",
+  "description": "Fresh-Aire APCO-X UV air treatment system ready to install at the furnace"
+ },
+ {
+  "date": "2026-12-12",
+  "file": "public/gbp/photos/crawl-space-horizontal-furnace-service.jpg",
+  "category": "AT_WORK",
+  "description": "Horizontal gas furnace in a crawl space, access panel off during a service call"
+ },
+ {
+  "date": "2026-12-13",
+  "file": "public/gbp/photos/boiler-feed-valve-shutoff-valves.jpg",
+  "category": "AT_WORK",
+  "description": "Boiler water feed valve with fast-fill lever and ball shutoff valves on the supply line"
+ },
+ {
+  "date": "2026-12-14",
+  "file": "public/gbp/photos/rusted-vent-pipe-chimney-connection.jpg",
+  "category": "AT_WORK",
+  "description": "Rust at a vent pipe joint where it connects to the chimney, found during a heating inspection"
+ }
 ]
