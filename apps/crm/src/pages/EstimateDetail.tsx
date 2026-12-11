@@ -1,3 +1,4 @@
+import { ViewedLine } from '../components/NotificationBell';
 import { useEffect, useState } from 'react';
 import {
   customerName, fill, get, getSettings, jobTotal, list, mailLink, money, OPTS, publicLink, remove, save, smsLink,
@@ -139,6 +140,7 @@ export default function EstimateDetail({ id }: { id: string }) {
           <button className="ghost" onClick={() => window.print()}>Print / PDF</button>
         </div>
       </div>
+      <ViewedLine doc={est} />
       <Help>{proposal
         ? 'Build up to three options (Good, Better, Best) with different equipment. Then tap “Show options to customer”: they compare side by side, choose one and sign.'
         : 'List the work and prices, then text or email it, or have the customer approve and sign right here. For a replacement, turn it into a Good / Better / Best proposal.'}</Help>

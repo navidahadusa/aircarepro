@@ -1,3 +1,4 @@
+import { ViewedLine } from '../components/NotificationBell';
 import { useEffect, useState } from 'react';
 import {
   copyText, customerName, DEMO, invoiceBalance, list, paidAmount, PAY_METHODS, recordPayment, remove, type InvoicePayment, type PayMethod, fill, get, qbo, type QboStatus, getSettings, invoiceLink, invoiceSubtotal, invoiceTotal, logActivity, mailLink, money, save, smsLink,
@@ -109,6 +110,7 @@ export default function InvoiceDetail({ id }: { id: string }) {
           <button className="ghost" onClick={() => window.print()}>Print / PDF</button>
         </div>
       </div>
+      <ViewedLine doc={inv} />
       {err && <p className="err" role="alert">{err}</p>}
       <span className="ok toast" aria-live="polite">{msg}</span>
       <p className="print-only">{settings?.company_name} · {settings?.company_phone} · {settings?.license}<br />Bill to: {customerName(cust)} · {[cust?.street, cust?.unit, cust?.city, cust?.zip].filter(Boolean).join(', ')}</p>

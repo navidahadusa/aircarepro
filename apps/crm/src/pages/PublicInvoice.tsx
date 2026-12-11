@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { invoiceSubtotal, invoiceTotal, money, publicInvoice, type PublicInvoice } from '../lib/db';
+import { invoiceSubtotal, invoiceTotal, markViewed, money, publicInvoice, type PublicInvoice } from '../lib/db';
 
 /** What the customer sees from the invoice link: the invoice and a Pay button (QuickBooks). No login. */
 export default function PublicInvoicePage({ token }: { token: string }) {
   const [inv, setInv] = useState<PublicInvoice | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
-  useEffect(() => { publicInvoice(token).then((x) => { setInv(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); }); }, [token]);
+  useEffect(() => { markViewed('invoice', token); publicInvoice(token).then((x) => { setInv(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); }); }, [token]);
 
   if (loading) return <div className="public"><p>Loading…</p></div>;
   if (!inv) return <div className="public"><div className="card"><h1>Invoice not found</h1><p>This link may be wrong or no longer active. Please call us.</p>{err && <p className="err">{err}</p>}</div></div>;

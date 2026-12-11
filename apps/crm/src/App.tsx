@@ -26,6 +26,7 @@ import Reports from './pages/Reports';
 import Plans from './pages/Plans';
 import Portal from './pages/Portal';
 import ImportPage from './pages/ImportPage';
+import NotificationBell from './components/NotificationBell';
 
 export type Route =
   | { page: 'today' } | { page: 'schedule' } | { page: 'leads' } | { page: 'customers' } | { page: 'new-job' } | { page: 'price-book' }
@@ -125,6 +126,7 @@ export default function App() {
             {admin && link('team', 'Team')}
             {admin && link('settings', 'Settings')}
           </nav>
+          {mgr && <NotificationBell />}
           <a className="btn new" href="#/new-job">+ New job</a>
           <span className={`gps ${gps.on ? 'on' : ''}`} title={gps.status}>{gps.on ? '● GPS' : ''}</span>
           {supabase && <button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button>}
