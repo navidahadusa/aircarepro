@@ -2,8 +2,8 @@
    Like GoHighLevel / Jobber automations, but the message goes out from your own phone or email with one tap,
    so there is no monthly texting service to pay for. Every send is logged on the customer's timeline. */
 import {
-  bookingLink, customerName, fill, invoiceLink, invoiceTotal, list, money, portalLink, publicLink,
-  type Activity, type Customer, type Estimate, type Invoice, type Job, type Lead, type ServicePlan, type Settings, type Staff,
+  bookingLink, customerName, fill, invoiceLink, invoiceTotal, list, money, paidByInvoice, portalLink, publicLink,
+  type Activity, type Customer, type Estimate, type Invoice, type InvoicePayment, type Job, type Lead, type ServicePlan, type Settings, type Staff,
 } from './db';
 
 export type Rule = 'lead_new' | 'reminder' | 'estimate_followup' | 'invoice_reminder' | 'review' | 'plan_due';
@@ -28,15 +28,15 @@ const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(
 const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '');
 export const DEFAULT_REVIEW_URL = 'https://g.page/r/CclD2bGyjAf7EBE/review';  // owner's Google "Ask for reviews" link
 
-export interface FollowUpData { leads: Lead[]; jobs: Job[]; estimates: Estimate[]; invoices: Invoice[]; plans: ServicePlan[]; activities: Activity[]; customers: Customer[]; staff: Staff[] }
+export interface FollowUpData { payments?: InvoicePayment[]; leads: Lead[]; jobs: Job[]; estimates: Estimate[]; invoices: Invoice[]; plans: ServicePlan[]; activities: Activity[]; customers: Customer[]; staff: Staff[] }
 
 export async function loadFollowUpData(): Promise<FollowUpData> {
-  const [leads, jobs, estimates, invoices, plans, activities, customers, staff] = await Promise.all([
+  const [leads, jobs, estimates, invoices, plans, activities, customers, staff, payments] = await Promise.all([
     list<Lead>('leads'), list<Job>('jobs'), list<Estimate>('estimates'), list<Invoice>('invoices').catch(() => []),
     list<ServicePlan>('service_plans').catch(() => []), list<Activity>('activities', { order: 'created_at' }).catch(() => []),
-    list<Customer>('customers'), list<Staff>('staff'),
+    list<Customer>('customers'), list<Staff>('staff'), list<InvoicePayment>('invoice_payments').catch(() => [] as InvoicePayment[]),
   ]);
-  return { leads, jobs, estimates, invoices, plans, activities, customers, staff };
+  return { leads, jobs, estimates, invoices, plans, activities, customers, staff, payments };
 }
 
 export function computeFollowUps(d: FollowUpData, s: Settings | null): FollowUp[] {
@@ -84,15 +84,18 @@ export function computeFollowUps(d: FollowUpData, s: Settings | null): FollowUp[
   }
   // 4. Unpaid invoices (up to 3 reminders)
   const iDays = Number(s?.invoice_reminder_days ?? 3);
+  const paidMap = paidByInvoice(d.invoices, d.payments ?? []);
   for (const i of d.invoices) {
-    if (i.status !== 'sent') continue;
+    if (i.status !== 'sent' && i.status !== 'partial') continue;
+    const due = Math.max(0, invoiceTotal(i) - (paidMap[i.id] ?? 0));
+    if (due <= 0) continue;
     const done = acts('invoice_reminder', 'invoice_id', i.id);
     const since = last(done) ?? (i.due_date && new Date(i.due_date) > new Date(i.sent_at ?? i.created_at) ? i.due_date + 'T00:00:00' : i.sent_at ?? i.created_at);
     if (done.length >= 3 || days(since) < iDays) continue;
     const c = cust[i.customer_id];
     out.push({
-      key: `invoice_reminder:${i.id}`, rule: 'invoice_reminder', title: customerName(c), detail: `Invoice #${i.number ?? ''} · ${money(invoiceTotal(i))} · reminder ${done.length + 1} of 3`,
-      message: fill(s?.msg_invoice_reminder ?? '', { ...base(c), number: String(i.number ?? ''), total: money(invoiceTotal(i)), link: invoiceLink(i.public_token) }),
+      key: `invoice_reminder:${i.id}`, rule: 'invoice_reminder', title: customerName(c), detail: `Invoice #${i.number ?? ''} · ${money(due)} due${i.status === 'partial' ? ' (partly paid)' : ''} · reminder ${done.length + 1} of 3`,
+      message: fill(s?.msg_invoice_reminder ?? '', { ...base(c), number: String(i.number ?? ''), total: money(due), link: invoiceLink(i.public_token) }),
       subject: `Invoice #${i.number ?? ''} from ${company}`, phone: c?.phone ?? '', email: c?.email ?? '', customer_id: i.customer_id, invoice_id: i.id, href: `#/invoice/${i.id}`, dueSince: since,
     });
   }

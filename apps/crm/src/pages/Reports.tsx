@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  invoiceTotal, jobTotal, LEAD_SOURCES, list, money,
+  invoiceTotal, jobTotal, LEAD_SOURCES, list, money, paidByInvoice, type InvoicePayment,
   type Customer, type Estimate, type EstimateItem, type Invoice, type Job, type Lead, type ServicePlan, type Staff, type TimeEntry,
 } from '../lib/db';
 import { Help } from '../components/Help';
@@ -31,7 +31,7 @@ const monthLabel = (k: string) => new Date(k + '-15T12:00:00').toLocaleDateStrin
 export default function Reports() {
   const [period, setPeriod] = useState<Period>(() => (/[?&]monthly=1/.test(location.hash) ? 'last-month' : 'month'));
   const printMonth = () => { setPeriod('last-month'); setTimeout(() => window.print(), 300); };
-  const [d, setD] = useState<{ leads: Lead[]; jobs: Job[]; invoices: Invoice[]; estimates: Estimate[]; eItems: EstimateItem[]; customers: Customer[]; staff: Staff[]; time: TimeEntry[]; plans: ServicePlan[] } | null>(null);
+  const [d, setD] = useState<{ leads: Lead[]; jobs: Job[]; invoices: Invoice[]; estimates: Estimate[]; eItems: EstimateItem[]; customers: Customer[]; staff: Staff[]; time: TimeEntry[]; plans: ServicePlan[]; pays: InvoicePayment[] } | null>(null);
   const [spend, setSpend] = useState<Record<string, string>>(() => { try { return JSON.parse(localStorage.getItem(SPEND_KEY) || '{}'); } catch { return {}; } });
   const [err, setErr] = useState('');
   const [fus, setFus] = useState<FollowUp[]>([]);
@@ -39,8 +39,8 @@ export default function Reports() {
   useEffect(() => {
     Promise.all([
       list<Lead>('leads'), list<Job>('jobs'), list<Invoice>('invoices').catch(() => []), list<Estimate>('estimates'), list<EstimateItem>('estimate_items'),
-      list<Customer>('customers'), list<Staff>('staff'), list<TimeEntry>('time_entries').catch(() => []), list<ServicePlan>('service_plans').catch(() => []),
-    ]).then(([leads, jobs, invoices, estimates, eItems, customers, staff, time, plans]) => setD({ leads, jobs, invoices, estimates, eItems, customers, staff, time, plans }))
+      list<Customer>('customers'), list<Staff>('staff'), list<TimeEntry>('time_entries').catch(() => []), list<ServicePlan>('service_plans').catch(() => []), list<InvoicePayment>('invoice_payments').catch(() => [] as InvoicePayment[]),
+    ]).then(([leads, jobs, invoices, estimates, eItems, customers, staff, time, plans, pays]) => setD({ leads, jobs, invoices, estimates, eItems, customers, staff, time, plans, pays }))
       .catch((x) => setErr(x.message));
   }, []);
   useEffect(() => { Promise.all([loadFollowUpData(), getSettings()]).then(([fd, st]) => setFus(computeFollowUps(fd, st))).catch(() => {}); }, []);
@@ -49,12 +49,25 @@ export default function Reports() {
 
   const [from, to] = range(period);
   const inP = (iso: string | null | undefined) => !!iso && new Date(iso) >= from && new Date(iso) < to;
-  const paid = d.invoices.filter((i) => i.status === 'paid' && inP(i.paid_at));
-  const revenue = paid.reduce((t, i) => t + invoiceTotal(i), 0);
+  // Money collected = payments received in the period (cash, card, split, QuickBooks online),
+  // plus invoices marked paid before payments were tracked one by one.
+  const invById = Object.fromEntries(d.invoices.map((i) => [i.id, i]));
+  const legacyPaid = (i: Invoice) => i.status === 'paid' && !d.pays.some((p) => p.invoice_id === i.id);
+  const collectedIn = (inRange: (iso: string | null | undefined) => boolean) => {
+    const m: Record<string, number> = {};
+    for (const p of d.pays) if (inRange(p.paid_at)) m[p.invoice_id] = (m[p.invoice_id] ?? 0) + Number(p.amount);
+    for (const i of d.invoices) if (legacyPaid(i) && inRange(i.paid_at)) m[i.id] = (m[i.id] ?? 0) + invoiceTotal(i);
+    return m;
+  };
+  const collP = collectedIn(inP);
+  const revenue = Object.values(collP).reduce((t, v) => t + v, 0);
+  const paid = d.invoices.filter((i) => i.status === 'paid' && inP(i.paid_at));  // paid in full during the period
+  const paidMap = paidByInvoice(d.invoices, d.pays);
+  const balanceOf = (i: Invoice) => Math.max(0, invoiceTotal(i) - (paidMap[i.id] ?? 0));
   const invoiced = d.invoices.filter((i) => i.status !== 'void' && i.status !== 'draft' && inP(i.sent_at ?? i.created_at)).reduce((t, i) => t + invoiceTotal(i), 0);
-  const owed = d.invoices.filter((i) => i.status === 'sent').reduce((t, i) => t + invoiceTotal(i), 0);
+  const owed = d.invoices.filter((i) => i.status === 'sent' || i.status === 'partial').reduce((t, i) => t + balanceOf(i), 0);
   const done = d.jobs.filter((j) => j.status === 'completed' && inP(j.completed_at));
-  const avg = paid.length ? revenue / paid.length : 0;
+  const avg = paid.length ? paid.reduce((t, i) => t + invoiceTotal(i), 0) / paid.length : 0;
   const sentEst = d.estimates.filter((e) => e.status !== 'draft' && inP(e.sent_at ?? e.created_at));
   const won = sentEst.filter((e) => e.status === 'approved');
   const estValue = (e: Estimate) => {
@@ -71,7 +84,7 @@ export default function Reports() {
   const custSource = Object.fromEntries(d.customers.map((c) => [c.id, c.source || 'other']));
   const sources = Object.keys(LEAD_SOURCES).map((k) => {
     const ls = leadsP.filter((l) => l.source === k);
-    const rev = paid.filter((i) => custSource[i.customer_id] === k).reduce((t, i) => t + invoiceTotal(i), 0);
+    const rev = Object.entries(collP).filter(([id]) => custSource[invById[id]?.customer_id ?? ''] === k).reduce((t, [, v]) => t + v, 0);
     const sp = Number(spend[k] || 0);
     return { k, label: LEAD_SOURCES[k as keyof typeof LEAD_SOURCES], leads: ls.length, won: ls.filter((l) => l.status === 'won' || l.status === 'booked').length, rev, spend: sp };
   }).filter((r) => r.leads || r.rev || r.spend).sort((a, b) => b.rev - a.rev || b.leads - a.leads);
@@ -80,7 +93,7 @@ export default function Reports() {
   const techRows = d.staff.filter((s) => s.active).map((s) => {
     const jobs = done.filter((j) => j.tech_id === s.id);
     const ids = new Set(jobs.map((j) => j.id));
-    const rev = paid.filter((i) => i.job_id && ids.has(i.job_id)).reduce((t, i) => t + invoiceTotal(i), 0);
+    const rev = Object.entries(collP).filter(([id]) => { const j = invById[id]?.job_id; return !!j && ids.has(j); }).reduce((t, [, v]) => t + v, 0);
     const t = d.time.filter((e) => e.staff_id === s.id && inP(e.start_at));
     const q = d.estimates.filter((e) => e.status !== 'draft' && inP(e.sent_at ?? e.created_at) && e.created_by === s.id);
     return { s, quotes: q.length, wonQ: q.filter((e) => e.status === 'approved').length, jobs: jobs.length, rev, work: t.filter((e) => e.kind === 'work').reduce((m, e) => m + minutes(e), 0), drive: t.filter((e) => e.kind === 'travel').reduce((m, e) => m + minutes(e), 0) };
@@ -95,7 +108,7 @@ export default function Reports() {
   const lostP = d.estimates.filter((e) => e.status === 'declined' && inP(e.approved_at ?? e.sent_at ?? e.created_at));
   const waiting = d.estimates.filter((e) => e.status === 'sent');
   const issued = d.invoices.filter((i) => i.status !== 'draft' && i.status !== 'void' && inP(i.sent_at ?? i.created_at));
-  const unpaid = d.invoices.filter((i) => i.status === 'sent');
+  const unpaid = d.invoices.filter((i) => (i.status === 'sent' || i.status === 'partial') && balanceOf(i) > 0);
   const overdueNow = unpaid.filter((i) => i.due_date && new Date(i.due_date + 'T23:59:59') < new Date());
   const fuCount = (r: Rule) => fus.filter((f) => f.rule === r).length;
   const sumE = (a: Estimate[]) => a.reduce((t, e) => t + estValue(e), 0);
@@ -106,8 +119,9 @@ export default function Reports() {
     { label: 'Lost (declined)', n: lostP.length, amount: sumE(lostP) },
     { label: 'Waiting for an answer (now)', n: waiting.length, amount: sumE(waiting), note: `${fuCount('estimate_followup')} need a follow-up today`, href: '#/followups' },
     { label: 'Invoices issued', n: issued.length, amount: sumI(issued), href: '#/invoices' },
-    { label: 'Invoices paid', n: paid.length, amount: revenue },
-    { label: 'Unpaid invoices (now)', n: unpaid.length, amount: sumI(unpaid), note: `${overdueNow.length} overdue · ${fuCount('invoice_reminder')} reminders due today`, href: '#/followups' },
+    { label: 'Invoices paid in full', n: paid.length, amount: paid.reduce((t, i) => t + invoiceTotal(i), 0) },
+    { label: 'Money collected (all payments)', n: Object.keys(collP).length, amount: revenue, note: 'includes deposits and split payments' },
+    { label: 'Unpaid balances (now)', n: unpaid.length, amount: unpaid.reduce((t, i) => t + balanceOf(i), 0), note: `${overdueNow.length} overdue · ${fuCount('invoice_reminder')} reminders due today`, href: '#/followups' },
     { label: 'New leads', n: leadsP.length, note: `${d.leads.filter((l) => l.status === 'new').length} not answered yet · ${fuCount('lead_new')} to reply today`, href: '#/leads' },
     { label: 'Leads booked or won', n: leadsP.filter((l) => l.status === 'booked' || l.status === 'won').length },
   ];
@@ -117,10 +131,10 @@ export default function Reports() {
   const inM = (iso: string | null | undefined, k: string) => !!iso && ym(new Date(iso)) === k;
   const monthly = months.map((k) => {
     const p = d.invoices.filter((i) => i.status === 'paid' && inM(i.paid_at, k));
-    const coll = p.reduce((t, i) => t + invoiceTotal(i), 0);
+    const coll = Object.values(collectedIn((iso) => inM(iso, k))).reduce((t, v) => t + v, 0);
     const se = d.estimates.filter((e) => e.status !== 'draft' && inM(e.sent_at ?? e.created_at, k));
     return {
-      k, collected: coll, paidCount: p.length, avg: p.length ? coll / p.length : 0,
+      k, collected: coll, paidCount: p.length, avg: p.length ? p.reduce((t, i) => t + invoiceTotal(i), 0) / p.length : 0,
       invoiced: d.invoices.filter((i) => i.status !== 'void' && i.status !== 'draft' && inM(i.sent_at ?? i.created_at, k)).reduce((t, i) => t + invoiceTotal(i), 0),
       jobs: d.jobs.filter((j) => j.status === 'completed' && inM(j.completed_at, k)).length,
       leads: d.leads.filter((l) => inM(l.created_at, k)).length,

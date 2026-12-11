@@ -59,3 +59,17 @@ Shipped as CRM v5 (PR "CRM v5"). Owner step: run `apps/crm/supabase/migration-v5
 | QuickBooks two-way sync (customers, invoices, payments) | Jobber / HCP | Next: needs an Intuit developer app; planned |
 | Online card payments inside the CRM | HCP | Uses QuickBooks payment links for now |
 | Import from Housecall Pro (customers + job history CSV) | owner 2026-12-09 | v5 (Settings → Import) |
+
+## Checklist before canceling Housecall Pro (owner decision 2026-12-10: cancel once the CRM and QuickBooks are ready)
+| # | Step | Who | Status |
+|---|---|---|---|
+| 1 | CRM database v5–v8 applied | Sophia (Supabase connector) | ✅ 2026-12-10 |
+| 2 | Google review link in Settings | Sophia | ✅ 2026-12-10 |
+| 3 | QuickBooks function deployed | Sophia | ✅ 2026-12-10 (waits for keys) |
+| 4 | Intuit app + keys, Connect QuickBooks, Payments on | Owner (laptop) | ☐ |
+| 5 | Test invoice: create in QuickBooks, Pay link works, payment comes back as paid | Roya + owner | ☐ |
+| 6 | Export customers + job history CSV from Housecall Pro, import in CRM (Settings → Import) | Owner | ☐ |
+| 7 | Scott signs up, set to tech, does one job end to end on his phone | Owner + Scott | ☐ |
+| 8 | Site "Book online" buttons and GBP Appointment link switched to the CRM booking page | Rachel (owner OK) | ☐ |
+| 9 | Two weeks of daily use with no Housecall Pro | Owner | ☐ |
+| 10 | Supabase Pro (daily backups) on, then cancel Housecall Pro | Owner | ☐ |

@@ -39,7 +39,9 @@ export interface Settings { id: number; company_name: string; company_phone: str
   review_url?: string; tax_rate?: number; invoice_due_days?: number; estimate_followup_days?: number; invoice_reminder_days?: number; review_delay_days?: number; plan_notice_days?: number;
   msg_lead_reply?: string; msg_reminder?: string; msg_estimate_followup?: string; msg_invoice_reminder?: string; msg_review?: string; msg_plan_due?: string }
 export interface InvoiceLine { name: string; description: string; qty: number; unit_price: number }
-export interface Invoice { id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null }
+export interface Invoice { id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'partial' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null }
+export type PayMethod = 'cash' | 'check' | 'card' | 'zelle' | 'financing' | 'quickbooks' | 'other';
+export interface InvoicePayment { id: string; invoice_id: string; amount: number; method: PayMethod; reference: string; paid_at: string; qbo_payment_id?: string; created_by: string | null; created_at: string }
 export type ActivityKind = 'note' | 'call' | 'text' | 'email' | 'followup' | 'system';
 export interface Activity { id: string; customer_id: string | null; lead_id: string | null; job_id: string | null; estimate_id: string | null; invoice_id: string | null; plan_id: string | null; kind: ActivityKind; rule: string; body: string; created_by: string | null; created_at: string }
 export interface ServicePlan { id: string; customer_id: string; name: string; visits_per_year: number; price: number | null; billing: 'yearly' | 'monthly' | 'per-visit'; start_date: string; next_due: string | null; status: 'active' | 'paused' | 'canceled'; covers: string; notes: string; created_at: string }
@@ -48,7 +50,7 @@ export interface TechLocation { staff_id: string; lat: number; lng: number; accu
 export interface JobPhoto { id: string; job_id: string; storage_path: string; kind: 'before' | 'after' | 'other'; caption: string; ok_for_marketing: boolean; created_at: string; url?: string }
 
 type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos' | 'price_items' | 'job_items' | 'tech_locations' | 'equipment' | 'estimates' | 'estimate_items' | 'signatures' | 'settings'
-  | 'invoices' | 'activities' | 'service_plans' | 'time_entries';
+  | 'invoices' | 'activities' | 'service_plans' | 'time_entries' | 'invoice_payments';
 type Row = { id: string; created_at?: string };
 
 export const LEAD_SOURCES: Record<LeadSource, string> = {
@@ -111,7 +113,7 @@ function demoLoad(): Record<Table, Row[]> {
     customers: [], leads: [], jobs: [], job_photos: [], job_items: [], tech_locations: [],
     staff: [{ id: 'demo-admin', full_name: 'Owner (demo)', email: '', phone: '', role: 'admin', color: '#1d4373', active: true }, { id: 'demo-tech', full_name: 'Scott (demo)', email: '', phone: '', role: 'tech', color: '#d7261e', active: true }] as unknown as Row[],
     price_items: DEMO_PRICE as unknown as Row[],
-    equipment: [], estimates: [], estimate_items: [], signatures: [], invoices: [], activities: [], service_plans: [], time_entries: [],
+    equipment: [], estimates: [], estimate_items: [], signatures: [], invoices: [], activities: [], service_plans: [], time_entries: [], invoice_payments: [],
     settings: [{ id: 1, company_name: 'CHICAGO AIRCARE PRO', company_phone: '(773) 644-8227', company_email: 'info@aircareprohvac.com', license: 'City of Chicago License #3065598',
       terms_estimate: '', terms_authorization: '', terms_completion: '',
       msg_scheduled: 'Hi {customer}, this is {company}. Your appointment is set for {date} between {window}. Your technician will be {tech}. Reply to this text with any questions.',
@@ -255,6 +257,7 @@ export const portalLink = (token?: string) => (token ? `${location.origin}${impo
 export const invoiceSubtotal = (inv: Pick<Invoice, 'items'>) => (inv.items ?? []).reduce((t, i) => t + Number(i.qty) * Number(i.unit_price), 0);
 export const invoiceTotal = (inv: Pick<Invoice, 'items' | 'tax_rate'>) => Math.round(invoiceSubtotal(inv) * (1 + Number(inv.tax_rate || 0) / 100) * 100) / 100;
 export interface PublicInvoice {
+  payments?: { amount: number; method: string; paid_at: string }[];
   number: number; status: Invoice['status']; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; created_at: string;
   customer: { first_name: string; last_name: string; street: string; unit: string; city: string; zip: string };
   company: { name: string; phone: string; email: string; license: string };
@@ -263,7 +266,8 @@ export async function publicInvoice(t: string): Promise<PublicInvoice | null> {
   if (!supabase) {
     const d = demoLoad(); const inv = (d.invoices as unknown as Invoice[]).find((x) => x.public_token === t); if (!inv || inv.status === 'draft') return null;
     const c = (d.customers as unknown as Customer[]).find((x) => x.id === inv.customer_id); const s = d.settings[0] as unknown as Settings;
-    return { ...inv, number: inv.number ?? 0, customer: { first_name: c?.first_name ?? '', last_name: c?.last_name ?? '', street: c?.street ?? '', unit: c?.unit ?? '', city: c?.city ?? '', zip: c?.zip ?? '' }, company: { name: s.company_name, phone: s.company_phone, email: s.company_email, license: s.license } };
+    const payments = (d.invoice_payments as unknown as InvoicePayment[]).filter((p) => p.invoice_id === inv.id).map((p) => ({ amount: p.amount, method: p.method, paid_at: p.paid_at }));
+    return { ...inv, payments, number: inv.number ?? 0, customer: { first_name: c?.first_name ?? '', last_name: c?.last_name ?? '', street: c?.street ?? '', unit: c?.unit ?? '', city: c?.city ?? '', zip: c?.zip ?? '' }, company: { name: s.company_name, phone: s.company_phone, email: s.company_email, license: s.license } };
   }
   const { data, error } = await supabase.rpc('public_invoice', { t });
   if (error) throw error;
@@ -276,6 +280,34 @@ export async function createInvoice(row: Partial<Invoice>): Promise<Invoice> {
     return save<Partial<Invoice>>('invoices', { ...row, number: n, public_token: uid() }) as Promise<Invoice>;
   }
   return save<Partial<Invoice>>('invoices', row) as Promise<Invoice>;
+}
+
+/* ---------- Payments: split and partial (cash + card, two cards, deposits) ---------- */
+export const PAY_METHODS: Record<PayMethod, string> = { cash: 'Cash', check: 'Check', card: 'Card', zelle: 'Zelle', financing: 'Financing (Optimus)', quickbooks: 'QuickBooks online', other: 'Other' };
+const cents = (n: number) => Math.round(n * 100) / 100;
+export const paidAmount = (pays: Pick<InvoicePayment, 'amount'>[]) => cents(pays.reduce((t, p) => t + Number(p.amount), 0));
+export const invoiceBalance = (inv: Pick<Invoice, 'items' | 'tax_rate' | 'status'>, pays: Pick<InvoicePayment, 'amount'>[]) =>
+  inv.status === 'void' ? 0 : Math.max(0, cents(invoiceTotal(inv) - paidAmount(pays)));
+/** Paid amount per invoice; invoices marked paid before payments were tracked count in full. */
+export function paidByInvoice(invoices: Invoice[], pays: InvoicePayment[]) {
+  const m: Record<string, number> = {};
+  for (const p of pays) m[p.invoice_id] = cents((m[p.invoice_id] ?? 0) + Number(p.amount));
+  for (const i of invoices) if (i.status === 'paid' && !m[i.id]) m[i.id] = invoiceTotal(i);
+  return m;
+}
+/** Record one payment (any method), then set the invoice to partial or paid and the job to paid when nothing is left. */
+export async function recordPayment(inv: Invoice, amount: number, method: PayMethod, reference: string, by: string | null, paidAt?: string): Promise<{ invoice: Invoice; payments: InvoicePayment[]; payment: InvoicePayment }> {
+  if (!(amount > 0)) throw new Error('Enter an amount above zero.');
+  const payment = await save<Partial<InvoicePayment>>('invoice_payments', { invoice_id: inv.id, amount: cents(amount), method, reference: reference.trim(), paid_at: paidAt ?? new Date().toISOString(), created_by: by });
+  const pays = await list<InvoicePayment>('invoice_payments', { eq: ['invoice_id', inv.id], order: 'paid_at', ascending: true });
+  const left = invoiceBalance(inv, pays);
+  const now = new Date().toISOString();
+  const patch: Partial<Invoice> = left <= 0 ? { status: 'paid', paid_at: now, paid_method: [...new Set(pays.map((p) => p.method))].join(' + ') } : { status: 'partial' };
+  const invoice = { ...inv, ...(await save<Partial<Invoice>>('invoices', { id: inv.id, ...patch })) } as Invoice;
+  if (inv.job_id) await save('jobs', { id: inv.job_id, payment_status: left <= 0 ? 'paid' : 'invoiced', ...(left <= 0 ? { paid_at: now } : {}) });
+  await logActivity({ kind: 'system', customer_id: inv.customer_id, invoice_id: inv.id, job_id: inv.job_id,
+    body: `Payment ${money(amount)} by ${PAY_METHODS[method].toLowerCase()}${reference ? ` (${reference})` : ''} on invoice #${inv.number}. ${left > 0 ? `Balance ${money(left)}.` : 'Paid in full.'}` }, by);
+  return { invoice, payments: pays, payment: payment as InvoicePayment };
 }
 
 /* ---------- Customer portal ---------- */
@@ -337,8 +369,9 @@ export async function remove(table: Table, id: string): Promise<void> {
 /* ---------- Job photos (private Supabase bucket; data URLs in demo mode) ---------- */
 export async function uploadPhoto(jobId: string, file: File, kind: JobPhoto['kind']): Promise<JobPhoto> {
   if (supabase) {
-    const path = `${jobId}/${uid()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-    const up = await supabase.storage.from('job-photos').upload(path, file, { contentType: file.type });
+    const small = await shrinkForUpload(file);
+    const path = `${jobId}/${uid()}-${file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_')}.jpg`;
+    const up = await supabase.storage.from('job-photos').upload(path, small, { contentType: 'image/jpeg' });
     if (up.error) throw up.error;
     return save<Partial<JobPhoto>>('job_photos', { job_id: jobId, storage_path: path, kind }) as Promise<JobPhoto>;
   }
@@ -350,6 +383,20 @@ export async function photoUrl(p: JobPhoto): Promise<string> {
   if (!supabase) return p.storage_path;
   const { data } = await supabase.storage.from('job-photos').createSignedUrl(p.storage_path, 3600);
   return data?.signedUrl ?? '';
+}
+
+/** Phone photos are 3–6 MB. Resize to 1600 px on the long side at JPEG quality 0.82 (about 250–500 KB),
+ *  still sharp enough to read a nameplate, so storage lasts much longer and uploads are quick on mobile data. */
+async function shrinkForUpload(file: File): Promise<Blob> {
+  try {
+    const img = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.82));
+    return blob && blob.size < file.size ? blob : file;
+  } catch { return file; }  // e.g. a format the browser can't decode: upload the original
 }
 
 async function shrink(file: File): Promise<string> {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  copyText, customerName, get, getSettings, invoiceTotal, list, LEAD_SOURCES, logActivity, money, portalLink, save, smsLink,
+  copyText, customerName, get, paidByInvoice, type InvoicePayment, getSettings, invoiceTotal, list, LEAD_SOURCES, logActivity, money, portalLink, save, smsLink,
   type Activity, type ActivityKind, type Customer, type Estimate, type Invoice, type Job, type ServicePlan, type Settings, type Staff,
 } from '../lib/db';
 import { go, isManager, useMe } from '../App';
@@ -21,6 +21,7 @@ export default function CustomerDetail({ id }: { id: string }) {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [ests, setEsts] = useState<Estimate[]>([]);
   const [invs, setInvs] = useState<Invoice[]>([]);
+  const [pays, setPays] = useState<InvoicePayment[]>([]);
   const [acts, setActs] = useState<Activity[]>([]);
   const [plans, setPlans] = useState<ServicePlan[]>([]);
   const [staff, setStaff] = useState<Record<string, Staff>>({});
@@ -37,7 +38,7 @@ export default function CustomerDetail({ id }: { id: string }) {
     get<Customer>('customers', id).then(setC);
     list<Job>('jobs', { eq: ['customer_id', id], order: 'scheduled_start' }).then(setJobs);
     list<Estimate>('estimates', { eq: ['customer_id', id], order: 'created_at' }).then(setEsts);
-    list<Invoice>('invoices', { eq: ['customer_id', id], order: 'created_at' }).then(setInvs).catch(() => {});
+    list<Invoice>('invoices', { eq: ['customer_id', id], order: 'created_at' }).then(async (iv) => { setInvs(iv); const all = await list<InvoicePayment>('invoice_payments').catch(() => [] as InvoicePayment[]); setPays(all.filter((p) => iv.some((i) => i.id === p.invoice_id))); }).catch(() => {});
     list<Staff>('staff').then((s) => setStaff(Object.fromEntries(s.map((x) => [x.id, x]))));
     getSettings().then(setSettings);
     loadActs(); loadPlans();
@@ -65,8 +66,10 @@ export default function CustomerDetail({ id }: { id: string }) {
 
   const tags = c.tags ?? [];
   const portal = portalLink(c.portal_token);
-  const lifetime = invs.filter((i) => i.status === 'paid').reduce((t, i) => t + invoiceTotal(i), 0);
-  const owed = invs.filter((i) => i.status === 'sent').reduce((t, i) => t + invoiceTotal(i), 0);
+  const paidMap = paidByInvoice(invs, pays);
+  const lifetime = invs.reduce((t, i) => t + (paidMap[i.id] ?? 0), 0);
+  const openInvs = invs.filter((i) => i.status === 'sent' || i.status === 'partial');
+  const owed = openInvs.reduce((t, i) => t + Math.max(0, invoiceTotal(i) - (paidMap[i.id] ?? 0)), 0);
 
   const timeline: Entry[] = [
     ...acts.map((a) => ({ at: a.created_at, icon: KIND_ICON[a.kind], title: a.kind === 'followup' ? 'Follow-up' : a.kind[0].toUpperCase() + a.kind.slice(1), body: a.body, by: staff[a.created_by ?? '']?.full_name })),
@@ -83,7 +86,7 @@ export default function CustomerDetail({ id }: { id: string }) {
 
       {mgr && <div className="stats">
         <div className="stat good"><span>Paid to date</span><b>{money(lifetime)}</b><small>{invs.filter((i) => i.status === 'paid').length} invoices</small></div>
-        <div className="stat warn"><span>Owed</span><b>{money(owed)}</b><small>{invs.filter((i) => i.status === 'sent').length} open</small></div>
+        <div className="stat warn"><span>Owed</span><b>{money(owed)}</b><small>{openInvs.length} open</small></div>
         <div className="stat"><span>Jobs</span><b>{jobs.length}</b><small>{jobs.filter((j) => j.status === 'completed').length} finished</small></div>
       </div>}
 

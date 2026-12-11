@@ -14,7 +14,7 @@ export default function Portal({ token }: { token: string }) {
   if (loading) return <div className="public"><p>Loading…</p></div>;
   if (!p) return <div className="public"><div className="card"><h1>Page not found</h1><p>This link may be wrong or no longer active. Please call us.</p>{err && <p className="err">{err}</p>}</div></div>;
 
-  const openInv = p.invoices.filter((i) => i.status === 'sent');
+  const openInv = p.invoices.filter((i) => i.status === 'sent' || i.status === 'partial');
   const toApprove = p.estimates.filter((e) => e.status === 'sent');
   return (
     <div className="public">

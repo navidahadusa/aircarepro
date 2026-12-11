@@ -4,6 +4,7 @@ Company CRM for CHICAGO AIRCARE PRO: roles (admin/office/tech), Housecall-Pro-st
 
 - `npm install && npm run dev` in this folder. For demo mode (data stays in the browser), set `VITE_SUPABASE_URL=` and `VITE_SUPABASE_ANON_KEY=` empty in `.env`.
 - Connect: run `supabase/schema.sql`, then `supabase/migration-v3.sql`, `supabase/migration-v4.sql` and `supabase/migration-v5.sql` (equipment, estimates and Good/Better/Best proposals, signatures, settings, price book descriptions) in the Supabase SQL editor, then set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (`.env` locally; GitHub repository variables for the deploy).
+- **Database status (2026-12-10):** v5, v6, v7 and v8 (function hardening) were applied to the live project through the Supabase connector; existing customers were assigned to the owner (`created_by`). Remaining security advisor notes are intended: public_* RPCs serve customer links, qbo_connection has no client policies on purpose.
 - Published at `https://aircareprohvac.com/crm/` by the root `npm run build` (`scripts/build-crm.mjs` copies the build to `dist/crm/`). Supabase settings: `src/config.ts` (public values).
 - Customer data lives only in Supabase, never in this repo.
 
