@@ -9,7 +9,8 @@
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 //
 // Routes: GET  /qbo/callback  (Intuit redirect)
-//         POST /qbo  {action: status | connect | disconnect | push_invoice | sync_payments | push_customers | import_customers}
+//         POST /qbo  {action: status | connect | disconnect | push_invoice | sync_payments | record_payment | push_customers | import_customers}
+//         POST /qbo  x-push-secret header (database trigger): {action: push_customer, customer_id}  → new CRM customer into QuickBooks
 
 import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
 
@@ -283,8 +284,23 @@ Deno.serve(async (req) => {
       return back('connected');
     }
 
+    const body = await req.json().catch(() => ({}));
+
+    // From the database trigger (header x-push-secret): a customer was just added in the CRM → create it in QuickBooks too.
+    const hook = req.headers.get('x-push-secret');
+    if (hook) {
+      const { data: pc } = await db.from('push_config').select('hook_secret').eq('id', 1).single();
+      if (!pc?.hook_secret || hook !== pc.hook_secret) throw new Fail('Forbidden', 403);
+      if (body.action !== 'push_customer') throw new Fail('Unknown action.');
+      const { data: qc } = await db.from('qbo_connection').select('id').eq('id', 1).maybeSingle();
+      if (!qc) return json({ skipped: 'QuickBooks not connected' });
+      const { data: c } = await db.from('customers').select('*').eq('id', String(body.customer_id ?? '')).maybeSingle();
+      if (!c || c.qbo_id || (!c.first_name && !c.last_name && !c.company)) return json({ skipped: true });
+      return json({ qbo_id: await ensureQboCustomer(c as Cust) });
+    }
+
     const me = await requireManager(req);
-    const { action, invoice_id, payment_id } = await req.json().catch(() => ({}));
+    const { action, invoice_id, payment_id } = body;
     switch (action) {
       case 'status': {
         const { data } = await db.from('qbo_connection').select('realm_id, company_name, connected_at, last_sync_at, refresh_expires_at').eq('id', 1).maybeSingle();
