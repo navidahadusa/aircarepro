@@ -126,4 +126,14 @@ Still nothing? Check the thermostat, the furnace switch, the breaker and the fil
 
 Furnace repair in Rogers Park, Edgewater, Evanston and across Chicago, 24/7, holidays included.
 
+## Post · Sun Dec 27 · Keywords: boiler leaking water repair, boiler repair Highland Park · Button: Learn more → https://aircareprohvac.com/boiler-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-27.jpg`
+Boiler leaking water? Where the water comes from tells you most of the story.
+
+A drip from the relief valve pipe on the side usually means the pressure is running too high, often from a waterlogged expansion tank or a fill valve that keeps feeding water. Never cap or plug that valve. A leak at a pipe, fitting or pump is usually corrosion or a worn seal. Water from inside or under the boiler needs a technician to check for a cracked section.
+
+Turn the boiler off if water reaches the burner or wiring, put a bucket under the leak and note the pressure gauge reading.
+
+Boiler repair in Highland Park, Skokie, Evanston and across Chicago, 24/7.
+
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
