@@ -65,3 +65,6 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-11 | /ac-repair-skokie/ | "ac capacitor replacement skokie il" avg position 31.6, 8 impr | 31.6 · 8 | New FAQ "Can you replace an AC capacitor in Skokie?" (visible + FAQPage schema) | 2026-12-25 | | |
 | 2026-12-11 | /hvac-rogers-park/ | "ac contractor rogers park" lands on West Town / Portage Park pages (pos 59–97) | n/a | Natural "AC contractor in Rogers Park" sentence + link to mini-split installation | 2026-12-25 | | |
 | 2026-12-11 | /free-estimate/ | Still "URL is unknown to Google" | n/a | Linked twice from the new article /furnace-repair-free-estimate/ | 2026-12-25 | | |
+| 2026-12-12 | /air-in-boiler-system/ | Page avg position 19.5, 82 impr (28d) | 19.5 · 82 | Contextual link from /boiler-leaking-water/ | 2026-12-26 | | |
+| 2026-12-12 | /radiator-not-heating-up/ | Page avg position 14.1, 56 impr (28d) | 14.1 · 56 | Contextual link from /boiler-leaking-water/; duplicate calendar topic removed | 2026-12-26 | | |
+| 2026-12-12 | /hvac-edison-park/ | "boiler repair edison park chicago" with no boiler content on the page | n/a | New boiler repair section + meta mentions boilers | 2026-12-26 | | |
