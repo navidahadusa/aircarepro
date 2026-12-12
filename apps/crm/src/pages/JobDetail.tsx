@@ -29,6 +29,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [removed, setRemoved] = useState<string[]>([]);
   const [photos, setPhotos] = useState<JobPhoto[]>([]);
+  const [uploading, setUploading] = useState('');
   const [sigs, setSigs] = useState<Signature[]>([]);
   const [settings, setSettings] = useState<Settings | null>(null);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -136,8 +137,17 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   async function markPaid() { try { await persist({ ...job!, payment_status: 'paid', paid_at: new Date().toISOString() }); flash('Marked paid'); } catch (x) { setErr((x as Error).message); } }
   async function onFiles(e: React.ChangeEvent<HTMLInputElement>, kind: JobPhoto['kind']) {
     const files = Array.from(e.target.files ?? []);
-    try { for (const f of files) await uploadPhoto(id, f, kind); await loadPhotos(); } catch (x) { setErr((x as Error).message); }
     e.target.value = '';
+    if (!files.length) return;
+    let failed = 0;
+    for (let i = 0; i < files.length; i++) {
+      setUploading(`Uploading ${i + 1} of ${files.length}…`);
+      try { await uploadPhoto(id, files[i], kind); } catch { failed++; }
+    }
+    setUploading('');
+    await loadPhotos();
+    if (failed) setErr(`${failed} of ${files.length} photos did not upload. Check the signal and try those again.`);
+    else flash(files.length === 1 ? 'Photo added' : `${files.length} photos added`);
   }
   async function toggleMarketing(p: JobPhoto) { await save('job_photos', { id: p.id, ok_for_marketing: !p.ok_for_marketing }); loadPhotos(); }
   async function delPhoto(p: JobPhoto) { if (confirm('Delete this photo?')) { await remove('job_photos', p.id); loadPhotos(); } }
@@ -288,11 +298,12 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
       <div className="card noprint">
         <div className="bar"><h2>Photos</h2>
           <div className="row">
-            <label className="btn ghost file">+ Before<input type="file" accept="image/*" capture="environment" multiple onChange={(e) => onFiles(e, 'before')} /></label>
-            <label className="btn ghost file">+ After<input type="file" accept="image/*" capture="environment" multiple onChange={(e) => onFiles(e, 'after')} /></label>
+            <label className="btn ghost file">+ Before<input type="file" accept="image/*" multiple disabled={!!uploading} onChange={(e) => onFiles(e, 'before')} /></label>
+            <label className="btn ghost file">+ After<input type="file" accept="image/*" multiple disabled={!!uploading} onChange={(e) => onFiles(e, 'after')} /></label>
           </div>
         </div>
-        <Help>Take before and after photos, and a photo of each equipment nameplate. Photos marked "OK for Google profile" can be posted by the marketing team.</Help>
+        {uploading && <p className="hint" role="status">{uploading}</p>}
+        <Help>Tap + Before or + After, then Take Photo, or Photo Library to pick up to 10 at once. Take before and after photos, and a photo of each equipment nameplate. Photos marked "OK for Google profile" can be posted by the marketing team.</Help>
         <div className="photos">
           {photos.map((p) => (
             <figure key={p.id}>
