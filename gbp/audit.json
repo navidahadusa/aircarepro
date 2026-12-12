@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T14:46:46.163Z",
-  "today": "2026-12-11",
+  "generatedAt": "2026-12-12T14:24:21.670Z",
+  "today": "2026-12-12",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2469,6 +2469,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-12",
+      "state": "PROCESSING",
+      "summary": "Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a",
+      "cta": "https://aircareprohvac.com/furnace-not-working-keep-house-warm/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-09",
       "state": "LIVE",
       "summary": "Boiler not heating, or the radiators stay cold? Here's what to check first.\n\nLook at the thermostat, the boiler's power ",
@@ -2505,5 +2511,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 179
+  "mediaCount": 180
 }
