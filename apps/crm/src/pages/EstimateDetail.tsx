@@ -2,7 +2,7 @@ import { ViewedLine } from '../components/NotificationBell';
 import { useEffect, useState } from 'react';
 import {
   customerName, fill, get, getSettings, jobTotal, list, mailLink, money, OPTS, publicLink, remove, save, smsLink,
-  type Customer, type Estimate, type EstimateItem, type Job, type JobItem, type Opt, type PriceItem, type Settings, type Signature,
+  type Customer, type Estimate, type EstimateItem, type EstimateTemplate, type Job, type JobItem, type Opt, type PriceItem, type Settings, type Signature,
 } from '../lib/db';
 import ItemPicker from '../components/ItemPicker';
 import { SignatureView, SignDialog } from '../components/Sign';
@@ -28,10 +28,14 @@ export default function EstimateDetail({ id }: { id: string }) {
   const [signing, setSigning] = useState<Opt | 'single' | null>(null);
   const [presenting, setPresenting] = useState(false);
   const [tpl, setTpl] = useState<{ kind: TemplateKind; furnace: string; tons: string; steam: string; water: string }>({ kind: 'ac-furnace', furnace: '070', tons: '36', steam: '35', water: '100' });
+  const [scope, setScope] = useState(true);
+  const [saved_tpls, setSavedTpls] = useState<EstimateTemplate[]>([]);
+  const [tplId, setTplId] = useState('');
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState('');
   const [err, setErr] = useState('');
 
+  const loadTpls = () => list<EstimateTemplate>('estimate_templates', { order: 'name', ascending: true }).then((t) => { setSavedTpls(t); setTplId((cur) => cur || t[0]?.id || ''); }).catch(() => setSavedTpls([]));
   const loadSigs = () => list<Signature>('signatures', { eq: ['doc_id', id], order: 'signed_at' }).then((s) => setSigs(s.filter((x) => x.doc_type === 'estimate')));
   useEffect(() => {
     get<Estimate>('estimates', id).then((e) => {
@@ -42,6 +46,7 @@ export default function EstimateDetail({ id }: { id: string }) {
     list<PriceItem>('price_items', { order: 'name', ascending: true }).then((p) => setPrices(p.filter((x) => x.active)));
     list<EstimateItem>('estimate_items', { eq: ['estimate_id', id], order: 'position', ascending: true }).then(setLines);
     getSettings().then(setSettings);
+    loadTpls();
     loadSigs();
   }, [id]);
   if (!est) return <p>Loading…</p>;
@@ -75,10 +80,40 @@ export default function EstimateDetail({ id }: { id: string }) {
     for (const l of lines) if (l.id) setRemoved((r) => [...r, l.id!]);
     const spec = buildTemplate(tpl.kind, tpl.furnace, tpl.tons, tpl.kind === 'boiler-steam' ? tpl.steam : tpl.water);
     const next: Line[] = [];
-    for (const o of OPTS) next.push(...templateLines(spec[o], prices, o));
+    const scopeCats = [...(tpl.kind === 'furnace' || tpl.kind === 'ac-furnace' ? ['Install scope - Furnace / AH'] : []), ...(tpl.kind === 'ac' || tpl.kind === 'ac-furnace' ? ['Install scope - A/C'] : [])];
+    const scopeItems = scope ? prices.filter((p) => scopeCats.includes(p.category)) : [];
+    for (const o of OPTS) {
+      const ls = templateLines(spec[o], prices, o);
+      for (const p of scopeItems) if (!ls.some((l) => l.price_item_id === p.id)) ls.push({ price_item_id: p.id, kind: p.kind, name: p.name, description: p.description, qty: 1, unit_price: p.price ?? 0, taxable: p.taxable, position: ls.length, option: o });
+      next.push(...ls);
+    }
     setLines(next);
     setEst({ ...est!, title: est!.title || TEMPLATE_LABEL[tpl.kind], options: { good: { title: spec.good.title, description: spec.good.description }, better: { title: spec.better.title, description: spec.better.description }, best: { title: spec.best.title, description: spec.best.description } } });
     flash('Template added: check sizes and prices, then Save');
+  }
+  function applySaved() {
+    const t = saved_tpls.find((x) => x.id === tplId); if (!t) return;
+    if (lines.length && !confirm(`Replace the current items with "${t.name}"?`)) return;
+    for (const l of lines) if (l.id) setRemoved((r) => [...r, l.id!]);
+    const opts = t.options ?? null;
+    setLines(t.items.map((i, n) => ({ price_item_id: i.price_item_id, kind: i.kind, name: i.name, description: i.description, qty: Number(i.qty) || 1, unit_price: Number(i.unit_price) || 0, taxable: !!i.taxable, position: n, option: opts ? (i.option ?? 'good') : null })));
+    setEst({ ...est!, title: est!.title || t.name.replace(/\s*\(\d options?\)$/, ''), options: opts });
+    flash('Template added: add the equipment and prices, then Save');
+  }
+  async function saveAsTemplate() {
+    const name = prompt('Template name', est!.title || 'My proposal');
+    if (!name) return;
+    try {
+      const items = lines.map((l) => ({ option: proposal ? (l.option ?? 'good') : null, name: l.name, description: l.description, kind: l.kind, qty: Number(l.qty), unit_price: Number(l.unit_price), taxable: l.taxable, price_item_id: l.price_item_id }));
+      const ex = saved_tpls.find((x) => x.name.toLowerCase() === name.toLowerCase());
+      if (ex && !confirm(`Replace the template "${ex.name}"?`)) return;
+      await save('estimate_templates', { ...(ex ? { id: ex.id } : {}), name, description: est!.message || '', options: est!.options ?? null, items, updated_at: new Date().toISOString() });
+      await loadTpls(); flash('Saved as a template');
+    } catch (x) { setErr((x as Error).message); }
+  }
+  async function deleteTemplate() {
+    const t = saved_tpls.find((x) => x.id === tplId); if (!t || !confirm(`Delete the template "${t.name}"? Estimates already made from it stay as they are.`)) return;
+    try { await remove('estimate_templates', t.id); setTplId(''); await loadTpls(); flash('Template deleted'); } catch (x) { setErr((x as Error).message); }
   }
   async function copyLink() {
     await persist();
@@ -165,8 +200,21 @@ export default function EstimateDetail({ id }: { id: string }) {
               {(tpl.kind === 'ac' || tpl.kind === 'ac-furnace') && <label>AC / heat pump size<select value={tpl.tons} onChange={(e) => setTpl({ ...tpl, tons: e.target.value })}>{Object.entries(AC_TONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
               {tpl.kind === 'boiler-steam' && <label>Steam radiation (EDR)<select value={tpl.steam} onChange={(e) => setTpl({ ...tpl, steam: e.target.value })}>{Object.entries(STEAM_SIZES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
               {tpl.kind === 'boiler-water' && <label>Boiler size needed<select value={tpl.water} onChange={(e) => setTpl({ ...tpl, water: e.target.value })}>{Object.entries(WATER_SIZES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>}
+              {(tpl.kind !== 'boiler-steam' && tpl.kind !== 'boiler-water') && <label className="check"><input type="checkbox" checked={scope} onChange={(e) => setScope(e.target.checked)} /> Add the install scope checklist ($0 included items)</label>}
               <div className="actions"><button type="button" onClick={applyTemplate}>Use this template</button></div>
             </div>
+            <h2 style={{ marginTop: '1.5rem' }}>Your saved templates</h2>
+            <Help>Proposals you saved, like your Housecall Pro templates. Pick one, tap Use, then add the equipment and prices. To make your own, build a proposal and tap “Save as template” below.</Help>
+            {saved_tpls.length ? (
+              <div className="grid">
+                <label className="wide">Template<select value={tplId} onChange={(e) => setTplId(e.target.value)}>{saved_tpls.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+                {saved_tpls.find((t) => t.id === tplId)?.description && <p className="hint wide">{saved_tpls.find((t) => t.id === tplId)!.description}</p>}
+                <div className="actions">
+                  <button type="button" onClick={applySaved}>Use</button>
+                  {isManager(me) && <button type="button" className="ghost" onClick={deleteTemplate}>Delete template</button>}
+                </div>
+              </div>
+            ) : <p className="empty">No saved templates yet.</p>}
           </div>
         )}
 
@@ -197,7 +245,7 @@ export default function EstimateDetail({ id }: { id: string }) {
             })}
           </div>
         )}
-        {!locked && <div className="actions noprint"><button>Save</button></div>}
+        {!locked && <div className="actions noprint"><button>Save</button>{isManager(me) && !!lines.length && <button type="button" className="ghost" onClick={saveAsTemplate}>Save as template</button>}</div>}
       </form>
 
       {settings?.terms_estimate && <div className="card"><h2>Terms</h2><p className="terms-print">{settings.terms_estimate}</p></div>}
