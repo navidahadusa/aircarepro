@@ -42,6 +42,8 @@ If you smell gas, don't touch switches. Leave the house and call 911 or your gas
 
 If it's a slow drip and the furnace is still heating, wipe it up, put a towel or a shallow pan under it, take a photo of where it's coming from, and call for repair. The photo helps the technician bring the right part.
 
+Furnace off and the house getting cold? Call or text us any time, day or night, and send the photo with your message.
+
 ## Which kind of furnace do you have?
 
 Look at the pipes coming out of the top or side of the furnace.

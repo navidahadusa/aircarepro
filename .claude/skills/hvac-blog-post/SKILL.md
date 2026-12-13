@@ -53,5 +53,8 @@ Prices, response times, statistics, rebate amounts, reviews, guarantees or custo
 4. Verify: check + build 0 errors · `site-metrics` (orphans 0, one H1, meta ≤ 160) · open `/<slug>/` in the preview on mobile.
 5. Report under Maya Lin (title, URL, primary keyword, word count).
 
+## Copywriting (owner rule, 2026-12-13)
+Every article is written as copywriting per `marketing/copywriting-standard.md`: a reader line before drafting, the searcher's phrase + a promise in the title, a meta that gives a reason to click, an opening that mirrors the reader's moment, features turned into benefits, the reader's objection answered, and one main CTA after the first answer, at the decision point and at the end. Run its ship checklist before publishing.
+
 ## Unslop (owner rule, 2026-11-21)
 Before shipping, apply `marketing/unslop-style.md`: no em dashes or filler words in visible copy, facts instead of trust adjectives, specific Chicago detail, varied rhythm; in design no label over every heading, no icon box on every item, varied section layouts, real photos first.
