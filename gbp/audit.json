@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T14:24:21.670Z",
-  "today": "2026-12-12",
+  "generatedAt": "2026-12-13T14:26:16.624Z",
+  "today": "2026-12-13",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2470,7 +2470,7 @@
   "posts": [
     {
       "date": "2026-12-12",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a",
       "cta": "https://aircareprohvac.com/furnace-not-working-keep-house-warm/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2511,5 +2511,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 180
+  "mediaCount": 181
 }

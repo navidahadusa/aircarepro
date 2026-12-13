@@ -1,9 +1,9 @@
-# GBP audit (2026-12-12)
+# GBP audit (2026-12-13)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 180
+**Hours:** 7 periods · **Photos/videos:** 181
 
 ## Description (727/750)
 
@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 7)
 
-- 2026-12-12 PROCESSING: Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a
+- 2026-12-12 LIVE: Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a
 - 2026-12-09 LIVE: Boiler not heating, or the radiators stay cold? Here's what to check first.
 
 Look at the thermostat, the boiler's power 
@@ -264,5 +264,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-12 (PROCESSING)
-- photo: uploaded public/gbp/photos/crawl-space-horizontal-furnace-service.jpg
+- post: none scheduled for 2026-12-13
+- photo: uploaded public/gbp/photos/boiler-feed-valve-shutoff-valves.jpg
