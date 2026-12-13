@@ -1,6 +1,6 @@
 ---
 title: "Emergency Heat on the Thermostat Not Working? What to Check"
-description: "Switched a heat pump thermostat to Emergency Heat and still no heat? What Em Heat does, the checks you can make safely, and when the backup heat needs repair."
+description: "Emergency heat on and still no heat? Check the thermostat, the heat strip breakers and the furnace switch in that order, and when the backup heat needs repair."
 pubDate: 2026-12-08
 updatedDate: 2026-12-08
 category: heating
