@@ -1,6 +1,6 @@
 # Google Business Profile posts (Hannah Carter)
 
-**Owner decision (2026-11-30, final):** a post **every 3 days** (briefly set to every 4 days the same day, then back to 3), each built around 1–2 real search phrases (the main service + a town) used naturally, never stuffed. The 2026-11-28 rule was every 3 days. Until the GBP API is approved the owner posts them (2 minutes each); after approval the team posts them through the API. Earlier rule (2026-11-20/23): one post per week. Image: **same photo and layout every week, the headline on the image changes per post** (owner 2026-11-23). Style: same as the GBP cover (owner's pick 2026-11-23): rooftop/skyline job photo, navy gradient, logo + wordmark, license + Call or text pills; no people. Render with `python3 scripts/gbp-post-image.py "Line one|Line two" "Subline" marketing/gbp/posts/YYYY-MM-DD.jpg` and add the image path to each week below. No phone numbers, prices or offers on the image. The owner deleted the old posts that showed the former company name. The cover photo is `marketing/gbp/gbp-cover-2048x1152.jpg` (set once).
+**Owner decision (2026-12-13): a post every 2 days for one month (2026-12-14 → 2027-01-12) as a test: do more posts bring more calls?** Results in `marketing/gbp/post-frequency-test.md`. Before that (2026-11-30): a post **every 3 days** (briefly set to every 4 days the same day, then back to 3), each built around 1–2 real search phrases (the main service + a town) used naturally, never stuffed. The 2026-11-28 rule was every 3 days. Until the GBP API is approved the owner posts them (2 minutes each); after approval the team posts them through the API. Earlier rule (2026-11-20/23): one post per week. Image: **same photo and layout every week, the headline on the image changes per post** (owner 2026-11-23). Style: same as the GBP cover (owner's pick 2026-11-23): rooftop/skyline job photo, navy gradient, logo + wordmark, license + Call or text pills; no people. Render with `python3 scripts/gbp-post-image.py "Line one|Line two" "Subline" marketing/gbp/posts/YYYY-MM-DD.jpg` and add the image path to each week below. No phone numbers, prices or offers on the image. The owner deleted the old posts that showed the former company name. The cover photo is `marketing/gbp/gbp-cover-2048x1152.jpg` (set once).
 
 **How to post (2 minutes):** Google Maps or Search → your profile → **Add update** → upload the weekly image → paste the text → button **Call now** (it uses the profile's phone) or **Learn more** with the link → **Post**.
 
@@ -86,8 +86,8 @@ Open the cabinet doors under sinks on outside walls and let a faucet drip so the
 
 Furnace repair in Chicago and nearby suburbs, 24/7, nights and holidays included.
 
-## Post · Tue Dec 15 · Keywords: furnace inducer motor replacement, furnace repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/furnace-inducer-motor-replacement/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-15.jpg`
+## Post · Mon Dec 14 · Keywords: furnace inducer motor replacement, furnace repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/furnace-inducer-motor-replacement/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-14.jpg`
 Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft inducer motor: the small fan that pushes exhaust out the flue before the burners are allowed to light.
 
 When an inducer fails, the furnace tries to start, gives up and locks out. Worn ones usually get louder first: a whine or rattle in the first few seconds after the furnace starts.
@@ -96,8 +96,8 @@ We test before we replace anything, because a blocked vent, a cracked hose or a 
 
 Furnace repair in Lincolnwood, Skokie, Niles, Park Ridge, Morton Grove and across Chicago, 24/7.
 
-## Post · Fri Dec 18 · Keywords: boiler replacement, boiler installation Edgewater · Button: Learn more → https://aircareprohvac.com/boiler-replacement-cost-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-18.jpg`
+## Post · Wed Dec 16 · Keywords: boiler replacement, boiler installation Edgewater · Button: Learn more → https://aircareprohvac.com/boiler-replacement-cost-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-16.jpg`
 Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.
 
 A steam boiler is sized by the radiators in the house, not the square footage, and the near-boiler piping has to be built to the manufacturer's specification or the new boiler won't heat evenly. A hot-water boiler can be standard cast iron or a high-efficiency condensing model, which needs PVC venting and a condensate drain.
@@ -106,8 +106,8 @@ Before you compare quotes, check that each one names the model, how it was sized
 
 Boiler installation in Edgewater, Andersonville, Rogers Park and across Chicago. Estimates on new systems are free.
 
-## Post · Mon Dec 21 · Keywords: heat pump repair Evanston, emergency heat not working · Button: Learn more → https://aircareprohvac.com/emergency-heat-not-working/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-21.jpg`
+## Post · Fri Dec 18 · Keywords: heat pump repair Evanston, emergency heat not working · Button: Learn more → https://aircareprohvac.com/emergency-heat-not-working/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-18.jpg`
 Switched the thermostat to Emergency Heat and the house is still cold?
 
 Emergency Heat turns off the outdoor heat pump and runs only the backup heat: electric heat strips or, in a dual-fuel home, the furnace. If it isn't warming, check that the screen really says Em Heat and is set above room temperature, and look for a tripped breaker. Heat strips often have their own large breaker.
@@ -115,6 +115,26 @@ Emergency Heat turns off the outdoor heat pump and runs only the backup heat: el
 If the blower runs but the air stays cool, the strips, a sequencer or a limit switch has likely failed. Those run on 240 volts, so leave the panel closed.
 
 Heat pump repair in Evanston, Skokie, Wilmette and across Chicago, 24/7.
+
+## Post · Sun Dec 20 · Keywords: furnace leaking water repair, furnace repair Lakeview · Button: Learn more → https://aircareprohvac.com/furnace-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-20.jpg`
+Water on the floor under your furnace? A furnace burns gas, so the water is coming from something attached to it.
+
+On a high-efficiency furnace (the one with white PVC pipes) it's usually the condensate drain: a trap full of sludge, a hose that slipped off, a frozen line or a dead condensate pump. Water only in summer means the AC coil drain above the furnace.
+
+Turn the furnace off if water reaches the control board or wiring. Otherwise put a pan under it and snap a photo of where it drips. Most of these are fixed in one visit, and you get the price before any work starts.
+
+Furnace repair in Lakeview, Lincoln Park, North Center and across Chicago, 24/7.
+
+## Post · Tue Dec 22 · Keywords: boiler leaking water repair, boiler repair Highland Park · Button: Learn more → https://aircareprohvac.com/boiler-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-22.jpg`
+Boiler leaking water? Where the water comes from tells you most of the story.
+
+A drip from the relief valve pipe on the side usually means the pressure is running too high, often from a waterlogged expansion tank or a fill valve that keeps feeding water. Never cap or plug that valve. A leak at a pipe, fitting or pump is usually corrosion or a worn seal. Water from inside or under the boiler needs a technician to check for a cracked section.
+
+Turn the boiler off if water reaches the burner or wiring, put a bucket under the leak and note the pressure gauge reading.
+
+Boiler repair in Highland Park, Skokie, Evanston and across Chicago, 24/7.
 
 ## Post · Thu Dec 24 · Keywords: furnace not turning on when cold, furnace repair Rogers Park · Button: Learn more → https://aircareprohvac.com/furnace-not-turning-on-when-cold/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-12-24.jpg`
@@ -126,14 +146,14 @@ Still nothing? Check the thermostat, the furnace switch, the breaker and the fil
 
 Furnace repair in Rogers Park, Edgewater, Evanston and across Chicago, 24/7, holidays included.
 
-## Post · Sun Dec 27 · Keywords: boiler leaking water repair, boiler repair Highland Park · Button: Learn more → https://aircareprohvac.com/boiler-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-27.jpg`
-Boiler leaking water? Where the water comes from tells you most of the story.
+## Post · Sat Dec 26 · Keywords: radiator not heating up, boiler repair Logan Square · Button: Learn more → https://aircareprohvac.com/radiator-not-heating-up/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-26.jpg`
+One radiator cold while the rest of the house is warm? Start with the valve and the vent.
 
-A drip from the relief valve pipe on the side usually means the pressure is running too high, often from a waterlogged expansion tank or a fill valve that keeps feeding water. Never cap or plug that valve. A leak at a pipe, fitting or pump is usually corrosion or a worn seal. Water from inside or under the boiler needs a technician to check for a cracked section.
+On a steam system, a radiator stays cold when its air vent is stuck shut or the radiator tilts the wrong way and traps water. On a hot-water system, air in the radiator is the usual cause, and bleeding it often brings the heat back.
 
-Turn the boiler off if water reaches the burner or wiring, put a bucket under the leak and note the pressure gauge reading.
+If several radiators are cold, or the boiler keeps losing pressure, the problem is at the boiler or the piping. That's a call for a technician.
 
-Boiler repair in Highland Park, Skokie, Evanston and across Chicago, 24/7.
+Boiler and radiator repair in Logan Square, Avondale, Bucktown and across Chicago, 24/7.
 
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
