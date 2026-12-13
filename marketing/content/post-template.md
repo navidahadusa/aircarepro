@@ -29,5 +29,8 @@ draft: false
 
 The template already adds: breadcrumbs, BlogPosting + FAQPage + BreadcrumbList schema, author (the company: "the Chicago Aircare Pro team"; no personal names, owner 2026-11-25), the safety callout for emergency posts, quick-answer and takeaways boxes, an intent-aware booking panel, related services, more posts, and tracked CTAs (`data-placement="blog_<slug>_…"`).
 
+## Copywriting (owner rule, 2026-12-13)
+Apply `marketing/copywriting-standard.md` to the title, description, opening, body and CTAs, and run its ship checklist.
+
 ## Never
 Prices, response times, statistics, reviews, guarantees or customer stories the owner hasn't confirmed. Stock photos posing as the team. Keyword-stuffed or city-swapped duplicates.

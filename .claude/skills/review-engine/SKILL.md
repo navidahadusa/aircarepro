@@ -20,3 +20,6 @@ description: Grow and use Google reviews for CHICAGO AIRCARE PRO (the strongest 
 - Update `reviewsAsOf`. Log review count/rating from screenshots in the daily report (KPI section).
 
 Apply `marketing/unslop-style.md` to anything that ships.
+
+## Copywriting (owner rule, 2026-12-13)
+All customer-facing text follows `marketing/copywriting-standard.md` (reader's words, benefit over feature, objection answered, one clear CTA, nothing invented). Run its ship checklist before shipping.
