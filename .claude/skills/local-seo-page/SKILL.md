@@ -29,3 +29,6 @@ Adding a place means: add it to `business.areas` (group, slug), add its `areaCon
 
 ## Unslop (owner rule, 2026-11-21)
 Before shipping, apply `marketing/unslop-style.md`: no em dashes or filler words in visible copy, facts instead of trust adjectives, specific Chicago detail, varied rhythm; in design no label over every heading, no icon box on every item, varied section layouts, real photos first.
+
+## Copywriting (owner rule, 2026-12-13)
+All customer-facing text follows `marketing/copywriting-standard.md` (reader's words, benefit over feature, objection answered, one clear CTA, nothing invented). Run its ship checklist before shipping.
