@@ -57,3 +57,8 @@ from (values
    array[]::text[], array[]::text[])
 ) t(name, descr, opts, optkeys, cats)
 where not exists (select 1 from public.estimate_templates e where e.name = t.name);
+
+-- 2026-12-13 (owner): "Furnace installation (3 options)" was then set in the database to
+-- Basic (single-stage) / Two-stage / Two-stage + APCO UV light, each with labor, removal, permit,
+-- thermostat setup and the 5 furnace install-scope items; Best adds "Fresh-Aire APCO UV light, installed"
+-- (from the owner's "Install UV Air Purification System" price item). Edit it in the CRM, not here.
