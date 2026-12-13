@@ -33,6 +33,8 @@ export interface Equipment { id: string; customer_id: string; kind: string; bran
 export type Opt = 'good' | 'better' | 'best';
 export const OPTS: Opt[] = ['good', 'better', 'best'];
 export interface Estimate { view_count?: number; first_viewed_at?: string | null; last_viewed_at?: string | null; id: string; number?: number; customer_id: string; job_id: string | null; title: string; status: 'draft' | 'sent' | 'approved' | 'declined'; message: string; valid_until: string | null; created_by: string | null; sent_at: string | null; approved_at: string | null; created_at: string; options?: Record<Opt, { title: string; description: string }> | null; selected_option?: Opt | null; public_token?: string }
+export interface TemplateItem { option: Opt | null; name: string; description: string; kind: string; qty: number; unit_price: number; taxable: boolean; price_item_id: string | null }
+export interface EstimateTemplate { id: string; name: string; description: string; options: Estimate['options']; items: TemplateItem[]; created_at: string }
 export interface EstimateItem extends Omit<JobItem, 'job_id'> { estimate_id: string; option?: Opt | null }
 export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion' | 'consumer_rights'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
 export interface Settings { id: number; company_name: string; company_phone: string; company_email: string; license: string; terms_estimate: string; terms_authorization: string; terms_completion: string; msg_scheduled: string; msg_on_the_way: string; msg_estimate: string; msg_invoice: string;
@@ -50,7 +52,7 @@ export interface TechLocation { staff_id: string; lat: number; lng: number; accu
 export interface JobPhoto { id: string; job_id: string; storage_path: string; kind: 'before' | 'after' | 'other'; caption: string; ok_for_marketing: boolean; created_at: string; url?: string }
 
 type Table = 'customers' | 'leads' | 'jobs' | 'staff' | 'job_photos' | 'price_items' | 'job_items' | 'tech_locations' | 'equipment' | 'estimates' | 'estimate_items' | 'signatures' | 'settings'
-  | 'invoices' | 'activities' | 'service_plans' | 'time_entries' | 'invoice_payments' | 'notifications';
+  | 'invoices' | 'activities' | 'service_plans' | 'time_entries' | 'invoice_payments' | 'notifications' | 'estimate_templates';
 type Row = { id: string; created_at?: string };
 
 export const LEAD_SOURCES: Record<LeadSource, string> = {
@@ -113,7 +115,7 @@ function demoLoad(): Record<Table, Row[]> {
     customers: [], leads: [], jobs: [], job_photos: [], job_items: [], tech_locations: [],
     staff: [{ id: 'demo-admin', full_name: 'Owner (demo)', email: '', phone: '', role: 'admin', color: '#1d4373', active: true }, { id: 'demo-tech', full_name: 'Scott (demo)', email: '', phone: '', role: 'tech', color: '#d7261e', active: true }] as unknown as Row[],
     price_items: DEMO_PRICE as unknown as Row[],
-    equipment: [], estimates: [], estimate_items: [], signatures: [], invoices: [], activities: [], service_plans: [], time_entries: [], invoice_payments: [], notifications: [],
+    equipment: [], estimates: [], estimate_items: [], signatures: [], invoices: [], activities: [], service_plans: [], time_entries: [], invoice_payments: [], notifications: [], estimate_templates: [],
     settings: [{ id: 1, company_name: 'CHICAGO AIRCARE PRO', company_phone: '(773) 644-8227', company_email: 'info@aircareprohvac.com', license: 'City of Chicago License #3065598',
       terms_estimate: '', terms_authorization: '', terms_completion: '',
       msg_scheduled: 'Hi {customer}, this is {company}. Your appointment is set for {date} between {window}. Your technician will be {tech}. Reply to this text with any questions.',
