@@ -53,6 +53,11 @@ import rustedVentChimney from '../assets/photos/jobs/rusted-vent-pipe-chimney-co
 import crawlSpaceFurnace from '../assets/photos/jobs/crawl-space-horizontal-furnace-service.jpg';
 import corrodedBoilerPipe from '../assets/photos/jobs/corroded-boiler-pipe-circulator-flange.jpg';
 import leakingFeedValve from '../assets/photos/jobs/leaking-boiler-feed-valve-corrosion.jpg';
+// Owner's job photos sent 2026-12-13 (hot-water boiler repair; location not given yet)
+import scaledFeedValve from '../assets/photos/jobs/scaled-boiler-feed-valve-removed.jpg';
+import corrodedZoneFittings from '../assets/photos/jobs/corroded-boiler-zone-fittings.jpg';
+import cuttingCirculatorPiping from '../assets/photos/jobs/cutting-out-rusted-boiler-circulator-piping.jpg';
+import drainingExpansionTank from '../assets/photos/jobs/draining-hot-water-boiler-expansion-tank.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -81,6 +86,10 @@ export const photos = {
   rustedVentChimney: { src: rustedVentChimney, alt: 'Rust around a metal vent pipe joint where it connects to the chimney, seen during a heating inspection in Lincoln Park' },
   corrodedBoilerPipe: { src: corrodedBoilerPipe, alt: 'Badly corroded steel boiler pipe and fitting above a circulator pump flange, on a Highland Park boiler job' },
   leakingFeedValve: { src: leakingFeedValve, alt: 'Old boiler pressure-reducing feed valve with rust and green corrosion at a leaking fitting, on a Highland Park boiler job' },
+  scaledFeedValve: { src: scaledFeedValve, alt: 'Old boiler pressure-reducing feed valve removed from a hot-water heating system, its inlet packed with mineral scale' },
+  corrodedZoneFittings: { src: corrodedZoneFittings, alt: 'Corroded brass and copper fittings cut open on hot-water boiler piping, next to a zone valve' },
+  cuttingCirculatorPiping: { src: cuttingCirculatorPiping, alt: 'Technician cutting out rusted steel piping and an old circulator pump beside a hot-water boiler and expansion tank' },
+  drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before replacing corroded piping' },
   crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a Lincoln Park crawl space with the access panel off during a service call, rust on the cabinet floor' },
   burnersCleaning: { src: burnersCleaning, alt: 'Boiler burner tubes removed and laid out for cleaning during a tune-up' },
   blowerWheel: { src: blowerWheel, alt: 'Furnace blower assembly removed and cleaned during maintenance' },

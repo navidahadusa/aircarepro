@@ -1,5 +1,5 @@
 ---
-title: "Frozen Pipes in Chicago: What to Do When the Furnace Goes Out Overnight"
+title: "Furnace Out Overnight? Stop Frozen Pipes in Chicago"
 description: "Furnace or boiler out on a freezing Chicago night? How to keep pipes from freezing until the heat is back, how to thaw them safely, and when to call."
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
