@@ -36,12 +36,12 @@ export interface Estimate { view_count?: number; first_viewed_at?: string | null
 export interface TemplateItem { option: Opt | null; name: string; description: string; kind: string; qty: number; unit_price: number; taxable: boolean; price_item_id: string | null }
 export interface EstimateTemplate { id: string; name: string; description: string; options: Estimate['options']; items: TemplateItem[]; created_at: string }
 export interface EstimateItem extends Omit<JobItem, 'job_id'> { estimate_id: string; option?: Opt | null }
-export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion' | 'consumer_rights'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
+export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion' | 'consumer_rights' | 'invoice'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
 export interface Settings { id: number; company_name: string; company_phone: string; company_email: string; license: string; terms_estimate: string; terms_authorization: string; terms_completion: string; msg_scheduled: string; msg_on_the_way: string; msg_estimate: string; msg_invoice: string;
   review_url?: string; tax_rate?: number; invoice_due_days?: number; estimate_followup_days?: number; invoice_reminder_days?: number; review_delay_days?: number; plan_notice_days?: number;
   msg_lead_reply?: string; msg_reminder?: string; msg_estimate_followup?: string; msg_invoice_reminder?: string; msg_review?: string; msg_plan_due?: string }
 export interface InvoiceLine { name: string; description: string; qty: number; unit_price: number }
-export interface Invoice { view_count?: number; first_viewed_at?: string | null; last_viewed_at?: string | null; id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'partial' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null }
+export interface Invoice { view_count?: number; first_viewed_at?: string | null; last_viewed_at?: string | null; id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'partial' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null; signed_at?: string | null; signer_name?: string | null }
 export type PayMethod = 'cash' | 'check' | 'card' | 'zelle' | 'financing' | 'quickbooks' | 'other';
 export interface InvoicePayment { id: string; invoice_id: string; amount: number; method: PayMethod; reference: string; paid_at: string; qbo_payment_id?: string; created_by: string | null; created_at: string }
 export type ActivityKind = 'note' | 'call' | 'text' | 'email' | 'followup' | 'system';
@@ -121,7 +121,7 @@ function demoLoad(): Record<Table, Row[]> {
       msg_scheduled: 'Hi {customer}, this is {company}. Your appointment is set for {date} between {window}. Your technician will be {tech}. Reply to this text with any questions.',
       msg_on_the_way: 'Hi {customer}, {tech} from {company} is on the way to your home now.',
       msg_estimate: 'Hi {customer}, here is your estimate #{number} from {company}: {items}. Total {total}. Reply to approve, or call us with any questions.',
-      msg_invoice: 'Hi {customer}, thank you for choosing {company}. Your invoice #{number} for {total} is ready. View and pay securely: {link}',
+      msg_invoice: 'Hi {customer}, thank you for choosing {company}. Your invoice #{number} for {total} is ready. Please sign and pay securely here: {link}',
       ...SETTINGS_DEFAULTS }] as unknown as Row[],
   };
   try {
@@ -261,6 +261,7 @@ export const invoiceTotal = (inv: Pick<Invoice, 'items' | 'tax_rate'>) => Math.r
 export interface PublicInvoice {
   payments?: { amount: number; method: string; paid_at: string }[];
   number: number; status: Invoice['status']; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; created_at: string;
+  signed_at?: string | null; signer_name?: string | null; terms?: string;
   customer: { first_name: string; last_name: string; street: string; unit: string; city: string; zip: string };
   company: { name: string; phone: string; email: string; license: string };
 }
@@ -274,6 +275,17 @@ export async function publicInvoice(t: string): Promise<PublicInvoice | null> {
   const { data, error } = await supabase.rpc('public_invoice', { t });
   if (error) throw error;
   return data as PublicInvoice | null;
+}
+/** Customer signs the invoice from the link (required before the Pay button shows). */
+export async function publicSignInvoice(t: string, signer: string, sig: string): Promise<void> {
+  if (!supabase) {
+    const d = demoLoad(); const inv = (d.invoices as unknown as Invoice[]).find((x) => x.public_token === t); if (!inv) throw new Error('Not found');
+    await save<Partial<Invoice>>('invoices', { id: inv.id, signed_at: new Date().toISOString(), signer_name: signer.trim() });
+    await save<Partial<Signature>>('signatures', { doc_type: 'invoice', doc_id: inv.id, signer_name: signer.trim(), signature_png: sig, terms_text: '', amount: invoiceTotal(inv), items_snapshot: inv.items, user_agent: navigator.userAgent, signed_at: new Date().toISOString() });
+    return;
+  }
+  const { error } = await supabase.rpc('public_sign_invoice', { t, signer, sig, ua: navigator.userAgent });
+  if (error) throw error;
 }
 /** Next invoice number in demo mode (Supabase numbers them itself). */
 export async function createInvoice(row: Partial<Invoice>): Promise<Invoice> {
@@ -431,7 +443,7 @@ export async function qbo<T = Record<string, unknown>>(action: string, body: Rec
 }
 
 /* ---------- Notifications (customer opened an estimate/invoice/portal, approved, paid online, booked online) ---------- */
-export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking';
+export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking' | 'invoice_signed';
 export interface Notif { id: string; kind: NotifKind; title: string; body: string; customer_id: string | null; estimate_id: string | null; invoice_id: string | null; lead_id: string | null; created_at: string; read_at: string | null }
 export async function listNotifications(limit = 50): Promise<Notif[]> {
   if (supabase) {

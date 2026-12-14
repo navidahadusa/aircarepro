@@ -35,6 +35,7 @@ const TITLES: Record<Signature['doc_type'], string> = {
   work_authorization: 'Authorize work',
   completion: 'Confirm work completed',
   consumer_rights: 'Illinois consumer rights',
+  invoice: 'Invoice signed by the customer',
 };
 
 /** Illinois Attorney General pamphlet (Home Repair and Remodeling Act). */

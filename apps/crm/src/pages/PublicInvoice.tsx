@@ -1,12 +1,22 @@
 import { useEffect, useState } from 'react';
-import { invoiceSubtotal, invoiceTotal, markViewed, money, publicInvoice, type PublicInvoice } from '../lib/db';
+import { invoiceSubtotal, invoiceTotal, markViewed, money, publicInvoice, publicSignInvoice, type PublicInvoice } from '../lib/db';
+import { SignaturePad } from '../components/Sign';
 
 /** What the customer sees from the invoice link: the invoice and a Pay button (QuickBooks). No login. */
 export default function PublicInvoicePage({ token }: { token: string }) {
   const [inv, setInv] = useState<PublicInvoice | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
-  useEffect(() => { markViewed('invoice', token); publicInvoice(token).then((x) => { setInv(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); }); }, [token]);
+  const [name, setName] = useState('');
+  const [sig, setSig] = useState<string | null>(null);
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const load = () => publicInvoice(token).then((x) => { setInv(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); });
+  useEffect(() => { markViewed('invoice', token); load(); }, [token]);
+  async function sign() {
+    setErr(''); setBusy(true);
+    try { await publicSignInvoice(token, name, sig!); await load(); } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
+  }
 
   if (loading) return <div className="public"><p>Loading…</p></div>;
   if (!inv) return <div className="public"><div className="card"><h1>Invoice not found</h1><p>This link may be wrong or no longer active. Please call us.</p>{err && <p className="err">{err}</p>}</div></div>;
@@ -42,17 +52,29 @@ export default function PublicInvoicePage({ token }: { token: string }) {
         )}
         {inv.notes && <p>{inv.notes}</p>}
       </div>
-      {inv.status === 'paid' ? (
+      {inv.status !== 'paid' && inv.status !== 'void' && !inv.signed_at ? (
+        <div className="card noprint sign-box">
+          <h2>Step 1: sign to confirm the work</h2>
+          <p>Please review the invoice above, then sign below. After you sign, the Pay button appears.</p>
+          {inv.terms && <p className="terms-print">{inv.terms}</p>}
+          <label>Your full name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={`${inv.customer.first_name} ${inv.customer.last_name}`.trim()} /></label>
+          <SignaturePad onChange={setSig} />
+          <label className="check"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I confirm the work on this invoice was done and I agree to the terms above.</label>
+          {err && <p className="err" role="alert">{err}</p>}
+          <button className="paybtn" disabled={busy || !sig || !agree || name.trim().length < 2} onClick={sign}>{busy ? 'Saving…' : 'Sign invoice'}</button>
+        </div>
+      ) : inv.status === 'paid' ? (
         <div className="card approved-box"><h2>✓ Paid</h2><p>Paid {inv.paid_at ? new Date(inv.paid_at).toLocaleDateString() : ''}. Thank you!</p></div>
       ) : inv.status === 'void' ? (
         <div className="card"><p>This invoice was canceled. Nothing is owed on it.</p></div>
       ) : inv.payment_link ? (
         <>
-          <a className="btn paybtn noprint" href={inv.payment_link} target="_blank" rel="noopener">Pay {money(balance)} securely</a>
+          <p className="ok">✓ Signed by {inv.signer_name ?? 'you'}{inv.signed_at ? ` on ${new Date(inv.signed_at).toLocaleDateString()}` : ''}. Thank you.</p>
+          <a className="btn paybtn noprint" href={inv.payment_link} target="_blank" rel="noopener">Step 2: Pay {money(balance)} securely</a>
           <p className="hint noprint">Want to split it? On the payment page you can enter part of the amount, pay with one card, then open this link again and pay the rest with another card. You can also pay part in cash or check to our technician.</p>
         </>
       ) : (
-        <p className="card">To pay, call or text {inv.company.phone}.</p>
+        <><p className="ok">✓ Signed by {inv.signer_name ?? 'you'}. Thank you.</p><p className="card">To pay, call or text {inv.company.phone}.</p></>
       )}
       <p className="hint">Questions? Call or text {inv.company.phone} · {inv.company.email}. Financing is available through Optimus for qualified buyers.</p>
     </div>
