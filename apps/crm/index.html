@@ -13,9 +13,21 @@
     <meta name="apple-mobile-web-app-title" content="Aircare CRM" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Aircare CRM</title>
+    <link rel="preload" as="image" href="/crm/logo.png" />
+    <style>
+      .splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #0e2648; color: #fff; font: 600 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; z-index: 9999; }
+      .splash img { width: 132px; height: 132px; border-radius: 50%; animation: splash-pulse 1.6s ease-in-out infinite; }
+      .splash .splash-name { letter-spacing: .02em; }
+      .splash .splash-name b { color: #ff5a50; }
+      .splash .splash-bar { width: 120px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+      .splash .splash-bar::after { content: ""; display: block; width: 40%; height: 100%; background: #41b6e6; border-radius: 3px; animation: splash-bar 1.1s ease-in-out infinite; }
+      @keyframes splash-pulse { 50% { transform: scale(1.04); opacity: .85; } }
+      @keyframes splash-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .splash img, .splash .splash-bar::after { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="splash" role="status" aria-label="Loading"><img src="/crm/logo.png" alt="Chicago Aircare Pro" /><div class="splash-name">CHICAGO AIRCARE <b>PRO</b></div><div class="splash-bar"></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

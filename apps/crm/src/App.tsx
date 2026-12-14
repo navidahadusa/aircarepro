@@ -85,10 +85,10 @@ export default function App() {
   const portalToken = location.hash.match(/^#\/c\/([0-9a-z-]{8,})/i)?.[1];
   if (portalToken) return <Portal token={portalToken} />;
   if (/^#\/book/.test(location.hash)) return <Book />;
-  if (!ready) return null;
+  if (!ready) return <Splash />;
   if (!DEMO && !session) return <Login />;
   if (!DEMO && recovery) return <SetPassword done={() => { setRecovery(false); location.hash = '#/today'; }} />;
-  if (!meLoaded) return null;
+  if (!meLoaded) return <Splash />;
   if (!me || !me.active) {
     return (
       <div className="login"><div className="card">
@@ -183,5 +183,16 @@ export default function App() {
         </nav>
       </div>
     </MeContext.Provider>
+  );
+}
+
+/** Same logo screen as index.html, shown while the session and staff record load. */
+function Splash() {
+  return (
+    <div className="splash" role="status" aria-label="Loading">
+      <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Chicago Aircare Pro" />
+      <div className="splash-name">CHICAGO AIRCARE <b>PRO</b></div>
+      <div className="splash-bar" />
+    </div>
   );
 }
