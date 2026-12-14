@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-13)
+# Google Analytics 4 snapshot (2026-12-14)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 235 | 0 |
-| totalUsers | 177 | 0 |
-| newUsers | 179 | 0 |
-| engagedSessions | 80 | 0 |
-| screenPageViews | 421 | 0 |
+| sessions | 221 | 16 |
+| totalUsers | 167 | 14 |
+| newUsers | 166 | 15 |
+| engagedSessions | 75 | 5 |
+| screenPageViews | 396 | 27 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -19,8 +19,8 @@ _No data yet._
 
 | Domain | Clicks |
 |---|---|
-| book.housecallpro.com | 5 |
 | google.com | 5 |
+| book.housecallpro.com | 4 |
 | facebook.com | 3 |
 | g.page | 1 |
 | peoplesgasdelivery.com | 1 |
@@ -31,7 +31,7 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 179 | 0 |
+| Direct | 165 | 0 |
 | Organic Search | 34 | 0 |
 | Organic Social | 9 | 0 |
 | Paid Search | 6 | 0 |
@@ -42,7 +42,7 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 181 | 0 |
+| / | 167 | 0 |
 | /how-to-clean-furnace-blower-wheel | 5 | 0 |
 | /contact | 3 | 0 |
 | /furnace-repair-free-estimate | 3 | 0 |
@@ -67,11 +67,11 @@ _No data yet._
 
 | City | Sessions |
 |---|---|
-| Chicago | 51 |
-| (not set) | 29 |
-| Warsaw | 19 |
-| Council Bluffs | 12 |
-| Ashburn | 10 |
+| Chicago | 46 |
+| (not set) | 28 |
+| Warsaw | 16 |
+| Council Bluffs | 14 |
+| Ashburn | 8 |
 | New York | 6 |
 | Pune | 6 |
 | Glenview | 5 |
@@ -80,14 +80,14 @@ _No data yet._
 | Anyang-si | 3 |
 | Hialeah Gardens | 3 |
 | Los Angeles | 3 |
-| San Francisco | 3 |
 | Springfield | 3 |
+| Austin | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| desktop | 124 |
-| mobile | 113 |
+| desktop | 123 |
+| mobile | 100 |
 | tablet | 1 |
 

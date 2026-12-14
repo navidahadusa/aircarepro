@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-13T13:52:52.418Z",
+  "generatedAt": "2026-12-14T14:22:53.905Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 235,
-      "totalUsers": 177,
-      "newUsers": 179,
-      "engagedSessions": 80,
-      "screenPageViews": 421,
+      "sessions": 221,
+      "totalUsers": 167,
+      "newUsers": 166,
+      "engagedSessions": 75,
+      "screenPageViews": 396,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 0,
-      "totalUsers": 0,
-      "newUsers": 0,
-      "engagedSessions": 0,
-      "screenPageViews": 0,
+      "sessions": 16,
+      "totalUsers": 14,
+      "newUsers": 15,
+      "engagedSessions": 5,
+      "screenPageViews": 27,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        179,
+        165,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        181,
+        167,
         0
       ]
     },
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        51
+        46
       ]
     },
     {
@@ -273,7 +273,7 @@
         "(not set)"
       ],
       "vals": [
-        29
+        28
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Warsaw"
       ],
       "vals": [
-        19
+        16
       ]
     },
     {
@@ -289,7 +289,7 @@
         "Council Bluffs"
       ],
       "vals": [
-        12
+        14
       ]
     },
     {
@@ -297,7 +297,7 @@
         "Ashburn"
       ],
       "vals": [
-        10
+        8
       ]
     },
     {
@@ -366,7 +366,7 @@
     },
     {
       "dims": [
-        "San Francisco"
+        "Springfield"
       ],
       "vals": [
         3
@@ -374,10 +374,10 @@
     },
     {
       "dims": [
-        "Springfield"
+        "Austin"
       ],
       "vals": [
-        3
+        2
       ]
     }
   ],
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        124
+        123
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        113
+        100
       ]
     },
     {
@@ -411,7 +411,7 @@
   "outboundBooking": [
     {
       "dims": [
-        "book.housecallpro.com"
+        "google.com"
       ],
       "vals": [
         5
@@ -419,10 +419,10 @@
     },
     {
       "dims": [
-        "google.com"
+        "book.housecallpro.com"
       ],
       "vals": [
-        5
+        4
       ]
     },
     {
