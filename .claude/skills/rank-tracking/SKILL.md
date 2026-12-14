@@ -26,3 +26,6 @@ Target list and goals: `marketing/seo/target-keywords.md` (60-day page-one plan:
 Report progress against the plan in numbers. If a goal is off-track, say so and say what changes.
 
 Apply `marketing/unslop-style.md` to anything that ships.
+
+## OpenSEO (connected 2026-12-14)
+When the free sources are not enough (volumes, live local rankings, competitors, backlinks, AI answers), use the `openseo` skill: project `e272809a-2aab-45ee-96c8-dd1f21c9b41a`, read the research log first, stay inside the credit budget (25/day, 100 on Mondays; owner OK above that) and log what you bought.

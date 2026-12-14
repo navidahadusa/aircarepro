@@ -24,3 +24,6 @@ Olivia Bennett's monthly brand report in the chat report: KPIs vs the 2026-12-13
 - Promise service outside the service area in anything that asks for a booking.
 - Invent stats, awards, years in business, team size, reviews or customer stories; use "best", "#1", "guaranteed", prices, the service call fee or the founder's name.
 - Use stock photos of people as the team.
+
+## OpenSEO (connected 2026-12-14)
+When the free sources are not enough (volumes, live local rankings, competitors, backlinks, AI answers), use the `openseo` skill: project `e272809a-2aab-45ee-96c8-dd1f21c9b41a`, read the research log first, stay inside the credit budget (25/day, 100 on Mondays; owner OK above that) and log what you bought.

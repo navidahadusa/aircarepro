@@ -32,3 +32,6 @@ Before shipping, apply `marketing/unslop-style.md`: no em dashes or filler words
 
 ## Copywriting (owner rule, 2026-12-13)
 All customer-facing text follows `marketing/copywriting-standard.md` (reader's words, benefit over feature, objection answered, one clear CTA, nothing invented). Run its ship checklist before shipping.
+
+## OpenSEO (connected 2026-12-14)
+When the free sources are not enough (volumes, live local rankings, competitors, backlinks, AI answers), use the `openseo` skill: project `e272809a-2aab-45ee-96c8-dd1f21c9b41a`, read the research log first, stay inside the credit budget (25/day, 100 on Mondays; owner OK above that) and log what you bought.

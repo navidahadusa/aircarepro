@@ -45,3 +45,6 @@ Goal: one clear **primary keyword per URL**, chosen from real data, mapped in `m
 
 ## Output
 A short table (keyword · intent · local · source · target URL · action) plus the file changes above, summarized in the daily report under Elena Brooks.
+
+## OpenSEO (connected 2026-12-14)
+When the free sources are not enough (volumes, live local rankings, competitors, backlinks, AI answers), use the `openseo` skill: project `e272809a-2aab-45ee-96c8-dd1f21c9b41a`, read the research log first, stay inside the credit budget (25/day, 100 on Mondays; owner OK above that) and log what you bought.

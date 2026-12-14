@@ -11,3 +11,6 @@ description: Find what the Chicago HVAC companies that outrank CHICAGO AIRCARE P
 4. Write `marketing/seo/competitor-gap-YYYY-MM.md`. Never copy competitor text; write our own from our facts.
 
 Apply `marketing/unslop-style.md` to anything that ships.
+
+## OpenSEO (connected 2026-12-14)
+When the free sources are not enough (volumes, live local rankings, competitors, backlinks, AI answers), use the `openseo` skill: project `e272809a-2aab-45ee-96c8-dd1f21c9b41a`, read the research log first, stay inside the credit budget (25/day, 100 on Mondays; owner OK above that) and log what you bought.
