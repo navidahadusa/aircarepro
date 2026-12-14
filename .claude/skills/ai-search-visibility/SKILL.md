@@ -29,3 +29,6 @@ Prompt list in `marketing/seo/ai-visibility-log.md`. When a browser/search tool 
 
 ## Done when
 Direct answer + question H2s + FAQ on the page, entity facts from `business.*`, crawlers allowed, llms.txt updated, log row added. Apply `marketing/unslop-style.md`.
+
+## OpenSEO (connected 2026-12-14)
+When the free sources are not enough (volumes, live local rankings, competitors, backlinks, AI answers), use the `openseo` skill: project `e272809a-2aab-45ee-96c8-dd1f21c9b41a`, read the research log first, stay inside the credit budget (25/day, 100 on Mondays; owner OK above that) and log what you bought.
