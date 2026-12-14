@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T14:26:16.624Z",
-  "today": "2026-12-13",
+  "generatedAt": "2026-12-14T14:52:45.333Z",
+  "today": "2026-12-14",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2469,6 +2469,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-14",
+      "state": "PROCESSING",
+      "summary": "Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft induce",
+      "cta": "https://aircareprohvac.com/furnace-inducer-motor-replacement/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-12",
       "state": "LIVE",
       "summary": "Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a",
@@ -2511,5 +2517,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 181
+  "mediaCount": 182
 }
