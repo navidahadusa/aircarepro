@@ -1,6 +1,6 @@
 ---
 title: "Furnace Leaking Water: Causes and How It's Fixed"
-description: "Furnace leaking water from the bottom, with the heat on or the AC running? What each leak means, whether it's an emergency, what to check first, and how it's repaired."
+description: "Furnace leaking water from the bottom, with the heat on or the AC running? What each leak means, if it's an emergency, what to check first and how it's fixed."
 pubDate: 2026-12-13
 updatedDate: 2026-12-13
 category: heating

@@ -20,6 +20,11 @@ We do jobs in Chicago and the north and northwest suburbs (`business.ts` service
 5. **Mentions and links:** referring domains (Ahrefs free DR), press mentions.
 6. **Social followers and video views** once the channels are active.
 
+## Weekly brand KPIs (Monday)
+| Week | Branded queries in Search Console ("aircare") | GBP calls (28d) | GBP Search + Maps views (28d) | Google reviews |
+|---|---|---|---|---|
+| 2026-12-14 | 0 (none in top/local query lists, snapshot 2026-12-13) | 5 | 113 + 58 | 56, avg 5 |
+
 ## Channels, in order of cost (free first)
 ### A. Owned (free, starts now)
 - **Website and blog:** every article signs off with the brand line and builds a recognizable "Chicago Aircare Pro" series: *Chicago Homeowner Guides*. Statewide-useful topics on the calendar (Illinois LIHEAP / Keep Warm Illinois help, Illinois landlord heat rules, ComEd and gas utility rebates, CO safety law) next to the daily lead articles.

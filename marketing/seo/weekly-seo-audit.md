@@ -54,3 +54,4 @@ Keep one row per week here:
 | Week | Score | High / Med / Low | 200 pages | Broken links | Orphans | Lighthouse home (perf/SEO) | DR | Live citations | Live backlinks |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-08 | 94 | 0 / 2 / 4 | 158/158 | 0 | 0 | 96 / 100 | 0.1 | 6 + BBB | 0 |
+| 2026-12-14 | 94 | 0 / 2 / 5 | 163/163 | 0 | 0 | 95 / 100 | 0.1 | 4 live + BBB renamed | 0 |
