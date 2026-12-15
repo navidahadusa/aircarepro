@@ -34,14 +34,14 @@ export const projects: Project[] = [
   {
     slug: 'furnace-gas-valve-replacement-lincolnwood',
     title: 'Furnace Gas Valve Replacement in Lincolnwood',
-    description: 'A gas valve replacement on a Lennox furnace in Lincolnwood, IL, in December 2026: a new Resideo gas valve installed on the gas line and wired to the furnace control. Photos.',
+    description: 'A gas valve replacement on a Lennox furnace in Lincolnwood, IL, in December 2026: a new Resideo gas valve installed on the gas line and wired to the furnace control. Before and after photos.',
     city: 'Lincolnwood',
     area: 'Lincolnwood, IL (north suburbs of Chicago)',
     areaHref: '/hvac-lincolnwood/',
     date: '2026-12-15',
     dateLabel: 'December 15, 2026',
     service: { name: 'Furnace repair', href: '/furnace-repair/' },
-    before: [photos.furnaceOpenGasValve],
+    before: [photos.oldGasValve, photos.furnaceOpenGasValve],
     after: [photos.newGasValve],
     gbpPostDate: '2027-01-05',
     related: [
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     ],
     html: `
 <h2>The job</h2>
-<p>On December 15, 2026 we replaced the gas valve on a Lennox gas furnace in Lincolnwood. The first photo shows the furnace with its upper door off: the inducer motor and its pressure switch at the top, the gas line coming in from the left, the gas valve in the middle, and the burners below it. The second photo is the new valve in place.</p>
+<p>On December 15, 2026 we replaced the gas valve on a Lennox gas furnace in Lincolnwood. The before photos show the old Honeywell gas valve after it came off, and the furnace with its upper door off: the inducer motor and its pressure switch at the top, the gas line coming in from the left, the gas valve in the middle, and the burners below it. The after photo is the new valve in place.</p>
 
 <h2>What a gas valve does</h2>
 <p>The gas valve is the part that lets gas into the burners. It stays shut until the furnace control board tells it to open, and the board only does that after the rest of the start-up has checked out: the inducer is running, the pressure switch has proved the venting, and the igniter is hot. When the board sends the signal, the valve opens, the burners light, and the flame sensor confirms the flame. If anything in that chain fails, the valve closes again.</p>
