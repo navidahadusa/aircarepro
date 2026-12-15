@@ -158,7 +158,7 @@ If several radiators are cold, or the boiler keeps losing pressure, the problem 
 
 Boiler and radiator repair in Logan Square, Avondale, Bucktown and across Chicago, 24/7.
 
-## Post · Mon Dec 28 · Keywords: boiler pipe replacement, boiler repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/boiler-losing-pressure/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+## Post · Mon Dec 28 · Project page (owner rule 2026-12-15) · Keywords: boiler pipe replacement, boiler repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/projects/boiler-repipe-lincolnwood/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-12-28.jpg`
 Rust on the pipes around your boiler? That's often where the leaks, the pressure drops and the noisy pump come from.
 

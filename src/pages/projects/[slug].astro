@@ -1,0 +1,79 @@
+---
+/** One project case study. Owner rule 2026-12-15: 450–500 words, city + neighborhood, date, before/after photos,
+ * and the same job posted to Google Business Profile. Owners: Maya Lin, Chloe Vance, Elena Brooks. */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CallSmsCta from '../../components/CallSmsCta.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { projects, type Project } from '../../data/projects';
+import { business } from '../../data/business';
+
+export function getStaticPaths() { return projects.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Project };
+const base = business.url.replace(/\/$/, '');
+const url = `${base}/projects/${p.slug}/`;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description,
+  datePublished: p.date, dateModified: p.date, url, mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: `The ${business.displayName} team`, url: base },
+  publisher: { '@id': `${base}/#business` },
+  about: { '@type': 'Service', name: p.service.name, provider: { '@id': `${base}/#business` }, areaServed: { '@type': 'Place', name: p.area } },
+  contentLocation: { '@type': 'Place', name: p.area },
+};
+---
+<BaseLayout title={`${p.title} | ${business.displayName}`} description={p.description}>
+  <JsonLd data={schema} />
+  <Breadcrumbs items={[{ name: 'Projects', href: '/projects/' }, { name: p.title, href: `/projects/${p.slug}/` }]} />
+  <article class="section project">
+    <div class="container project-wrap">
+      <header>
+        <p class="project-meta">{p.city} · {p.dateLabel} · <a href={p.service.href}>{p.service.name}</a></p>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.description}</p>
+      </header>
+      <dl class="project-facts">
+        <div><dt>Where</dt><dd>{p.areaHref ? <a href={p.areaHref}>{p.area}</a> : p.area}</dd></div>
+        <div><dt>When</dt><dd>{p.dateLabel}</dd></div>
+        <div><dt>Work</dt><dd>{p.service.name}</dd></div>
+        <div><dt>Crew</dt><dd>The {business.displayName} team</dd></div>
+      </dl>
+
+      <h2>Before</h2>
+      <div class="project-photos">
+        {p.before.map((ph) => <figure><Image src={ph.src} alt={ph.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 100vw, 33vw" quality={55} loading="lazy" /><figcaption>{ph.alt}</figcaption></figure>)}
+      </div>
+      <h2>After</h2>
+      <div class="project-photos">
+        {p.after.map((ph) => <figure><Image src={ph.src} alt={ph.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 100vw, 33vw" quality={55} loading="lazy" /><figcaption>{ph.alt}</figcaption></figure>)}
+      </div>
+
+      <div class="prose" set:html={p.html} />
+
+      <aside class="project-cta">
+        <h2>Same problem at your place?</h2>
+        <p>Calls and texts answered 24/7. We serve Chicago’s North, Northwest and West Sides and the north and northwest suburbs.</p>
+        <CallSmsCta placement={`project_${p.slug}`} />
+      </aside>
+
+      <h2>Read next</h2>
+      <ul class="project-related">{p.related.map((r) => <li><a href={r.href}>{r.name}</a></li>)}<li><a href="/projects/">All projects</a></li></ul>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .project-wrap { max-width: 52rem; }
+  .project-meta { color: var(--muted, #52606d); font-weight: 600; margin-bottom: .4rem; }
+  .project-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem 1.5rem; margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; border: 1px solid var(--line, #dde3ea); border-radius: 10px; }
+  .project-facts dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #52606d); }
+  .project-facts dd { margin: .15rem 0 0; font-weight: 600; }
+  .project-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  @media (max-width: 700px) { .project-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
+  .project-photos figure { margin: 0; }
+  .project-photos :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
+  .project-photos figcaption { font-size: .85rem; color: var(--muted, #52606d); margin-top: .4rem; }
+  .project-cta { margin: 2.5rem 0; padding: 1.5rem; background: var(--navy-900); color: #e8f0f8; border-radius: 10px; }
+  .project-cta h2 { color: #fff; margin-top: 0; }
+  .project-cta :global(.btn-secondary) { background: transparent; color: #fff; border-color: rgb(255 255 255 / .55); }
+  .project-related { padding-left: 1.1rem; }
+</style>
