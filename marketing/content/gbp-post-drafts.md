@@ -158,4 +158,14 @@ If several radiators are cold, or the boiler keeps losing pressure, the problem 
 
 Boiler and radiator repair in Logan Square, Avondale, Bucktown and across Chicago, 24/7.
 
+## Post · Mon Dec 28 · Keywords: boiler pipe replacement, boiler repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/boiler-losing-pressure/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-28.jpg`
+Rust on the pipes around your boiler? That's often where the leaks, the pressure drops and the noisy pump come from.
+
+On a boiler repair in Lincolnwood we replaced all the piping around a hot-water boiler: the corroded steel fittings, an old circulator pump and a feed valve so full of scale it could no longer refill the system. The new copper piping was built and brazed ahead of time, then fitted in place.
+
+If your boiler keeps losing pressure or you see green crust and rust on its fittings, we'll show you what we find and the price before any work starts.
+
+Boiler repair and boiler pipe replacement in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
+
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.

@@ -87,24 +87,30 @@
   "date": "2026-12-17",
   "file": "public/gbp/photos/scaled-boiler-feed-valve-removed.jpg",
   "category": "AT_WORK",
-  "description": "Old boiler feed valve we removed from a hot-water heating system, its inlet packed with mineral scale"
+  "description": "Old boiler feed valve we removed from a hot-water heating system, its inlet packed with mineral scale, on a boiler repipe in Lincolnwood"
  },
  {
   "date": "2026-12-18",
   "file": "public/gbp/photos/cutting-out-rusted-boiler-circulator-piping.jpg",
   "category": "AT_WORK",
-  "description": "Cutting out rusted steel piping and an old circulator pump beside a hot-water boiler"
+  "description": "Cutting out rusted steel piping and an old circulator pump beside a hot-water boiler, on a boiler repipe in Lincolnwood"
  },
  {
   "date": "2026-12-19",
   "file": "public/gbp/photos/corroded-boiler-zone-fittings.jpg",
   "category": "AT_WORK",
-  "description": "Corroded brass and copper fittings on hot-water boiler piping, replaced during a boiler repair"
+  "description": "Corroded brass and copper fittings on hot-water boiler piping, replaced during a boiler repair, on a boiler repipe in Lincolnwood"
  },
  {
   "date": "2026-12-20",
   "file": "public/gbp/photos/draining-hot-water-boiler-expansion-tank.jpg",
   "category": "AT_WORK",
-  "description": "Draining a hot-water boiler system at the expansion tank before replacing corroded piping"
+  "description": "Draining a hot-water boiler system at the expansion tank before replacing corroded piping, on a boiler repipe in Lincolnwood"
+ },
+ {
+  "date": "2026-12-21",
+  "file": "public/gbp/photos/new-copper-boiler-repipe-assembly.jpg",
+  "category": "AT_WORK",
+  "description": "New copper boiler piping built and brazed ahead of time for a full boiler repipe in Lincolnwood"
  }
 ]
