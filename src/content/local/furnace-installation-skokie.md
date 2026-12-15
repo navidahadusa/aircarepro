@@ -2,10 +2,10 @@
 {
   "title": "Furnace Installation & Replacement in Skokie, IL",
   "h1": "Furnace Installation and Replacement in Skokie, IL",
-  "meta": "Furnace installation and replacement in Skokie, IL: sized with a load calculation, free estimate with options and prices, financing through Optimus.",
+  "meta": "Furnace installation and replacement in Skokie, IL: sized with a load calculation, free estimate with options and prices, financing.",
   "service": "furnace-installation",
   "city": "skokie",
-  "intro": "Replacing a furnace in Skokie? We size the new one with a load calculation, not the old furnace's label, give you a free estimate with options and prices, and offer financing through Optimus, subject to credit approval.",
+  "intro": "Replacing a furnace in Skokie? We size the new one with a load calculation, not the old furnace's label, give you a free estimate with options and prices, and offer financing, subject to credit approval.",
   "faqs": [
     {
       "q": "How long does furnace installation take in Skokie?",
@@ -25,7 +25,7 @@
     },
     {
       "q": "Do you offer financing?",
-      "a": "Yes. Financing for new installations is available through Optimus, subject to credit approval."
+      "a": "Yes. Financing for new installations is available, subject to credit approval."
     }
   ],
   "source": "https://aircareprohvac.com/furnace-installation-skokie/"

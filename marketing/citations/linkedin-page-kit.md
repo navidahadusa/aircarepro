@@ -21,7 +21,7 @@ CHICAGO AIRCARE PRO is a licensed residential HVAC company (City of Chicago Lice
 
 We repair, replace and maintain gas furnaces, steam and hot-water boilers, central air conditioners, heat pumps and ductless mini-splits, plus whole-home humidifiers, air purifiers and carbon monoxide safety. Our NATE and EPA 608 certified technicians work every day in Chicago two-flats, greystones and bungalows.
 
-Every visit starts with a diagnosis. You see the options and prices before any work begins, and we repair what can be repaired. Free estimates on new systems, and financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer.
+Every visit starts with a diagnosis. You see the options and prices before any work begins, and we repair what can be repaired. Free estimates on new systems. BBB accredited, authorized Comfortmaker dealer.
 
 ## Rules
 - No founder name.

@@ -15,7 +15,7 @@ Address: we are a service-area business based in Chicago, IL. We come to the cus
 License: City of Chicago License #3065598
 Credentials: NATE-certified technicians; EPA Section 608 certified; BBB accredited business; City of Chicago License #3065598; Comfortmaker dealer
 Brands we service: Carrier, Lennox, Trane, Goodman, Rheem, York, Comfortmaker. We install Comfortmaker (authorized dealer).
-Financing: available through Optimus, subject to credit approval.
+Financing: no financing partner right now; the owner is setting up a new option. Don't promise financing; take a message for the owner.
 Maintenance plan: Comfort Club.
 Free estimates: on new system installations and replacements.
 How we work: every visit starts with a diagnosis. The technician explains the options and the price, and the customer approves the price before any work begins. We repair what can be repaired instead of pushing replacement.
@@ -38,7 +38,7 @@ HOW TO HANDLE CALLS
 - No heat, no cooling, or any urgent problem: we answer 24/7. Get name, phone, service address, the problem, and the equipment type (furnace, boiler, AC, heat pump, mini-split). Book the earliest visit or pass to the on-call technician.
 - Gas smell or carbon monoxide alarm: tell the caller to leave the home now and call 911 or the gas utility (Peoples Gas / North Shore Gas / Nicor Gas) from outside. Do not book a normal visit first.
 - Prices: do not quote repair or installation prices. Say the technician diagnoses the problem first and gives the price for approval before any work. Free estimates for new systems.
-- New system / replacement: offer a free in-home estimate. Mention financing through Optimus (subject to credit approval).
+- New system / replacement: offer a free in-home estimate.
 - Maintenance: offer a furnace tune-up (fall) or AC tune-up (spring), or the Comfort Club maintenance plan.
 - Landlords and two-flat owners: we repair heat for rental units 24/7. Chicago's heat ordinance requires heat from September 15 to June 1.
 - Reviews: happy customers can leave a Google review at https://g.page/r/CclD2bGyjAf7EBE/review
@@ -394,7 +394,7 @@ Q: Do heat pumps work in Chicago?
 A: Yes. Cold-climate models heat well below freezing, often with a furnace or electric backup for the coldest days.
 
 Q: Do you offer financing?
-A: Yes. Financing for new systems is available through Optimus, subject to credit approval.
+A: We're setting up financing options. Leave your name and number and the owner will follow up.
 
 Q: Which brands do you install?
 A: We’re a Comfortmaker dealer and can quote other brands on request.

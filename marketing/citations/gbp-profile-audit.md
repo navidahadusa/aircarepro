@@ -23,13 +23,13 @@ The owner wants the team to check **everything** on the Google Business Profile:
 | Opening date | TODO(owner) | ☐ | owner |
 | Description | Text below (≤ 750 characters) | ☐ | replace after approval |
 | Services | List below, each with a short description | ☐ | add/replace after approval |
-| Attributes | Online appointments · Onsite services · Free estimates (new systems) · Financing (Optimus) · Licensed (#3065598) | ☐ | check |
+| Attributes | Online appointments · Onsite services · Free estimates (new systems) · Licensed (#3065598) | ☐ | check |
 | Logo / cover | New HVAC SOLUTIONS logo · `marketing/gbp/gbp-cover-2048x1152.jpg` | ☐ | owner uploads logo (pending) |
 | Photos | Real job photos only, one new per day when the owner sends them | ☐ | ongoing |
 | Review replies | Every review answered; old replies rewritten (`marketing/reviews/reply-rewrites.md`) | ☐ | after screenshots / API |
 
 ## Description (≤ 750 characters, no phone, no links, no prices)
-CHICAGO AIRCARE PRO is a licensed residential HVAC company (City of Chicago License #3065598) serving Chicago and nearby suburbs, including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove, Des Plaines and Arlington Heights, 24 hours a day. We repair, replace and maintain gas furnaces, steam and hot-water boilers, central air conditioners, heat pumps and ductless mini-splits. Our NATE and EPA 608 certified technicians know Chicago two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems and financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer.
+CHICAGO AIRCARE PRO is a licensed residential HVAC company (City of Chicago License #3065598) serving Chicago and nearby suburbs, including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove, Des Plaines and Arlington Heights, 24 hours a day. We repair, replace and maintain gas furnaces, steam and hot-water boilers, central air conditioners, heat pumps and ductless mini-splits. Our NATE and EPA 608 certified technicians know Chicago two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems. BBB accredited, authorized Comfortmaker dealer.
 
 ## Services (name: description, ≤ 300 characters each)
 - Furnace repair: No heat, short-cycling, ignition, inducer and pressure switch problems on gas furnaces, 24/7. We test before we replace parts.

@@ -12,7 +12,7 @@ The owner's profile score dropped from 91 to 80 after deleting the old photos an
 4. **First weekly post** (Nov 23 text in `marketing/content/gbp-post-drafts.md`, image `gbp-weekly-post-1200x900.jpg`, button Call now).
 5. **Description** (Edit profile → About; max 750 characters), paste:
 
-> CHICAGO AIRCARE PRO is a residential heating and cooling company serving Chicago and nearby suburbs, 24/7, nights and holidays included. Our NATE-certified technicians repair, install and maintain furnaces, steam and hot-water boilers, heat pumps, air conditioners and ductless mini-splits, plus humidifiers, air purifiers and UV air sanitizers. We diagnose first, explain your options with prices before any work, and repair what can be repaired. We know Chicago two-flats, greystones and bungalows. Free estimates on new systems, financing through Optimus (subject to credit approval) and the Comfort Club maintenance plan. City of Chicago License #3065598.
+> CHICAGO AIRCARE PRO is a residential heating and cooling company serving Chicago and nearby suburbs, 24/7, nights and holidays included. Our NATE-certified technicians repair, install and maintain furnaces, steam and hot-water boilers, heat pumps, air conditioners and ductless mini-splits, plus humidifiers, air purifiers and UV air sanitizers. We diagnose first, explain your options with prices before any work, and repair what can be repaired. We know Chicago two-flats, greystones and bungalows. Free estimates on new systems and the Comfort Club maintenance plan. City of Chicago License #3065598.
 
 6. **Services** (Edit profile → Services): add all 20 from `CLAUDE.md` → Services.
 

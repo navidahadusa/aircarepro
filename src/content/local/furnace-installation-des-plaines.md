@@ -4,8 +4,8 @@
   "h1": "Furnace Installation in Des Plaines, IL",
   "service": "furnace-installation",
   "city": "des-plaines",
-  "meta": "Furnace and central air installation in Des Plaines, IL: sized with a load calculation, free estimates on new systems, financing through Optimus.",
-  "intro": "Chicago Aircare Pro installs new furnaces and central air conditioning in Des Plaines homes, with free estimates on new systems and financing through Optimus, subject to credit approval.",
+  "meta": "Furnace and central air installation in Des Plaines, IL: sized with a load calculation, free estimates on new systems, financing options.",
+  "intro": "Chicago Aircare Pro installs new furnaces and central air conditioning in Des Plaines homes, with free estimates on new systems and financing options.",
   "faqs": [
     {
       "q": "Is financing available in Des Plaines?",

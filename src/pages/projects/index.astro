@@ -1,0 +1,33 @@
+---
+/** Projects hub (owner 2026-12-15). Real jobs with before/after photos, newest first. */
+import { Image } from 'astro:assets';
+import SimplePage from '../../components/SimplePage.astro';
+import { projects } from '../../data/projects';
+import { business } from '../../data/business';
+const list = [...projects].sort((a, b) => b.date.localeCompare(a.date));
+---
+<SimplePage title={`Projects: Real HVAC Jobs in Chicago | ${business.displayName}`}
+  description={`Real furnace, boiler and AC jobs by ${business.displayName} in Chicago and the suburbs, with before and after photos, the neighborhood and the date.`}
+  h1="Our projects" lead="Real jobs from our crew, with before and after photos, where and when we did them, and what we found." crumb="Projects" path="/projects/">
+  <section class="section">
+    <div class="container proj-grid">
+      {list.map((p) => (
+        <a class="proj-card" href={`/projects/${p.slug}/`}>
+          <Image src={(p.after[0] ?? p.before[0]).src} alt={(p.after[0] ?? p.before[0]).alt} widths={[360, 560]} sizes="(max-width: 700px) 100vw, 33vw" quality={50} loading="lazy" />
+          <span class="proj-meta">{p.city} · {p.dateLabel}</span>
+          <strong>{p.title}</strong>
+          <span class="proj-desc">{p.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</SimplePage>
+<style>
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; }
+  .proj-card { display: grid; gap: .4rem; color: inherit; text-decoration: none; }
+  .proj-card :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+  .proj-card strong { font-size: 1.15rem; line-height: 1.25; }
+  .proj-card:hover strong { text-decoration: underline; }
+  .proj-meta { font-size: .85rem; font-weight: 600; color: var(--muted, #52606d); }
+  .proj-desc { font-size: .95rem; color: var(--muted, #52606d); }
+</style>

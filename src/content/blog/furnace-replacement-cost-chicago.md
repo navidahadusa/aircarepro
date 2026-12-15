@@ -70,7 +70,7 @@ Your central AC's indoor coil sits right on top of the furnace. If the AC is old
 
 Gas utilities around Chicago offer rebates on qualifying high-efficiency furnaces, with rules on efficiency, installation and paperwork. Peoples Gas lists its current [home energy rebates](https://www.peoplesgasdelivery.com/savings/rebates-residential), and North Shore Gas and Nicor Gas run their own programs. Amounts and rules change, so check current eligibility before you buy, and keep the model's AHRI certificate.
 
-If paying all at once doesn't work, we offer [financing through Optimus](/financing/) for qualified buyers.
+If paying all at once doesn't work, we offer [financing](/financing/) for qualified buyers.
 
 ## How to compare quotes
 

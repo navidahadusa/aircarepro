@@ -124,10 +124,10 @@ const faqs = [
 
   <RecentWork title="Recent work from our crew" intro={`Every photo here is from a ${business.displayName} job. No stock photos.`} items={homeWork} />
 
-  {business.financingPartner && (
+  {(
     <section class="finance">
       <div class="container finance-row">
-        <div><h2>Replacing a furnace, boiler or AC?</h2><p>Free estimates on new systems. Financing through {business.financingPartner}, subject to credit approval.</p></div>
+        <div><h2>Replacing a furnace, boiler or AC?</h2><p>Free written estimates on new systems, with your options and prices side by side. Ask us about financing.</p></div>
         <div class="finance-cta"><a class="btn btn-primary" href="/free-estimate/">Get a free estimate</a><a class="finance-link" href="/financing/">How financing works →</a></div>
       </div>
     </section>
@@ -209,6 +209,11 @@ const faqs = [
   /* Hero v2 (Chloe, Unslop redesign 2026-11-21): split editorial layout, real crew photo edge to edge, no floating card. */
   .home-hero2 { display: grid; grid-template-columns: 1.1fr 0.9fr; background: var(--navy-900); color: #e8f0f8; min-height: min(640px, 82vh); }
   .h2-copy { display: flex; align-items: center; justify-content: flex-end; padding: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5rem) 1rem; }
+  /* Owner 2026-12-15: faint American flag behind the hero text, kept dark enough that the white text stays fully readable. */
+  .h2-copy { position: relative; isolation: isolate; overflow: hidden; }
+  .h2-copy::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('/img/us-flag.svg') center / cover no-repeat; opacity: 0.2; }
+  .h2-copy::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(120% 90% at 30% 50%, rgb(14 38 72 / 0.55) 0%, rgb(14 38 72 / 0.25) 70%, rgb(14 38 72 / 0.05) 100%); }
   .h2-inner { max-width: 38rem; }
   .home-hero2 h1 { color: #fff; font-size: clamp(2.3rem, 1.6rem + 3vw, 3.9rem); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 1rem; }
   .h2-lead { font-size: var(--step-1); color: #c9d8e8; max-width: 32rem; margin-bottom: 1.6rem; }

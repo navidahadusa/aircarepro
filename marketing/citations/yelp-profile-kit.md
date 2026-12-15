@@ -26,7 +26,7 @@ Furnace, boiler and air conditioning repair and installation for Chicago homes a
 
 We work on gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits, plus whole-home humidifiers, air purifiers and carbon monoxide safety. Much of our work is in Chicago two-flats, greystones and bungalows, where steam and hot-water heat are still common.
 
-Every visit starts with a diagnosis. We explain what we found and give you options with prices before any work begins, and we repair what can be repaired. Free estimates on new systems, and financing through Optimus for qualified buyers.
+Every visit starts with a diagnosis. We explain what we found and give you options with prices before any work begins, and we repair what can be repaired. Free estimates on new systems.
 
 City of Chicago License #3065598 · NATE and EPA 608 certified technicians · BBB accredited · Authorized Comfortmaker dealer. We service Carrier, Lennox, Trane, Goodman, Rheem, York and Comfortmaker.
 
@@ -47,7 +47,7 @@ Furnace repair · Furnace installation · Furnace maintenance · Boiler repair �
 | Emergency services / 24-hour | Yes |
 | Licensed | Yes (#3065598) |
 | Accepts credit cards | TODO(owner) |
-| Financing | Yes (Optimus, subject to credit approval) |
+| Financing | Not listed for now (owner 2026-12-15) |
 
 ## 9. Photos
 - Logo: `public/icon-512.png` (new HVAC SOLUTIONS logo).

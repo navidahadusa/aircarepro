@@ -297,7 +297,7 @@ export async function createInvoice(row: Partial<Invoice>): Promise<Invoice> {
 }
 
 /* ---------- Payments: split and partial (cash + card, two cards, deposits) ---------- */
-export const PAY_METHODS: Record<PayMethod, string> = { cash: 'Cash', check: 'Check', card: 'Card', zelle: 'Zelle', financing: 'Financing (Optimus)', quickbooks: 'QuickBooks online', other: 'Other' };
+export const PAY_METHODS: Record<PayMethod, string> = { cash: 'Cash', check: 'Check', card: 'Card', zelle: 'Zelle', financing: 'Financing', quickbooks: 'QuickBooks online', other: 'Other' };
 const cents = (n: number) => Math.round(n * 100) / 100;
 export const paidAmount = (pays: Pick<InvoicePayment, 'amount'>[]) => cents(pays.reduce((t, p) => t + Number(p.amount), 0));
 export const invoiceBalance = (inv: Pick<Invoice, 'items' | 'tax_rate' | 'status'>, pays: Pick<InvoicePayment, 'amount'>[]) =>

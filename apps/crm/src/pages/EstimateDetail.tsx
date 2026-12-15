@@ -294,7 +294,6 @@ export default function EstimateDetail({ id }: { id: string }) {
                 </div>
               ))}
             </div>
-            <p className="hint">Financing is available through Optimus for qualified buyers.</p>
           </div>
         </div>
       )}

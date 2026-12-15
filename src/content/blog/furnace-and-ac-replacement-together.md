@@ -61,7 +61,7 @@ ENERGY STAR puts it plainly: the only way to make sure a new air conditioner rea
 
 ## Rebates and financing
 
-Utilities around Chicago offer rebates on qualifying high-efficiency equipment, and the rules change. Peoples Gas lists its current [home rebates](https://www.peoplesgasdelivery.com/savings/rebates-residential); ComEd, Nicor Gas and North Shore Gas have their own programs. Check eligibility before you buy, and we'll help with the paperwork. We also offer [financing through Optimus](/financing/) for qualified buyers.
+Utilities around Chicago offer rebates on qualifying high-efficiency equipment, and the rules change. Peoples Gas lists its current [home rebates](https://www.peoplesgasdelivery.com/savings/rebates-residential); ComEd, Nicor Gas and North Shore Gas have their own programs. Check eligibility before you buy, and we'll help with the paperwork. We also offer [financing](/financing/), subject to credit approval.
 
 ## How to compare quotes
 

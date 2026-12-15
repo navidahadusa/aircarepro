@@ -62,7 +62,7 @@ Look at the boiler. A **steam** boiler has a sight glass with water in it on the
 
 ## Rebates and financing
 
-Gas utilities around Chicago offer rebates on qualifying high-efficiency boilers. Peoples Gas lists its current [home rebates](https://www.peoplesgasdelivery.com/savings/rebates-residential); North Shore Gas and Nicor Gas have their own. Check eligibility before you buy. If paying at once doesn't work, we offer [financing through Optimus](/financing/) for qualified buyers.
+Gas utilities around Chicago offer rebates on qualifying high-efficiency boilers. Peoples Gas lists its current [home rebates](https://www.peoplesgasdelivery.com/savings/rebates-residential); North Shore Gas and Nicor Gas have their own. Check eligibility before you buy. If paying at once doesn't work, we offer [financing](/financing/), subject to credit approval.
 
 ## How to compare boiler quotes
 
