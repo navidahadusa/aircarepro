@@ -72,6 +72,8 @@ import ecobeeZoneThermostat from '../assets/photos/jobs/ecobee-zone-thermostat.j
 import waterHeaterBefore from '../assets/photos/jobs/water-heater-corroded-connections-before.jpg';
 import waterHeaterAfter from '../assets/photos/jobs/water-heater-new-flex-connectors-after.jpg';
 import spacepakOnVan from '../assets/photos/jobs/spacepak-fan-coil-unit-on-van.jpg';
+import furnaceOpenGasValve from '../assets/photos/jobs/lennox-furnace-opened-gas-valve-repair.jpg';
+import newGasValve from '../assets/photos/jobs/new-resideo-gas-valve-lennox-furnace.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -115,6 +117,8 @@ export const photos = {
   waterHeaterBefore: { src: waterHeaterBefore, alt: 'Gas water heater in Skokie before the repair: corroded copper and old fittings on top of the tank, with rust stains where water had been seeping' },
   waterHeaterAfter: { src: waterHeaterAfter, alt: 'The same water heater in Skokie after the repair: new stainless steel flexible water connectors, new fittings and a dry tank top' },
   spacepakOnVan: { src: spacepakOnVan, alt: 'New SpacePak high-velocity central air fan coil unit, still boxed, on the roof rack of our van for an apartment installation in Lincolnwood' },
+  furnaceOpenGasValve: { src: furnaceOpenGasValve, alt: 'Lennox gas furnace in Lincolnwood with the upper door off for a gas valve replacement: inducer motor, pressure switch, gas valve and burners' },
+  newGasValve: { src: newGasValve, alt: 'New Resideo gas valve installed on the gas line of a Lennox furnace in Lincolnwood, wired to the furnace control' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
   crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a Lincoln Park crawl space with the access panel off during a service call, rust on the cabinet floor' },

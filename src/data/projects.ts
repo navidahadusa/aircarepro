@@ -32,6 +32,52 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'furnace-gas-valve-replacement-lincolnwood',
+    title: 'Furnace Gas Valve Replacement in Lincolnwood',
+    description: 'A gas valve replacement on a Lennox furnace in Lincolnwood, IL, in December 2026: a new Resideo gas valve installed on the gas line and wired to the furnace control. Photos.',
+    city: 'Lincolnwood',
+    area: 'Lincolnwood, IL (north suburbs of Chicago)',
+    areaHref: '/hvac-lincolnwood/',
+    date: '2026-12-15',
+    dateLabel: 'December 15, 2026',
+    service: { name: 'Furnace repair', href: '/furnace-repair/' },
+    before: [photos.furnaceOpenGasValve],
+    after: [photos.newGasValve],
+    gbpPostDate: '2027-01-05',
+    related: [
+      { name: 'Thermostat says heat on but no heat', href: '/thermostat-says-heat-on-but-no-heat/' },
+      { name: 'Furnace won’t turn on', href: '/furnace-wont-turn-on/' },
+      { name: 'HVAC service in Lincolnwood', href: '/hvac-lincolnwood/' },
+    ],
+    html: `
+<h2>The job</h2>
+<p>On December 15, 2026 we replaced the gas valve on a Lennox gas furnace in Lincolnwood. The first photo shows the furnace with its upper door off: the inducer motor and its pressure switch at the top, the gas line coming in from the left, the gas valve in the middle, and the burners below it. The second photo is the new valve in place.</p>
+
+<h2>What a gas valve does</h2>
+<p>The gas valve is the part that lets gas into the burners. It stays shut until the furnace control board tells it to open, and the board only does that after the rest of the start-up has checked out: the inducer is running, the pressure switch has proved the venting, and the igniter is hot. When the board sends the signal, the valve opens, the burners light, and the flame sensor confirms the flame. If anything in that chain fails, the valve closes again.</p>
+<p>That's why a furnace with a failed gas valve often looks like it's trying: you hear the inducer start, the igniter glows, and then nothing lights, or the furnace tries a few times and locks out.</p>
+
+<h2>What we did</h2>
+<ul>
+<li>Opened the furnace and removed the old gas valve from the gas line.</li>
+<li>Installed a new Resideo gas valve, threaded onto the gas piping on both sides.</li>
+<li>Reconnected the valve's wiring to the furnace control.</li>
+</ul>
+<p>A gas valve is a safety part, so it's replaced, not taken apart. The label on the valve says the same: don't try to repair it, and replace it if it doesn't work properly. After any gas valve replacement, every gas connection should be leak-checked and the burners watched through a full heating cycle.</p>
+
+<h2>Is it always the gas valve?</h2>
+<p>No, and that's the point of testing first. The same no-flame symptom can come from a cracked igniter, a dirty flame sensor, a pressure switch that won't close, a weak inducer, a bad control board or simply no voltage reaching the valve. We measure the signal at the valve before condemning it. If the valve is getting the signal and still won't open, it's the valve. If it isn't getting the signal, the problem is somewhere upstream and a new valve wouldn't fix it.</p>
+
+<h2>Signs your furnace may have the same problem</h2>
+<ul>
+<li>The inducer runs and the igniter glows, but the burners never light.</li>
+<li>The furnace tries to start several times, then stops and blinks a code.</li>
+<li>The thermostat says Heat On and the house keeps getting colder.</li>
+</ul>
+<p>Don't open or tap on a gas valve yourself, and if you smell gas, leave the house and call your gas utility from outside. If you're in Lincolnwood, Skokie, Niles or anywhere else we serve and the furnace won't light, call or text us any time, day or night, or book a <a href="/furnace-repair/">furnace repair</a> visit online. You get the price before any work starts.</p>
+`,
+  },
+  {
     slug: 'water-heater-leak-repair-skokie',
     title: 'Leaking Water Heater Repair in Skokie',
     description: 'A gas water heater leaking at the top in Skokie, IL: corroded copper and old fittings replaced with new stainless steel flexible connectors, so the tank could stay. Before and after photos.',
