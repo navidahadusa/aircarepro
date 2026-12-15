@@ -111,6 +111,9 @@ export default function InvoiceDetail({ id }: { id: string }) {
         </div>
       </div>
       <ViewedLine doc={inv} />
+      {inv.signed_at
+        ? <p className="ok">✓ Signed online by {inv.signer_name} on {new Date(inv.signed_at).toLocaleString()}</p>
+        : inv.status !== 'draft' && inv.status !== 'void' && inv.status !== 'paid' && <p className="hint">Waiting for the customer to sign. The Pay button on their link shows after they sign.</p>}
       {err && <p className="err" role="alert">{err}</p>}
       <span className="ok toast" aria-live="polite">{msg}</span>
       <p className="print-only">{settings?.company_name} · {settings?.company_phone} · {settings?.license}<br />Bill to: {customerName(cust)} · {[cust?.street, cust?.unit, cust?.city, cust?.zip].filter(Boolean).join(', ')}</p>

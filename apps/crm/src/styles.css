@@ -388,3 +388,5 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
 }
 .bell-foot .row { gap: .5rem; }
 .bell-foot .hint { margin: 0; font-size: .8125rem; color: var(--muted); }
+.sign-box { display: grid; gap: .75rem; }
+.sign-box .sigpad canvas { background: #fff; }
