@@ -265,4 +265,4 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- profile: updated profile.description, serviceItems
+- profile (dry run): would update serviceItems
