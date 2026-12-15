@@ -178,13 +178,13 @@ The new system runs on R-454B, the refrigerant replacing R-410A, so a leak senso
 
 Thinking about a new AC before summer? Estimates on new systems are free, with options and prices before any work. AC installation in Lincoln Park and across Chicago's North Side.
 
-## Post · Fri Jan 1 · Project page (owner rule 2026-12-15) · Keywords: HVAC zoning Chicago, smart thermostat installation Chicago · Button: Learn more → https://aircareprohvac.com/projects/hvac-zoning-installation-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+## Post · Fri Jan 1 · Project page (owner rule 2026-12-15) · Keywords: HVAC zoning Norridge, smart thermostat installation Chicago · Button: Learn more → https://aircareprohvac.com/projects/hvac-zoning-installation-norridge/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2027-01-01.jpg`
 Upstairs too warm, downstairs too cold? One thermostat can only read one room.
 
-On this Chicago job we installed HVAC zoning: a zone panel wired to the home's high-efficiency furnace, dampers that open only for the part of the house asking for heat, and an ecobee smart thermostat in each zone. Each zone keeps its own temperature and schedule.
+On this Norridge job we installed HVAC zoning: a zone panel wired to the home's high-efficiency furnace, dampers that open only for the part of the house asking for heat, and an ecobee smart thermostat in each zone. Each zone keeps its own temperature and schedule.
 
-Fighting over the thermostat every night? We check your ductwork and furnace first and give you options and prices before any work. HVAC zoning and smart thermostat installation across Chicago.
+Fighting over the thermostat every night? We check your ductwork and furnace first and give you options and prices before any work. HVAC zoning and smart thermostat installation in Norridge and across Chicago.
 
 ## Post · Sun Jan 3 · Project page (owner rule 2026-12-15) · Keywords: water heater leaking, water heater repair Skokie · Button: Learn more → https://aircareprohvac.com/projects/water-heater-leak-repair-skokie/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2027-01-03.jpg`

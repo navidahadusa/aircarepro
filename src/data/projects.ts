@@ -76,14 +76,13 @@ export const projects: Project[] = [
 `,
   },
   {
-    slug: 'hvac-zoning-installation-chicago',
-    title: 'HVAC Zoning with an ecobee in Every Zone, Chicago',
-    description: 'A zoning installation in Chicago: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',
-    city: 'Chicago',
-    area: 'Chicago, IL',
-    areaHref: '/hvac-chicago/',
-    date: 'TBD',
-    dateLabel: 'TBD',
+    slug: 'hvac-zoning-installation-norridge',
+    title: 'HVAC Zoning with an ecobee in Every Zone, Norridge',
+    description: 'A zoning installation in Norridge, IL, next to Chicago’s Northwest Side: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',
+    city: 'Norridge',
+    area: 'Norridge, IL (next to Chicago’s Northwest Side)',
+    date: '2026-11',
+    dateLabel: 'November 2026',
     service: { name: 'Thermostats and zoning', href: '/thermostat-installation/' },
     before: [photos.payneFurnace, photos.zonePanelWired],
     after: [photos.zonePanelNormal, photos.ecobeeZoneThermostat],
@@ -91,14 +90,14 @@ export const projects: Project[] = [
     related: [
       { name: 'HVAC zoning explained', href: '/hvac-zoning-explained/' },
       { name: 'Thermostat and zoning installation', href: '/thermostat-installation/' },
-      { name: 'HVAC service in Chicago', href: '/hvac-chicago/' },
+      { name: 'HVAC in Norwood Park, next door', href: '/hvac-norwood-park/' },
     ],
     html: `
 <h2>The problem zoning solves</h2>
-<p>One thermostat can only read the temperature in the room it hangs in. In a Chicago home with more than one floor, or with rooms that face the lake wind, that means one part of the house is comfortable and another is too warm or too cold. Zoning splits the house into areas that each get their own thermostat, so the furnace heats the part that asks for it. The same zones work for central air in summer, when the upstairs bedrooms are usually the hot ones.</p>
+<p>One thermostat can only read the temperature in the room it hangs in. In a Chicago-area home with more than one floor, or with rooms that face the lake wind, that means one part of the house is comfortable and another is too warm or too cold. Zoning splits the house into areas that each get their own thermostat, so the furnace heats the part that asks for it. The same zones work for central air in summer, when the upstairs bedrooms are usually the hot ones.</p>
 
 <h2>What we installed</h2>
-<p>On this job in Chicago we set up a zoned system on the home's high-efficiency Payne gas furnace (the one with the two white PVC pipes for intake and exhaust in the first photo).</p>
+<p>On this job in Norridge in November 2026 we set up a zoned system on the home's high-efficiency Payne gas furnace (the one with the two white PVC pipes for intake and exhaust in the first photo).</p>
 <ul>
 <li>A Honeywell HZ322 zone control panel, mounted on the wall and wired to the furnace. The HZ322 can run up to three zones.</li>
 <li>An ecobee smart thermostat in each zone, so every part of the house has its own setting and schedule.</li>
@@ -118,7 +117,7 @@ export const projects: Project[] = [
 <li>A finished basement, an addition or an attic room never matches the rest of the house.</li>
 <li>Someone in the family is always adjusting the thermostat.</li>
 </ul>
-<p>Whether zoning fits depends on the ductwork, where dampers can go and what the furnace can handle, so we look at all three before quoting. You get the options and prices in writing before any work starts. If any of this sounds like your home, call or text us any time, or book a <a href="/thermostat-installation/">thermostat and zoning</a> visit online.</p>
+<p>Whether zoning fits depends on the ductwork, where dampers can go and what the furnace can handle, so we look at all three before quoting. You get the options and prices in writing before any work starts. If you're in Norridge, Norwood Park, Park Ridge or nearby and any of this sounds like your home, call or text us any time, or book a <a href="/thermostat-installation/">thermostat and zoning</a> visit online.</p>
 `,
   },
   {
@@ -128,8 +127,8 @@ export const projects: Project[] = [
     city: 'Lincoln Park, Chicago',
     area: 'Lincoln Park, Chicago, IL (North Side)',
     areaHref: '/hvac-lincoln-park/',
-    date: 'TBD',
-    dateLabel: 'TBD',
+    date: '2026-09',
+    dateLabel: 'September 2026',
     service: { name: 'AC installation', href: '/ac-installation/' },
     before: [photos.oldAcRoofBefore, photos.oldAcRemoved],
     after: [photos.newAcRoof, photos.newAcWiringRain, photos.a2lControlBoard],
