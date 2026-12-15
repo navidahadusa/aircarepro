@@ -5,38 +5,38 @@
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
 **Hours:** 7 periods · **Photos/videos:** 182
 
-## Description (727/750)
+## Description (679/750)
 
-CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems, financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer.
+CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems. BBB accredited, authorized Comfortmaker dealer.
 
 ## Services (96)
 
 - Furnace Installation: Furnaces sized with a load calculation, including venting and condensate work. Free estimates and financing for qualified buyers.
 - Indoor Air Quality Service: Indoor Air Quality Service for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- Smart Thermostat Installation: Smart Thermostat Installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Smart Thermostat Installation: Smart Thermostat Installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Air conditioning repair: Air conditioning repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- Air handler installation: Air handler installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Air handler installation: Air handler installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Air quality testing: Air quality testing for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
 - Blower motor replacement: Blower motor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Commercial HVAC services: Commercial HVAC services for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- Dehumidifier installation: Dehumidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Dehumidifier installation: Dehumidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Duct repair: Duct repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- Ductwork installation: Ductwork installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Ductwork installation: Ductwork installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Emergency HVAC service: Calls and texts answered 24/7 for no heat, no cooling and boiler problems, nights and holidays included.
-- Furnace replacement: Furnace replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
-- Gas furnace installation: Gas furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Furnace replacement: Furnace replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.
+- Gas furnace installation: Gas furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Heat pump installation: Ducted, ductless and dual-fuel heat pump systems sized for Chicago winters.
 - Heat pump repair: Heat pumps and dual-fuel systems that won't heat, defrost or switch to the furnace in deep cold.
-- Humidifier installation: Humidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Humidifier installation: Humidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - HVAC inspection: HVAC inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
 - HVAC maintenance: HVAC maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
 - Mini-split repair: Mini-split repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Thermostat installation: Smart and wireless thermostat installation, plus zoning for uneven floors.
-- Ventilation system installation: Ventilation system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Ventilation system installation: Ventilation system installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Duct sealing: Duct sealing for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- HVAC installation: HVAC installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
-- HVAC replacement: HVAC replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
-- Mini split installation: Mini split installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- HVAC installation: HVAC installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
+- HVAC replacement: HVAC replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.
+- Mini split installation: Mini split installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Zoned HVAC systems: Zoned HVAC systems for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - HVAC repair: HVAC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - AC Installation: Central air systems matched and sized to the house. Free estimates.
@@ -50,23 +50,23 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - AC maintenance: AC maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
 - AC troubleshooting: AC troubleshooting for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - AC tune up: AC tune up for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
-- Central air conditioning installation: Central air conditioning installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Central air conditioning installation: Central air conditioning installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Emergency AC repair: Emergency AC repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.
 - Evaporator coil replacement: Evaporator coil replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Freon recharge: Freon recharge for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- High efficiency AC units: High efficiency AC units for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- High efficiency AC units: High efficiency AC units for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Whole house air filtration: Whole house air filtration for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- AC compressor replacement: AC compressor replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- AC compressor replacement: AC compressor replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - AC condenser repair: AC condenser repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - AC contactor replacement: AC contactor replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - AC service contracts: AC service contracts for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
-- Air conditioner replacement: Air conditioner replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Air conditioner replacement: Air conditioner replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Air handler repair: Air handler repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Commercial AC repair: Commercial AC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Condensate pump replacement: Condensate pump replacement for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Residential AC repair: Residential AC repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Thermostat repair: Thermostat repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- UV light installation: UV light installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- UV light installation: UV light installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - AC inspection: AC inspection for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
 - Electric furnace repair: Electric furnace repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Emergency furnace repair: Emergency furnace repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.
@@ -89,20 +89,20 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - Furnace tune-up: Yearly safety and efficiency check: igniter, flame sensor, inducer, venting, condensate drain and a carbon monoxide test.
 - Baseboard heater installation: Baseboard heater installation for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Baseboard heater repair: Baseboard heater repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- Boiler replacement: Boiler replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Boiler replacement: Boiler replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Carbon monoxide testing: Carbon monoxide testing for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
 - Combustion analysis: Combustion analysis for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
-- Electric furnace installation: Electric furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Electric furnace installation: Electric furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Emergency boiler repair: Emergency boiler repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.
 - Heat pump maintenance: Heat pump maintenance for homes in Chicago and nearby suburbs. Includes a safety check and a clear report on what we found.
-- Hydronic heating system installation: Hydronic heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
-- Radiant floor heating installation: Radiant floor heating installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Hydronic heating system installation: Hydronic heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
+- Radiant floor heating installation: Radiant floor heating installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Radiator repair: Radiator repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
 - Boiler installation: New hot-water and steam boilers for Chicago homes and two-flats. Free estimates.
 - Boiler repair: Steam and hot-water boilers: no heat, cold radiators, banging pipes, low water, pressure, gauge glass and circulator problems.
 - Emergency heating repair: Emergency heating repair for homes in Chicago and nearby suburbs. Calls and texts answered 24/7, nights and holidays included.
 - Heating repair: Heating repair for homes in Chicago and nearby suburbs. We diagnose first and give you the options and prices before any work starts.
-- Heating system installation: Heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.
+- Heating system installation: Heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems.
 - Ductless mini-split installation: Heating and cooling for rooms and homes without ductwork, including boiler-heated homes.
 - Whole-home humidifier installation: Humidifiers connected to the furnace for dry winter air, plus dehumidifiers, air purifiers and UV sanitizers.
 - Carbon monoxide safety check: CO testing at the furnace or boiler and in the living space during service.
@@ -265,4 +265,4 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- profile (dry run): would update profile.description, serviceItems
+- profile: updated profile.description, serviceItems

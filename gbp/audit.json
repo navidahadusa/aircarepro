@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:38:09.063Z",
+  "generatedAt": "2026-12-15T03:38:39.282Z",
   "today": "2026-12-14",
   "errors": [],
   "profile": {
@@ -908,6 +908,7 @@
       }
     },
     "metadata": {
+      "hasPendingEdits": true,
       "canDelete": true,
       "canModifyServiceList": true,
       "placeId": "ChIJe2HT0Kg5rQsRyUPZsbKMB_s",
@@ -916,7 +917,7 @@
       "hasVoiceOfMerchant": true
     },
     "profile": {
-      "description": "CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems, financing through Optimus for qualified buyers. BBB accredited, authorized Comfortmaker dealer."
+      "description": "CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598) for furnace repair, boiler repair and AC repair, 24 hours a day. We serve Chicago's North and Northwest Sides and nearby suburbs including Evanston, Skokie, Lincolnwood, Niles, Park Ridge, Morton Grove and Des Plaines. Our NATE and EPA 608 certified technicians repair, replace and maintain gas furnaces, steam and hot-water boilers, central air, heat pumps and ductless mini-splits in two-flats, greystones and bungalows. Every visit starts with a diagnosis, and you see the options and prices before any work begins. Free estimates on new systems. BBB accredited, authorized Comfortmaker dealer."
     },
     "serviceItems": [
       {
@@ -944,7 +945,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Smart Thermostat Installation",
-            "description": "Smart Thermostat Installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Smart Thermostat Installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -964,7 +965,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Air handler installation",
-            "description": "Air handler installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Air handler installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1004,7 +1005,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Dehumidifier installation",
-            "description": "Dehumidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Dehumidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1024,7 +1025,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Ductwork installation",
-            "description": "Ductwork installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Ductwork installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1044,7 +1045,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Furnace replacement",
-            "description": "Furnace replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Furnace replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1054,7 +1055,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Gas furnace installation",
-            "description": "Gas furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Gas furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1084,7 +1085,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Humidifier installation",
-            "description": "Humidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Humidifier installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1134,7 +1135,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Ventilation system installation",
-            "description": "Ventilation system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Ventilation system installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1154,7 +1155,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC installation",
-            "description": "HVAC installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "HVAC installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1164,7 +1165,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "HVAC replacement",
-            "description": "HVAC replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "HVAC replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1174,7 +1175,7 @@
           "category": "categories/gcid:hvac_contractor",
           "label": {
             "displayName": "Mini split installation",
-            "description": "Mini split installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Mini split installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1314,7 +1315,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "Central air conditioning installation",
-            "description": "Central air conditioning installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Central air conditioning installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1354,7 +1355,7 @@
           "category": "categories/gcid:air_conditioning_contractor",
           "label": {
             "displayName": "High efficiency AC units",
-            "description": "High efficiency AC units for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "High efficiency AC units for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1374,7 +1375,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "AC compressor replacement",
-            "description": "AC compressor replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "AC compressor replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1414,7 +1415,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "Air conditioner replacement",
-            "description": "Air conditioner replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Air conditioner replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1474,7 +1475,7 @@
           "category": "categories/gcid:air_conditioning_repair_service",
           "label": {
             "displayName": "UV light installation",
-            "description": "UV light installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "UV light installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1704,7 +1705,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Boiler replacement",
-            "description": "Boiler replacement for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Boiler replacement for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1734,7 +1735,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Electric furnace installation",
-            "description": "Electric furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Electric furnace installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1764,7 +1765,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Hydronic heating system installation",
-            "description": "Hydronic heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Hydronic heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1774,7 +1775,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Radiant floor heating installation",
-            "description": "Radiant floor heating installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Radiant floor heating installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
@@ -1834,7 +1835,7 @@
           "category": "categories/gcid:heating_contractor",
           "label": {
             "displayName": "Heating system installation",
-            "description": "Heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems, with financing through Optimus for qualified buyers.",
+            "description": "Heating system installation for homes in Chicago and nearby suburbs. Free estimates on new systems.",
             "languageCode": "en"
           }
         }
