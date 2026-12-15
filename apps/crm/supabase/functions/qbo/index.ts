@@ -286,14 +286,17 @@ Deno.serve(async (req) => {
 
     const body = await req.json().catch(() => ({}));
 
-    // From the database trigger (header x-push-secret): a customer was just added in the CRM → create it in QuickBooks too.
+    // From the database (header x-push-secret): a customer was just added in the CRM → create it in QuickBooks too;
+    // or the 5-minute schedule asking for online payments (sync_payments).
     const hook = req.headers.get('x-push-secret');
     if (hook) {
       const { data: pc } = await db.from('push_config').select('hook_secret').eq('id', 1).single();
       if (!pc?.hook_secret || hook !== pc.hook_secret) throw new Fail('Forbidden', 403);
-      if (body.action !== 'push_customer') throw new Fail('Unknown action.');
+      if (body.action !== 'push_customer' && body.action !== 'sync_payments') throw new Fail('Unknown action.');
       const { data: qc } = await db.from('qbo_connection').select('id').eq('id', 1).maybeSingle();
       if (!qc) return json({ skipped: 'QuickBooks not connected' });
+      // From the database schedule (every 5 minutes): bring online payments in, which fires the "Payment received" notification.
+      if (body.action === 'sync_payments') return json(await syncPayments(null));
       const { data: c } = await db.from('customers').select('*').eq('id', String(body.customer_id ?? '')).maybeSingle();
       if (!c || c.qbo_id || (!c.first_name && !c.last_name && !c.company)) return json({ skipped: true });
       return json({ qbo_id: await ensureQboCustomer(c as Cust) });
