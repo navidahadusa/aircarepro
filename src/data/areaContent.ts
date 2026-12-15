@@ -1,5 +1,5 @@
 /**
- * Area page content for /hvac-<slug>/ (37 pages). Owner: Elena Brooks (Local SEO Architect).
+ * Area page content for /hvac-<slug>/ (38 pages). Owner: Elena Brooks (Local SEO Architect).
  *
  * Source: the owner's own published WordPress area pages (aircareprohvac.com/hvac-<slug>/),
  * ported and expanded. Rules:
@@ -1566,7 +1566,7 @@ ${glance('Park Ridge', [['The median Park Ridge home was built in 1960, and abou
       { q: 'One radiator in my house never gets hot. Why?', a: 'On steam, usually a stuck radiator vent or a pipe that’s lost its pitch. On hot water, usually air in the radiator or a balancing problem. Both are fixable; see our guide on a boiler that’s not heating.' },
       { q: 'What should I do if my Park Ridge boiler shows no water in the gauge glass?', a: `Turn the boiler off and let it cool before any water goes in; cold water into a hot, dry boiler can crack it. Then call or text ${phone}, any time, day or night.` },
     ],
-    nearbySlugs: ['edison-park', 'norwood-park', 'niles', 'des-plaines'],
+    nearbySlugs: ['edison-park', 'norwood-park', 'norridge', 'niles', 'des-plaines'],
   },
 
   'morton-grove': {
@@ -1600,7 +1600,45 @@ ${glance('Morton Grove', [['The median Morton Grove home was built in 1960 (ACS 
   },
 };
 
-/** All 37 area pages keyed by slug (must match business.serviceAreas). */
+/* Added 2026-12-15 (owner: "add Norridge to the service areas"). Local facts only from the cited
+ * aggregators below and the owner's own Norridge job (HVAC zoning, November 2026). The gas utility
+ * for Norridge was not verified, so this page makes no utility claim. */
+const NS_NORRIDGE = 'https://www.neighborhoodscout.com/il/norridge/rates/';
+const norridge: Record<string, AreaContent> = {
+  norridge: {
+    h1: 'Norridge HVAC: Furnace, AC and Zoning Service',
+    title: 'HVAC Norridge, IL | Furnace & AC Repair, Zoning 24/7',
+    meta: 'Furnace and AC repair, replacement and zoning in Norridge, IL. Mid-century brick homes, finished basements, smart thermostats. Calls and texts 24/7.',
+    intro: `Our most recent Norridge job was a zoning installation in November 2026: a zone panel wired to a high-efficiency furnace, with an ecobee smart thermostat in each zone. Most Norridge homes went up in the 1940s through the 1960s, so the calls we get here are about getting even heat and cooling out of mid-century ductwork, and about furnaces and ACs on their second or third replacement.`,
+    sections: [
+      {
+        h2: 'Recent job in Norridge: zoning with a smart thermostat in every zone',
+        html: `<p>One thermostat can only read one room. In a home with a finished basement, an addition or a second floor, that leaves part of the house too warm and part too cold. On this Norridge job we installed a zone panel that opens dampers for the part of the house calling for heat and tells the furnace to run, with its own ecobee in each zone. See the photos and what was done: <a href="/projects/hvac-zoning-installation-norridge/">HVAC zoning in Norridge</a>.</p>`,
+      },
+      {
+        h2: 'Heating and cooling mid-century Norridge homes',
+        html: `<p>Homes from this era usually heat with a gas furnace and cool with central air on the same ductwork. The ducts were often sized for heat, with fewer returns than a modern furnace and AC want. That shows up as a basement that stays cold, bedrooms that run hot in July, noisy registers or an AC coil that freezes. We measure airflow and look at the returns before recommending a repair or a new system size.</p>
+<ul><li><strong>Finished basements:</strong> often the coldest rooms in winter. A zone of their own, or a supply and return added, usually fixes it.</li>
+<li><strong>Second-generation equipment:</strong> many homes are on their second or third furnace and AC. If the last one was oversized, it short-cycles; we size replacements with a load calculation, not the old nameplate.</li>
+<li><strong>Smart thermostats:</strong> a new thermostat often needs a common wire the old one didn’t have. We run it properly instead of using a workaround.</li></ul>
+${glance('Norridge', [['The median Norridge home was built in 1962 (ACS data via a secondary aggregator).', 'City-Stats: Norridge housing', 'https://city-stats.com/illinois/norridge/housing'], ['About 64% of housing dates from the 1940s through the 1960s, and about 23% from 1970 to 1999.', 'NeighborhoodScout: Norridge', NS_NORRIDGE]])}`,
+      },
+      {
+        h2: 'Replacing a furnace or AC in Norridge',
+        html: `<p>When a furnace or AC is past repair, you get the options and prices in writing before any work starts, and estimates on new systems are free. Book a <a href="/free-estimate/">free estimate</a>, or see <a href="/furnace-installation/">furnace installation</a> and <a href="/ac-installation/">AC installation</a>.</p>${CONFIRM}`,
+      },
+    ],
+    faqs: [
+      { q: 'Do you install HVAC zoning in Norridge?', a: 'Yes. We installed a zoned system in Norridge in November 2026: a zone panel, dampers in the ductwork and a smart thermostat in each zone. Whether zoning fits your home depends on the ductwork and the furnace, so we look at both before quoting.' },
+      { q: 'My finished basement is always cold. What can fix it?', a: 'Usually more airflow to the basement and a way back to the furnace: a supply or return added, dampers balanced, or a zone of its own. We check the ducts before recommending anything.' },
+      { q: 'Can I put a smart thermostat on my older Norridge furnace?', a: 'Usually yes. Many smart thermostats need a common (C) wire the old thermostat didn’t use. We check the wiring and the furnace control board and run a proper wire if one is missing.' },
+      emergencyFaq('Norridge'),
+    ],
+    nearbySlugs: ['norwood-park', 'park-ridge', 'jefferson-park', 'niles'],
+  },
+};
+
+/** All 38 area pages keyed by slug (must match business.serviceAreas). */
 export const areaContent: Record<string, AreaContent> = {
   ...hub,
   ...northSide,
@@ -1609,6 +1647,7 @@ export const areaContent: Record<string, AreaContent> = {
   ...northSuburbs,
   ...westSuburbs,
   ...addedSuburbs,
+  ...norridge,
 };
 
 /** Area slugs that have dedicated service+city pages (/furnace-repair-<city>/, /ac-repair-<city>/, /furnace-installation-<city>/). */
