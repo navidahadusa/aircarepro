@@ -26,9 +26,52 @@ export interface Project {
   html: string;
   related: { name: string; href: string }[];
   gbpPostDate?: string;
+  /** Optional short job video (muted, in public/video/). */
+  video?: { src: string; poster: string; caption: string };
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'ac-installation-lincoln-park',
+    title: 'Rooftop AC Replacement in Lincoln Park, Chicago',
+    description: 'A central air conditioner replacement on a flat roof in Lincoln Park, Chicago: the old condenser removed, a new R-454B condenser installed with a refrigerant leak sensor at the indoor unit. Before and after photos and video.',
+    city: 'Lincoln Park, Chicago',
+    area: 'Lincoln Park, Chicago, IL (North Side)',
+    areaHref: '/hvac-lincoln-park/',
+    date: 'TBD',
+    dateLabel: 'TBD',
+    service: { name: 'AC installation', href: '/ac-installation/' },
+    before: [photos.oldAcRoofBefore, photos.oldAcRemoved],
+    after: [photos.newAcRoof, photos.newAcWiringRain, photos.a2lControlBoard],
+    video: { src: '/video/ac-install-lincoln-park-roof.mp4', poster: '/video/ac-install-lincoln-park-roof.jpg', caption: 'The new condenser on the roof, filmed on install day in the rain.' },
+    gbpPostDate: '2026-12-30',
+    related: [
+      { name: 'AC installation in Chicago', href: '/ac-installation/' },
+      { name: 'Furnace and AC replacement together', href: '/furnace-and-ac-replacement-together/' },
+      { name: 'HVAC in Lincoln Park', href: '/hvac-lincoln-park/' },
+    ],
+    html: `
+<h2>The job</h2>
+<p>This Lincoln Park building has its air conditioner condenser up on a flat roof, which is common on Chicago two-flats and greystones where there's no yard space for the outdoor unit. The old condenser was coming out and a new central air system was going in, with the work split between the roof and the furnace room below.</p>
+
+<h2>Removing the old condenser</h2>
+<p>On the roof we disconnected the old outdoor unit and took it apart where it sat: the compressor, the coil, the fan and motor, and the cabinet panels. Taking it apart on the roof makes the pieces small enough to carry down, instead of moving a whole condenser over the parapet.</p>
+
+<h2>Installing the new condenser</h2>
+<p>The new condenser went onto a pad in the same spot, then connected to the refrigerant lines and wired. Rain came in during the install, so the crew finished the electrical and refrigerant connections under an umbrella to keep the open control panel and the fittings dry. The video on this page was taken on the roof that day.</p>
+
+<h2>R-454B and the leak sensor</h2>
+<p>The new system uses R-454B, the refrigerant replacing R-410A in new home air conditioners. R-454B is classed as mildly flammable (A2L), so systems built for it include a leak sensor at the indoor unit. Carrier explains that this sensor <a href="https://www.carrier.com/us/en/residential/hvac-resources/r-454b-refrigerant/" rel="noopener" target="_blank">continuously monitors for leaks and turns on the blower to disperse the refrigerant</a> if it finds one. On this job the sensor and its control board were mounted on the indoor unit next to the furnace, and the cabinet carries the R-454B label so any future technician knows which tools and procedures to use.</p>
+
+<h2>What this means if your AC is on a roof</h2>
+<ul>
+<li>A rooftop condenser can often be replaced without lifting the whole unit off the roof: the old one comes apart where it sits and goes down in pieces.</li>
+<li>New systems use R-454B, so the indoor side gets work too: the coil, the line connections and the leak sensor have to match the new condenser.</li>
+<li>Roof access, the parapet and the condition of the roof around the pad are part of the estimate, so we look at them before quoting.</li>
+</ul>
+<p>Estimates on new systems are free, and you see the options and prices before any work starts. If you're in Lincoln Park or anywhere else on the North Side and your air conditioner is near the end of its life, call or text us any time, or book an <a href="/ac-installation/">AC installation</a> estimate online.</p>
+`,
+  },
   {
     slug: 'boiler-repipe-lincolnwood',
     title: 'Full Hot-Water Boiler Repipe in Lincolnwood',

@@ -59,6 +59,13 @@ import corrodedZoneFittings from '../assets/photos/jobs/corroded-boiler-zone-fit
 import cuttingCirculatorPiping from '../assets/photos/jobs/cutting-out-rusted-boiler-circulator-piping.jpg';
 import drainingExpansionTank from '../assets/photos/jobs/draining-hot-water-boiler-expansion-tank.jpg';
 import boilerRepipeAssembly from '../assets/photos/jobs/new-copper-boiler-repipe-assembly.jpg';
+// Owner's job photos sent 2026-12-15: AC installation in Lincoln Park, Chicago (rooftop condenser)
+import oldAcRoofBefore from '../assets/photos/jobs/old-ac-condenser-flat-roof-before.jpg';
+import oldAcRemoved from '../assets/photos/jobs/old-ac-condenser-removed-roof.jpg';
+import newAcRoof from '../assets/photos/jobs/new-ac-condenser-installed-flat-roof.jpg';
+import newAcWiringRain from '../assets/photos/jobs/new-ac-condenser-wiring-rain-umbrella.jpg';
+import furnaceR454bSensor from '../assets/photos/jobs/furnace-r454b-coil-leak-sensor.jpg';
+import a2lControlBoard from '../assets/photos/jobs/a2l-refrigerant-leak-control-board.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -90,6 +97,12 @@ export const photos = {
   scaledFeedValve: { src: scaledFeedValve, alt: 'Old boiler pressure-reducing feed valve removed from a hot-water heating system, its inlet packed with mineral scale, on a Lincolnwood boiler repipe' },
   corrodedZoneFittings: { src: corrodedZoneFittings, alt: 'Corroded brass and copper fittings cut open on hot-water boiler piping, next to a zone valve, on a Lincolnwood boiler repipe' },
   cuttingCirculatorPiping: { src: cuttingCirculatorPiping, alt: 'Technician cutting out rusted steel piping and an old circulator pump beside a hot-water boiler, the start of a full boiler repipe in Lincolnwood' },
+  oldAcRoofBefore: { src: oldAcRoofBefore, alt: 'Old air conditioner condenser on a flat roof in Lincoln Park, Chicago, with a nitrogen cylinder set up beside it before the replacement' },
+  oldAcRemoved: { src: oldAcRemoved, alt: 'The old AC condenser taken apart on the roof in Lincoln Park: compressor, coil, fan and panels ready to haul away' },
+  newAcRoof: { src: newAcRoof, alt: 'New central air conditioner condenser installed on a pad on a flat Chicago roof in Lincoln Park' },
+  newAcWiringRain: { src: newAcWiringRain, alt: 'Technician finishing the wiring and refrigerant connections on a new rooftop AC condenser in the rain, under an umbrella, in Lincoln Park' },
+  furnaceR454bSensor: { src: furnaceR454bSensor, alt: 'Furnace and indoor coil connections during an AC replacement in Lincoln Park, with an R-454B refrigerant label and a leak sensor control box' },
+  a2lControlBoard: { src: a2lControlBoard, alt: 'Refrigerant leak detection control board for an R-454B (A2L) air conditioner, mounted on the indoor unit with its sensor cable' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
   crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a Lincoln Park crawl space with the access panel off during a service call, rust on the cabinet floor' },

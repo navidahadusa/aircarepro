@@ -168,4 +168,14 @@ If your boiler keeps losing pressure or you see green crust and rust on its fitt
 
 Boiler repair and boiler pipe replacement in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
 
+## Post · Wed Dec 30 · Project page (owner rule 2026-12-15) · Keywords: AC replacement Chicago, AC installation Lincoln Park · Button: Learn more → https://aircareprohvac.com/projects/ac-installation-lincoln-park/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-30.jpg`
+AC on the roof and near the end of its life? Here's how a rooftop replacement went in Lincoln Park.
+
+We took the old condenser apart on the flat roof so it could come down in pieces, then set the new one on a pad in the same spot. Rain came in during the install, so the crew finished the wiring and refrigerant connections under an umbrella.
+
+The new system runs on R-454B, the refrigerant replacing R-410A, so a leak sensor and its control board went in at the indoor unit too.
+
+Thinking about a new AC before summer? Estimates on new systems are free, with options and prices before any work. AC installation in Lincoln Park and across Chicago's North Side.
+
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
