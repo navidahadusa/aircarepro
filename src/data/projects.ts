@@ -32,6 +32,50 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'water-heater-leak-repair-skokie',
+    title: 'Leaking Water Heater Repair in Skokie',
+    description: 'A gas water heater leaking at the top in Skokie, IL: corroded copper and old fittings replaced with new stainless steel flexible connectors, so the tank could stay. Before and after photos.',
+    city: 'Skokie',
+    area: 'Skokie, IL (north suburbs of Chicago)',
+    areaHref: '/hvac-skokie/',
+    date: 'TBD',
+    dateLabel: 'TBD',
+    service: { name: 'Water heater repair', href: '/services/' },
+    before: [photos.waterHeaterBefore],
+    after: [photos.waterHeaterAfter],
+    gbpPostDate: '2027-01-03',
+    related: [
+      { name: 'Carbon monoxide safety checks', href: '/carbon-monoxide-safety/' },
+      { name: 'Furnace leaking water: what it means', href: '/furnace-leaking-water/' },
+      { name: 'HVAC service in Skokie', href: '/hvac-skokie/' },
+    ],
+    html: `
+<h2>The call</h2>
+<p>The homeowner in Skokie called because the water heater was leaking. A wet floor next to a water heater makes most people think the tank is done and a new one is coming. Sometimes that's true. Often the water is coming from the connections on top, and replacing them is a much smaller job than a new tank.</p>
+
+<h2>What we found</h2>
+<p>The before photo shows the top of this Richmond gas water heater. The copper pipe at the hot water outlet was corroded, with green and white crust built up around the joint. The old fittings on both the hot and cold side had rust on them, and the top of the tank carried rust stains where water had been seeping and drying over time. A foam pipe sleeve had come off and was sitting on top of the tank.</p>
+<p>Corrosion like this is common where copper meets steel at a water heater. The two metals react with each other in the water, the joint weakens, and it starts to weep. A small drip at the top runs down the side of the tank and ends up on the floor, so the leak looks like it's coming from the tank itself.</p>
+
+<h2>What we did</h2>
+<ul>
+<li>Removed the corroded copper and the old fittings from the hot and cold connections.</li>
+<li>Installed new stainless steel flexible water connectors on both sides, with new fittings and unions so the heater can be serviced or replaced later without cutting pipe.</li>
+<li>Reconnected the small water line that tees off the cold side, with its own new quarter-turn shutoff valve.</li>
+</ul>
+<p>The after photo shows the result: clean new connections and a dry tank top. The tank itself stayed in service. Flexible stainless connectors also give the piping a little room to move as it heats and cools, instead of putting that stress on a rigid joint at the top of the tank.</p>
+
+<h2>Repair or replace a leaking water heater?</h2>
+<ul>
+<li>If the water is coming from the fittings, valves or connectors on top, a repair like this one usually fixes it.</li>
+<li>If the water is coming from the bottom of the tank or the tank wall, the tank has rusted through and needs to be replaced.</li>
+<li>Rust-colored hot water, rumbling and an older tank point toward replacement sooner rather than later.</li>
+<li>Water heaters burn gas and vent through the flue, so any repair should also leave the venting and the gas connection in safe shape.</li>
+</ul>
+<p>We find where the water is really coming from before we recommend anything, and you get the options and the price before any work starts. If you're in Skokie, Evanston, Lincolnwood or anywhere else we serve and there's water around your water heater, turn off the water to the heater and call or text us any time, day or night.</p>
+`,
+  },
+  {
     slug: 'hvac-zoning-installation-chicago',
     title: 'HVAC Zoning with an ecobee in Every Zone, Chicago',
     description: 'A zoning installation in Chicago: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',

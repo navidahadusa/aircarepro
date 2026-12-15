@@ -69,6 +69,8 @@ import a2lControlBoard from '../assets/photos/jobs/a2l-refrigerant-leak-control-
 import zonePanelWired from '../assets/photos/jobs/hz322-zone-panel-wired-before-startup.jpg';
 import zonePanelNormal from '../assets/photos/jobs/hz322-zone-panel-normal-mode.jpg';
 import ecobeeZoneThermostat from '../assets/photos/jobs/ecobee-zone-thermostat.jpg';
+import waterHeaterBefore from '../assets/photos/jobs/water-heater-corroded-connections-before.jpg';
+import waterHeaterAfter from '../assets/photos/jobs/water-heater-new-flex-connectors-after.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -109,6 +111,8 @@ export const photos = {
   zonePanelWired: { src: zonePanelWired, alt: 'Honeywell HZ322 zone control panel mounted and wired in a Chicago home, before startup, with thermostat and damper wires run along the ceiling' },
   zonePanelNormal: { src: zonePanelNormal, alt: 'The HZ322 zone panel after startup in Normal Mode, zone lights on, on a zoning installation in Chicago' },
   ecobeeZoneThermostat: { src: ecobeeZoneThermostat, alt: 'ecobee smart thermostat set to Heat, one of the thermostats on a new zoned HVAC system in Chicago' },
+  waterHeaterBefore: { src: waterHeaterBefore, alt: 'Gas water heater in Skokie before the repair: corroded copper and old fittings on top of the tank, with rust stains where water had been seeping' },
+  waterHeaterAfter: { src: waterHeaterAfter, alt: 'The same water heater in Skokie after the repair: new stainless steel flexible water connectors, new fittings and a dry tank top' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
   crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a Lincoln Park crawl space with the access panel off during a service call, rust on the cabinet floor' },
