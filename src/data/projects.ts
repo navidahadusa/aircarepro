@@ -32,6 +32,52 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'hvac-zoning-installation-chicago',
+    title: 'HVAC Zoning with an ecobee in Every Zone, Chicago',
+    description: 'A zoning installation in Chicago: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',
+    city: 'Chicago',
+    area: 'Chicago, IL',
+    areaHref: '/hvac-chicago/',
+    date: 'TBD',
+    dateLabel: 'TBD',
+    service: { name: 'Thermostats and zoning', href: '/thermostat-installation/' },
+    before: [photos.payneFurnace, photos.zonePanelWired],
+    after: [photos.zonePanelNormal, photos.ecobeeZoneThermostat],
+    gbpPostDate: '2027-01-01',
+    related: [
+      { name: 'HVAC zoning explained', href: '/hvac-zoning-explained/' },
+      { name: 'Thermostat and zoning installation', href: '/thermostat-installation/' },
+      { name: 'HVAC service in Chicago', href: '/hvac-chicago/' },
+    ],
+    html: `
+<h2>The problem zoning solves</h2>
+<p>One thermostat can only read the temperature in the room it hangs in. In a Chicago home with more than one floor, or with rooms that face the lake wind, that means one part of the house is comfortable and another is too warm or too cold. Zoning splits the house into areas that each get their own thermostat, so the furnace heats the part that asks for it. The same zones work for central air in summer, when the upstairs bedrooms are usually the hot ones.</p>
+
+<h2>What we installed</h2>
+<p>On this job in Chicago we set up a zoned system on the home's high-efficiency Payne gas furnace (the one with the two white PVC pipes for intake and exhaust in the first photo).</p>
+<ul>
+<li>A Honeywell HZ322 zone control panel, mounted on the wall and wired to the furnace. The HZ322 can run up to three zones.</li>
+<li>An ecobee smart thermostat in each zone, so every part of the house has its own setting and schedule.</li>
+<li>Low-voltage wiring from each thermostat and each zone damper back to the panel, run neatly along the ceiling and strapped in place.</li>
+</ul>
+<p>The panel is the traffic controller. When a thermostat calls for heat, the panel opens the dampers in the ducts for that zone, keeps the others closed, and tells the furnace to run. When every zone is satisfied, the furnace shuts off.</p>
+
+<h2>Startup and checkout</h2>
+<p>The before photo shows the panel wired but not yet powered. After startup the display reads Normal Mode and the zone lights show which zones are calling. The ecobee in the after photo is set to Heat, with its menu open on System, Sensors and Schedule, the settings each zone uses to run on its own.</p>
+
+<h2>Why smart thermostats on a zoned system</h2>
+<p>Each zone can follow its own schedule: bedrooms cooler at night, the main floor warmer in the evening, rooms nobody uses during the day set back. The U.S. Department of Energy's Energy Saver guide notes that turning the thermostat back <a href="https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf" rel="noopener" target="_blank">7 to 10 degrees for 8 hours a day</a> can save up to 10% a year on heating and cooling. A zoned house can set back the rooms it isn't using, not the whole home at once.</p>
+
+<h2>Is zoning right for your home?</h2>
+<ul>
+<li>One floor is always warmer than the other, winter or summer.</li>
+<li>A finished basement, an addition or an attic room never matches the rest of the house.</li>
+<li>Someone in the family is always adjusting the thermostat.</li>
+</ul>
+<p>Whether zoning fits depends on the ductwork, where dampers can go and what the furnace can handle, so we look at all three before quoting. You get the options and prices in writing before any work starts. If any of this sounds like your home, call or text us any time, or book a <a href="/thermostat-installation/">thermostat and zoning</a> visit online.</p>
+`,
+  },
+  {
     slug: 'ac-installation-lincoln-park',
     title: 'Rooftop AC Replacement in Lincoln Park, Chicago',
     description: 'A central air conditioner replacement on a flat roof in Lincoln Park, Chicago: the old condenser removed, a new R-454B condenser installed with a refrigerant leak sensor at the indoor unit. Before and after photos and video.',

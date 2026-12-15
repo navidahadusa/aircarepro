@@ -66,6 +66,9 @@ import newAcRoof from '../assets/photos/jobs/new-ac-condenser-installed-flat-roo
 import newAcWiringRain from '../assets/photos/jobs/new-ac-condenser-wiring-rain-umbrella.jpg';
 import furnaceR454bSensor from '../assets/photos/jobs/furnace-r454b-coil-leak-sensor.jpg';
 import a2lControlBoard from '../assets/photos/jobs/a2l-refrigerant-leak-control-board.jpg';
+import zonePanelWired from '../assets/photos/jobs/hz322-zone-panel-wired-before-startup.jpg';
+import zonePanelNormal from '../assets/photos/jobs/hz322-zone-panel-normal-mode.jpg';
+import ecobeeZoneThermostat from '../assets/photos/jobs/ecobee-zone-thermostat.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -103,6 +106,9 @@ export const photos = {
   newAcWiringRain: { src: newAcWiringRain, alt: 'Technician finishing the wiring and refrigerant connections on a new rooftop AC condenser in the rain, under an umbrella, in Lincoln Park' },
   furnaceR454bSensor: { src: furnaceR454bSensor, alt: 'Furnace and indoor coil connections during an AC replacement in Lincoln Park, with an R-454B refrigerant label and a leak sensor control box' },
   a2lControlBoard: { src: a2lControlBoard, alt: 'Refrigerant leak detection control board for an R-454B (A2L) air conditioner, mounted on the indoor unit with its sensor cable' },
+  zonePanelWired: { src: zonePanelWired, alt: 'Honeywell HZ322 zone control panel mounted and wired in a Chicago home, before startup, with thermostat and damper wires run along the ceiling' },
+  zonePanelNormal: { src: zonePanelNormal, alt: 'The HZ322 zone panel after startup in Normal Mode, zone lights on, on a zoning installation in Chicago' },
+  ecobeeZoneThermostat: { src: ecobeeZoneThermostat, alt: 'ecobee smart thermostat set to Heat, one of the thermostats on a new zoned HVAC system in Chicago' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
   crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a Lincoln Park crawl space with the access panel off during a service call, rust on the cabinet floor' },

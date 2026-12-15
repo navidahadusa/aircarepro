@@ -136,5 +136,17 @@
   "file": "public/gbp/photos/a2l-refrigerant-leak-control-board.jpg",
   "category": "AT_WORK",
   "description": "Refrigerant leak sensor control board for a new R-454B air conditioner, Lincoln Park"
+ },
+ {
+  "date": "2026-12-26",
+  "file": "public/gbp/photos/hz322-zone-panel-normal-mode.jpg",
+  "category": "AT_WORK",
+  "description": "New HVAC zone control panel running in Normal Mode after a zoning installation in Chicago"
+ },
+ {
+  "date": "2026-12-27",
+  "file": "public/gbp/photos/ecobee-zone-thermostat.jpg",
+  "category": "AT_WORK",
+  "description": "ecobee smart thermostat installed for one zone of a new zoned heating and cooling system in Chicago"
  }
 ]
