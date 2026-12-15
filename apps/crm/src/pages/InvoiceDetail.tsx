@@ -58,6 +58,15 @@ export default function InvoiceDetail({ id }: { id: string }) {
     await logActivity({ kind: kind === 'email' ? 'email' : 'text', customer_id: inv!.customer_id, invoice_id: inv!.id, job_id: inv!.job_id, rule: 'invoice_sent', body: `Invoice #${inv!.number} sent (${money(total)})` }, me?.id);
     if (job && job.payment_status === 'unpaid') await save('jobs', { id: job.id, payment_status: 'invoiced' });
   }
+  const needsLink = !inv?.payment_link && inv?.status !== 'paid';
+  const noEmail = !!cust && !(cust.email ?? '').trim();
+  /** Warn before sending an invoice the customer can't pay online yet. */
+  const okToSend = (e?: { preventDefault: () => void }) => {
+    if (!needsLink) return true;
+    const why = noEmail ? 'This customer has no email, so QuickBooks has not made a Pay link.' : 'This invoice has no Pay link yet.';
+    if (confirm(`${why} The customer will see the invoice but can't pay online. Send anyway?`)) return true;
+    e?.preventDefault(); return false;
+  };
   async function addPayment(full = false) {
     const amt = full ? balance : Number(amount);
     if (!(amt > 0)) { setErr('Enter the amount received.'); return; }
@@ -158,6 +167,9 @@ export default function InvoiceDetail({ id }: { id: string }) {
         <div className="card noprint qb">
           <h2>QuickBooks {inv.qbo_id && <span className="pill pl-active">#{inv.qbo_doc_number || inv.qbo_id}</span>}</h2>
           <Help>{inv.qbo_id ? 'This invoice is in QuickBooks. If you changed lines or the due date, update it before sending.' : 'Step 1: create this invoice in QuickBooks. Its Pay now link (card or bank) is added here automatically. Step 2: send it below.'}</Help>
+          {noEmail && !inv.payment_link && (
+            <div className="notice"><p><b>No email for this customer.</b> QuickBooks only makes a Pay link (card or bank) for invoices with an email. Add the email in <a href={`#/customer/${cust!.id}`}>{customerName(cust!)}</a>'s profile, then click {inv.qbo_id ? 'Update in QuickBooks' : 'Create in QuickBooks'} here.</p></div>
+          )}
           <button onClick={toQuickBooks} disabled={qbBusy}>{qbBusy ? 'Working…' : inv.qbo_id ? 'Update in QuickBooks' : 'Create in QuickBooks + get Pay link'}</button>
         </div>
       )}
@@ -166,13 +178,13 @@ export default function InvoiceDetail({ id }: { id: string }) {
           <h2>Send</h2>
           <Help>The link opens the invoice for the customer, with a Pay button that goes to your QuickBooks payment page. Sending marks the invoice "Sent".</Help>
           {!inv.payment_link && inv.status !== 'paid' && (qb?.connected
-            ? <div className="notice"><p><b>No Pay link yet.</b> Create the invoice in QuickBooks first, then send it, so the customer gets a Pay button (card or bank).</p>
+            ? <div className="notice"><p><b>No Pay link yet.</b> {noEmail ? 'This customer has no email, and QuickBooks only makes a Pay link for invoices with one. Add the email in the customer’s profile, then create or update the invoice in QuickBooks.' : 'Create the invoice in QuickBooks first, then send it, so the customer gets a Pay button (card or bank).'}</p>
                 <button onClick={toQuickBooks} disabled={qbBusy}>{qbBusy ? 'Working…' : inv.qbo_id ? 'Update in QuickBooks + get Pay link' : 'Create in QuickBooks + get Pay link'}</button></div>
-            : <p className="notice">No QuickBooks payment link yet. The customer can still see the invoice; add the link so they can pay online.</p>)}
+            : <p className="notice">No QuickBooks payment link yet. The customer can still see the invoice; add the link so they can pay online.{noEmail ? ' This customer has no email: QuickBooks only makes an invoice Pay link when the invoice has one.' : ''}</p>)}
           <div className="row">
-            {cust?.phone && <a className="btn" href={smsLink(cust.phone, text)} onClick={() => markSent('text')}>Text invoice</a>}
-            {cust?.email && <a className="btn ghost" href={mailLink(cust.email, `Invoice #${inv.number} from ${settings?.company_name ?? ''}`, text)} onClick={() => markSent('email')}>Email invoice</a>}
-            <button className="ghost" onClick={async () => { copyText(link); await markSent('copy'); flash('Link copied'); }}>Copy link</button>
+            {cust?.phone && <a className="btn" href={smsLink(cust.phone, text)} onClick={(e) => { if (okToSend(e)) markSent('text'); }}>Text invoice</a>}
+            {cust?.email && <a className="btn ghost" href={mailLink(cust.email, `Invoice #${inv.number} from ${settings?.company_name ?? ''}`, text)} onClick={(e) => { if (okToSend(e)) markSent('email'); }}>Email invoice</a>}
+            <button className="ghost" onClick={async () => { if (!okToSend()) return; copyText(link); await markSent('copy'); flash('Link copied'); }}>Copy link</button>
             <a className="btn ghost" href={link} target="_blank" rel="noopener" onClick={() => { if (inv.status === 'draft') persist({ status: 'sent', sent_at: new Date().toISOString() }); }}>Preview customer view</a>
           </div>
           <p className="hint">Message preview: {text}</p>
