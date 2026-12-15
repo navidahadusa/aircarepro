@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-14T14:22:53.905Z",
+  "generatedAt": "2026-12-15T14:10:46.789Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 221,
-      "totalUsers": 167,
-      "newUsers": 166,
-      "engagedSessions": 75,
-      "screenPageViews": 396,
+      "sessions": 207,
+      "totalUsers": 154,
+      "newUsers": 152,
+      "engagedSessions": 67,
+      "screenPageViews": 390,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 16,
-      "totalUsers": 14,
-      "newUsers": 15,
-      "engagedSessions": 5,
-      "screenPageViews": 27,
+      "sessions": 40,
+      "totalUsers": 36,
+      "newUsers": 38,
+      "engagedSessions": 14,
+      "screenPageViews": 56,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        165,
+        155,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        34,
+        35,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        9,
+        8,
         0
       ]
     },
@@ -63,7 +63,7 @@
         "Referral"
       ],
       "vals": [
-        6,
+        2,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        167,
+        152,
         0
       ]
     },
@@ -98,7 +98,7 @@
     },
     {
       "dims": [
-        "/contact"
+        "/boiler-repair"
       ],
       "vals": [
         3,
@@ -125,7 +125,25 @@
     },
     {
       "dims": [
-        "/boiler-repair"
+        "/boiler-losing-pressure"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/contact"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/emergency-heat-not-working"
       ],
       "vals": [
         2,
@@ -239,24 +257,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/cracked-heat-exchanger-signs"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/emergency-heat-not-working"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        46
+        47
       ]
     },
     {
@@ -273,7 +273,7 @@
         "(not set)"
       ],
       "vals": [
-        28
+        22
       ]
     },
     {
@@ -281,7 +281,7 @@
         "Warsaw"
       ],
       "vals": [
-        16
+        17
       ]
     },
     {
@@ -289,20 +289,20 @@
         "Council Bluffs"
       ],
       "vals": [
-        14
-      ]
-    },
-    {
-      "dims": [
-        "Ashburn"
-      ],
-      "vals": [
-        8
+        16
       ]
     },
     {
       "dims": [
         "New York"
+      ],
+      "vals": [
+        7
+      ]
+    },
+    {
+      "dims": [
+        "Ashburn"
       ],
       "vals": [
         6
@@ -318,7 +318,7 @@
     },
     {
       "dims": [
-        "Glenview"
+        "Montreal"
       ],
       "vals": [
         5
@@ -329,20 +329,12 @@
         "Minneapolis"
       ],
       "vals": [
-        5
+        4
       ]
     },
     {
       "dims": [
-        "Montreal"
-      ],
-      "vals": [
-        5
-      ]
-    },
-    {
-      "dims": [
-        "Anyang-si"
+        "Glenview"
       ],
       "vals": [
         3
@@ -359,6 +351,14 @@
     {
       "dims": [
         "Los Angeles"
+      ],
+      "vals": [
+        3
+      ]
+    },
+    {
+      "dims": [
+        "Moses Lake"
       ],
       "vals": [
         3
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        123
+        113
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        100
+        96
       ]
     },
     {

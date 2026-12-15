@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-14)
+# Google Analytics 4 snapshot (2026-12-15)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 221 | 16 |
-| totalUsers | 167 | 14 |
-| newUsers | 166 | 15 |
-| engagedSessions | 75 | 5 |
-| screenPageViews | 396 | 27 |
+| sessions | 207 | 40 |
+| totalUsers | 154 | 36 |
+| newUsers | 152 | 38 |
+| engagedSessions | 67 | 14 |
+| screenPageViews | 390 | 56 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -31,23 +31,25 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 165 | 0 |
-| Organic Search | 34 | 0 |
-| Organic Social | 9 | 0 |
+| Direct | 155 | 0 |
+| Organic Search | 35 | 0 |
+| Organic Social | 8 | 0 |
 | Paid Search | 6 | 0 |
-| Referral | 6 | 0 |
+| Referral | 2 | 0 |
 | AI Assistant | 1 | 0 |
 
 ## Top landing pages
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 167 | 0 |
+| / | 152 | 0 |
 | /how-to-clean-furnace-blower-wheel | 5 | 0 |
-| /contact | 3 | 0 |
+| /boiler-repair | 3 | 0 |
 | /furnace-repair-free-estimate | 3 | 0 |
 | /boiler-leaking-water | 2 | 0 |
-| /boiler-repair | 2 | 0 |
+| /boiler-losing-pressure | 2 | 0 |
+| /contact | 2 | 0 |
+| /emergency-heat-not-working | 2 | 0 |
 | /emergency-hvac | 2 | 0 |
 | /hvac-lakeview | 2 | 0 |
 | /hvac-logan-square | 2 | 0 |
@@ -60,26 +62,24 @@ _No data yet._
 | /boiler-not-heating | 1 | 0 |
 | /boiler-replacement-cost-chicago | 1 | 0 |
 | /chicago-hvac-homeowner-guide | 1 | 0 |
-| /cracked-heat-exchanger-signs | 1 | 0 |
-| /emergency-heat-not-working | 1 | 0 |
 
 ## Cities
 
 | City | Sessions |
 |---|---|
-| Chicago | 46 |
-| (not set) | 28 |
-| Warsaw | 16 |
-| Council Bluffs | 14 |
-| Ashburn | 8 |
-| New York | 6 |
+| Chicago | 47 |
+| (not set) | 22 |
+| Warsaw | 17 |
+| Council Bluffs | 16 |
+| New York | 7 |
+| Ashburn | 6 |
 | Pune | 6 |
-| Glenview | 5 |
-| Minneapolis | 5 |
 | Montreal | 5 |
-| Anyang-si | 3 |
+| Minneapolis | 4 |
+| Glenview | 3 |
 | Hialeah Gardens | 3 |
 | Los Angeles | 3 |
+| Moses Lake | 3 |
 | Springfield | 3 |
 | Austin | 2 |
 
@@ -87,7 +87,7 @@ _No data yet._
 
 | Device | Sessions |
 |---|---|
-| desktop | 123 |
-| mobile | 100 |
+| desktop | 113 |
+| mobile | 96 |
 | tablet | 1 |
 
