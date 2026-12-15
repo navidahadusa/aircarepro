@@ -73,3 +73,5 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-13 | /frozen-furnace-condensate/ | 115 impr at 63.8; topic cluster with new post | 63.8 · 115 | Contextual link to new /furnace-leaking-water/ (and back) | 2026-12-27 | | || 2026-12-14 | /boiler-pressure-guide/ | 274 impr at 64.2 (12-12 snapshot); low-pressure intent split out | 64.2 · 274 | Link to new /boiler-losing-pressure/ | 2026-12-28 | | |
 | 2026-12-14 | /frozen-pipes-furnace-out-chicago/ | Weekly audit: title 71 chars | n/a | Title shortened to 50 chars | 2026-12-28 | | |
 | 2026-12-14 | /furnace-leaking-water/ | Weekly audit: meta 167 chars | new | Meta 158 chars | 2026-12-28 | | |
+| 2026-12-15 | /furnace-wont-turn-on/ | Indexed core no-heat page; cluster with new post | GSC 2026-12-14 | Contextual link to new /thermostat-says-heat-on-but-no-heat/ | 2026-12-29 | | |
+| 2026-12-15 | /hvac-zoning-explained/ | New Norridge zoning project (real job proof) | n/a | Link to /projects/hvac-zoning-installation-norridge/ | 2026-12-29 | | |
