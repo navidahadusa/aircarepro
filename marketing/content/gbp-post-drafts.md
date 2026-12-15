@@ -194,4 +194,12 @@ On this Skokie job the water was coming from the connections on top. The copper 
 
 Found water near your water heater? Turn off its water supply and get it checked. We find where the leak really is and give you options and prices before any work. Water heater repair in Skokie, Evanston and across the north suburbs.
 
+## Post · Tue Jan 5 · Project page (owner rule 2026-12-15) · Keywords: furnace gas valve replacement, furnace repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/projects/furnace-gas-valve-replacement-lincolnwood/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-05.jpg`
+Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed in Lincolnwood.
+
+On a Lennox furnace we replaced the gas valve, the part that lets gas into the burners once every safety check has passed. A new Resideo valve went onto the gas line and was wired back to the furnace control.
+
+The same no-flame symptom can come from an igniter, a flame sensor or a pressure switch, so we test the signal at the valve before replacing it. You get the price before any work starts. Furnace repair in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
+
 > **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
