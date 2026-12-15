@@ -81,6 +81,7 @@ export const projects: Project[] = [
     description: 'A zoning installation in Norridge, IL, next to Chicago’s Northwest Side: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',
     city: 'Norridge',
     area: 'Norridge, IL (next to Chicago’s Northwest Side)',
+    areaHref: '/hvac-norridge/',
     date: '2026-11',
     dateLabel: 'November 2026',
     service: { name: 'Thermostats and zoning', href: '/thermostat-installation/' },
@@ -90,7 +91,7 @@ export const projects: Project[] = [
     related: [
       { name: 'HVAC zoning explained', href: '/hvac-zoning-explained/' },
       { name: 'Thermostat and zoning installation', href: '/thermostat-installation/' },
-      { name: 'HVAC in Norwood Park, next door', href: '/hvac-norwood-park/' },
+      { name: 'HVAC service in Norridge', href: '/hvac-norridge/' },
     ],
     html: `
 <h2>The problem zoning solves</h2>

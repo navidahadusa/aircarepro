@@ -212,6 +212,7 @@ export const business: Business = {
     area('Niles', 'North suburbs'), // owner 2026-11-28
     // Northwest & west suburbs
     area('Park Ridge', 'Northwest & west suburbs'), // owner 2026-11-28
+    area('Norridge', 'Northwest & west suburbs'), // owner 2026-12-15
     area('Des Plaines', 'Northwest & west suburbs'),
     area('Arlington Heights', 'Northwest & west suburbs'),
     area('Schaumburg', 'Northwest & west suburbs'),
