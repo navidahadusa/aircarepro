@@ -105,7 +105,7 @@ ${glance('Chicago', [['Chicago has about 1.27 million housing units, from bungal
       {
         h2: 'Utilities and rebates in Chicago',
         html: `<p>Homes in Chicago get natural gas from Peoples Gas and electricity from ComEd.</p>${PG_AMOUNTS}${CONFIRM}
-<p>New-system estimates are free, and financing is available through ${business.financingPartner}, subject to credit approval.</p>`,
+<p>New-system estimates are free, and ask us about financing options.</p>`,
       },
     ],
     faqs: [
@@ -523,7 +523,7 @@ ${glance('Lincoln Park', [
       },
       {
         h2: 'Repair or replace in a West Ridge home',
-        html: `<p>We show repair options first. When replacement makes sense, we size the new furnace and AC to the home’s actual load, not the old nameplate, and plan the venting and duct changes up front so there are no surprises on install day. New-system estimates are free, and financing is available through ${business.financingPartner}, subject to credit approval. See <a href="/furnace-installation/">furnace installation</a> and <a href="/ac-installation/">AC installation</a>.</p>`,
+        html: `<p>We show repair options first. When replacement makes sense, we size the new furnace and AC to the home’s actual load, not the old nameplate, and plan the venting and duct changes up front so there are no surprises on install day. New-system estimates are free, and ask us about financing options. See <a href="/furnace-installation/">furnace installation</a> and <a href="/ac-installation/">AC installation</a>.</p>`,
       },
       {
         h2: 'Utilities and rebates in West Ridge',
@@ -1098,7 +1098,7 @@ const westSide: Record<string, AreaContent> = {
       },
       {
         h2: 'How we decide between repair and replacement in Austin',
-        html: `<p>Safety comes first: a cracked heat exchanger, a failing vent or bypassed safety controls are reasons to stop. If the system is safe, we price the repair and compare it with the equipment’s age, condition and recent repair history. You see both numbers and decide. When replacement is the answer, new-system estimates are free and financing is available through ${business.financingPartner}, subject to credit approval. Working carbon monoxide alarms are a must in any home with gas heat. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
+        html: `<p>Safety comes first: a cracked heat exchanger, a failing vent or bypassed safety controls are reasons to stop. If the system is safe, we price the repair and compare it with the equipment’s age, condition and recent repair history. You see both numbers and decide. When replacement is the answer, new-system estimates are free and ask us about financing options. Working carbon monoxide alarms are a must in any home with gas heat. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
       },
       {
         h2: 'Utilities and rebates in Austin',
@@ -1189,7 +1189,7 @@ ${glance('Skokie', [['The median Skokie home was built in 1959, and about 74% of
       },
       {
         h2: 'Replacing a furnace and AC in a Skokie home',
-        html: `<p>We start with a load calculation and a duct check, then quote options: a matched furnace and AC, and where it makes sense a heat pump paired with a furnace. Each quote includes the venting, return-air and electrical work the job needs, so the price you see is the price of a system that works. New-system estimates are free, and financing is available through ${business.financingPartner}, subject to credit approval. See <a href="/furnace-installation/">furnace installation</a> and <a href="/ac-installation/">AC installation</a>.</p>`,
+        html: `<p>We start with a load calculation and a duct check, then quote options: a matched furnace and AC, and where it makes sense a heat pump paired with a furnace. Each quote includes the venting, return-air and electrical work the job needs, so the price you see is the price of a system that works. New-system estimates are free, and ask us about financing options. See <a href="/furnace-installation/">furnace installation</a> and <a href="/ac-installation/">AC installation</a>.</p>`,
       },
       {
         h2: 'Utilities and rebates in Skokie',
@@ -1396,7 +1396,7 @@ const westSuburbs: Record<string, AreaContent> = {
       },
       {
         h2: 'Replacing a closet furnace or patio condenser in a Schaumburg townhome',
-        html: `<p>We measure the closet, check combustion and return air, and choose equipment that fits with room for service. For the condenser, we confirm the pad location, clearances and any association requirements before the install. If the furnace and AC are both aging, a matched pair avoids fitting a new coil to an old furnace. New-system estimates are free, and financing is available through ${business.financingPartner}, subject to credit approval. See <a href="/furnace-installation/">furnace installation</a>.</p>`,
+        html: `<p>We measure the closet, check combustion and return air, and choose equipment that fits with room for service. For the condenser, we confirm the pad location, clearances and any association requirements before the install. If the furnace and AC are both aging, a matched pair avoids fitting a new coil to an old furnace. New-system estimates are free, and ask us about financing options. See <a href="/furnace-installation/">furnace installation</a>.</p>`,
       },
       {
         h2: 'Utilities and rebates in Schaumburg',
@@ -1493,7 +1493,7 @@ ${glance('Lincolnwood', [['The median Lincolnwood home was built in 1959 (ACS da
       },
       {
         h2: 'Replacing a furnace or AC in Lincolnwood',
-        html: `<p>When a furnace is past repair, we size the new one with a load calculation instead of copying the old nameplate, and we price the venting and condensate work a high-efficiency furnace needs. New-system estimates are free, and financing is available through ${business.financingPartner}, subject to credit approval. Book a <a href="/free-estimate/">free estimate</a>.</p>`,
+        html: `<p>When a furnace is past repair, we size the new one with a load calculation instead of copying the old nameplate, and we price the venting and condensate work a high-efficiency furnace needs. New-system estimates are free, and ask us about financing options. Book a <a href="/free-estimate/">free estimate</a>.</p>`,
       },
     ],
     faqs: [
@@ -1593,7 +1593,7 @@ ${glance('Morton Grove', [['The median Morton Grove home was built in 1960 (ACS 
     faqs: [
       { q: 'Does my water heater need a chimney liner if I get a new furnace?', a: 'It can. When a high-efficiency furnace stops venting into the chimney, the water heater may be left in a chimney too large for it to draft properly. We check it during the estimate and include a liner in the quote if it’s needed.' },
       { q: 'Can I add central air to my Morton Grove home’s existing ducts?', a: 'Often, but older ducts were sized for heating. We measure airflow and returns first; sometimes a return or duct change is needed for the AC to work as rated.' },
-      { q: 'Do you give free estimates for furnace and AC replacement?', a: `Yes, on new systems. Financing is available through ${business.financingPartner}, subject to credit approval.` },
+      { q: 'Do you give free estimates for furnace and AC replacement?', a: `Yes, on new systems. Ask us about financing options.` },
       { q: 'My old furnace quit in Morton Grove. Can you fix it tonight and quote a new one later?', a: `Usually, yes. If the furnace can be repaired safely, we get the heat back first and quote a replacement separately, with no pressure. Call or text ${phone} 24/7.` },
     ],
     nearbySlugs: ['skokie', 'niles', 'lincolnwood'],

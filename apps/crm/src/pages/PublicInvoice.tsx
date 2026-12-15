@@ -76,7 +76,7 @@ export default function PublicInvoicePage({ token }: { token: string }) {
       ) : (
         <><p className="ok">✓ Signed by {inv.signer_name ?? 'you'}. Thank you.</p><p className="card">To pay, call or text {inv.company.phone}.</p></>
       )}
-      <p className="hint">Questions? Call or text {inv.company.phone} · {inv.company.email}. Financing is available through Optimus for qualified buyers.</p>
+      <p className="hint">Questions? Call or text {inv.company.phone} · {inv.company.email}.</p>
     </div>
   );
 }

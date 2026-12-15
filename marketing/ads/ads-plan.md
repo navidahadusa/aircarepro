@@ -30,10 +30,10 @@ Lead: **Olivia Bennett, Lead Generation Manager** · Channels: **Grace Whitman**
 - **Negative keywords:** jobs, career, salary, training, school, diy, how to become, manual, parts, wholesale, free, cheap furnace for sale, home depot, lowes, used, rent a, apartment for rent.
 - **Responsive search ad (Furnace repair), headlines (≤30 chars):** Furnace Repair in Chicago · No Heat? Call 24/7 · NATE-Certified Technicians · City of Chicago Licensed · Diagnosis Before Any Work · Price Before Repairs Start · Boilers, Furnaces & AC · Call (773) 644-8227 · Book Online in a Minute · Chicago Aircare Pro
 - **Descriptions (≤90 chars):** "No heat? Our NATE-certified techs answer 24/7. You approve the price before any repair." · "Furnaces, steam and hot-water boilers in Chicago homes and two-flats. Call or book online."
-- **Assets:** call asset (24/7), sitelinks (Emergency, Boiler Repair, Free Estimate, Comfort Club), callouts (24/7 · NATE & EPA 608 · BBB Accredited · Licensed #3065598 · Financing via Optimus), structured snippet (Services: Furnaces, Boilers, AC, Heat Pumps, Mini-Splits).
+- **Assets:** call asset (24/7), sitelinks (Emergency, Boiler Repair, Free Estimate, Comfort Club), callouts (24/7 · NATE & EPA 608 · BBB Accredited · Licensed #3065598), structured snippet (Services: Furnaces, Boilers, AC, Heat Pumps, Mini-Splits).
 
 ## Campaign 2: Replacement / Free estimate (draft)
-Keywords: "furnace replacement chicago", "new furnace cost chicago", "boiler replacement", "heat pump installation chicago" → /free-estimate/ and /furnace-installation-<city>/. Mention "Financing through Optimus, subject to credit approval".
+Keywords: "furnace replacement chicago", "new furnace cost chicago", "boiler replacement", "heat pump installation chicago" → /free-estimate/ and /furnace-installation-<city>/. Don't name a financing partner (owner 2026-12-15).
 
 ## Budgets
 **Owner budget (2026-11-23): $1,000** (read as per month, all channels; owner to confirm). **Olivia Bennett's proposed split, owner approves each change:**

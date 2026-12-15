@@ -33,7 +33,7 @@ No "Learn more about…", no brand stuffing, no phone number.
 - **Planned intent:** the decision first (what to choose and why), then what changes the price, then what the visit looks like.
 - **Features → what the homeowner gets.** "Two-stage furnace" → "runs on low most of the time, so it's quieter and the rooms stay closer to the thermostat setting." Only benefits that are true for that equipment.
 - **Proof = facts we can show:** City of Chicago license, the owner's real job photos, real reviews (per `marketing/reviews/review-playbook.md`), our process (diagnosis first, price before any work). No invented numbers.
-- **Handle the objection the reader has at that point:** cost (price before work; free estimates on new systems only; financing through Optimus, subject to credit approval), timing (we answer calls and texts 24/7), trust (license, photos, reviews).
+- **Handle the objection the reader has at that point:** cost (price before work; free estimates on new systems only), timing (we answer calls and texts 24/7), trust (license, photos, reviews).
 - Short paragraphs (1–3 sentences). Subheads the reader could skim and still get the story.
 
 ## 6. Calls to action

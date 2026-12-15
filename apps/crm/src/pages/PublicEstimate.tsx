@@ -82,7 +82,7 @@ export default function PublicEstimatePage({ token }: { token: string }) {
       )}
 
       {e.company.terms && <details className="card"><summary>Terms</summary><p className="terms-print">{e.company.terms}</p></details>}
-      <p className="hint">Questions? Call or text {e.company.phone} · {e.company.email}. Financing is available through Optimus for qualified buyers.</p>
+      <p className="hint">Questions? Call or text {e.company.phone} · {e.company.email}.</p>
 
       {choice && (
         <div className="sheet" role="dialog" aria-modal="true" aria-label="Sign to approve">

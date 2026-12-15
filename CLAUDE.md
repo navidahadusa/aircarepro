@@ -154,7 +154,7 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | License | City of Chicago License #3065598 |
 | Credentials | NATE-certified techs · EPA 608 · BBB accredited · Comfortmaker dealer |
 | Brands serviced | Carrier, Lennox, Trane, Goodman, Rheem, York, Comfortmaker (installs Comfortmaker) |
-| Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29: **never publish it anywhere** (site, schema, posts, ads, GBP/Yelp/LSA); reception tells callers by phone; internal call script only) · Free estimates on new systems · financing through **Optimus** (subject to credit approval) · **Comfort Club** maintenance plan (pricing TODO) · utility rebate help |
+| Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29: **never publish it anywhere** (site, schema, posts, ads, GBP/Yelp/LSA); reception tells callers by phone; internal call script only) · Free estimates on new systems · financing: **no partner named** (owner 2026-12-15: Optimus dropped, never name a lender anywhere, don't mention financing on invoices or estimates; the owner may set up Wisetack separately, outside Housecall Pro) · **Comfort Club** maintenance plan (pricing TODO) · utility rebate help |
 | Positioning | "One crew for both seasons." Diagnosis first, options with prices before any work, repair what can be repaired; Chicago two-flat, greystone and bungalow know-how |
 
 ### Service areas (Chicago hub + 36 neighborhoods & suburbs)
@@ -206,4 +206,4 @@ Known NAP issues: duplicate LocalBusiness schema on the live site (unformatted p
 - **Lead destination:** **Housecall Pro booking link** (owner decision 2026-11-19). On-page forms are off (`leadCapture: 'housecall-pro'`).
 - **Analytics:** GTM `GTM-K3PBQCR9` (installed on the live site) → GA4 `G-J25SG73ES5` (Google tag inside GTM, enhanced measurement on; verified 2026-11-19). Reporting: `ga4/latest.md` on the `seo-data` branch (free service account). Custom click events → GA4: owner step in GTM, see `marketing/lead-gen/tracking-plan.md`
 - **Built in this repo (Sprint 1):** forms on 60 pages, tap-to-text on every page, tracked booking clicks, lead scoring, Comfort Club signup. **Still open:** Comfort Club pricing, CRM endpoint. Google review link live (`business.googleReviewUrl`, `/review/` page, QR in `marketing/reviews/`)
-- **Financing partner:** Optimus (owner-confirmed). **Call tracking / baseline leads:** TODO
+- **Financing partner:** none named (owner 2026-12-15: Optimus dropped; maybe Wisetack later, outside Housecall Pro; never name a lender anywhere). **Call tracking / baseline leads:** TODO

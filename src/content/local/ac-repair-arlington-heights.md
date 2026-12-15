@@ -21,7 +21,7 @@
     },
     {
       "q": "Do you install new air conditioners in Arlington Heights?",
-      "a": "Yes. New-system estimates are free. We size the AC to your home, check whether the existing ductwork and coil can support it, and show you options, including a heat pump, before you decide. Financing is available through Optimus, subject to credit approval."
+      "a": "Yes. New-system estimates are free. We size the AC to your home, check whether the existing ductwork and coil can support it, and show you options, including a heat pump, before you decide. Ask us about financing options."
     },
     {
       "q": "Why is my AC blowing warm air?",

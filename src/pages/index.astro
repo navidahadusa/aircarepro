@@ -124,10 +124,10 @@ const faqs = [
 
   <RecentWork title="Recent work from our crew" intro={`Every photo here is from a ${business.displayName} job. No stock photos.`} items={homeWork} />
 
-  {business.financingPartner && (
+  {(
     <section class="finance">
       <div class="container finance-row">
-        <div><h2>Replacing a furnace, boiler or AC?</h2><p>Free estimates on new systems. Financing through {business.financingPartner}, subject to credit approval.</p></div>
+        <div><h2>Replacing a furnace, boiler or AC?</h2><p>Free written estimates on new systems, with your options and prices side by side. Ask us about financing.</p></div>
         <div class="finance-cta"><a class="btn btn-primary" href="/free-estimate/">Get a free estimate</a><a class="finance-link" href="/financing/">How financing works →</a></div>
       </div>
     </section>

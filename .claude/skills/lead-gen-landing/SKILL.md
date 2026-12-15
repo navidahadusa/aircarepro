@@ -12,7 +12,7 @@ description: Build a conversion landing page or improve CTAs for CHICAGO AIRCARE
 
 ## Page recipe
 1. **One goal per page**: emergency → Call; planned (install, tune-up, estimate) → Book online.
-2. **Above the fold** (360px wide too): headline that matches the ad or search query, one-line proof (City of Chicago License #3065598, NATE-certified, EPA 608, BBB accredited, 24/7, financing through Optimus subject to credit approval: only claims in `business.ts`/`CLAUDE.md`), primary button, secondary button, real job photo from `src/data/photos.ts`.
+2. **Above the fold** (360px wide too): headline that matches the ad or search query, one-line proof (City of Chicago License #3065598, NATE-certified, EPA 608, BBB accredited, 24/7: only claims in `business.ts`/`CLAUDE.md`), primary button, secondary button, real job photo from `src/data/photos.ts`.
 3. **Body**: what happens when you call (diagnosis first, options and prices before any work), what we fix, service area (link `/service-areas/`), FAQ via `FaqSection`, final CTA band. Mobile sticky bar is automatic (`MobileCtaBar`).
 4. **Ads landing pages**: create under `src/pages/<slug>/index.astro` with `BaseLayout`; add `noindex` when the page duplicates an organic page (avoid cannibalization), and exclude it from the sitemap filter in `astro.config.mjs`.
 5. **Never claim** prices, response times, "best/#1", ratings, review counts or guarantees the owner hasn't confirmed.
