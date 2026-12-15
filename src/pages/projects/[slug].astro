@@ -48,6 +48,13 @@ const schema = {
         {p.after.map((ph) => <figure><Image src={ph.src} alt={ph.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 100vw, 33vw" quality={55} loading="lazy" /><figcaption>{ph.alt}</figcaption></figure>)}
       </div>
 
+      {p.video && (
+        <figure class="project-video">
+          <video controls muted playsinline preload="none" poster={p.video.poster} width="720"><source src={p.video.src} type="video/mp4" /></video>
+          <figcaption>{p.video.caption}</figcaption>
+        </figure>
+      )}
+
       <div class="prose" set:html={p.html} />
 
       <aside class="project-cta">
@@ -76,4 +83,7 @@ const schema = {
   .project-cta h2 { color: #fff; margin-top: 0; }
   .project-cta :global(.btn-secondary) { background: transparent; color: #fff; border-color: rgb(255 255 255 / .55); }
   .project-related { padding-left: 1.1rem; }
+  .project-video { margin: 0 0 2rem; }
+  .project-video video { width: 100%; max-width: 26rem; height: auto; border-radius: 10px; background: #000; display: block; }
+  .project-video figcaption { font-size: .85rem; color: var(--muted, #52606d); margin-top: .4rem; }
 </style>

@@ -59,6 +59,19 @@ import corrodedZoneFittings from '../assets/photos/jobs/corroded-boiler-zone-fit
 import cuttingCirculatorPiping from '../assets/photos/jobs/cutting-out-rusted-boiler-circulator-piping.jpg';
 import drainingExpansionTank from '../assets/photos/jobs/draining-hot-water-boiler-expansion-tank.jpg';
 import boilerRepipeAssembly from '../assets/photos/jobs/new-copper-boiler-repipe-assembly.jpg';
+// Owner's job photos sent 2026-12-15: AC installation in Lincoln Park, Chicago (rooftop condenser)
+import oldAcRoofBefore from '../assets/photos/jobs/old-ac-condenser-flat-roof-before.jpg';
+import oldAcRemoved from '../assets/photos/jobs/old-ac-condenser-removed-roof.jpg';
+import newAcRoof from '../assets/photos/jobs/new-ac-condenser-installed-flat-roof.jpg';
+import newAcWiringRain from '../assets/photos/jobs/new-ac-condenser-wiring-rain-umbrella.jpg';
+import furnaceR454bSensor from '../assets/photos/jobs/furnace-r454b-coil-leak-sensor.jpg';
+import a2lControlBoard from '../assets/photos/jobs/a2l-refrigerant-leak-control-board.jpg';
+import zonePanelWired from '../assets/photos/jobs/hz322-zone-panel-wired-before-startup.jpg';
+import zonePanelNormal from '../assets/photos/jobs/hz322-zone-panel-normal-mode.jpg';
+import ecobeeZoneThermostat from '../assets/photos/jobs/ecobee-zone-thermostat.jpg';
+import waterHeaterBefore from '../assets/photos/jobs/water-heater-corroded-connections-before.jpg';
+import waterHeaterAfter from '../assets/photos/jobs/water-heater-new-flex-connectors-after.jpg';
+import spacepakOnVan from '../assets/photos/jobs/spacepak-fan-coil-unit-on-van.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -90,6 +103,18 @@ export const photos = {
   scaledFeedValve: { src: scaledFeedValve, alt: 'Old boiler pressure-reducing feed valve removed from a hot-water heating system, its inlet packed with mineral scale, on a Lincolnwood boiler repipe' },
   corrodedZoneFittings: { src: corrodedZoneFittings, alt: 'Corroded brass and copper fittings cut open on hot-water boiler piping, next to a zone valve, on a Lincolnwood boiler repipe' },
   cuttingCirculatorPiping: { src: cuttingCirculatorPiping, alt: 'Technician cutting out rusted steel piping and an old circulator pump beside a hot-water boiler, the start of a full boiler repipe in Lincolnwood' },
+  oldAcRoofBefore: { src: oldAcRoofBefore, alt: 'Old air conditioner condenser on a flat roof in Lincoln Park, Chicago, with a nitrogen cylinder set up beside it before the replacement' },
+  oldAcRemoved: { src: oldAcRemoved, alt: 'The old AC condenser taken apart on the roof in Lincoln Park: compressor, coil, fan and panels ready to haul away' },
+  newAcRoof: { src: newAcRoof, alt: 'New central air conditioner condenser installed on a pad on a flat Chicago roof in Lincoln Park' },
+  newAcWiringRain: { src: newAcWiringRain, alt: 'Technician finishing the wiring and refrigerant connections on a new rooftop AC condenser in the rain, under an umbrella, in Lincoln Park' },
+  furnaceR454bSensor: { src: furnaceR454bSensor, alt: 'Furnace and indoor coil connections during an AC replacement in Lincoln Park, with an R-454B refrigerant label and a leak sensor control box' },
+  a2lControlBoard: { src: a2lControlBoard, alt: 'Refrigerant leak detection control board for an R-454B (A2L) air conditioner, mounted on the indoor unit with its sensor cable' },
+  zonePanelWired: { src: zonePanelWired, alt: 'Honeywell HZ322 zone control panel mounted and wired in a Norridge home, before startup, with thermostat and damper wires run along the ceiling' },
+  zonePanelNormal: { src: zonePanelNormal, alt: 'The HZ322 zone panel after startup in Normal Mode, zone lights on, on a zoning installation in Norridge' },
+  ecobeeZoneThermostat: { src: ecobeeZoneThermostat, alt: 'ecobee smart thermostat set to Heat, one of the thermostats on a new zoned HVAC system in Norridge' },
+  waterHeaterBefore: { src: waterHeaterBefore, alt: 'Gas water heater in Skokie before the repair: corroded copper and old fittings on top of the tank, with rust stains where water had been seeping' },
+  waterHeaterAfter: { src: waterHeaterAfter, alt: 'The same water heater in Skokie after the repair: new stainless steel flexible water connectors, new fittings and a dry tank top' },
+  spacepakOnVan: { src: spacepakOnVan, alt: 'New SpacePak high-velocity central air fan coil unit, still boxed, on the roof rack of our van for an apartment installation in Lincolnwood' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
   crawlSpaceFurnace: { src: crawlSpaceFurnace, alt: 'Horizontal gas furnace in a Lincoln Park crawl space with the access panel off during a service call, rust on the cabinet floor' },

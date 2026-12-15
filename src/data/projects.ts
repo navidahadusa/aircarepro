@@ -26,9 +26,141 @@ export interface Project {
   html: string;
   related: { name: string; href: string }[];
   gbpPostDate?: string;
+  /** Optional short job video (muted, in public/video/). */
+  video?: { src: string; poster: string; caption: string };
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'water-heater-leak-repair-skokie',
+    title: 'Leaking Water Heater Repair in Skokie',
+    description: 'A gas water heater leaking at the top in Skokie, IL: corroded copper and old fittings replaced with new stainless steel flexible connectors, so the tank could stay. Before and after photos.',
+    city: 'Skokie',
+    area: 'Skokie, IL (north suburbs of Chicago)',
+    areaHref: '/hvac-skokie/',
+    date: '2026-12',
+    dateLabel: 'December 2026',
+    service: { name: 'Water heater repair', href: '/services/' },
+    before: [photos.waterHeaterBefore],
+    after: [photos.waterHeaterAfter],
+    gbpPostDate: '2027-01-03',
+    related: [
+      { name: 'Carbon monoxide safety checks', href: '/carbon-monoxide-safety/' },
+      { name: 'Furnace leaking water: what it means', href: '/furnace-leaking-water/' },
+      { name: 'HVAC service in Skokie', href: '/hvac-skokie/' },
+    ],
+    html: `
+<h2>The call</h2>
+<p>The homeowner in Skokie called because the water heater was leaking. A wet floor next to a water heater makes most people think the tank is done and a new one is coming. Sometimes that's true. Often the water is coming from the connections on top, and replacing them is a much smaller job than a new tank.</p>
+
+<h2>What we found</h2>
+<p>The before photo shows the top of this Richmond gas water heater. The copper pipe at the hot water outlet was corroded, with green and white crust built up around the joint. The old fittings on both the hot and cold side had rust on them, and the top of the tank carried rust stains where water had been seeping and drying over time. A foam pipe sleeve had come off and was sitting on top of the tank.</p>
+<p>Corrosion like this is common where copper meets steel at a water heater. The two metals react with each other in the water, the joint weakens, and it starts to weep. A small drip at the top runs down the side of the tank and ends up on the floor, so the leak looks like it's coming from the tank itself.</p>
+
+<h2>What we did</h2>
+<ul>
+<li>Removed the corroded copper and the old fittings from the hot and cold connections.</li>
+<li>Installed new stainless steel flexible water connectors on both sides, with new fittings and unions so the heater can be serviced or replaced later without cutting pipe.</li>
+<li>Reconnected the small water line that tees off the cold side, with its own new quarter-turn shutoff valve.</li>
+</ul>
+<p>The after photo shows the result: clean new connections and a dry tank top. The tank itself stayed in service. Flexible stainless connectors also give the piping a little room to move as it heats and cools, instead of putting that stress on a rigid joint at the top of the tank.</p>
+
+<h2>Repair or replace a leaking water heater?</h2>
+<ul>
+<li>If the water is coming from the fittings, valves or connectors on top, a repair like this one usually fixes it.</li>
+<li>If the water is coming from the bottom of the tank or the tank wall, the tank has rusted through and needs to be replaced.</li>
+<li>Rust-colored hot water, rumbling and an older tank point toward replacement sooner rather than later.</li>
+<li>Water heaters burn gas and vent through the flue, so any repair should also leave the venting and the gas connection in safe shape.</li>
+</ul>
+<p>We find where the water is really coming from before we recommend anything, and you get the options and the price before any work starts. If you're in Skokie, Evanston, Lincolnwood or anywhere else we serve and there's water around your water heater, turn off the water to the heater and call or text us any time, day or night.</p>
+`,
+  },
+  {
+    slug: 'hvac-zoning-installation-norridge',
+    title: 'HVAC Zoning with an ecobee in Every Zone, Norridge',
+    description: 'A zoning installation in Norridge, IL, next to Chicago’s Northwest Side: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',
+    city: 'Norridge',
+    area: 'Norridge, IL (next to Chicago’s Northwest Side)',
+    date: '2026-11',
+    dateLabel: 'November 2026',
+    service: { name: 'Thermostats and zoning', href: '/thermostat-installation/' },
+    before: [photos.payneFurnace, photos.zonePanelWired],
+    after: [photos.zonePanelNormal, photos.ecobeeZoneThermostat],
+    gbpPostDate: '2027-01-01',
+    related: [
+      { name: 'HVAC zoning explained', href: '/hvac-zoning-explained/' },
+      { name: 'Thermostat and zoning installation', href: '/thermostat-installation/' },
+      { name: 'HVAC in Norwood Park, next door', href: '/hvac-norwood-park/' },
+    ],
+    html: `
+<h2>The problem zoning solves</h2>
+<p>One thermostat can only read the temperature in the room it hangs in. In a Chicago-area home with more than one floor, or with rooms that face the lake wind, that means one part of the house is comfortable and another is too warm or too cold. Zoning splits the house into areas that each get their own thermostat, so the furnace heats the part that asks for it. The same zones work for central air in summer, when the upstairs bedrooms are usually the hot ones.</p>
+
+<h2>What we installed</h2>
+<p>On this job in Norridge in November 2026 we set up a zoned system on the home's high-efficiency Payne gas furnace (the one with the two white PVC pipes for intake and exhaust in the first photo).</p>
+<ul>
+<li>A Honeywell HZ322 zone control panel, mounted on the wall and wired to the furnace. The HZ322 can run up to three zones.</li>
+<li>An ecobee smart thermostat in each zone, so every part of the house has its own setting and schedule.</li>
+<li>Low-voltage wiring from each thermostat and each zone damper back to the panel, run neatly along the ceiling and strapped in place.</li>
+</ul>
+<p>The panel is the traffic controller. When a thermostat calls for heat, the panel opens the dampers in the ducts for that zone, keeps the others closed, and tells the furnace to run. When every zone is satisfied, the furnace shuts off.</p>
+
+<h2>Startup and checkout</h2>
+<p>The before photo shows the panel wired but not yet powered. After startup the display reads Normal Mode and the zone lights show which zones are calling. The ecobee in the after photo is set to Heat, with its menu open on System, Sensors and Schedule, the settings each zone uses to run on its own.</p>
+
+<h2>Why smart thermostats on a zoned system</h2>
+<p>Each zone can follow its own schedule: bedrooms cooler at night, the main floor warmer in the evening, rooms nobody uses during the day set back. The U.S. Department of Energy's Energy Saver guide notes that turning the thermostat back <a href="https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf" rel="noopener" target="_blank">7 to 10 degrees for 8 hours a day</a> can save up to 10% a year on heating and cooling. A zoned house can set back the rooms it isn't using, not the whole home at once.</p>
+
+<h2>Is zoning right for your home?</h2>
+<ul>
+<li>One floor is always warmer than the other, winter or summer.</li>
+<li>A finished basement, an addition or an attic room never matches the rest of the house.</li>
+<li>Someone in the family is always adjusting the thermostat.</li>
+</ul>
+<p>Whether zoning fits depends on the ductwork, where dampers can go and what the furnace can handle, so we look at all three before quoting. You get the options and prices in writing before any work starts. If you're in Norridge, Norwood Park, Park Ridge or nearby and any of this sounds like your home, call or text us any time, or book a <a href="/thermostat-installation/">thermostat and zoning</a> visit online.</p>
+`,
+  },
+  {
+    slug: 'ac-installation-lincoln-park',
+    title: 'Rooftop AC Replacement in Lincoln Park, Chicago',
+    description: 'A central air conditioner replacement on a flat roof in Lincoln Park, Chicago: the old condenser removed, a new R-454B condenser installed with a refrigerant leak sensor at the indoor unit. Before and after photos and video.',
+    city: 'Lincoln Park, Chicago',
+    area: 'Lincoln Park, Chicago, IL (North Side)',
+    areaHref: '/hvac-lincoln-park/',
+    date: '2026-09',
+    dateLabel: 'September 2026',
+    service: { name: 'AC installation', href: '/ac-installation/' },
+    before: [photos.oldAcRoofBefore, photos.oldAcRemoved],
+    after: [photos.newAcRoof, photos.newAcWiringRain, photos.a2lControlBoard],
+    video: { src: '/video/ac-install-lincoln-park-roof.mp4', poster: '/video/ac-install-lincoln-park-roof.jpg', caption: 'The new condenser on the roof, filmed on install day in the rain.' },
+    gbpPostDate: '2026-12-30',
+    related: [
+      { name: 'AC installation in Chicago', href: '/ac-installation/' },
+      { name: 'Furnace and AC replacement together', href: '/furnace-and-ac-replacement-together/' },
+      { name: 'HVAC in Lincoln Park', href: '/hvac-lincoln-park/' },
+    ],
+    html: `
+<h2>The job</h2>
+<p>This Lincoln Park building has its air conditioner condenser up on a flat roof, which is common on Chicago two-flats and greystones where there's no yard space for the outdoor unit. The old condenser was coming out and a new central air system was going in, with the work split between the roof and the furnace room below.</p>
+
+<h2>Removing the old condenser</h2>
+<p>On the roof we disconnected the old outdoor unit and took it apart where it sat: the compressor, the coil, the fan and motor, and the cabinet panels. Taking it apart on the roof makes the pieces small enough to carry down, instead of moving a whole condenser over the parapet.</p>
+
+<h2>Installing the new condenser</h2>
+<p>The new condenser went onto a pad in the same spot, then connected to the refrigerant lines and wired. Rain came in during the install, so the crew finished the electrical and refrigerant connections under an umbrella to keep the open control panel and the fittings dry. The video on this page was taken on the roof that day.</p>
+
+<h2>R-454B and the leak sensor</h2>
+<p>The new system uses R-454B, the refrigerant replacing R-410A in new home air conditioners. R-454B is classed as mildly flammable (A2L), so systems built for it include a leak sensor at the indoor unit. Carrier explains that this sensor <a href="https://www.carrier.com/us/en/residential/hvac-resources/r-454b-refrigerant/" rel="noopener" target="_blank">continuously monitors for leaks and turns on the blower to disperse the refrigerant</a> if it finds one. On this job the sensor and its control board were mounted on the indoor unit next to the furnace, and the cabinet carries the R-454B label so any future technician knows which tools and procedures to use.</p>
+
+<h2>What this means if your AC is on a roof</h2>
+<ul>
+<li>A rooftop condenser can often be replaced without lifting the whole unit off the roof: the old one comes apart where it sits and goes down in pieces.</li>
+<li>New systems use R-454B, so the indoor side gets work too: the coil, the line connections and the leak sensor have to match the new condenser.</li>
+<li>Roof access, the parapet and the condition of the roof around the pad are part of the estimate, so we look at them before quoting.</li>
+</ul>
+<p>Estimates on new systems are free, and you see the options and prices before any work starts. If you're in Lincoln Park or anywhere else on the North Side and your air conditioner is near the end of its life, call or text us any time, or book an <a href="/ac-installation/">AC installation</a> estimate online.</p>
+`,
+  },
   {
     slug: 'boiler-repipe-lincolnwood',
     title: 'Full Hot-Water Boiler Repipe in Lincolnwood',

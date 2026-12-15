@@ -112,5 +112,53 @@
   "file": "public/gbp/photos/new-copper-boiler-repipe-assembly.jpg",
   "category": "AT_WORK",
   "description": "New copper boiler piping built and brazed ahead of time for a full boiler repipe in Lincolnwood"
+ },
+ {
+  "date": "2026-12-22",
+  "file": "public/gbp/photos/old-ac-condenser-removed-roof.jpg",
+  "category": "AT_WORK",
+  "description": "The old AC condenser taken apart on a flat roof during an AC replacement in Lincoln Park, Chicago"
+ },
+ {
+  "date": "2026-12-23",
+  "file": "public/gbp/photos/new-ac-condenser-installed-flat-roof.jpg",
+  "category": "AT_WORK",
+  "description": "New central air condenser installed on a flat roof in Lincoln Park, Chicago"
+ },
+ {
+  "date": "2026-12-24",
+  "file": "public/gbp/photos/new-ac-condenser-wiring-rain-umbrella.jpg",
+  "category": "AT_WORK",
+  "description": "Finishing the wiring on a new rooftop AC condenser in the rain, Lincoln Park"
+ },
+ {
+  "date": "2026-12-25",
+  "file": "public/gbp/photos/a2l-refrigerant-leak-control-board.jpg",
+  "category": "AT_WORK",
+  "description": "Refrigerant leak sensor control board for a new R-454B air conditioner, Lincoln Park"
+ },
+ {
+  "date": "2026-12-26",
+  "file": "public/gbp/photos/hz322-zone-panel-normal-mode.jpg",
+  "category": "AT_WORK",
+  "description": "New HVAC zone control panel running in Normal Mode after a zoning installation in Norridge"
+ },
+ {
+  "date": "2026-12-27",
+  "file": "public/gbp/photos/ecobee-zone-thermostat.jpg",
+  "category": "AT_WORK",
+  "description": "ecobee smart thermostat installed for one zone of a new zoned heating and cooling system in Norridge"
+ },
+ {
+  "date": "2026-12-28",
+  "file": "public/gbp/photos/water-heater-new-flex-connectors-after.jpg",
+  "category": "AT_WORK",
+  "description": "Gas water heater in Skokie after a leak repair: new stainless steel flexible connectors and fittings on top of the tank"
+ },
+ {
+  "date": "2026-12-29",
+  "file": "public/gbp/photos/spacepak-fan-coil-unit-on-van.jpg",
+  "category": "AT_WORK",
+  "description": "New SpacePak central air fan coil unit on our van, on the way to a SpacePak installation in a Lincolnwood apartment"
  }
 ]
