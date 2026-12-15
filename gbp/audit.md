@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 8)
 
-- 2026-12-14 PROCESSING: Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft induce
+- 2026-12-14 LIVE: Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft induce
 - 2026-12-12 LIVE: Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a
 - 2026-12-09 LIVE: Boiler not heating, or the radiators stay cold? Here's what to check first.
 
@@ -265,5 +265,4 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-14 (PROCESSING)
-- photo: uploaded public/gbp/photos/rusted-vent-pipe-chimney-connection.jpg
+- profile (dry run): would update profile.description, serviceItems

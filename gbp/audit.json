@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:52:45.333Z",
+  "generatedAt": "2026-12-15T03:38:09.063Z",
   "today": "2026-12-14",
   "errors": [],
   "profile": {
@@ -2470,7 +2470,7 @@
   "posts": [
     {
       "date": "2026-12-14",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft induce",
       "cta": "https://aircareprohvac.com/furnace-inducer-motor-replacement/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
