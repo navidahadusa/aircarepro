@@ -1,8 +1,10 @@
 /**
  * Installed prices for the online price tool (/instant-price/). Owner-supplied 2026-12-16; never change without the owner.
- * Furnace: Comfortmaker, installed. 96% single-stage = 80% price + 10%; 96% two-stage variable-speed = 80% price + 20%.
+ * Furnace: Comfortmaker, installed. 80% two-stage = 80% single-stage + 5%; 96% single-stage = 80% price + 10%;
+ * 96% two-stage variable-speed = 80% price + 20% (owner 2026-12-16).
  * AC: Comfortmaker N5A5S 14.3 SEER2 (R-454B) with matching coil, installed.
- * Furnace + AC = the sum (owner gave no package discount). APCO UV light: optional add-on.
+ * Packages (owner 2026-12-16): furnace + AC = 5% off; furnace + AC + APCO UV = 10% off. APCO UV light: optional add-on.
+ * The site shows a range: the price to RANGE_PCT above it (owner asked for ranges; the % is the team's proposal until confirmed).
  * Final price is confirmed in writing after a free in-home visit.
  */
 export interface SizeRow { id: string; label: string; price: number }
@@ -17,8 +19,9 @@ export const furnaceSizes: SizeRow[] = [
 
 export const furnaceTiers = [
   { id: 'basic', label: '80% furnace', model: 'Comfortmaker 80% single-stage', factor: 1, note: 'Vents into the chimney like most older Chicago furnaces.' },
+  { id: 'basic2', label: '80% two-stage', model: 'Comfortmaker 80% two-stage', factor: 1.05, note: 'Same chimney venting, but runs on low most of the time: quieter, more even heat.' },
   { id: 'better', label: '96% high-efficiency', model: 'Comfortmaker 96% single-stage', factor: 1.1, note: 'Burns less gas; vents out the side wall with PVC pipe.' },
-  { id: 'best', label: '96% two-stage, variable speed', model: 'Comfortmaker 96% two-stage variable-speed', factor: 1.2, note: 'Runs low most of the time: quieter, more even heat, lower bills.' },
+  { id: 'best', label: '96% two-stage, variable speed', model: 'Comfortmaker 96% two-stage variable-speed', factor: 1.2, note: 'Two-stage plus high efficiency: the quietest, most even heat and the lowest gas use.' },
 ] as const;
 
 export const acSizes: SizeRow[] = [
@@ -33,6 +36,19 @@ export const acSizes: SizeRow[] = [
 export const acModel = 'Comfortmaker 14.3 SEER2 central air with matching coil (R-454B)';
 
 export const uvAddon = { label: 'APCO UV air purifier light', price: 1275 };
+
+export const packageDiscount = { furnaceAc: 0.05, furnaceAcUv: 0.10 };
+export const RANGE_PCT = 0.10;
+
+/** What every installed price includes (owner 2026-12-16). `furnace: true` items apply when a furnace is part of the job. */
+export const included = [
+  { text: 'Removal and disposal of the old equipment', furnace: false },
+  { text: 'New plenum', furnace: true },
+  { text: 'New filter base', furnace: true },
+  { text: 'Permit', furnace: false },
+  { text: '10-year manufacturer parts warranty', furnace: false },
+  { text: '1-year labor warranty', furnace: false },
+];
 
 export const furnacePrice = (sizeId: string, tierId: string) => {
   const s = furnaceSizes.find((x) => x.id === sizeId); const t = furnaceTiers.find((x) => x.id === tierId);

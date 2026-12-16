@@ -6,9 +6,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CallSmsCta from '../../components/CallSmsCta.astro';
 import { business } from '../../data/business';
-import { acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice } from '../../data/pricing';
+import { acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included } from '../../data/pricing';
 
-const data = { furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, booking: business.bookingUrl };
+const data = { furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT };
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 ---
 <BaseLayout title={`New Furnace or AC Price in Chicago: See It Online | ${business.displayName}`}
@@ -62,16 +62,22 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
         <fieldset>
           <legend>Add-on</legend>
           <label class="ip-check"><input type="checkbox" name="uv" /> {uvAddon.label} (+{money(uvAddon.price)})</label>
+          <p class="hint">Complete system (furnace + AC): {Math.round(packageDiscount.furnaceAc * 100)}% off. With the APCO UV light too: {Math.round(packageDiscount.furnaceAcUv * 100)}% off.</p>
         </fieldset>
       </form>
 
       <aside class="ip-result card" id="ip-result" aria-live="polite">
-        <p class="ip-label">Your installed price</p>
-        <p class="ip-price" id="ip-price">{money(furnaceSizes[0].price)}</p>
+        <p class="ip-label">Your installed price range</p>
+        <p class="ip-price" id="ip-price">{money(furnaceSizes[0].price)} – {money(Math.round(furnaceSizes[0].price * (1 + RANGE_PCT)))}</p>
         <p class="ip-what" id="ip-what"></p>
+        <p class="ip-disc" id="ip-disc" hidden></p>
         <p class="ip-monthly">Monthly payments available, subject to approval.</p>
         <a class="btn btn-primary big" id="ip-book" href={business.bookingUrl} target="_blank" rel="noopener" data-track="click_book_online" data-placement="instant_price">Book my free in-home estimate</a>
-        <p class="hint ip-fine">This is our installed price for a standard replacement. Every Chicago home is a little different (venting, ductwork, gas line, access), so we confirm the final price in writing after a free visit, before any work starts.</p>
+        <p class="ip-label ip-inc-h">Included</p>
+        <ul class="ip-incl">
+          {included.map((i) => <li data-furnace={i.furnace ? '1' : undefined}>{i.text}</li>)}
+        </ul>
+        <p class="hint ip-fine">Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after a free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
       </aside>
     </div>
@@ -104,9 +110,14 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
       if (sys !== 'ac') { const [a, b] = fr(fsize); lo += a; hi += b; parts.push(`${tier.model} furnace, ${pick(d.furnaceSizes, fsize)?.label ?? 'size to be confirmed'}`); }
       if (sys !== 'furnace') { const [a, b] = ar(asize); lo += a; hi += b; parts.push(`central air, ${pick(d.acSizes, asize)?.label ?? 'size to be confirmed'}`); }
       if (uv) parts.push(d.uv.label);
-      $('ip-price').textContent = lo === hi ? money(lo) : `${money(lo)} – ${money(hi)}`;
+      const disc = sys === 'both' ? (uv ? d.disc.furnaceAcUv : d.disc.furnaceAc) : 0;
+      lo = lo * (1 - disc); hi = hi * (1 - disc) * (1 + d.range);
+      const dEl = $('ip-disc'); dEl.hidden = !disc; dEl.textContent = disc ? `Includes your ${Math.round(disc * 100)}% complete-system discount${uv ? ' with the APCO UV light' : ''}.` : '';
+      f.closest('.ip')!.querySelectorAll<HTMLElement>('[data-furnace]').forEach((li) => { li.hidden = sys === 'ac'; });
+      $('ip-price').textContent = `${money(lo)} – ${money(hi)}`;
       $('ip-mini').textContent = $('ip-price').textContent;
-      $('ip-what').textContent = parts.join(' + ') + (lo === hi ? '' : '. The range covers every size; we confirm the size at the visit.');
+      const unsure = (sys !== 'ac' && fsize === 'unsure') || (sys !== 'furnace' && asize === 'unsure');
+      $('ip-what').textContent = parts.join(' + ') + (unsure ? '. The range covers every size; we confirm the size at the visit.' : '.');
       const service = 'New furnace, AC or boiler (free estimate)';
       const note = `Online price tool: ${parts.join(' + ')}. Shown: ${$('ip-price').textContent}.`;
       const sep = d.booking.includes('?') ? '&' : '?';
@@ -145,4 +156,8 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
   .ip-result .btn { width: 100%; }
   .hint { color: var(--muted); font-size: .9rem; }
   .ip-fine { margin-top: 1rem; }
+  .ip-disc { margin: 0 0 .5rem; color: #1b6b3a; font-weight: 600; }
+  .ip-inc-h { margin-top: 1rem; }
+  .ip-incl { margin: .35rem 0 0; padding-left: 1.2rem; }
+  .ip-incl li[hidden] { display: none; }
 </style>
