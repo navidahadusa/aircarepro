@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:10:51.510Z",
+  "generatedAt": "2026-12-16T13:25:30.827Z",
   "errors": [],
   "profile": {
     "title": "CHICAGO AIRCARE PRO",
@@ -14,49 +14,49 @@
       {
         "year": 2026,
         "month": 11,
-        "day": 14
+        "day": 15
       },
       {
         "year": 2026,
         "month": 12,
-        "day": 12
+        "day": 13
       }
     ],
     "previous": [
       {
         "year": 2026,
         "month": 10,
-        "day": 17
+        "day": 18
       },
       {
         "year": 2026,
         "month": 11,
-        "day": 13
+        "day": 14
       }
     ]
   },
   "performance": {
     "current": {
-      "CALL_CLICKS": 5,
+      "CALL_CLICKS": 2,
       "WEBSITE_CLICKS": 6,
       "BUSINESS_DIRECTION_REQUESTS": 0,
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
-      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 57,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 52,
       "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 51,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 19,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 42
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 18,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 43
     },
     "previous": {
-      "CALL_CLICKS": 3,
+      "CALL_CLICKS": 6,
       "WEBSITE_CLICKS": 11,
       "BUSINESS_DIRECTION_REQUESTS": 0,
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
-      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 103,
-      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 33,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 9,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 25
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 106,
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 34,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 10,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 24
     }
   },
   "searchKeywords": [
@@ -83,8 +83,14 @@
   ],
   "reviews": {
     "average": 5,
-    "total": 56,
+    "total": 57,
     "recent": [
+      {
+        "stars": 5,
+        "date": "2026-12-15",
+        "replied": true,
+        "comment": "Honest work!!!"
+      },
       {
         "stars": 5,
         "date": "2026-11-11",
@@ -138,12 +144,6 @@
         "date": "2026-09-18",
         "replied": true,
         "comment": "Great experience with Shad Heating & Cooling! They were professional, responsive, and knowledgeable. The work was done efficiently, and everything was explained clearly. I’m very happy with the servic"
-      },
-      {
-        "stars": 5,
-        "date": "2026-09-10",
-        "replied": true,
-        "comment": "Our AC stopped cooling properly and Shad Heating & Cooling came out quickly. Professional service and clear communication from start to finish."
       }
     ],
     "unanswered": 0

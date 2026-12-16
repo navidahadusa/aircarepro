@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-15T14:10:46.789Z",
+  "generatedAt": "2026-12-16T13:25:18.592Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 207,
-      "totalUsers": 154,
-      "newUsers": 152,
-      "engagedSessions": 67,
-      "screenPageViews": 390,
+      "sessions": 194,
+      "totalUsers": 145,
+      "newUsers": 143,
+      "engagedSessions": 61,
+      "screenPageViews": 334,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 40,
-      "totalUsers": 36,
-      "newUsers": 38,
-      "engagedSessions": 14,
-      "screenPageViews": 56,
+      "sessions": 61,
+      "totalUsers": 51,
+      "newUsers": 53,
+      "engagedSessions": 23,
+      "screenPageViews": 124,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        155,
+        140,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        35,
+        39,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        8,
+        6,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        152,
+        136,
         0
       ]
     },
@@ -107,7 +107,25 @@
     },
     {
       "dims": [
+        "/emergency-heat-not-working"
+      ],
+      "vals": [
+        3,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/furnace-repair-free-estimate"
+      ],
+      "vals": [
+        3,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/projects/boiler-repipe-lincolnwood"
       ],
       "vals": [
         3,
@@ -126,24 +144,6 @@
     {
       "dims": [
         "/boiler-losing-pressure"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/contact"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/emergency-heat-not-working"
       ],
       "vals": [
         2,
@@ -179,6 +179,15 @@
     },
     {
       "dims": [
+        "/projects/water-heater-leak-repair-skokie"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/thermostat-installation"
       ],
       "vals": [
@@ -197,15 +206,6 @@
     },
     {
       "dims": [
-        "/ac-repair"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/air-in-boiler-system"
       ],
       "vals": [
@@ -216,15 +216,6 @@
     {
       "dims": [
         "/air-purifiers"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/boiler-installation"
       ],
       "vals": [
         1,
@@ -257,6 +248,15 @@
         1,
         0
       ]
+    },
+    {
+      "dims": [
+        "/contact"
+      ],
+      "vals": [
+        1,
+        0
+      ]
     }
   ],
   "cities": [
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        47
+        45
       ]
     },
     {
@@ -278,15 +278,15 @@
     },
     {
       "dims": [
-        "Warsaw"
+        "Council Bluffs"
       ],
       "vals": [
-        17
+        16
       ]
     },
     {
       "dims": [
-        "Council Bluffs"
+        "Warsaw"
       ],
       "vals": [
         16
@@ -302,14 +302,6 @@
     },
     {
       "dims": [
-        "Ashburn"
-      ],
-      "vals": [
-        6
-      ]
-    },
-    {
-      "dims": [
         "Pune"
       ],
       "vals": [
@@ -318,7 +310,7 @@
     },
     {
       "dims": [
-        "Montreal"
+        "Ashburn"
       ],
       "vals": [
         5
@@ -330,14 +322,6 @@
       ],
       "vals": [
         4
-      ]
-    },
-    {
-      "dims": [
-        "Glenview"
-      ],
-      "vals": [
-        3
       ]
     },
     {
@@ -366,15 +350,31 @@
     },
     {
       "dims": [
-        "Springfield"
+        "Austin"
       ],
       "vals": [
-        3
+        2
       ]
     },
     {
       "dims": [
-        "Austin"
+        "Des Moines"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
+        "Glenview"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
+        "Hillsboro"
       ],
       "vals": [
         2
@@ -387,7 +387,7 @@
         "desktop"
       ],
       "vals": [
-        113
+        97
       ]
     },
     {
@@ -395,7 +395,7 @@
         "mobile"
       ],
       "vals": [
-        96
+        97
       ]
     },
     {
@@ -411,15 +411,15 @@
   "outboundBooking": [
     {
       "dims": [
-        "google.com"
+        "book.housecallpro.com"
       ],
       "vals": [
-        5
+        4
       ]
     },
     {
       "dims": [
-        "book.housecallpro.com"
+        "google.com"
       ],
       "vals": [
         4

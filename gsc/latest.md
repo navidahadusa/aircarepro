@@ -1,13 +1,13 @@
-# Search Console snapshot (2026-12-15)
+# Search Console snapshot (2026-12-16)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-15 → 2026-12-12 vs 2026-10-18 → 2026-11-14
+Property: `https://aircareprohvac.com/` · Period 2026-11-16 → 2026-12-13 vs 2026-10-19 → 2026-11-15
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| Clicks | 9 | — |
-| Impressions | 7804 | — |
-| CTR | 0.1% | — |
-| Avg position | 50.8 | — |
+| Clicks | 9 | 0 |
+| Impressions | 8099 | 0 |
+| CTR | 0.1% | 0.0% |
+| Avg position | 50.8 | 0.0 |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
@@ -18,10 +18,10 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-15 → 2026-12-12 vs 2
 | 24 hour ac repair west chicago | /hvac-west-town/ | 0 | 1 | 78.0 |
 | 24 hour furnace repair west chicago | /hvac-west-ridge/ | 0 | 2 | 92.0 |
 | 24 hour furnace repair west chicago | /hvac-west-town/ | 0 | 1 | 84.0 |
-| 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 1 | 71.0 |
+| 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 2 | 73.0 |
 | 24 hour hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 72.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 2 | 76.5 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 67 | 51.8 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 69 | 51.7 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 2 | 73.5 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 2 | 75.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 9 | 33.0 |
@@ -52,9 +52,9 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-15 → 2026-12-12 vs 2
 | /hvac-evanston/ | PASS | Submitted and indexed | 2026-11-16 |
 | /hvac-skokie/ | PASS | Submitted and indexed | 2026-11-16 |
 | /blog/ | PASS | Submitted and indexed | 2026-11-18 |
-| /free-estimate/ | NEUTRAL | URL is unknown to Google | — |
+| /free-estimate/ | NEUTRAL | Discovered - currently not indexed | — |
 | /maintenance-plan/ | PASS | Submitted and indexed | 2026-11-16 |
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-15, 170 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-16, 173 URLs)
