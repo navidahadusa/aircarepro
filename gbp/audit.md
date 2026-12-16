@@ -267,6 +267,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-15
-- photo: nothing queued
-- reply: posted for AbFvOqliQ3j4SJR1HcA-ehf1GYBesFKcnUWIQWTbK72vzr-YrI_-C3cgkatmlkzPmqulnWexnNnT_Q
+- place actions now: APPOINTMENT https://book.housecallpro.com/book/CHICAGO-AIRCARE-PRO/8d48b75104b0455da0f38ddcf1519bd3?v2=true&lead_source=google&merchant_id=6884dfa5-766c-4b29-94ff-e2b7e0d607b0 (not editable)
+- place actions (dry run): would add APPOINTMENT https://aircareprohvac.com/crm/#/book?src=gbp
