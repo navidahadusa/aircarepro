@@ -267,5 +267,8 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- place actions now: APPOINTMENT https://book.housecallpro.com/book/CHICAGO-AIRCARE-PRO/8d48b75104b0455da0f38ddcf1519bd3?v2=true&lead_source=google&merchant_id=6884dfa5-766c-4b29-94ff-e2b7e0d607b0 (not editable)
-- place actions: added APPOINTMENT https://aircareprohvac.com/crm/#/book?src=gbp
+- post (dry run): 2026-12-28 (early) → https://aircareprohvac.com/projects/boiler-repipe-lincolnwood/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+- post (dry run): 2026-12-30 (early) → https://aircareprohvac.com/projects/ac-installation-lincoln-park/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+- post (dry run): 2027-01-01 (early) → https://aircareprohvac.com/projects/hvac-zoning-installation-norridge/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+- post (dry run): 2027-01-03 (early) → https://aircareprohvac.com/projects/water-heater-leak-repair-skokie/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+- post: 2027-01-05 is marked for the owner, skipped
