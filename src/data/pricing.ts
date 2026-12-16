@@ -35,7 +35,7 @@ export const acSizes: SizeRow[] = [
 ];
 export const acModel = 'Comfortmaker 14.3 SEER2 central air with matching coil (R-454B)';
 
-export const uvAddon = { label: 'APCO UV air purifier light', price: 1235 };
+export const uvAddon = { label: 'APCO UV air purifier light', price: 1275 };
 
 /** Add-ons (owner 2026-12-16). One humidifier and one thermostat at most. */
 export const humidifiers = [
