@@ -70,8 +70,12 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-12 | /hvac-edison-park/ | "boiler repair edison park chicago" with no boiler content on the page | n/a | New boiler repair section + meta mentions boilers | 2026-12-26 | | |
 
 | 2026-12-13 | /emergency-heat-not-working/ | Page avg position 8.2, 51 impr, 0 clicks (28d) | 8.2 · 51 | Meta rewritten to lead with "Emergency heat on and still no heat?" and the 3 checks in order | 2026-12-27 | | |
-| 2026-12-13 | /frozen-furnace-condensate/ | 115 impr at 63.8; topic cluster with new post | 63.8 · 115 | Contextual link to new /furnace-leaking-water/ (and back) | 2026-12-27 | | || 2026-12-14 | /boiler-pressure-guide/ | 274 impr at 64.2 (12-12 snapshot); low-pressure intent split out | 64.2 · 274 | Link to new /boiler-losing-pressure/ | 2026-12-28 | | |
+| 2026-12-13 | /frozen-furnace-condensate/ | 115 impr at 63.8; topic cluster with new post | 63.8 · 115 | Contextual link to new /furnace-leaking-water/ (and back) | 2026-12-27 | | |
+| 2026-12-14 | /boiler-pressure-guide/ | 274 impr at 64.2 (12-12 snapshot); low-pressure intent split out | 64.2 · 274 | Link to new /boiler-losing-pressure/ | 2026-12-28 | | |
 | 2026-12-14 | /frozen-pipes-furnace-out-chicago/ | Weekly audit: title 71 chars | n/a | Title shortened to 50 chars | 2026-12-28 | | |
 | 2026-12-14 | /furnace-leaking-water/ | Weekly audit: meta 167 chars | new | Meta 158 chars | 2026-12-28 | | |
 | 2026-12-15 | /furnace-wont-turn-on/ | Indexed core no-heat page; cluster with new post | GSC 2026-12-14 | Contextual link to new /thermostat-says-heat-on-but-no-heat/ | 2026-12-29 | | |
 | 2026-12-15 | /hvac-zoning-explained/ | New Norridge zoning project (real job proof) | n/a | Link to /projects/hvac-zoning-installation-norridge/ | 2026-12-29 | | |
+| 2026-12-16 | /furnace-replacement-cost-chicago/ | Price tool live (owner prices); FAQ said "we don't quote a number" | GSC 2026-12-16 | FAQ answer now gives the owner's installed prices + link to /instant-price/; CTA links the price tool | 2026-12-30 | | |
+| 2026-12-16 | /furnace-and-ac-replacement-together/ | Same contradiction; package discount now public | GSC 2026-12-16 | FAQ gives the complete-system discount + link to /instant-price/ | 2026-12-30 | | |
+| 2026-12-16 | /steam-boiler-not-working-clogged-gauge-glass/ | Cluster with new post | GSC 2026-12-16 | Contextual link to new /steam-boiler-short-cycling/ | 2026-12-30 | | |
