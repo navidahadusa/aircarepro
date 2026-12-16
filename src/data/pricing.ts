@@ -35,7 +35,18 @@ export const acSizes: SizeRow[] = [
 ];
 export const acModel = 'Comfortmaker 14.3 SEER2 central air with matching coil (R-454B)';
 
-export const uvAddon = { label: 'APCO UV air purifier light', price: 1275 };
+export const uvAddon = { label: 'APCO UV air purifier light', price: 1235 };
+
+/** Add-ons (owner 2026-12-16). One humidifier and one thermostat at most. */
+export const humidifiers = [
+  { id: 'hbypass', label: 'Bypass humidifier', price: 1120 },
+  { id: 'hpower', label: 'Power humidifier', price: 1310 },
+];
+export const airCleaner = { label: 'Media filter air cleaner', price: 1100 };
+export const thermostats = [
+  { id: 'ecobee', label: 'ecobee smart thermostat', price: 430 },
+  { id: 'nest', label: 'Google Nest thermostat', price: 430 },
+];
 
 export const packageDiscount = { furnaceAc: 0.05, furnaceAcUv: 0.10 };
 export const RANGE_PCT = 0.10;

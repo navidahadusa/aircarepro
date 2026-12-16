@@ -6,9 +6,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CallSmsCta from '../../components/CallSmsCta.astro';
 import { business } from '../../data/business';
-import { acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included } from '../../data/pricing';
+import { acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers, airCleaner, thermostats } from '../../data/pricing';
 
-const data = { furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT };
+const data = { furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, humidifiers, airCleaner, thermostats, booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT };
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 ---
 <BaseLayout title={`New Furnace or AC Price in Chicago: See It Online | ${business.displayName}`}
@@ -60,8 +60,21 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
         </fieldset>
 
         <fieldset>
-          <legend>Add-on</legend>
+          <legend>Add-ons (optional)</legend>
           <label class="ip-check"><input type="checkbox" name="uv" /> {uvAddon.label} (+{money(uvAddon.price)})</label>
+          <label class="ip-check"><input type="checkbox" name="cleaner" /> {airCleaner.label} (+{money(airCleaner.price)})</label>
+          <label class="ip-select">Whole-home humidifier
+            <select name="hum">
+              <option value="">No humidifier</option>
+              {humidifiers.map((h) => <option value={h.id}>{h.label} (+{money(h.price)})</option>)}
+            </select>
+          </label>
+          <label class="ip-select">Smart thermostat
+            <select name="tstat">
+              <option value="">Keep my thermostat</option>
+              {thermostats.map((t) => <option value={t.id}>{t.label} (+{money(t.price)})</option>)}
+            </select>
+          </label>
           <p class="hint">Complete system (furnace + AC): {Math.round(packageDiscount.furnaceAc * 100)}% off. With the APCO UV light too: {Math.round(packageDiscount.furnaceAcUv * 100)}% off.</p>
         </fieldset>
       </form>
@@ -94,6 +107,10 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
       const fd = new FormData(f);
       const sys = String(fd.get('sys')), fsize = String(fd.get('fsize')), asize = String(fd.get('asize')), tierId = String(fd.get('tier'));
       const uv = fd.get('uv') ? d.uv.price : 0;
+      const hum = d.humidifiers.find((h: Row) => h.id === fd.get('hum'));
+      const tst = d.thermostats.find((t: Row) => t.id === fd.get('tstat'));
+      const cleaner = fd.get('cleaner') ? d.airCleaner : null;
+      const extras = (hum?.price ?? 0) + (tst?.price ?? 0) + (cleaner?.price ?? 0);
       const tier = d.furnaceTiers.find((t: { id: string }) => t.id === tierId);
       f.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = !(sys === 'both' || el.dataset.for === sys); });
       const fr = (sz: string): [number, number] => {
@@ -106,10 +123,13 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
         const vals = r ? [r.price] : rows.map((x) => x.price);
         return [Math.min(...vals), Math.max(...vals)];
       };
-      let lo = uv, hi = uv; const parts: string[] = [];
+      let lo = uv + extras, hi = uv + extras; const parts: string[] = [];
       if (sys !== 'ac') { const [a, b] = fr(fsize); lo += a; hi += b; parts.push(`${tier.model} furnace, ${pick(d.furnaceSizes, fsize)?.label ?? 'size to be confirmed'}`); }
       if (sys !== 'furnace') { const [a, b] = ar(asize); lo += a; hi += b; parts.push(`central air, ${pick(d.acSizes, asize)?.label ?? 'size to be confirmed'}`); }
       if (uv) parts.push(d.uv.label);
+      if (cleaner) parts.push(cleaner.label);
+      if (hum) parts.push(hum.label);
+      if (tst) parts.push(tst.label);
       const disc = sys === 'both' ? (uv ? d.disc.furnaceAcUv : d.disc.furnaceAc) : 0;
       lo = lo * (1 - disc); hi = hi * (1 - disc) * (1 + d.range);
       const dEl = $('ip-disc'); dEl.hidden = !disc; dEl.textContent = disc ? `Includes your ${Math.round(disc * 100)}% complete-system discount${uv ? ' with the APCO UV light' : ''}.` : '';
@@ -145,7 +165,7 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
   .ip-choices input { margin-top: .25rem; width: 20px; height: 20px; flex: none; }
   .ip-choices span { display: grid; gap: .15rem; color: var(--muted); font-size: .95rem; }
   .ip-choices strong { color: var(--navy-900); font-size: 1rem; }
-  .ip-select { display: grid; gap: .35rem; font-weight: 600; }
+  .ip-select { display: grid; gap: .35rem; font-weight: 600; margin-top: .75rem; }
   .ip-select select { min-height: 48px; padding: 0 .75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
   .ip-check { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; }
   .ip-check input { width: 20px; height: 20px; margin-top: .2rem; flex: none; }
