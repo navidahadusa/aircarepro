@@ -22,6 +22,7 @@ import wh50pvImg from '../../assets/products/aosmith-proline-xe-50-power-vent.jp
 import aprBypassImg from '../../assets/products/aprilaire-bypass-humidifier.jpg';
 import aprPowerImg from '../../assets/products/aprilaire-power-humidifier.jpg';
 import nestImg from '../../assets/products/google-nest-thermostat.jpg';
+import apcoImg from '../../assets/products/fresh-aire-apco-x-ultra.jpg';
 import {
   acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers,
   airCleaner, thermostats, waterHeaters, waterHeaterDiscount,
@@ -57,7 +58,7 @@ const gallery = [
   { p: photos.newAcRoof, c: 'New central air on a Lincoln Park roof' },
   { p: photos.carrierFurnace, c: 'High-efficiency furnace with PVC venting' },
   { p: photos.ecobeeZoneThermostat, c: 'ecobee thermostat on a zoned system in Norridge' },
-  { p: photos.uvSanitizer, c: 'APCO UV light on the supply duct' },
+  { p: photos.humidifier, c: 'Whole-home humidifier on the furnace ductwork' },
 ];
 ---
 <BaseLayout title={`Furnace, AC & Water Heater Prices in Chicago: Instant Quote | ${business.displayName}`}
@@ -121,7 +122,7 @@ const gallery = [
         <fieldset class="step">
           <legend><span class="n">4</span> Cleaner, more comfortable air <small>(optional)</small></legend>
           <div class="ip-checks">
-            <label><input type="checkbox" name="uv" /><Image class="th" src={photos.uvSanitizer.src} alt="APCO UV light we installed on a furnace duct" {...thumb} /><span><strong>{uvAddon.label}</strong>+{money(uvAddon.price)} · with a complete system, your discount goes to {pct(packageDiscount.furnaceAcUv)}</span></label>
+            <label><input type="checkbox" name="uv" /><Image class="th" src={apcoImg} alt="Fresh-Aire UV APCO-X UV light" {...thumb} /><span><strong>{uvAddon.label}</strong>+{money(uvAddon.price)} · with a complete system, your discount goes to {pct(packageDiscount.furnaceAcUv)}</span></label>
             <label><input type="checkbox" name="cleaner" /><span><strong>{airCleaner.label}</strong>+{money(airCleaner.price)}</span></label>
           </div>
           <p class="sub">Whole-home humidifier</p>
@@ -164,7 +165,7 @@ const gallery = [
         <ul class="ip-incl">
           {included.map((i) => <li data-when={i.when}>{i.text}</li>)}
         </ul>
-        <p class="hint ip-fine">Product photos: Comfortmaker, A.O. Smith, AprilAire and Google. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
+        <p class="hint ip-fine">Product photos: Comfortmaker, A.O. Smith, AprilAire, Fresh-Aire UV and Google. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
       </aside>
     </div>
