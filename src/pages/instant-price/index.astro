@@ -11,6 +11,17 @@ import Icon from '../../components/Icon.astro';
 import Skyline from '../../components/Skyline.astro';
 import { business } from '../../data/business';
 import { photos } from '../../data/photos';
+// Manufacturer product photos (comfortmaker.com, hotwater.com), shown as product images only, never as our own work.
+import f80Img from '../../assets/products/comfortmaker-80-furnace.png';
+import f96Img from '../../assets/products/comfortmaker-96-furnace.png';
+import f96vsImg from '../../assets/products/comfortmaker-96-variable-speed-furnace.png';
+import acImg from '../../assets/products/comfortmaker-n5a5s-ac.png';
+import wh40Img from '../../assets/products/aosmith-proline-40-atmospheric.jpg';
+import wh50Img from '../../assets/products/aosmith-proline-50-atmospheric.jpg';
+import wh50pvImg from '../../assets/products/aosmith-proline-xe-50-power-vent.jpg';
+import aprBypassImg from '../../assets/products/aprilaire-bypass-humidifier.jpg';
+import aprPowerImg from '../../assets/products/aprilaire-power-humidifier.jpg';
+import nestImg from '../../assets/products/google-nest-thermostat.jpg';
 import {
   acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers,
   airCleaner, thermostats, waterHeaters, waterHeaterDiscount,
@@ -20,6 +31,10 @@ const data = {
   furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, humidifiers, airCleaner, thermostats, waterHeaters, whDisc: waterHeaterDiscount,
   booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT,
 };
+const tierImg: Record<string, ImageMetadata> = { basic: f80Img, basic2: f80Img, better: f96Img, best: f96vsImg };
+const whImg: Record<string, ImageMetadata> = { wh40: wh40Img, wh50: wh50Img, wh50pv: wh50pvImg };
+const addonImg: Record<string, ImageMetadata> = { hbypass: aprBypassImg, hpower: aprPowerImg, ecobee: photos.ecobeeZoneThermostat.src, nest: nestImg };
+const thumb = { widths: [72, 144], sizes: '72px', quality: 70, loading: 'lazy' as const };
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const f = furnaceSizes, a = acSizes;
@@ -70,9 +85,9 @@ const gallery = [
         <fieldset class="step">
           <legend><span class="n">1</span> What are you replacing?</legend>
           <div class="ip-tiles">
-            <label><input type="radio" name="sys" value="furnace" checked /><Icon name="flame" size={28} /><strong>Furnace</strong><span>Heat only</span></label>
-            <label><input type="radio" name="sys" value="ac" /><Icon name="snowflake" size={28} /><strong>Air conditioner</strong><span>Cooling only</span></label>
-            <label class="best"><input type="radio" name="sys" value="both" /><Icon name="house" size={28} /><strong>Complete system</strong><span>Furnace + AC, {pct(packageDiscount.furnaceAc)}–{pct(packageDiscount.furnaceAcUv)} off</span></label>
+            <label><input type="radio" name="sys" value="furnace" checked /><span class="pics"><Image src={f80Img} alt="Comfortmaker gas furnace" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Furnace</strong><span>Heat only</span></label>
+            <label><input type="radio" name="sys" value="ac" /><span class="pics"><Image src={acImg} alt="Comfortmaker central air conditioner" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Air conditioner</strong><span>Cooling only</span></label>
+            <label class="best"><input type="radio" name="sys" value="both" /><span class="pics"><Image src={f80Img} alt="" widths={[96, 192]} sizes="96px" quality={70} /><Image src={acImg} alt="" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Complete system</strong><span>Furnace + AC, {pct(packageDiscount.furnaceAc)}–{pct(packageDiscount.furnaceAcUv)} off</span></label>
           </div>
         </fieldset>
 
@@ -87,7 +102,7 @@ const gallery = [
           <p class="sub">Level</p>
           <div class="ip-choices">
             {furnaceTiers.map((t, i) => (
-              <label><input type="radio" name="tier" value={t.id} checked={i === 0} /><span><strong>{t.label}</strong>{t.note}</span><em data-tier-price={t.id}></em></label>
+              <label><input type="radio" name="tier" value={t.id} checked={i === 0} /><Image class="th" src={tierImg[t.id]} alt={`${t.model} furnace`} {...thumb} /><span><strong>{t.label}</strong>{t.note}</span><em data-tier-price={t.id}></em></label>
             ))}
           </div>
         </fieldset>
@@ -100,28 +115,28 @@ const gallery = [
               <option value="unsure">Not sure</option>
             </select>
           </label>
-          <p class="hint">{acModel}.</p>
+          <p class="ac-model"><Image class="th" src={acImg} alt={acModel} {...thumb} /><span>{acModel}.</span></p>
         </fieldset>
 
         <fieldset class="step">
           <legend><span class="n">4</span> Cleaner, more comfortable air <small>(optional)</small></legend>
           <div class="ip-checks">
-            <label><input type="checkbox" name="uv" /><span><strong>{uvAddon.label}</strong>+{money(uvAddon.price)} · with a complete system, your discount goes to {pct(packageDiscount.furnaceAcUv)}</span></label>
+            <label><input type="checkbox" name="uv" /><Image class="th" src={photos.uvSanitizer.src} alt="APCO UV light we installed on a furnace duct" {...thumb} /><span><strong>{uvAddon.label}</strong>+{money(uvAddon.price)} · with a complete system, your discount goes to {pct(packageDiscount.furnaceAcUv)}</span></label>
             <label><input type="checkbox" name="cleaner" /><span><strong>{airCleaner.label}</strong>+{money(airCleaner.price)}</span></label>
           </div>
-          <div class="two">
-            <label class="ip-select">Whole-home humidifier
-              <select name="hum">
-                <option value="">No humidifier</option>
-                {humidifiers.map((h) => <option value={h.id}>{h.label} (+{money(h.price)})</option>)}
-              </select>
-            </label>
-            <label class="ip-select">Smart thermostat
-              <select name="tstat">
-                <option value="">Keep my thermostat</option>
-                {thermostats.map((t) => <option value={t.id}>{t.label} (+{money(t.price)})</option>)}
-              </select>
-            </label>
+          <p class="sub">Whole-home humidifier</p>
+          <div class="ip-choices">
+            <label><input type="radio" name="hum" value="" checked /><span><strong>No humidifier</strong></span></label>
+            {humidifiers.map((h) => (
+              <label><input type="radio" name="hum" value={h.id} /><Image class="th" src={addonImg[h.id]} alt={h.label} {...thumb} /><span><strong>{h.label}</strong>{h.note}</span><em>+{money(h.price)}</em></label>
+            ))}
+          </div>
+          <p class="sub">Smart thermostat</p>
+          <div class="ip-choices">
+            <label><input type="radio" name="tstat" value="" checked /><span><strong>Keep my thermostat</strong></span></label>
+            {thermostats.map((t) => (
+              <label><input type="radio" name="tstat" value={t.id} /><Image class="th" src={addonImg[t.id]} alt={t.label} {...thumb} /><span><strong>{t.label}</strong>{t.note}</span><em>+{money(t.price)}</em></label>
+            ))}
           </div>
         </fieldset>
 
@@ -131,7 +146,7 @@ const gallery = [
           <div class="ip-choices">
             <label><input type="radio" name="wh" value="" checked /><span><strong>No water heater</strong>Keep the one I have</span></label>
             {waterHeaters.map((w) => (
-              <label><input type="radio" name="wh" value={w.id} /><span><strong>{w.label}</strong>{w.model}. {w.note}</span><em>{w.price != null ? `+${money(w.price)}` : 'Priced at your visit'}</em></label>
+              <label><input type="radio" name="wh" value={w.id} /><Image class="th" src={whImg[w.id]} alt={`${w.model} water heater`} {...thumb} /><span><strong>{w.label}</strong>{w.model}. {w.note}</span><em>{w.price != null ? `+${money(w.price)}` : 'Priced at your visit'}</em></label>
             ))}
           </div>
         </fieldset>
@@ -149,7 +164,7 @@ const gallery = [
         <ul class="ip-incl">
           {included.map((i) => <li data-when={i.when}>{i.text}</li>)}
         </ul>
-        <p class="hint ip-fine">Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
+        <p class="hint ip-fine">Product photos: Comfortmaker, A.O. Smith, AprilAire and Google. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
       </aside>
     </div>
@@ -288,7 +303,15 @@ const gallery = [
   @media (max-width: 560px) { .ip-tiles { grid-template-columns: minmax(0, 1fr); } }
   .ip-tiles label { position: relative; display: grid; gap: .3rem; justify-items: start; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
   .ip-tiles input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .ip-tiles :global(svg) { color: var(--navy-700); }
+  .pics { display: flex; gap: .25rem; height: 84px; align-items: flex-end; }
+  .pics :global(img) { height: 84px; width: auto; max-width: 96px; object-fit: contain; }
+  @media (max-width: 560px) {
+    .ip-tiles label { grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; align-items: center; padding: .75rem 1rem; }
+    .ip-tiles .pics { grid-row: span 2; height: 60px; }
+    .ip-tiles .pics :global(img) { height: 60px; max-width: 64px; }
+  }
+  .th { width: 56px; height: 56px; object-fit: contain; flex: none; background: #fff; border-radius: 8px; }
+  .ac-model { display: flex; gap: .75rem; align-items: center; color: var(--muted); font-size: .93rem; margin: .75rem 0 0; }
   .ip-tiles strong { color: var(--navy-900); font-size: 1.05rem; }
   .ip-tiles span { color: var(--muted); font-size: .9rem; }
   .ip-tiles label:has(input:checked) { border-color: var(--navy-800); background: #eef3fa; }
@@ -306,7 +329,7 @@ const gallery = [
   @media (max-width: 560px) {
     .step { padding: 1rem; }
     .ip-choices label { flex-wrap: wrap; }
-    .ip-choices em { flex-basis: 100%; max-width: none; text-align: left; padding-left: 2rem; margin-top: -.2rem; }
+    .ip-choices em { flex-basis: 100%; max-width: none; text-align: left; padding-left: calc(20px + 56px + 1.5rem); margin-top: -.2rem; }
   }
   .ip-checks { display: grid; gap: .5rem; }
   .ip-checks label { display: flex; gap: .75rem; align-items: flex-start; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
@@ -314,8 +337,6 @@ const gallery = [
   .ip-checks input { width: 20px; height: 20px; margin-top: .15rem; flex: none; }
   .ip-checks span { display: grid; gap: .15rem; color: var(--muted); font-size: .93rem; }
   .ip-checks strong { color: var(--navy-900); font-size: 1rem; }
-  .two { display: grid; gap: 0 1rem; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 600px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ip-select { display: grid; gap: .35rem; font-weight: 600; margin-top: .75rem; }
   .ip-select select { min-height: 48px; padding: 0 .75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
   .wh-deal { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .75rem; padding: .6rem .8rem; border-radius: 10px; background: #e8f5ee; color: #14532d; }

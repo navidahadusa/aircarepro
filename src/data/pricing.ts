@@ -37,25 +37,26 @@ export const acModel = 'Comfortmaker 14.3 SEER2 central air with matching coil (
 
 export const uvAddon = { label: 'APCO UV air purifier light', price: 1275 };
 
-/** Add-ons (owner 2026-12-16). One humidifier and one thermostat at most. */
+/** Add-ons (owner 2026-12-16). One humidifier and one thermostat at most. Humidifiers: AprilAire (owner); Nest: the standard
+ *  Nest Thermostat, not the Learning model (owner). */
 export const humidifiers = [
-  { id: 'hbypass', label: 'Bypass humidifier', price: 1120 },
-  { id: 'hpower', label: 'Power humidifier', price: 1310 },
+  { id: 'hbypass', label: 'AprilAire bypass humidifier', note: 'Uses the furnace airflow; adds moisture through the winter.', price: 1120 },
+  { id: 'hpower', label: 'AprilAire fan-powered humidifier', note: 'Its own fan pushes more moisture, for bigger or drier homes.', price: 1310 },
 ];
 export const airCleaner = { label: 'Media filter air cleaner', price: 1100 };
 export const thermostats = [
-  { id: 'ecobee', label: 'ecobee smart thermostat', price: 430 },
-  { id: 'nest', label: 'Google Nest thermostat', price: 430 },
+  { id: 'ecobee', label: 'ecobee smart thermostat', note: 'Control it from your phone.', price: 430 },
+  { id: 'nest', label: 'Google Nest Thermostat', note: 'Control it from your phone.', price: 430 },
 ];
 
 /** Water heaters (owner 2026-12-16): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).
  *  Models: A.O. Smith ProLine line (hotwater.com). price null = not priced yet: the site says "priced at your free visit"
- *  and leaves it out of the total. TODO(owner): installed price for each model. */
+ *  and leaves it out of the total. Prices: owner 2026-12-16 (40 gal $2,980, 50 gal $3,260 (owner wrote "60"; our option is 50), power vent $3,960). */
 export interface WaterHeater { id: string; label: string; model: string; note: string; price: number | null }
 export const waterHeaters: WaterHeater[] = [
-  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: null },
-  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: null },
-  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: null },
+  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: 2980 },
+  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: 3260 },
+  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: 3960 },
 ];
 export const waterHeaterDiscount = 0.5;
 
