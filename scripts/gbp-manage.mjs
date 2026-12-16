@@ -144,19 +144,26 @@ function draftPosts() {
     return { date: img?.[1], url, text, ownerPosts: /Owner posts|✅ Posted/i.test(s) };
   }).filter((p) => p.date);
 }
-async function postToday() {
-  const p = draftPosts().find((d) => d.date === today);
-  if (!p) { say(`post: none scheduled for ${today}`); return; }
-  if (p.ownerPosts) { say(`post: ${today} is marked for the owner, skipped`); return; }
-  if (done(`post-${today}`)) { say(`post: ${today} already published`); return; }
+async function postDraft(date, { early = false } = {}) {
+  const p = draftPosts().find((d) => d.date === date);
+  if (!p) { say(`post: none scheduled for ${date}`); return; }
+  if (p.ownerPosts) { say(`post: ${date} is marked for the owner, skipped`); return; }
+  if (done(`post-${date}`)) { say(`post: ${date} already published`); return; }
   if (p.text.length > 1500) throw new Error('post text is over 1,500 characters');
   if (/\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}/.test(p.text)) throw new Error('post text must not contain a phone number');
   const body = { languageCode: 'en-US', topicType: 'STANDARD', summary: p.text,
     callToAction: p.url ? { actionType: 'LEARN_MORE', url: p.url } : undefined,
-    media: [{ mediaFormat: 'PHOTO', sourceUrl: `${SITE}/gbp/posts/${today}.jpg` }] };
-  if (DRY) { say(`post (dry run): ${today} → ${p.url}`); return; }
+    media: [{ mediaFormat: 'PHOTO', sourceUrl: `${SITE}/gbp/posts/${date}.jpg` }] };
+  if (DRY) { say(`post (dry run): ${date}${early ? ' (early)' : ''} → ${p.url}`); return; }
   const r = await call('POST', `${v4loc}/localPosts`, body);
-  mark(`post-${today}`, r.name ?? ''); say(`post: published ${today} (${r.state ?? 'submitted'})`);
+  mark(`post-${date}`, `${r.name ?? ''}${early ? ` (posted early on ${today})` : ''}`); say(`post: published ${date}${early ? ` early on ${today}` : ''} (${r.state ?? 'submitted'})`);
+}
+const postToday = () => postDraft(today);
+/** Owner-requested early posting of specific drafts (POST_DATES=YYYY-MM-DD,YYYY-MM-DD). The done marker keeps the daily run from posting them again. */
+async function postDates() {
+  const dates = (process.env.POST_DATES ?? '').split(/[ ,]+/).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+  if (!dates.length) throw new Error('post-dates mode needs POST_DATES (YYYY-MM-DD, comma separated)');
+  for (const d of dates) { try { await postDraft(d, { early: true }); } catch (e) { say(`post ${d}: ERROR ${e.message}`); } }
 }
 
 // --- today's photo --------------------------------------------------------------------------------------
@@ -221,6 +228,7 @@ async function audit() {
 if (MODE === 'profile') await applyProfile();
 if (MODE === 'service-area') await serviceArea();
 if (MODE === 'booking-link') await placeActions();
+if (MODE === 'post-dates') await postDates();
 if (MODE === 'auto') {
   for (const [k, fn] of [['post', postToday], ['photo', photoToday], ['replies', replies]]) {
     try { await fn(); } catch (e) { say(`${k}: ERROR ${e.message}`); }

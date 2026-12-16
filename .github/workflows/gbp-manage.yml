@@ -9,11 +9,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'audit = read only · auto = post/photo/replies due today · profile = apply marketing/gbp/profile.json · service-area = owner-approved removals · booking-link = set the Book button from marketing/gbp/place-actions.json'
+        description: 'audit = read only · auto = post/photo/replies due today · profile = apply marketing/gbp/profile.json · service-area = owner-approved removals · booking-link = set the Book button from marketing/gbp/place-actions.json · post-dates = post the drafts dated post_dates now'
         required: true
         default: audit
         type: choice
-        options: [audit, auto, profile, service-area, booking-link]
+        options: [audit, auto, profile, service-area, booking-link, post-dates]
+      post_dates:
+        description: 'post-dates mode only: draft image dates to post now, e.g. 2026-12-28,2026-12-30'
+        required: false
+        default: ''
       dry_run:
         description: 'Dry run (show what would change, write nothing)'
         type: boolean
@@ -58,6 +62,7 @@ jobs:
           GBP_LOCATION: ${{ vars.GBP_LOCATION }}
           MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          POST_DATES: ${{ inputs.post_dates }}
           OUT_DIR: ${{ runner.temp }}/out
           DONE_DIR: ${{ runner.temp }}/done
         run: node scripts/gbp-manage.mjs
