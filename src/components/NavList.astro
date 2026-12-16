@@ -23,7 +23,7 @@ const navCats = categories.map((c) => ({ ...c, items: servicesIn(c.name) }));
       </details>
     </li>
   ))}
-  <li><a href="/instant-price/" aria-current={currentPath.startsWith('/instant-price/') ? 'page' : undefined}>Prices</a></li>
+  <li><a href="/instant-price/" aria-current={currentPath.startsWith('/instant-price/') ? 'page' : undefined}>Instant Quote</a></li>
   <li><a href="/service-areas/">Service Areas</a></li>
   <li><a href="/maintenance-plan/">{business.maintenancePlanName}</a></li>
   <li><a href="/projects/" aria-current={currentPath.startsWith('/projects/') ? 'page' : undefined}>Projects</a></li>

@@ -48,13 +48,24 @@ export const thermostats = [
   { id: 'nest', label: 'Google Nest thermostat', price: 430 },
 ];
 
+/** Water heaters (owner 2026-12-16): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).
+ *  Models: A.O. Smith ProLine line (hotwater.com). price null = not priced yet: the site says "priced at your free visit"
+ *  and leaves it out of the total. TODO(owner): installed price for each model. */
+export interface WaterHeater { id: string; label: string; model: string; note: string; price: number | null }
+export const waterHeaters: WaterHeater[] = [
+  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: null },
+  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: null },
+  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: null },
+];
+export const waterHeaterDiscount = 0.5;
+
 export const packageDiscount = { furnaceAc: 0.05, furnaceAcUv: 0.10 };
 export const RANGE_PCT = 0.10;
 
 /** What the installed price includes, at no extra charge (owner 2026-12-16: required work is part of the job, never priced
  *  separately). `when`: all · furnace (any furnace) · f80 (80% furnaces) · f96 (96% furnaces) · ac. Items come from the owner's
  *  install-scope list in the CRM estimate templates plus the venting the owner named (flue pipe; PVC exhaust and fresh air). */
-export type IncludedWhen = 'all' | 'furnace' | 'f80' | 'f96' | 'ac';
+export type IncludedWhen = 'all' | 'furnace' | 'f80' | 'f96' | 'ac' | 'wh' | 'whAtm' | 'whPv';
 export const included: { text: string; when: IncludedWhen }[] = [
   { text: 'Removal and disposal of the old equipment', when: 'all' },
   { text: 'New plenum', when: 'furnace' },
@@ -69,8 +80,11 @@ export const included: { text: string; when: IncludedWhen }[] = [
   { text: 'New outdoor disconnect box, electrical whip and breaker', when: 'ac' },
   { text: 'Refrigerant line set flushed and conditioned', when: 'ac' },
   { text: 'Custom sheet metal for the new coil', when: 'ac' },
+  { text: 'New gas and water connections for the water heater', when: 'wh' },
+  { text: 'Water heater vent connected to the chimney', when: 'whAtm' },
+  { text: 'New PVC vent pipe for the power-vent water heater', when: 'whPv' },
   { text: 'Permit', when: 'all' },
-  { text: '10-year manufacturer parts warranty', when: 'all' },
+  { text: '10-year manufacturer parts warranty on the Comfortmaker equipment', when: 'all' },
   { text: '1-year labor warranty', when: 'all' },
 ];
 

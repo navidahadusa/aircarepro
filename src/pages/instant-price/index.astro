@@ -1,56 +1,100 @@
 ---
-/** Online price tool (owner 2026-12-16): pick furnace, AC or both, size and level, see the installed price.
- *  Prices: src/data/pricing.ts (owner-supplied). CTA → the CRM booking page with the choice prefilled.
- *  Owners: Rachel Morgan (funnel), Chloe Vance (UI), Roya Kostoplian (prices). */
+/** Online quote page (owner 2026-12-16): pick furnace, AC or both, size, level, add-ons and a water heater; see the installed
+ *  price range at once. Prices: src/data/pricing.ts (owner-supplied). CTA → the CRM booking page with the choice prefilled.
+ *  Owners: Rachel Morgan (funnel), Chloe Vance (UI), Maya Lin (copy/FAQ), Roya Kostoplian (prices). */
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CallSmsCta from '../../components/CallSmsCta.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Icon from '../../components/Icon.astro';
+import Skyline from '../../components/Skyline.astro';
 import { business } from '../../data/business';
-import { acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers, airCleaner, thermostats } from '../../data/pricing';
+import { photos } from '../../data/photos';
+import {
+  acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers,
+  airCleaner, thermostats, waterHeaters, waterHeaterDiscount,
+} from '../../data/pricing';
 
-const data = { furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, humidifiers, airCleaner, thermostats, booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT };
+const data = {
+  furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, humidifiers, airCleaner, thermostats, waterHeaters, whDisc: waterHeaterDiscount,
+  booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT,
+};
 const money = (n: number) => '$' + n.toLocaleString('en-US');
----
-<BaseLayout title={`New Furnace or AC Price in Chicago: See It Online | ${business.displayName}`}
-  description={`See the installed price of a new Comfortmaker furnace, central air or both in Chicago, from ${money(fromPrice)}. Pick the size and level, then book a free in-home estimate.`}>
-  <Breadcrumbs items={[{ name: 'Free Estimate', href: '/free-estimate/' }, { name: 'Instant price', href: '/instant-price/' }]} />
-  <section class="section">
-    <div class="container ip">
-      <header class="ip-head">
-        <h1>What does a new furnace or AC cost? See your price now.</h1>
-        <p class="lead">Pick what you're replacing, the size and the level. You'll see the installed price for a {business.dealerOf} system right away, with no phone call and no sales visit to get a number.</p>
-      </header>
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+const f = furnaceSizes, a = acSizes;
 
-      <form class="ip-form card" id="ip" novalidate>
+const faqs = [
+  { q: 'How much does a new furnace cost in Chicago?',
+    a: `With ${business.displayName}, a ${business.dealerOf} 80% furnace costs ${money(f[0].price)} installed for a ${f[0].label} furnace and up to ${money(f[f.length - 1].price)} for ${f[f.length - 1].label}. A two-stage 80% furnace adds 5%, a 96% high-efficiency furnace adds 10%, and a 96% two-stage variable-speed furnace adds 20%. Removal of the old furnace, the permit and the new plenum, filter base, gas connection and venting are included.` },
+  { q: 'How much does a new central air conditioner cost?',
+    a: `A ${acModel} costs ${money(a[0].price)} installed for ${a[0].label} and up to ${money(a[a.length - 1].price)} for ${a[a.length - 1].label}. The disconnect box, electrical whip, breaker, line set flush and the sheet metal for the new coil are included.` },
+  { q: 'Do you give a discount for replacing the furnace and AC together?',
+    a: `Yes. A complete system (furnace and AC) is ${pct(packageDiscount.furnaceAc)} off, and ${pct(packageDiscount.furnaceAcUv)} off with the ${uvAddon.label}. With a complete system, a new A.O. Smith water heater is installed at ${pct(waterHeaterDiscount)} off.` },
+  { q: 'Is the online price final?',
+    a: 'It is a range. Where your price falls depends on your home: venting, ductwork, gas line and access. We confirm the exact price in writing after a free in-home visit, before any work starts.' },
+  { q: 'Can I pay monthly?', a: 'Yes. Monthly payments are available, subject to approval.' },
+  { q: 'How do I know my furnace or AC size?',
+    a: 'The furnace label lists the input in BTU. The outdoor AC unit label shows the model number, and the tonnage is usually in it (for example 24 = 2 ton, 36 = 3 ton). Not sure? Pick "Not sure" and we check the size at the free visit.' },
+];
+
+const gallery = [
+  { p: photos.newAcRoof, c: 'New central air on a Lincoln Park roof' },
+  { p: photos.carrierFurnace, c: 'High-efficiency furnace with PVC venting' },
+  { p: photos.ecobeeZoneThermostat, c: 'ecobee thermostat on a zoned system in Norridge' },
+  { p: photos.uvSanitizer, c: 'APCO UV light on the supply duct' },
+];
+---
+<BaseLayout title={`Furnace, AC & Water Heater Prices in Chicago: Instant Quote | ${business.displayName}`}
+  description={`Get an instant online quote for a new ${business.dealerOf} furnace, central air or complete system in Chicago, from ${money(fromPrice)} installed. Permit and haul-away included. Book a free in-home visit to confirm.`}>
+  <section class="iq-hero">
+    <Breadcrumbs items={[{ name: 'Free Estimate', href: '/free-estimate/' }, { name: 'Instant quote', href: '/instant-price/' }]} />
+    <div class="container">
+      <h1>Your new furnace and AC price, right now. No sales visit to get a number.</h1>
+      <p class="lead">Pick what you're replacing, the size and the level. The installed price updates as you go, with the permit, haul-away and required install work already in it.</p>
+      <ul class="iq-facts">
+        <li><strong>From {money(fromPrice)}</strong> installed</li>
+        <li><strong>{pct(packageDiscount.furnaceAcUv)} off</strong> a complete system with UV</li>
+        <li><strong>{pct(waterHeaterDiscount)} off</strong> a water heater with a complete system</li>
+        <li><strong>Monthly payments</strong> available</li>
+      </ul>
+    </div>
+    <Skyline />
+  </section>
+
+  <section class="section iq-tool">
+    <div class="container ip">
+      <form class="ip-form" id="ip" novalidate>
         <p class="ip-mini" aria-hidden="true">Your price: <strong id="ip-mini"></strong> <a href="#ip-result">details</a></p>
-        <fieldset>
-          <legend>1. What are you replacing?</legend>
-          <div class="ip-choices">
-            <label><input type="radio" name="sys" value="furnace" checked /> <span><strong>Furnace</strong> Heat only</span></label>
-            <label><input type="radio" name="sys" value="ac" /> <span><strong>Air conditioner</strong> Cooling only</span></label>
-            <label><input type="radio" name="sys" value="both" /> <span><strong>Complete system</strong> Furnace + AC</span></label>
+
+        <fieldset class="step">
+          <legend><span class="n">1</span> What are you replacing?</legend>
+          <div class="ip-tiles">
+            <label><input type="radio" name="sys" value="furnace" checked /><Icon name="flame" size={28} /><strong>Furnace</strong><span>Heat only</span></label>
+            <label><input type="radio" name="sys" value="ac" /><Icon name="snowflake" size={28} /><strong>Air conditioner</strong><span>Cooling only</span></label>
+            <label class="best"><input type="radio" name="sys" value="both" /><Icon name="house" size={28} /><strong>Complete system</strong><span>Furnace + AC, {pct(packageDiscount.furnaceAc)}–{pct(packageDiscount.furnaceAcUv)} off</span></label>
           </div>
         </fieldset>
 
-        <fieldset data-for="furnace">
-          <legend>2. Furnace size</legend>
-          <label class="ip-select">Size (on the furnace label as "input" BTU)
+        <fieldset class="step" data-for="furnace">
+          <legend><span class="n">2</span> Your furnace</legend>
+          <label class="ip-select">Size (the furnace label shows the input BTU)
             <select name="fsize">
               {furnaceSizes.map((s) => <option value={s.id}>{s.label}</option>)}
               <option value="unsure">Not sure</option>
             </select>
           </label>
-          <legend class="sub">Furnace level</legend>
-          <div class="ip-choices tiers">
+          <p class="sub">Level</p>
+          <div class="ip-choices">
             {furnaceTiers.map((t, i) => (
-              <label><input type="radio" name="tier" value={t.id} checked={i === 0} /> <span><strong>{t.label}</strong>{t.note}</span></label>
+              <label><input type="radio" name="tier" value={t.id} checked={i === 0} /><span><strong>{t.label}</strong>{t.note}</span><em data-tier-price={t.id}></em></label>
             ))}
           </div>
         </fieldset>
 
-        <fieldset data-for="ac">
-          <legend>{'Air conditioner size'}</legend>
-          <label class="ip-select">Size (tons; the outdoor unit's label shows it)
+        <fieldset class="step" data-for="ac">
+          <legend><span class="n">3</span> Your air conditioner</legend>
+          <label class="ip-select">Size in tons (on the outdoor unit's label)
             <select name="asize">
               {acSizes.map((s) => <option value={s.id}>{s.label}</option>)}
               <option value="unsure">Not sure</option>
@@ -59,42 +103,90 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
           <p class="hint">{acModel}.</p>
         </fieldset>
 
-        <fieldset>
-          <legend>Add-ons (optional)</legend>
-          <label class="ip-check"><input type="checkbox" name="uv" /> {uvAddon.label} (+{money(uvAddon.price)})</label>
-          <label class="ip-check"><input type="checkbox" name="cleaner" /> {airCleaner.label} (+{money(airCleaner.price)})</label>
-          <label class="ip-select">Whole-home humidifier
-            <select name="hum">
-              <option value="">No humidifier</option>
-              {humidifiers.map((h) => <option value={h.id}>{h.label} (+{money(h.price)})</option>)}
-            </select>
-          </label>
-          <label class="ip-select">Smart thermostat
-            <select name="tstat">
-              <option value="">Keep my thermostat</option>
-              {thermostats.map((t) => <option value={t.id}>{t.label} (+{money(t.price)})</option>)}
-            </select>
-          </label>
-          <p class="hint">Complete system (furnace + AC): {Math.round(packageDiscount.furnaceAc * 100)}% off. With the APCO UV light too: {Math.round(packageDiscount.furnaceAcUv * 100)}% off.</p>
+        <fieldset class="step">
+          <legend><span class="n">4</span> Cleaner, more comfortable air <small>(optional)</small></legend>
+          <div class="ip-checks">
+            <label><input type="checkbox" name="uv" /><span><strong>{uvAddon.label}</strong>+{money(uvAddon.price)} · with a complete system, your discount goes to {pct(packageDiscount.furnaceAcUv)}</span></label>
+            <label><input type="checkbox" name="cleaner" /><span><strong>{airCleaner.label}</strong>+{money(airCleaner.price)}</span></label>
+          </div>
+          <div class="two">
+            <label class="ip-select">Whole-home humidifier
+              <select name="hum">
+                <option value="">No humidifier</option>
+                {humidifiers.map((h) => <option value={h.id}>{h.label} (+{money(h.price)})</option>)}
+              </select>
+            </label>
+            <label class="ip-select">Smart thermostat
+              <select name="tstat">
+                <option value="">Keep my thermostat</option>
+                {thermostats.map((t) => <option value={t.id}>{t.label} (+{money(t.price)})</option>)}
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="n">5</span> New water heater? <small>(optional)</small></legend>
+          <p class="wh-deal"><Icon name="droplets" size={18} /> <span>With a complete system (furnace + AC), the water heater is installed at <strong>{pct(waterHeaterDiscount)} off</strong>.</span></p>
+          <div class="ip-choices">
+            <label><input type="radio" name="wh" value="" checked /><span><strong>No water heater</strong>Keep the one I have</span></label>
+            {waterHeaters.map((w) => (
+              <label><input type="radio" name="wh" value={w.id} /><span><strong>{w.label}</strong>{w.model}. {w.note}</span><em>{w.price != null ? `+${money(w.price)}` : 'Priced at your visit'}</em></label>
+            ))}
+          </div>
         </fieldset>
       </form>
 
-      <aside class="ip-result card" id="ip-result" aria-live="polite">
+      <aside class="ip-result" id="ip-result" aria-live="polite">
         <p class="ip-label">Your installed price range</p>
         <p class="ip-price" id="ip-price">{money(furnaceSizes[0].price)} – {money(Math.round(furnaceSizes[0].price * (1 + RANGE_PCT)))}</p>
         <p class="ip-what" id="ip-what"></p>
         <p class="ip-disc" id="ip-disc" hidden></p>
+        <p class="ip-wh" id="ip-wh" hidden></p>
         <p class="ip-monthly">Monthly payments available, subject to approval.</p>
-        <a class="btn btn-primary big" id="ip-book" href={business.bookingUrl} target="_blank" rel="noopener" data-track="click_book_online" data-placement="instant_price">Book my free in-home estimate</a>
+        <a class="btn btn-primary big" id="ip-book" href={business.bookingUrl} target="_blank" rel="noopener" data-track="click_book_online" data-placement="instant_price">Book my free in-home visit</a>
         <p class="ip-label ip-inc-h">Included at no extra charge</p>
         <ul class="ip-incl">
           {included.map((i) => <li data-when={i.when}>{i.text}</li>)}
         </ul>
-        <p class="hint ip-fine">Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after a free visit, before any work starts.</p>
+        <p class="hint ip-fine">Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
       </aside>
     </div>
   </section>
+
+  <section class="section iq-how">
+    <div class="container">
+      <h2>From this price to a warm house</h2>
+      <ol class="iq-steps">
+        <li><strong>See your range here.</strong> The size and level you pick set the price. Everything the install needs is in it.</li>
+        <li><strong>Free in-home visit.</strong> We check the size, venting, ductwork and gas line, then give you the exact price in writing.</li>
+        <li><strong>Install day.</strong> Old equipment out, new system in, permit pulled, and we start it up and walk you through it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section iq-work">
+    <div class="container">
+      <h2>Installs from our own jobs</h2>
+      <div class="iq-gallery">
+        {gallery.map((g) => (
+          <figure>
+            <Image src={g.p.src} alt={g.p.alt} widths={[320, 520]} sizes="(max-width: 700px) 50vw, 25vw" quality={55} loading="lazy" />
+            <figcaption>{g.c}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p><a href="/projects/">See more of our projects →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <FaqSection faqs={faqs} heading="Questions about the price" />
+    </div>
+  </section>
+
   <script type="application/json" id="ip-data" set:html={JSON.stringify(data)} />
   <script>
     const d = JSON.parse(document.getElementById('ip-data')!.textContent || '{}');
@@ -102,6 +194,7 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
     const $ = (id: string) => document.getElementById(id)!;
     const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
     type Row = { id: string; label: string; price: number };
+    type WH = { id: string; label: string; model: string; price: number | null };
     const pick = (rows: Row[], id: string) => rows.find((r) => r.id === id);
     function update() {
       const fd = new FormData(f);
@@ -110,33 +203,48 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
       const hum = d.humidifiers.find((h: Row) => h.id === fd.get('hum'));
       const tst = d.thermostats.find((t: Row) => t.id === fd.get('tstat'));
       const cleaner = fd.get('cleaner') ? d.airCleaner : null;
+      const wh: WH | undefined = d.waterHeaters.find((w: WH) => w.id === fd.get('wh'));
       const extras = (hum?.price ?? 0) + (tst?.price ?? 0) + (cleaner?.price ?? 0);
       const tier = d.furnaceTiers.find((t: { id: string }) => t.id === tierId);
-      f.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = !(sys === 'both' || el.dataset.for === sys); });
-      const fr = (sz: string): [number, number] => {
+      const full = sys === 'both';
+      f.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = !(full || el.dataset.for === sys); });
+      let n = 0; f.querySelectorAll<HTMLElement>('fieldset.step').forEach((el) => { if (!el.hidden) el.querySelector('.n')!.textContent = String(++n); });
+      const fr = (sz: string, factor: number): [number, number] => {
         const rows: Row[] = d.furnaceSizes; const r = pick(rows, sz);
         const vals = r ? [r.price] : rows.map((x) => x.price);
-        return [Math.round(Math.min(...vals) * tier.factor), Math.round(Math.max(...vals) * tier.factor)];
+        return [Math.round(Math.min(...vals) * factor), Math.round(Math.max(...vals) * factor)];
       };
       const ar = (sz: string): [number, number] => {
         const rows: Row[] = d.acSizes; const r = pick(rows, sz);
         const vals = r ? [r.price] : rows.map((x) => x.price);
         return [Math.min(...vals), Math.max(...vals)];
       };
+      f.querySelectorAll<HTMLElement>('[data-tier-price]').forEach((el) => {
+        const t = d.furnaceTiers.find((x: { id: string }) => x.id === el.dataset.tierPrice); const [lo] = fr(fsize, t.factor);
+        el.textContent = fsize === 'unsure' ? `from ${money(lo)}` : money(lo);
+      });
       let lo = uv + extras, hi = uv + extras; const parts: string[] = [];
-      if (sys !== 'ac') { const [a, b] = fr(fsize); lo += a; hi += b; parts.push(`${tier.model} furnace, ${pick(d.furnaceSizes, fsize)?.label ?? 'size to be confirmed'}`); }
-      if (sys !== 'furnace') { const [a, b] = ar(asize); lo += a; hi += b; parts.push(`central air, ${pick(d.acSizes, asize)?.label ?? 'size to be confirmed'}`); }
+      if (sys !== 'ac') { const [x, y] = fr(fsize, tier.factor); lo += x; hi += y; parts.push(`${tier.model} furnace, ${pick(d.furnaceSizes, fsize)?.label ?? 'size to be confirmed'}`); }
+      if (sys !== 'furnace') { const [x, y] = ar(asize); lo += x; hi += y; parts.push(`central air, ${pick(d.acSizes, asize)?.label ?? 'size to be confirmed'}`); }
       if (uv) parts.push(d.uv.label);
       if (cleaner) parts.push(cleaner.label);
       if (hum) parts.push(hum.label);
       if (tst) parts.push(tst.label);
-      const disc = sys === 'both' ? (uv ? d.disc.furnaceAcUv : d.disc.furnaceAc) : 0;
-      lo = lo * (1 - disc); hi = hi * (1 - disc) * (1 + d.range);
-      const dEl = $('ip-disc'); dEl.hidden = !disc; dEl.textContent = disc ? `Includes your ${Math.round(disc * 100)}% complete-system discount${uv ? ' with the APCO UV light' : ''}.` : '';
-      const hasF = sys !== 'ac', hasA = sys !== 'furnace', f96 = tierId === 'better' || tierId === 'best';
+      const disc = full ? (uv ? d.disc.furnaceAcUv : d.disc.furnaceAc) : 0;
+      const whOff = full ? d.whDisc : 0;
+      const whp = wh && wh.price != null ? wh.price * (1 - whOff) : 0;
+      if (wh) parts.push(`${wh.model} water heater${whOff ? ` (${Math.round(whOff * 100)}% off)` : ''}`);
+      lo = lo * (1 - disc) + whp; hi = (hi * (1 - disc) + whp) * (1 + d.range);
+      const dEl = $('ip-disc'); dEl.hidden = !disc;
+      dEl.textContent = disc ? `Includes your ${Math.round(disc * 100)}% complete-system discount${uv ? ' with the APCO UV light' : ''}${wh && wh.price != null ? ` and ${Math.round(whOff * 100)}% off the water heater` : ''}.` : '';
+      const wEl = $('ip-wh'); const whOpen = !!wh && wh.price == null;
+      wEl.hidden = !whOpen;
+      wEl.textContent = whOpen ? `Water heater: priced at your free visit${whOff ? `, then ${Math.round(whOff * 100)}% off with your complete system` : ''}. Not in the range above.` : '';
+      const hasF = sys !== 'ac', hasA = sys !== 'furnace', f96 = tierId === 'better' || tierId === 'best', pv = wh?.id === 'wh50pv';
       f.closest('.ip')!.querySelectorAll<HTMLElement>('[data-when]').forEach((li) => {
         const w = li.dataset.when;
-        li.hidden = !(w === 'all' || (w === 'furnace' && hasF) || (w === 'f80' && hasF && !f96) || (w === 'f96' && hasF && f96) || (w === 'ac' && hasA));
+        li.hidden = !(w === 'all' || (w === 'furnace' && hasF) || (w === 'f80' && hasF && !f96) || (w === 'f96' && hasF && f96) || (w === 'ac' && hasA)
+          || (w === 'wh' && !!wh) || (w === 'whAtm' && !!wh && !pv) || (w === 'whPv' && pv));
       });
       $('ip-price').textContent = `${money(lo)} – ${money(hi)}`;
       $('ip-mini').textContent = $('ip-price').textContent;
@@ -152,36 +260,92 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
   </script>
 </BaseLayout>
 <style>
+  .iq-hero { background: var(--navy-900); color: #fff; padding-top: 1rem; overflow: hidden; }
+  .iq-hero :global(nav), .iq-hero :global(nav a), .iq-hero :global(nav li) { color: #cfe0f2; }
+  .iq-hero h1 { color: #fff; max-width: 22ch; margin: .75rem 0; font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem); line-height: 1.08; }
+  .iq-hero .lead { color: #dbe7f5; max-width: 40rem; }
+  .iq-facts { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; max-width: 56rem; }
+  .iq-facts li { color: #cfe0f2; font-size: .95rem; border-left: 3px solid var(--brand-sky); padding-left: .7rem; }
+  .iq-facts strong { display: block; color: #fff; font-size: 1.15rem; }
+  @media (min-width: 900px) { .iq-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .iq-tool { background: var(--blue-50); }
   .ip { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
-  .ip-head { max-width: 46rem; }
-  .ip-head h1 { margin-top: 0; }
-  @media (min-width: 900px) { .ip { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } .ip-head { grid-column: 1 / -1; } .ip-result { position: sticky; top: 6rem; } }
-  .ip-mini { position: sticky; top: 4.5rem; z-index: 2; margin: -.25rem 0 1rem; padding: .6rem .9rem; background: var(--navy-900); color: #fff; border-radius: 10px; font-weight: 600; }
+  @media (min-width: 960px) { .ip { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; } .ip-result { position: sticky; top: 6rem; } }
+  .ip-mini { position: sticky; top: 4.5rem; z-index: 2; margin: 0 0 1rem; padding: .65rem .9rem; background: var(--navy-900); color: #fff; border-radius: 10px; font-weight: 600; }
   .ip-mini a { color: #cfe0f2; margin-left: .5rem; font-weight: 400; }
-  @media (min-width: 900px) { .ip-mini { display: none; } }
-  .ip-form fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; }
-  .ip-form fieldset[hidden] { display: none; }
-  .ip-form legend { font-weight: 700; font-size: 1.05rem; margin-bottom: .6rem; padding: 0; color: var(--navy-900); }
-  .ip-form legend.sub { margin-top: 1rem; font-size: 1rem; }
+  @media (min-width: 960px) { .ip-mini { display: none; } }
+
+  .step { border: 0; margin: 0 0 1rem; padding: 1.25rem; background: #fff; border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .step[hidden] { display: none; }
+  .step legend { float: left; width: 100%; display: flex; align-items: center; gap: .6rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.15rem; color: var(--navy-900); margin-bottom: .9rem; padding: 0; }
+  .step legend + * { clear: both; }
+  .step legend small { font-weight: 500; color: var(--muted); font-size: .9rem; }
+  .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--navy-800); color: #fff; font-size: .95rem; flex: none; }
+  .sub { font-weight: 700; margin: 1rem 0 .5rem; color: var(--navy-900); }
+
+  .ip-tiles { display: grid; gap: .6rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .ip-tiles { grid-template-columns: minmax(0, 1fr); } }
+  .ip-tiles label { position: relative; display: grid; gap: .3rem; justify-items: start; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .ip-tiles input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .ip-tiles :global(svg) { color: var(--navy-700); }
+  .ip-tiles strong { color: var(--navy-900); font-size: 1.05rem; }
+  .ip-tiles span { color: var(--muted); font-size: .9rem; }
+  .ip-tiles label:has(input:checked) { border-color: var(--navy-800); background: #eef3fa; }
+  .ip-tiles label:has(input:focus-visible) { outline: 3px solid var(--blue-500); outline-offset: 2px; }
+  .ip-tiles .best span { color: var(--green-600); font-weight: 600; }
+
   .ip-choices { display: grid; gap: .5rem; }
   .ip-choices label { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; min-height: 44px; }
   .ip-choices label:has(input:checked) { border-color: var(--navy-800); background: #eef3fa; }
-  .ip-choices input { margin-top: .25rem; width: 20px; height: 20px; flex: none; }
-  .ip-choices span { display: grid; gap: .15rem; color: var(--muted); font-size: .95rem; }
+  .ip-choices input { margin-top: .2rem; width: 20px; height: 20px; flex: none; }
+  .ip-choices span { display: grid; gap: .15rem; color: var(--muted); font-size: .93rem; flex: 1; min-width: 0; }
   .ip-choices strong { color: var(--navy-900); font-size: 1rem; }
+  .ip-choices em { font-style: normal; font-weight: 700; color: var(--navy-900); font-size: .93rem; text-align: right; max-width: 7.5rem; }
+
+  @media (max-width: 560px) {
+    .step { padding: 1rem; }
+    .ip-choices label { flex-wrap: wrap; }
+    .ip-choices em { flex-basis: 100%; max-width: none; text-align: left; padding-left: 2rem; margin-top: -.2rem; }
+  }
+  .ip-checks { display: grid; gap: .5rem; }
+  .ip-checks label { display: flex; gap: .75rem; align-items: flex-start; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
+  .ip-checks label:has(input:checked) { border-color: var(--navy-800); background: #eef3fa; }
+  .ip-checks input { width: 20px; height: 20px; margin-top: .15rem; flex: none; }
+  .ip-checks span { display: grid; gap: .15rem; color: var(--muted); font-size: .93rem; }
+  .ip-checks strong { color: var(--navy-900); font-size: 1rem; }
+  .two { display: grid; gap: 0 1rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 600px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ip-select { display: grid; gap: .35rem; font-weight: 600; margin-top: .75rem; }
   .ip-select select { min-height: 48px; padding: 0 .75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
-  .ip-check { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; }
-  .ip-check input { width: 20px; height: 20px; margin-top: .2rem; flex: none; }
+  .wh-deal { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .75rem; padding: .6rem .8rem; border-radius: 10px; background: #e8f5ee; color: #14532d; }
+  .wh-deal :global(svg) { flex: none; margin-top: .15rem; }
+
+  .ip-result { background: #fff; border-radius: 16px; padding: 1.4rem; box-shadow: var(--shadow-lift); border-top: 6px solid var(--navy-800); }
   .ip-label { margin: 0; font-weight: 600; color: var(--muted); }
-  .ip-price { margin: .25rem 0; font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 800; color: var(--navy-900); line-height: 1.1; }
+  .ip-price { margin: .25rem 0 .4rem; font-family: var(--font-heading); font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); font-weight: 800; color: var(--navy-900); line-height: 1.1; font-variant-numeric: tabular-nums; }
   .ip-what { margin: 0 0 .5rem; }
+  .ip-disc { margin: 0 0 .5rem; color: var(--green-600); font-weight: 600; }
+  .ip-wh { margin: 0 0 .5rem; padding: .55rem .75rem; background: var(--blue-50); border-radius: 8px; font-size: .93rem; }
   .ip-monthly { margin: 0 0 1rem; font-weight: 600; color: var(--navy-800); }
   .ip-result .btn { width: 100%; }
-  .hint { color: var(--muted); font-size: .9rem; }
-  .ip-fine { margin-top: 1rem; }
-  .ip-disc { margin: 0 0 .5rem; color: #1b6b3a; font-weight: 600; }
-  .ip-inc-h { margin-top: 1rem; }
+  .ip-inc-h { margin-top: 1.1rem; }
   .ip-incl { margin: .35rem 0 0; padding-left: 1.2rem; }
   .ip-incl li[hidden] { display: none; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .ip-fine { margin-top: 1rem; }
+
+  .iq-steps { counter-reset: s; list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 800px) { .iq-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .iq-steps li { counter-increment: s; padding-top: .9rem; border-top: 3px solid var(--navy-800); color: var(--muted); }
+  .iq-steps li::before { content: '0' counter(s); display: block; font-family: var(--font-heading); font-weight: 800; color: var(--brand-blue); font-size: 1.4rem; margin-bottom: .25rem; }
+  .iq-steps strong { display: block; color: var(--navy-900); font-size: 1.05rem; margin-bottom: .2rem; }
+
+  .iq-work { background: var(--surface-alt); }
+  .iq-gallery { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.25rem 0 1rem; }
+  @media (min-width: 900px) { .iq-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .iq-gallery figure { margin: 0; }
+  .iq-gallery :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+  .iq-gallery figcaption { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+  .narrow { max-width: 50rem; }
 </style>
