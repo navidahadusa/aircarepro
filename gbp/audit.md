@@ -126,8 +126,23 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - attributes/url_text_messaging: [{"uri":"sms:+17736448227"}]
 - attributes/languages_spoken: {"setValues":["english_spoken","american_sign_language_used"],"unsetValues":["arabic_spoken","portuguese_spoken","mandarin_spoken","korean_spoken","romanian_spoken","cantonese_spoken","vietnamese_spoken","french_spoken","hindi_spoken","haitian_creole_spoken","italian_spoken","filipino_spoken","spanish_spoken","german_spoken","ukrainian_spoken","russian_spoken","polish_spoken"]}
 
-## Posts (last 8)
+## Posts (last 13)
 
+- 2026-12-16 PROCESSING: Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed in Lincolnwood.
+
+On a Lennox furnace we r
+- 2026-12-16 LIVE: Water around your water heater? It doesn't always mean a new tank.
+
+On this Skokie job the water was coming from the con
+- 2026-12-16 LIVE: Upstairs too warm, downstairs too cold? One thermostat can only read one room.
+
+On this Norridge job we installed HVAC z
+- 2026-12-16 LIVE: AC on the roof and near the end of its life? Here's how a rooftop replacement went in Lincoln Park.
+
+We took the old con
+- 2026-12-16 LIVE: Rust on the pipes around your boiler? That's often where the leaks, the pressure drops and the noisy pump come from.
+
+On
 - 2026-12-14 LIVE: Furnace clicks on, a fan runs, then nothing? On a recent furnace repair in Lincolnwood, the culprit was the draft induce
 - 2026-12-12 LIVE: Furnace not working on a cold night? Before you do anything else, check five things: the thermostat is on Heat and set a
 - 2026-12-09 LIVE: Boiler not heating, or the radiators stay cold? Here's what to check first.
@@ -267,8 +282,8 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post (dry run): 2026-12-28 (early) → https://aircareprohvac.com/projects/boiler-repipe-lincolnwood/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-- post (dry run): 2026-12-30 (early) → https://aircareprohvac.com/projects/ac-installation-lincoln-park/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-- post (dry run): 2027-01-01 (early) → https://aircareprohvac.com/projects/hvac-zoning-installation-norridge/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-- post (dry run): 2027-01-03 (early) → https://aircareprohvac.com/projects/water-heater-leak-repair-skokie/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-- post: 2027-01-05 is marked for the owner, skipped
+- post: published 2026-12-28 early on 2026-12-15 (PROCESSING)
+- post: published 2026-12-30 early on 2026-12-15 (PROCESSING)
+- post: published 2027-01-01 early on 2026-12-15 (PROCESSING)
+- post: published 2027-01-03 early on 2026-12-15 (PROCESSING)
+- post: published 2027-01-05 early on 2026-12-15 (PROCESSING)
