@@ -443,8 +443,8 @@ export async function qbo<T = Record<string, unknown>>(action: string, body: Rec
 }
 
 /* ---------- Notifications (customer opened an estimate/invoice/portal, approved, paid online, booked online) ---------- */
-export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking' | 'invoice_signed';
-export interface Notif { id: string; kind: NotifKind; title: string; body: string; customer_id: string | null; estimate_id: string | null; invoice_id: string | null; lead_id: string | null; created_at: string; read_at: string | null }
+export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking' | 'invoice_signed' | 'job_assigned' | 'job_changed' | 'job_removed' | 'job_canceled';
+export interface Notif { id: string; kind: NotifKind; title: string; body: string; customer_id: string | null; estimate_id: string | null; invoice_id: string | null; lead_id: string | null; job_id?: string | null; staff_id?: string | null; created_at: string; read_at: string | null }
 export async function listNotifications(limit = 50): Promise<Notif[]> {
   if (supabase) {
     const { data, error } = await supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(limit);

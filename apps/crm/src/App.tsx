@@ -126,7 +126,7 @@ export default function App() {
             {admin && link('team', 'Team')}
             {admin && link('settings', 'Settings')}
           </nav>
-          {mgr && <NotificationBell />}
+          <NotificationBell tech={!mgr} />
           <a className="btn new" href="#/new-job">+ New job</a>
           <span className={`gps ${gps.on ? 'on' : ''}`} title={gps.status}>{gps.on ? '● GPS' : ''}</span>
           {supabase && <button className="ghost" onClick={() => supabase!.auth.signOut()}>Sign out</button>}
