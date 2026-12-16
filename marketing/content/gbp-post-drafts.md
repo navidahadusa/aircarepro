@@ -203,3 +203,23 @@ Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed i
 On a Lennox furnace we replaced the gas valve, the part that lets gas into the burners once every safety check has passed. A new Resideo valve went onto the gas line and was wired back to the furnace control.
 
 The same no-flame symptom can come from an igniter, a flame sensor or a pressure switch, so we test the signal at the valve before replacing it. You get the price before any work starts. Furnace repair in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
+
+## Post · Mon Dec 28 (second slot, owner job 2026-12-16) · Keywords: furnace blower motor replacement, furnace repair Skokie · Button: Learn more → https://aircareprohvac.com/furnace-short-cycling/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-28b.jpg`
+Furnace runs for two minutes, then shuts off? That's what a homeowner in Skokie called us about this month.
+
+The blower motor had stopped working. Without the blower moving air across the furnace, the heat has nowhere to go, so the furnace's safety limit shuts the burners off. It cools down, tries again and shuts off again. We replaced the blower motor.
+
+If your furnace keeps turning on and off, check the filter first. If it still cycles, that's a call for a technician, and you get the price before any work starts.
+
+Furnace repair in Skokie, Evanston, Lincolnwood and across Chicago, 24/7.
+
+## Post · Wed Dec 30 (second slot, owner job) · Keywords: radiator not heating, boiler repair Edgewater · Button: Learn more → https://aircareprohvac.com/radiator-not-heating-up/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-30b.jpg`
+The house won't warm up, but the boiler is running? A homeowner in Edgewater called us with exactly that.
+
+The radiators were badly clogged. When we drained the hot-water system, the water came out dark brown with sediment. Dirty water and sludge slow the flow through the radiators, so the rooms never get the heat the boiler is making. We flushed the radiators and the system.
+
+If some rooms stay cold while the boiler runs, flushing is one of the things we check, along with air in the radiators and the circulator.
+
+Boiler and radiator service in Edgewater, Andersonville, Rogers Park and across Chicago, 24/7.

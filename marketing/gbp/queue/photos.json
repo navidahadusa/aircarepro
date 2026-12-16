@@ -166,5 +166,17 @@
   "file": "public/gbp/photos/new-resideo-gas-valve-lennox-furnace.jpg",
   "category": "AT_WORK",
   "description": "New gas valve installed on a Lennox furnace during a furnace repair in Lincolnwood"
+ },
+ {
+  "date": "2026-12-31",
+  "file": "public/gbp/photos/furnace-blower-motor-replacement-skokie.jpg",
+  "category": "AT_WORK",
+  "description": "Furnace blower motor replacement in Skokie: the blower motor out of the furnace, with the control board and wiring"
+ },
+ {
+  "date": "2027-01-01",
+  "file": "public/gbp/photos/hot-water-boiler-flush-valves-edgewater.jpg",
+  "category": "AT_WORK",
+  "description": "Hot-water boiler piping with zone valves and the drain valve used to flush the radiators in an Edgewater home"
  }
 ]
