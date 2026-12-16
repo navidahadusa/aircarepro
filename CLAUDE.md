@@ -43,7 +43,7 @@ Owner shortcuts (`.claude/commands/`): `/daily [focus]` · `/sprint <goal>` · `
 
 ### Owner decisions (2026-11-19)
 - **Design:** Direction A "Lakefront Trust", selected by the team (Chloe, Elena, Rachel, Maya) and approved by Sophia Reynolds. Self-hosted Plus Jakarta Sans + Inter, Lucide icons (`Icon.astro`), skyline SVG, license ribbon. Record: `marketing/design-review-2026-11-19.md`.
-- **Leads:** all leads go to the **Housecall Pro booking link** (`business.bookingUrl`). `business.leadCapture = 'housecall-pro'` makes every `LeadForm` render `BookingPanel`. Emergencies lead with Call. Don't re-enable forms without the owner.
+- **Leads:** all leads go to the **CRM's own booking page** `https://aircareprohvac.com/crm/#/book` (`business.bookingUrl`; owner 2026-12-16: Housecall Pro is being closed; before that the Housecall Pro booking link). Each booking lands in the CRM Pipeline and fires a "New online booking" bell + phone alert. `business.leadCapture = 'housecall-pro'` makes every `LeadForm` render `BookingPanel`. Emergencies lead with Call. Don't re-enable forms without the owner.
 - **Headline:** `heroHeadline()` in `business.ts`: "No heat tonight? Call or text, day or night." (Nov–Feb), "Furnace, boiler and AC service from one Chicago crew." (rest of year).
 - **Photos:** use the owner's real job photos (`src/data/photos.ts`, from aircareprohvac.com). No stock photos posing as the team.
 - **Approval:** Sophia Reynolds gives final approval inside the team. Publishing happens only when the owner merges to `main`.
@@ -151,7 +151,7 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | Phone | **(773) 644-8227** · `tel:+17736448227` (calls and texts) |
 | Email | info@aircareprohvac.com |
 | Website | https://aircareprohvac.com |
-| Booking | Housecall Pro (`business.bookingUrl` = `book.housecallpro.com/book/CHICAGO-AIRCARE-PRO/…`), renamed by the owner 2026-11-22 |
+| Booking | CRM booking page `https://aircareprohvac.com/crm/#/book` (`business.bookingUrl`, owner 2026-12-16; GBP Book button `?src=gbp`). Housecall Pro is being closed. |
 | Hours | 24/7, every day, nights and holidays |
 | License | City of Chicago License #3065598 |
 | Credentials | NATE-certified techs · EPA 608 · BBB accredited · Comfortmaker dealer |
@@ -205,7 +205,7 @@ Known NAP issues: duplicate LocalBusiness schema on the live site (unformatted p
 | Comfort Club signups | TODO | $150 (placeholder) | TODO |
 
 - **Lead playbook (owner to-do, ranked channels):** `marketing/lead-gen/lead-channels-playbook.md` (Olivia Bennett).
-- **Lead destination:** **Housecall Pro booking link** (owner decision 2026-11-19). On-page forms are off (`leadCapture: 'housecall-pro'`).
+- **Lead destination:** **CRM booking page** `/crm/#/book` (owner 2026-12-16; Housecall Pro link before). On-page forms are off (`leadCapture: 'housecall-pro'`).
 - **Analytics:** GTM `GTM-K3PBQCR9` (installed on the live site) → GA4 `G-J25SG73ES5` (Google tag inside GTM, enhanced measurement on; verified 2026-11-19). Reporting: `ga4/latest.md` on the `seo-data` branch (free service account). Custom click events → GA4: owner step in GTM, see `marketing/lead-gen/tracking-plan.md`
 - **Built in this repo (Sprint 1):** forms on 60 pages, tap-to-text on every page, tracked booking clicks, lead scoring, Comfort Club signup. **Still open:** Comfort Club pricing, CRM endpoint. Google review link live (`business.googleReviewUrl`, `/review/` page, QR in `marketing/reviews/`)
 - **Financing partner:** none named (owner 2026-12-15: Optimus dropped; maybe Wisetack later, outside Housecall Pro; never name a lender anywhere). **Call tracking / baseline leads:** TODO

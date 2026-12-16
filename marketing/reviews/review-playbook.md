@@ -11,7 +11,7 @@ Owners: **Hannah Carter** (profiles), **Rachel Morgan** (requests and tracking) 
 ## The routine after every job (2 minutes)
 1. **At the end of the job, in person:** "An honest Google review really helps a small Chicago company like ours. I'll text you the link." (Ask every customer, not only the happy ones.)
 2. **Within 2 hours, by text** (automatic in Housecall Pro → Settings → Review requests, or send manually).
-3. **3 days later:** one reminder if there's no review. Never more than one.
+3. **3 days later:** one reminder if there's no review. Never more than one. The CRM lists it in Follow-ups as "Review reminder" (owner 2026-12-16). **No gift, discount or 10% off for a review:** Google's policy forbids any incentive for a review and removes incentivized reviews; the profile can lose features. A discount can be offered for something else (a referral, joining Comfort Club), never tied to a review.
 4. **Reply to every new review the same day, within a few hours** (owner rule 2026-12-15). A scheduled check every 3 hours (8 AM to 8 PM Chicago) reads new Google reviews, Hannah drafts the reply per the rules below, and it posts through the GBP API. 1–2 star reviews are drafted and sent to the owner first, never posted without his OK.
 
 ## Text message (SMS)

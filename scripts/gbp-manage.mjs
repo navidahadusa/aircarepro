@@ -105,6 +105,34 @@ async function serviceArea() {
   say(`service area: removed ${places.filter((p) => rm.has(p.placeName.toLowerCase())).map((p) => p.placeName).join('; ')}`);
 }
 
+// --- booking button (Place Actions API): owner-approved appointment link -----------------------------------
+// marketing/gbp/place-actions.json {approved: "owner YYYY-MM-DD ...", appointment: "https://..."}.
+// Updates editable APPOINTMENT links that point elsewhere (e.g. the old Housecall Pro page), or adds one. Never deletes.
+const PA = 'https://mybusinessplaceactions.googleapis.com/v1';
+const listPlaceActions = async () => (await get(`${PA}/${location.name}/placeActionLinks`)).placeActionLinks ?? [];
+async function placeActions() {
+  const f = 'marketing/gbp/place-actions.json';
+  if (!existsSync(f)) { say('place actions: no change file'); return; }
+  const want = JSON.parse(readFileSync(f, 'utf8'));
+  if (!/^owner \d{4}-\d{2}-\d{2}/.test(want.approved ?? '')) throw new Error('place-actions.json needs "approved": "owner YYYY-MM-DD ..."');
+  if (!/^https:\/\/aircareprohvac\.com\//.test(want.appointment ?? '')) throw new Error('appointment link must be on aircareprohvac.com');
+  const links = await listPlaceActions();
+  say(`place actions now: ${links.map((l) => `${l.placeActionType} ${l.uri} (${l.isEditable ? 'editable' : 'not editable'})`).join(' | ') || 'none'}`);
+  const mine = links.filter((l) => l.placeActionType === 'APPOINTMENT' && l.isEditable);
+  if (mine.some((l) => l.uri === want.appointment)) { say('place actions: appointment link already set'); return; }
+  if (mine.length) {
+    for (const l of mine) {
+      if (DRY) { say(`place actions (dry run): would change ${l.uri} → ${want.appointment}`); continue; }
+      await call('PATCH', `${PA}/${l.name}?updateMask=uri`, { uri: want.appointment });
+      say(`place actions: changed ${l.uri} → ${want.appointment}`);
+    }
+  } else {
+    if (DRY) { say(`place actions (dry run): would add APPOINTMENT ${want.appointment}`); return; }
+    await call('POST', `${PA}/${location.name}/placeActionLinks`, { uri: want.appointment, placeActionType: 'APPOINTMENT', isPreferred: true });
+    say(`place actions: added APPOINTMENT ${want.appointment}`);
+  }
+}
+
 // --- today's post from the drafts file --------------------------------------------------------------------
 function draftPosts() {
   const md = readFileSync('marketing/content/gbp-post-drafts.md', 'utf8');
@@ -192,6 +220,7 @@ async function audit() {
 
 if (MODE === 'profile') await applyProfile();
 if (MODE === 'service-area') await serviceArea();
+if (MODE === 'booking-link') await placeActions();
 if (MODE === 'auto') {
   for (const [k, fn] of [['post', postToday], ['photo', photoToday], ['replies', replies]]) {
     try { await fn(); } catch (e) { say(`${k}: ERROR ${e.message}`); }

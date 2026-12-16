@@ -243,6 +243,16 @@ details.card summary { cursor: pointer; font-weight: 600; }
 
 /* v4b: booking, photos */
 .book form { max-width: 760px; }
+.book form h2 { font-size: 1rem; margin: .75rem 0 0; padding-top: .5rem; border-top: 1px solid var(--line, #e3e8ef); }
+.book form h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.book fieldset.choice { border: 0; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.book fieldset.choice legend { font-weight: 600; margin-bottom: .35rem; padding: 0; }
+.book label.radio { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .75rem; border: 1px solid var(--line, #d5dce5); border-radius: 10px; font-weight: 500; }
+.book label.radio input { width: 20px; min-height: 20px; margin: 0; }
+.book label.radio:has(input:checked) { border-color: var(--brand, #12305a); background: #eef3fa; }
+.book label small { display: block; color: var(--muted); font-size: .75rem; margin-top: .25rem; font-weight: 400; }
+.book label.check { min-height: 44px; align-items: flex-start; font-weight: 400; }
+.book label.check input { margin-top: .15rem; flex: none; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .linkrow { display: grid; grid-template-columns: 170px 1fr auto auto; gap: .5rem; align-items: center; margin-bottom: .5rem; }
 .linkrow input { font-size: .8125rem; }
