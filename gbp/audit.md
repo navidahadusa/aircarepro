@@ -268,4 +268,4 @@ When the furnace or boiler sto
 
 ## Actions this run
 - place actions now: APPOINTMENT https://book.housecallpro.com/book/CHICAGO-AIRCARE-PRO/8d48b75104b0455da0f38ddcf1519bd3?v2=true&lead_source=google&merchant_id=6884dfa5-766c-4b29-94ff-e2b7e0d607b0 (not editable)
-- place actions (dry run): would add APPOINTMENT https://aircareprohvac.com/crm/#/book?src=gbp
+- place actions: added APPOINTMENT https://aircareprohvac.com/crm/#/book?src=gbp
