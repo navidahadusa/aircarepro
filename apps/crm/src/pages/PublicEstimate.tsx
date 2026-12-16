@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { imageUrl, markViewed, money, OPTS, publicApprove, publicEstimate, type Opt, type PublicEstimate } from '../lib/db';
+import { imageUrl, markViewed, money, OPTS, publicApprove, publicEstimate, publicFinancing, type Opt, type PublicEstimate } from '../lib/db';
 import { SignaturePad } from '../components/Sign';
 
 const OPT_LABEL: Record<Opt, string> = { good: 'Good', better: 'Better', best: 'Best' };
@@ -15,9 +15,10 @@ export default function PublicEstimatePage({ token }: { token: string }) {
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [fin, setFin] = useState<{ url: string; min: number }>({ url: '', min: 2000 });
 
   const load = () => publicEstimate(token).then((x) => { setE(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); });
-  useEffect(() => { load(); markViewed('estimate', token); }, [token]);
+  useEffect(() => { load(); markViewed('estimate', token); publicFinancing().then(setFin).catch(() => {}); }, [token]);
 
   if (loading) return <div className="public"><p>Loading…</p></div>;
   if (!e) return <div className="public"><div className="card"><h1>Estimate not found</h1><p>This link may be wrong or no longer active. Please call us.</p>{err && <p className="err">{err}</p>}</div></div>;
@@ -27,6 +28,8 @@ export default function PublicEstimatePage({ token }: { token: string }) {
   const proposal = !!e.options;
   const chosenItems = choice === 'single' ? e.items : choice ? optItems(choice) : [];
   const locked = e.status === 'approved' || e.status === 'declined' || done;
+  const finOk = (amount: number) => !!fin.url && amount >= fin.min && e.status !== 'declined';
+  const topTotal = proposal ? Math.max(0, ...OPTS.filter((o) => optItems(o).length).map((o) => sum(optItems(o)))) : sum(e.items);
 
   async function submit() {
     if (name.trim().length < 2) { setErr('Please type your full name.'); return; }
@@ -69,6 +72,7 @@ export default function PublicEstimatePage({ token }: { token: string }) {
               {e.options![o].description && <p className="desc-block">{e.options![o].description}</p>}
               {list(optItems(o))}
               <p className="price">{money(sum(optItems(o)))}</p>
+              {finOk(sum(optItems(o))) && <p className="hint fin-note">Monthly payments available</p>}
               {!locked && !e.signed && <button onClick={() => setChoice(o)}>Choose {e.options![o].title}</button>}
             </div>
           ))}
@@ -78,6 +82,15 @@ export default function PublicEstimatePage({ token }: { token: string }) {
           {list(e.items)}
           <p className="price">{money(sum(e.items))}</p>
           {!locked && !e.signed && <button onClick={() => setChoice('single')}>Approve this estimate</button>}
+        </div>
+      )}
+
+      {finOk(topTotal) && (
+        <div className="card finance noprint">
+          <h2>Prefer monthly payments?</h2>
+          <p>Projects of {money(fin.min)} or more can be paid over time with Wisetack. Checking your options takes a few minutes and won't affect your credit score. Financing is subject to approval.</p>
+          <a className="btn ghost" href={fin.url} target="_blank" rel="noopener">See monthly payment options</a>
+          <p className="hint">Use the total of the option you like as the amount. You can check before you decide, then choose and sign here.</p>
         </div>
       )}
 

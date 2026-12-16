@@ -403,3 +403,4 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
 
 .public .finance { border-left: 4px solid var(--brand, #12305a); }
 .public .finance h2 { margin-top: 0; }
+.public .fin-note { margin: -.25rem 0 .5rem; color: var(--brand, #12305a); font-weight: 600; }
