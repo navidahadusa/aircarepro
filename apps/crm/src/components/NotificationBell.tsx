@@ -13,6 +13,7 @@ function ago(iso: string) {
   return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 function target(n: Notif) {
+  if (n.job_id) return `#/job/${n.job_id}`;
   if (n.estimate_id) return `#/estimate/${n.estimate_id}`;
   if (n.invoice_id) return `#/invoice/${n.invoice_id}`;
   if (n.kind === 'booking') return '#/leads';
@@ -20,8 +21,9 @@ function target(n: Notif) {
   return '#/today';
 }
 
-/** Bell in the header: customers opening estimates, invoices and the portal, approvals, online payments and bookings. */
-export default function NotificationBell() {
+/** Bell in the header. Owner/office: customers opening estimates, invoices and the portal, approvals, online payments, bookings.
+ *  Technicians: their own jobs (assigned, time changed, taken off their schedule, canceled). */
+export default function NotificationBell({ tech = false }: { tech?: boolean }) {
   const [items, setItems] = useState<Notif[]>([]);
   const [open, setOpen] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
@@ -96,7 +98,7 @@ export default function NotificationBell() {
             <button role="tab" aria-selected={unreadOnly} className={unreadOnly ? 'on' : ''} onClick={() => setUnreadOnly(true)}>Unread{unread.length ? ` (${unread.length})` : ''}</button>
           </div>
           {shown.length === 0 ? (
-            <p className="empty bell-empty">{unreadOnly ? 'Nothing unread.' : 'You’ll see it here when a customer opens an estimate, invoice or portal link, approves, pays online or books online.'}</p>
+            <p className="empty bell-empty">{unreadOnly ? 'Nothing unread.' : tech ? 'You’ll see it here when a job is assigned to you, its time changes, or it is canceled.' : 'You’ll see it here when a customer opens an estimate, invoice or portal link, approves, pays online or books online.'}</p>
           ) : (
             <ul className="bell-list">
               {shown.map((n) => (
