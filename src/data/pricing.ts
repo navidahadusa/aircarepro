@@ -37,15 +37,16 @@ export const acModel = 'Comfortmaker 14.3 SEER2 central air with matching coil (
 
 export const uvAddon = { label: 'APCO UV air purifier light', price: 1275 };
 
-/** Add-ons (owner 2026-12-16). One humidifier and one thermostat at most. */
+/** Add-ons (owner 2026-12-16). One humidifier and one thermostat at most. Humidifiers: AprilAire (owner); Nest: the standard
+ *  Nest Thermostat, not the Learning model (owner). */
 export const humidifiers = [
-  { id: 'hbypass', label: 'Bypass humidifier', price: 1120 },
-  { id: 'hpower', label: 'Power humidifier', price: 1310 },
+  { id: 'hbypass', label: 'AprilAire bypass humidifier', note: 'Uses the furnace airflow; adds moisture through the winter.', price: 1120 },
+  { id: 'hpower', label: 'AprilAire fan-powered humidifier', note: 'Its own fan pushes more moisture, for bigger or drier homes.', price: 1310 },
 ];
 export const airCleaner = { label: 'Media filter air cleaner', price: 1100 };
 export const thermostats = [
-  { id: 'ecobee', label: 'ecobee smart thermostat', price: 430 },
-  { id: 'nest', label: 'Google Nest thermostat', price: 430 },
+  { id: 'ecobee', label: 'ecobee smart thermostat', note: 'Control it from your phone.', price: 430 },
+  { id: 'nest', label: 'Google Nest Thermostat', note: 'Control it from your phone.', price: 430 },
 ];
 
 /** Water heaters (owner 2026-12-16): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).

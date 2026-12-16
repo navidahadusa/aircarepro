@@ -19,6 +19,9 @@ import acImg from '../../assets/products/comfortmaker-n5a5s-ac.png';
 import wh40Img from '../../assets/products/aosmith-proline-40-atmospheric.jpg';
 import wh50Img from '../../assets/products/aosmith-proline-50-atmospheric.jpg';
 import wh50pvImg from '../../assets/products/aosmith-proline-xe-50-power-vent.jpg';
+import aprBypassImg from '../../assets/products/aprilaire-bypass-humidifier.jpg';
+import aprPowerImg from '../../assets/products/aprilaire-power-humidifier.jpg';
+import nestImg from '../../assets/products/google-nest-thermostat.jpg';
 import {
   acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers,
   airCleaner, thermostats, waterHeaters, waterHeaterDiscount,
@@ -30,6 +33,7 @@ const data = {
 };
 const tierImg: Record<string, ImageMetadata> = { basic: f80Img, basic2: f80Img, better: f96Img, best: f96vsImg };
 const whImg: Record<string, ImageMetadata> = { wh40: wh40Img, wh50: wh50Img, wh50pv: wh50pvImg };
+const addonImg: Record<string, ImageMetadata> = { hbypass: aprBypassImg, hpower: aprPowerImg, ecobee: photos.ecobeeZoneThermostat.src, nest: nestImg };
 const thumb = { widths: [72, 144], sizes: '72px', quality: 70, loading: 'lazy' as const };
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -120,19 +124,19 @@ const gallery = [
             <label><input type="checkbox" name="uv" /><Image class="th" src={photos.uvSanitizer.src} alt="APCO UV light we installed on a furnace duct" {...thumb} /><span><strong>{uvAddon.label}</strong>+{money(uvAddon.price)} · with a complete system, your discount goes to {pct(packageDiscount.furnaceAcUv)}</span></label>
             <label><input type="checkbox" name="cleaner" /><span><strong>{airCleaner.label}</strong>+{money(airCleaner.price)}</span></label>
           </div>
-          <div class="two">
-            <label class="ip-select">Whole-home humidifier
-              <select name="hum">
-                <option value="">No humidifier</option>
-                {humidifiers.map((h) => <option value={h.id}>{h.label} (+{money(h.price)})</option>)}
-              </select>
-            </label>
-            <label class="ip-select">Smart thermostat
-              <select name="tstat">
-                <option value="">Keep my thermostat</option>
-                {thermostats.map((t) => <option value={t.id}>{t.label} (+{money(t.price)})</option>)}
-              </select>
-            </label>
+          <p class="sub">Whole-home humidifier</p>
+          <div class="ip-choices">
+            <label><input type="radio" name="hum" value="" checked /><span><strong>No humidifier</strong></span></label>
+            {humidifiers.map((h) => (
+              <label><input type="radio" name="hum" value={h.id} /><Image class="th" src={addonImg[h.id]} alt={h.label} {...thumb} /><span><strong>{h.label}</strong>{h.note}</span><em>+{money(h.price)}</em></label>
+            ))}
+          </div>
+          <p class="sub">Smart thermostat</p>
+          <div class="ip-choices">
+            <label><input type="radio" name="tstat" value="" checked /><span><strong>Keep my thermostat</strong></span></label>
+            {thermostats.map((t) => (
+              <label><input type="radio" name="tstat" value={t.id} /><Image class="th" src={addonImg[t.id]} alt={t.label} {...thumb} /><span><strong>{t.label}</strong>{t.note}</span><em>+{money(t.price)}</em></label>
+            ))}
           </div>
         </fieldset>
 
@@ -160,7 +164,7 @@ const gallery = [
         <ul class="ip-incl">
           {included.map((i) => <li data-when={i.when}>{i.text}</li>)}
         </ul>
-        <p class="hint ip-fine">Product photos: Comfortmaker and A.O. Smith. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
+        <p class="hint ip-fine">Product photos: Comfortmaker, A.O. Smith, AprilAire and Google. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
       </aside>
     </div>
@@ -333,8 +337,6 @@ const gallery = [
   .ip-checks input { width: 20px; height: 20px; margin-top: .15rem; flex: none; }
   .ip-checks span { display: grid; gap: .15rem; color: var(--muted); font-size: .93rem; }
   .ip-checks strong { color: var(--navy-900); font-size: 1rem; }
-  .two { display: grid; gap: 0 1rem; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 600px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ip-select { display: grid; gap: .35rem; font-weight: 600; margin-top: .75rem; }
   .ip-select select { min-height: 48px; padding: 0 .75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
   .wh-deal { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .75rem; padding: .6rem .8rem; border-radius: 10px; background: #e8f5ee; color: #14532d; }
