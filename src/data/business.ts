@@ -136,8 +136,8 @@ const area = (name: string, group: AreaGroup, slug?: string): ServiceArea => ({
 export const business: Business = {
   name: 'CHICAGO AIRCARE PRO',
   displayName: 'Chicago Aircare Pro',
-  // Legal rebrand approved by the owner (2026-11-19): Shad Heating and Cooling LLC → CHICAGO AIRCARE PRO.
-  legalName: 'CHICAGO AIRCARE PRO',
+  // Owner 2026-12-16: the legal entity is still "Shad Heating and Cooling LLC", doing business as CHICAGO AIRCARE PRO.
+  // legalName is left out of the public schema on purpose (the brand is the DBA; no old name on the site).
   rebrand: {
     from: 'Shad Heating and Cooling LLC',
     to: 'CHICAGO AIRCARE PRO',
