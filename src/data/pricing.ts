@@ -51,14 +51,27 @@ export const thermostats = [
 export const packageDiscount = { furnaceAc: 0.05, furnaceAcUv: 0.10 };
 export const RANGE_PCT = 0.10;
 
-/** What every installed price includes (owner 2026-12-16). `furnace: true` items apply when a furnace is part of the job. */
-export const included = [
-  { text: 'Removal and disposal of the old equipment', furnace: false },
-  { text: 'New plenum', furnace: true },
-  { text: 'New filter base', furnace: true },
-  { text: 'Permit', furnace: false },
-  { text: '10-year manufacturer parts warranty', furnace: false },
-  { text: '1-year labor warranty', furnace: false },
+/** What the installed price includes, at no extra charge (owner 2026-12-16: required work is part of the job, never priced
+ *  separately). `when`: all · furnace (any furnace) · f80 (80% furnaces) · f96 (96% furnaces) · ac. Items come from the owner's
+ *  install-scope list in the CRM estimate templates plus the venting the owner named (flue pipe; PVC exhaust and fresh air). */
+export type IncludedWhen = 'all' | 'furnace' | 'f80' | 'f96' | 'ac';
+export const included: { text: string; when: IncludedWhen }[] = [
+  { text: 'Removal and disposal of the old equipment', when: 'all' },
+  { text: 'New plenum', when: 'furnace' },
+  { text: 'New filter base', when: 'furnace' },
+  { text: 'Custom sheet-metal transition to your ductwork', when: 'furnace' },
+  { text: 'New hard-pipe gas connection', when: 'furnace' },
+  { text: 'Furnace raised on blocks off the floor', when: 'furnace' },
+  { text: 'New flue pipe to the chimney', when: 'f80' },
+  { text: 'New PVC exhaust and fresh-air pipes for the furnace', when: 'f96' },
+  { text: 'Condensate drain line', when: 'f96' },
+  { text: 'Water heater venting updated when the chimney setup changes', when: 'f96' },
+  { text: 'New outdoor disconnect box, electrical whip and breaker', when: 'ac' },
+  { text: 'Refrigerant line set flushed and conditioned', when: 'ac' },
+  { text: 'Custom sheet metal for the new coil', when: 'ac' },
+  { text: 'Permit', when: 'all' },
+  { text: '10-year manufacturer parts warranty', when: 'all' },
+  { text: '1-year labor warranty', when: 'all' },
 ];
 
 export const furnacePrice = (sizeId: string, tierId: string) => {

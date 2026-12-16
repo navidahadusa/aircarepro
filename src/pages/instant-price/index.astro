@@ -86,9 +86,9 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
         <p class="ip-disc" id="ip-disc" hidden></p>
         <p class="ip-monthly">Monthly payments available, subject to approval.</p>
         <a class="btn btn-primary big" id="ip-book" href={business.bookingUrl} target="_blank" rel="noopener" data-track="click_book_online" data-placement="instant_price">Book my free in-home estimate</a>
-        <p class="ip-label ip-inc-h">Included</p>
+        <p class="ip-label ip-inc-h">Included at no extra charge</p>
         <ul class="ip-incl">
-          {included.map((i) => <li data-furnace={i.furnace ? '1' : undefined}>{i.text}</li>)}
+          {included.map((i) => <li data-when={i.when}>{i.text}</li>)}
         </ul>
         <p class="hint ip-fine">Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after a free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
@@ -133,7 +133,11 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
       const disc = sys === 'both' ? (uv ? d.disc.furnaceAcUv : d.disc.furnaceAc) : 0;
       lo = lo * (1 - disc); hi = hi * (1 - disc) * (1 + d.range);
       const dEl = $('ip-disc'); dEl.hidden = !disc; dEl.textContent = disc ? `Includes your ${Math.round(disc * 100)}% complete-system discount${uv ? ' with the APCO UV light' : ''}.` : '';
-      f.closest('.ip')!.querySelectorAll<HTMLElement>('[data-furnace]').forEach((li) => { li.hidden = sys === 'ac'; });
+      const hasF = sys !== 'ac', hasA = sys !== 'furnace', f96 = tierId === 'better' || tierId === 'best';
+      f.closest('.ip')!.querySelectorAll<HTMLElement>('[data-when]').forEach((li) => {
+        const w = li.dataset.when;
+        li.hidden = !(w === 'all' || (w === 'furnace' && hasF) || (w === 'f80' && hasF && !f96) || (w === 'f96' && hasF && f96) || (w === 'ac' && hasA));
+      });
       $('ip-price').textContent = `${money(lo)} – ${money(hi)}`;
       $('ip-mini').textContent = $('ip-price').textContent;
       const unsure = (sys !== 'ac' && fsize === 'unsure') || (sys !== 'furnace' && asize === 'unsure');
