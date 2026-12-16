@@ -25,8 +25,9 @@ export default function SettingsPage() {
   const num = (k: keyof Settings) => (e: React.ChangeEvent<HTMLInputElement>) => setS({ ...s, [k]: e.target.value.replace(/[^\d.]/g, '') });  // kept as typed, converted on save
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const NUMS = ['tax_rate', 'invoice_due_days', 'estimate_followup_days', 'invoice_reminder_days', 'review_delay_days', 'plan_notice_days'] as const;
+    const NUMS = ['tax_rate', 'invoice_due_days', 'estimate_followup_days', 'invoice_reminder_days', 'review_delay_days', 'plan_notice_days', 'financing_min'] as const;
     const clean = { ...s! } as Settings; for (const k of NUMS) (clean as unknown as Record<string, number>)[k] = Number(s![k] ?? 0) || 0;
+    if (s!.financing_min === undefined || String(s!.financing_min) === '') clean.financing_min = 2000;
     try { await saveSettings(clean); setSaved('Saved'); setTimeout(() => setSaved(''), 1500); } catch (x) { setErr((x as Error).message); }
   }
   const term = (k: keyof typeof DRAFT, label: string, help: string) => (
@@ -80,6 +81,12 @@ export default function SettingsPage() {
           <h2 className="wide">Invoices</h2>
           <label>Sales tax % (0 if you don't charge it)<input inputMode="decimal" value={s.tax_rate ?? 0} onChange={num('tax_rate')} /></label>
           <label>Invoice due in (days, 0 = on receipt)<input inputMode="numeric" value={s.invoice_due_days ?? 0} onChange={num('invoice_due_days')} /></label>
+        </div>
+        <div className="card grid">
+          <h2 className="wide">Financing (Wisetack)</h2>
+          <p className="hint wide">Shown on the customer's invoice page when the balance is at or above the minimum. Leave the link empty to hide financing everywhere.</p>
+          <label className="wide">Wisetack Prequal Link<span className="hint">Wisetack merchant portal → Account settings → Merchant information → copy the Prequal Link.</span><input type="url" value={s.financing_url ?? ''} onChange={set('financing_url')} placeholder="https://…" /></label>
+          <label>Show on invoices from ($)<input inputMode="decimal" value={s.financing_min ?? 2000} onChange={num('financing_min')} /></label>
         </div>
         <div className="card grid">
           <h2 className="wide">Follow-ups (automations)</h2>
