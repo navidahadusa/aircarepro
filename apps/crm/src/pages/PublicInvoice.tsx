@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { invoiceSubtotal, invoiceTotal, markViewed, money, publicInvoice, publicSignInvoice, type PublicInvoice } from '../lib/db';
+import { invoiceSubtotal, invoiceTotal, markViewed, money, publicFinancing, publicInvoice, publicSignInvoice, type PublicInvoice } from '../lib/db';
 import { SignaturePad } from '../components/Sign';
 
 /** What the customer sees from the invoice link: the invoice and a Pay button (QuickBooks). No login. */
@@ -11,8 +11,9 @@ export default function PublicInvoicePage({ token }: { token: string }) {
   const [sig, setSig] = useState<string | null>(null);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [fin, setFin] = useState<{ url: string; min: number }>({ url: '', min: 2000 });
   const load = () => publicInvoice(token).then((x) => { setInv(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); });
-  useEffect(() => { markViewed('invoice', token); load(); }, [token]);
+  useEffect(() => { markViewed('invoice', token); load(); publicFinancing().then(setFin).catch(() => {}); }, [token]);
   async function sign() {
     setErr(''); setBusy(true);
     try { await publicSignInvoice(token, name, sig!); await load(); } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
@@ -75,6 +76,14 @@ export default function PublicInvoicePage({ token }: { token: string }) {
         </>
       ) : (
         <><p className="ok">✓ Signed by {inv.signer_name ?? 'you'}. Thank you.</p><p className="card">To pay, call or text {inv.company.phone}.</p></>
+      )}
+      {fin.url && balance >= fin.min && inv.status !== 'paid' && inv.status !== 'void' && (
+        <div className="card finance noprint">
+          <h2>Prefer monthly payments?</h2>
+          <p>For invoices of {money(fin.min)} or more you can pay over time with Wisetack. Checking your options takes a few minutes and won't affect your credit score. Financing is subject to approval.</p>
+          <a className="btn ghost" href={fin.url} target="_blank" rel="noopener">See monthly payment options</a>
+          <p className="hint">Use {money(balance)} as the amount. If you're approved, we'll take care of the rest with you.</p>
+        </div>
       )}
       <p className="hint">Questions? Call or text {inv.company.phone} · {inv.company.email}.</p>
     </div>

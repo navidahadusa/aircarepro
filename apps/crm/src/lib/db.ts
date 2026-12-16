@@ -39,7 +39,7 @@ export interface EstimateItem extends Omit<JobItem, 'job_id'> { estimate_id: str
 export interface Signature { id: string; doc_type: 'estimate' | 'work_authorization' | 'completion' | 'consumer_rights' | 'invoice'; doc_id: string; signer_name: string; signature_png: string; terms_text: string; amount: number | null; items_snapshot: unknown; collected_by: string | null; lat: number | null; lng: number | null; user_agent: string; signed_at: string }
 export interface Settings { id: number; company_name: string; company_phone: string; company_email: string; license: string; terms_estimate: string; terms_authorization: string; terms_completion: string; msg_scheduled: string; msg_on_the_way: string; msg_estimate: string; msg_invoice: string;
   review_url?: string; tax_rate?: number; invoice_due_days?: number; estimate_followup_days?: number; invoice_reminder_days?: number; review_delay_days?: number; plan_notice_days?: number;
-  msg_lead_reply?: string; msg_reminder?: string; msg_estimate_followup?: string; msg_invoice_reminder?: string; msg_review?: string; msg_plan_due?: string }
+  msg_lead_reply?: string; msg_reminder?: string; msg_estimate_followup?: string; msg_invoice_reminder?: string; msg_review?: string; msg_plan_due?: string; financing_url?: string; financing_min?: number }
 export interface InvoiceLine { name: string; description: string; qty: number; unit_price: number }
 export interface Invoice { view_count?: number; first_viewed_at?: string | null; last_viewed_at?: string | null; id: string; number?: number; customer_id: string; job_id: string | null; status: 'draft' | 'sent' | 'partial' | 'paid' | 'void'; items: InvoiceLine[]; tax_rate: number; notes: string; due_date: string | null; payment_link: string; paid_at: string | null; paid_method: string; sent_at: string | null; public_token?: string; created_by: string | null; created_at: string; qbo_id?: string; qbo_doc_number?: string; qbo_synced_at?: string | null; signed_at?: string | null; signer_name?: string | null }
 export type PayMethod = 'cash' | 'check' | 'card' | 'zelle' | 'financing' | 'quickbooks' | 'other';
@@ -275,6 +275,13 @@ export async function publicInvoice(t: string): Promise<PublicInvoice | null> {
   const { data, error } = await supabase.rpc('public_invoice', { t });
   if (error) throw error;
   return data as PublicInvoice | null;
+}
+/** Financing link (Wisetack Prequal Link) and the minimum invoice amount, for the customer pages. Empty url = off. */
+export async function publicFinancing(): Promise<{ url: string; min: number }> {
+  if (!supabase) { const st = demoLoad().settings[0] as unknown as Settings; return { url: st?.financing_url ?? '', min: Number(st?.financing_min ?? 2000) }; }
+  const { data, error } = await supabase.rpc('public_financing');
+  if (error || !data) return { url: '', min: 2000 };
+  return { url: String((data as { url: string }).url ?? ''), min: Number((data as { min: number }).min ?? 2000) };
 }
 /** Customer signs the invoice from the link (required before the Pay button shows). */
 export async function publicSignInvoice(t: string, signer: string, sig: string): Promise<void> {
