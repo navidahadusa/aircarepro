@@ -83,7 +83,7 @@ export interface Business {
   /** Optional separate SMS-capable number (E.164). Falls back to phoneE164. */
   smsE164?: string;
   email: string;
-  /** Online booking (Housecall Pro). */
+  /** Online booking page (the CRM's /crm/#/book since 2026-12-16; Housecall Pro before). */
   bookingUrl?: string;
   /**
    * Where leads go. 'housecall-pro' (owner decision 2026-11-19): every lead CTA sends
@@ -159,7 +159,8 @@ export const business: Business = {
   phoneE164: PHONE_E164,
   email: 'info@aircareprohvac.com',
   // Housecall Pro booking page (owner's widget code 2026-11-22: token unchanged, orgName CHICAGO-AIRCARE-PRO).
-  bookingUrl: 'https://book.housecallpro.com/book/CHICAGO-AIRCARE-PRO/8d48b75104b0455da0f38ddcf1519bd3?v2=true',
+  // Owner 2026-12-16: Housecall Pro is being closed; bookings go to the CRM's own booking page (lead + bell/phone alert).
+  bookingUrl: 'https://aircareprohvac.com/crm/#/book',
   leadCapture: 'housecall-pro',
   // Live site and schema publish no street address → service-area business.
   showAddress: false,

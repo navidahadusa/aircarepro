@@ -2,7 +2,7 @@
 /**
  * Lead capture card for leadCapture = 'housecall-pro' (owner decision 2026-11-19).
  * Owners: Rachel Morgan (flow/tracking) + Chloe Vance (design).
- * Planned work → "Book online" (Housecall Pro, primary). Emergencies → Call (primary).
+ * Planned work → "Book online" (the CRM booking page, primary; Housecall Pro until 2026-12-16). Emergencies → Call (primary).
  * Every click is tracked before the visitor leaves the site.
  */
 import Icon from './Icon.astro';
@@ -30,7 +30,7 @@ const c = copy[funnel];
     </a>
   ) : (
     <a class="btn btn-primary big" href={business.bookingUrl} target="_blank" rel="noopener" data-track="click_book_online" data-placement={`${placement}_panel`}>
-      <Icon name="calendar" /> {c.bookLabel} <span class="sr-only">(opens Housecall Pro in a new tab)</span>
+      <Icon name="calendar" /> {c.bookLabel} <span class="sr-only">(opens our booking page in a new tab)</span>
     </a>
   )}
 
