@@ -138,25 +138,26 @@ function draftPosts() {
   const md = readFileSync('marketing/content/gbp-post-drafts.md', 'utf8');
   return md.split(/\n(?=## Post · )/).filter((s) => s.startsWith('## Post · ')).map((s) => {
     const head = s.split('\n')[0];
-    const img = s.match(/Image: `marketing\/gbp\/posts\/(\d{4}-\d{2}-\d{2})\.jpg`/);
+    // Image name = date + optional letter (2026-12-28b.jpg) so a date whose post went out early can get a new one.
+    const img = s.match(/Image: `marketing\/gbp\/posts\/((\d{4}-\d{2}-\d{2})[a-z]?)\.jpg`/);
     const url = head.match(/Button: Learn more → (\S+)/)?.[1];
     const text = s.split('\n').slice(1).filter((l) => !/^Image: /.test(l) && !/^Owner posts/i.test(l) && !/^✅/.test(l)).join('\n').trim();
-    return { date: img?.[1], url, text, ownerPosts: /Owner posts|✅ Posted/i.test(s) };
+    return { date: img?.[2], file: img?.[1], key: `post-${img?.[1]}`, url, text, ownerPosts: /Owner posts|✅ Posted/i.test(s) };
   }).filter((p) => p.date);
 }
 async function postDraft(date, { early = false } = {}) {
-  const p = draftPosts().find((d) => d.date === date);
-  if (!p) { say(`post: none scheduled for ${date}`); return; }
-  if (p.ownerPosts) { say(`post: ${date} is marked for the owner, skipped`); return; }
-  if (done(`post-${date}`)) { say(`post: ${date} already published`); return; }
+  const all = draftPosts().filter((d) => d.date === date);
+  if (!all.length) { say(`post: none scheduled for ${date}`); return; }
+  const p = all.find((d) => !d.ownerPosts && !done(d.key));
+  if (!p) { say(`post: ${date} already published or marked for the owner`); return; }
   if (p.text.length > 1500) throw new Error('post text is over 1,500 characters');
   if (/\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}/.test(p.text)) throw new Error('post text must not contain a phone number');
   const body = { languageCode: 'en-US', topicType: 'STANDARD', summary: p.text,
     callToAction: p.url ? { actionType: 'LEARN_MORE', url: p.url } : undefined,
-    media: [{ mediaFormat: 'PHOTO', sourceUrl: `${SITE}/gbp/posts/${date}.jpg` }] };
+    media: [{ mediaFormat: 'PHOTO', sourceUrl: `${SITE}/gbp/posts/${p.file}.jpg` }] };
   if (DRY) { say(`post (dry run): ${date}${early ? ' (early)' : ''} → ${p.url}`); return; }
   const r = await call('POST', `${v4loc}/localPosts`, body);
-  mark(`post-${date}`, `${r.name ?? ''}${early ? ` (posted early on ${today})` : ''}`); say(`post: published ${date}${early ? ` early on ${today}` : ''} (${r.state ?? 'submitted'})`);
+  mark(p.key, `${r.name ?? ''}${early ? ` (posted early on ${today})` : ''}`); say(`post: published ${date}${early ? ` early on ${today}` : ''} (${r.state ?? 'submitted'})`);
 }
 const postToday = () => postDraft(today);
 /** Owner-requested early posting of specific drafts (POST_DATES=YYYY-MM-DD,YYYY-MM-DD). The done marker keeps the daily run from posting them again. */
