@@ -30,8 +30,12 @@ interface Extra { unit: string; zip: string; equipment: string; brand: string; a
  * The extra details (equipment, home, contact preference, how they heard) are written into the lead's notes.
  */
 export default function Book() {
-  const src = new URLSearchParams(location.hash.split('?')[1] ?? '').get('src') ?? 'website';
-  const [b, setB] = useState<BookingRequest>({ name: '', phone: '', email: '', address: '', city: '', service: SERVICES[0], urgency: 'soon', date: '', time: TIMES[0], notes: '', source: src });
+  const qs = new URLSearchParams(location.hash.split('?')[1] ?? '');
+  const src = qs.get('src') ?? 'website';
+  // From the website's online price tool: ?service=…&note=… prefill the request (owner 2026-12-16)
+  const preService = SERVICES.includes(qs.get('service') ?? '') ? qs.get('service')! : SERVICES[0];
+  const preNote = (qs.get('note') ?? '').slice(0, 500);
+  const [b, setB] = useState<BookingRequest>({ name: '', phone: '', email: '', address: '', city: '', service: preService, urgency: preService.includes('estimate') ? 'planned' : 'soon', date: '', time: TIMES[0], notes: preNote, source: src });
   const [x, setX] = useState<Extra>({ unit: '', zip: '', equipment: EQUIPMENT[0], brand: '', age: AGES[0], home: HOMES[0], ownership: OWNERSHIP[0], contact: CONTACT[0], heard: HEARD[0], access: '' });
   const [agree, setAgree] = useState(false);
   const [hp, setHp] = useState(''); // honeypot: real people leave it empty
