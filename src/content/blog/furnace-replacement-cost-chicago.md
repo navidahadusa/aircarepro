@@ -14,7 +14,7 @@ takeaways:
   - "Compare quotes line by line: model, AFUE, capacity, venting, permit"
 faqs:
   - q: "How much does it cost to replace a furnace in Chicago?"
-    a: "It depends on the furnace's size and efficiency, how much the venting and gas line have to change, where it's installed, whether ductwork needs work, and the permit. That's why we don't quote a number without seeing the house. We give free estimates on new systems, with the model and every line item written out."
+    a: "It depends on the furnace's size and efficiency, how much the venting and gas line have to change, where it's installed, whether ductwork needs work, and the permit. With us, a Comfortmaker 80% furnace starts at $3,150 installed for a 40,000–45,000 BTU furnace and runs to $4,980 for 130,000 BTU; a 96% furnace adds 10%. Our online price tool shows your installed range in a minute, and we confirm the exact price in writing after a free visit."
   - q: "Is a 95% furnace worth it in Chicago?"
     a: "For most Chicago homes, yes. Winters are long, so the fuel savings add up, and ENERGY STAR's northern criteria call for 97% AFUE or higher. The trade-off is installation: a high-efficiency furnace vents through PVC pipe and needs a condensate drain, which can add cost in some houses."
   - q: "Why are two furnace quotes so different?"
@@ -99,4 +99,4 @@ None of these automatically means replacement, but they're the moment to compare
 
 We come out, look at the house, the venting, the ducts and the old system, and size the furnace for your home. You get a written estimate with the model and every line item, free on new systems. If the old furnace can reasonably be repaired, we'll tell you that too. Here's [how we think about repair vs. replace](/repair-or-replace-furnace/).
 
-Ready for a number? [Get a free estimate](/free-estimate/) or see [furnace installation](/furnace-installation/). We work across [Chicago](/hvac-chicago/) and the nearby suburbs, and we answer calls and texts 24/7.
+Ready for a number? [See your installed price online](/instant-price/), [get a free estimate](/free-estimate/) or see [furnace installation](/furnace-installation/). We work across [Chicago](/hvac-chicago/) and the nearby suburbs, and we answer calls and texts 24/7.

@@ -22,3 +22,18 @@ Public libraries and township offices in the service area, aldermanic newsletter
 
 ## KPI
 Referring domains to the page, page views, branded searches (Monday KPI table).
+
+## Sources found 2026-12-16 (Olivia Bennett, brand task; WebSearch, official pages only)
+Re-check each one on the day the page is written; dates and numbers change every season.
+
+| Section | Source | What it supports |
+|---|---|---|
+| 2. Bill help | [DCEO: How to apply for LIHEAP](https://dceo.illinois.gov/communityservices/utilitybillassistance/howtoapply.html) | 2026–27 application period (Oct 1, 2026 to Aug 13, 2027 or until funds run out); apply online, at a local agency or by the help line listed on the page |
+| 2. Bill help | [DCEO: LIHEAP FAQs](https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html) | Eligibility questions (income table to be read on the day of writing) |
+| 2. Bill help | [DCEO: Help Illinois Families / community action agencies](https://dceo.illinois.gov/communityservices/homeweatherization/communityactionagencies/helpillinoisfamilies.html) | Where to apply in person |
+| 2. Lower bills | [DCEO: Home weatherization](https://dceo.illinois.gov/communityservices/homeweatherization) | Illinois Home Weatherization Assistance Program |
+| 3. Winter shut-off rules | [83 Ill. Adm. Code 280.135 (ILGA)](https://www.ilga.gov/commission/jcar/admincode/083/083002800I01350R.html) | Winter disconnection rule for gas and electric heat (Dec 1 to Mar 31; conditions in the text) |
+| 3. Winter shut-off rules | [Illinois Attorney General gas and electric consumer brochure](https://illinoisattorneygeneral.gov/Page-Attachments/GasandElectricBrochureEnglish.pdf) | Plain-language consumer rights |
+| 5. CO alarms | [430 ILCS 135, Carbon Monoxide Alarm Detector Act (ILGA)](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2786&ChapterID=39) | Alarm within 15 ft of every sleeping room; owner installs, tenant tests (quote the current text only) |
+
+Still to find on the writing day: PIPP (utility or ICC page), each utility's hardship page (ComEd, Peoples Gas, Nicor Gas, North Shore Gas, Ameren), City of Chicago 311 heat complaint page (already cited on /chicago-heat-ordinance/). No phone numbers, dollar amounts or income limits from news sites; only from the official page.

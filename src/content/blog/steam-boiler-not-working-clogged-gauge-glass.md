@@ -50,7 +50,7 @@ When those passages clog, the glass stops showing the real water level in the bo
 
 The pigtail is a looped pipe that connects the boiler to the pressure control (the pressuretrol) and the pressure gauge. The loop holds water so live steam never hits the control directly. It's a narrow pipe, and the same rust that fills a gauge glass collects in it.
 
-When a pigtail clogs, the pressure control can't read what's going on inside the boiler. That's not something to ignore: the pressure control is one of the things that tells the burner when to run and when to stop.
+When a pigtail clogs, the pressure control can't read what's going on inside the boiler. That's not something to ignore: the pressure control is one of the things that tells the burner when to run and when to stop. A clogged pigtail is also one of the most common reasons a [steam boiler short cycles](/steam-boiler-short-cycling/).
 
 ![Technician holding a rust-packed fitting removed from a steam boiler during cleaning](../../assets/photos/jobs/steam-boiler-pigtail-cleaned.jpg)
 

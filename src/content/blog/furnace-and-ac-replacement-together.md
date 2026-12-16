@@ -16,7 +16,7 @@ faqs:
   - q: "Is it cheaper to replace the furnace and AC at the same time?"
     a: "Usually it costs less than doing them in two separate jobs years apart, because the permit, the duct and electrical changes, the removal and much of the labor happen once. It's still two pieces of equipment, so the total is higher than replacing one. We write out both options so you can compare."
   - q: "How much does it cost to replace a furnace and AC in Chicago?"
-    a: "It depends on the size and efficiency of both units, venting, duct and electrical changes, the refrigerant line set, where the equipment sits and the permit. We don't quote a number without seeing the house. Estimates on new systems are free, with the model numbers and every line item written out."
+    a: "It depends on the size and efficiency of both units, venting, duct and electrical changes, the refrigerant line set, where the equipment sits and the permit. With us, replacing the furnace and AC together takes 5% off both, or 10% with an APCO UV light. Our online price tool shows the installed range for your sizes, and we confirm the exact price in writing after a free visit."
   - q: "Can I replace just the AC and keep my furnace?"
     a: "Yes, if the furnace is fairly new and healthy. The new indoor coil has to match the outdoor unit and fit the furnace, and the furnace blower has to move enough air for the new AC. If the furnace is 15 years old or more, it's worth pricing both."
   - q: "Should I replace my old AC if it uses R-22?"
@@ -76,4 +76,4 @@ Each quote should name:
 
 We look at both systems, the ducts, the venting and the electrical, and give you written options: replace both, or replace one and keep the other, with model numbers and every line item. Estimates on new systems are free.
 
-[Get a free estimate](/free-estimate/), see [furnace installation](/furnace-installation/) and [AC installation](/ac-installation/), or read about [furnace replacement cost in Chicago](/furnace-replacement-cost-chicago/). We answer calls and texts 24/7.
+[See the price for both online](/instant-price/), [get a free estimate](/free-estimate/), see [furnace installation](/furnace-installation/) and [AC installation](/ac-installation/), or read about [furnace replacement cost in Chicago](/furnace-replacement-cost-chicago/). We answer calls and texts 24/7.
