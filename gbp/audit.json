@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T02:19:38.688Z",
-  "today": "2026-12-15",
+  "generatedAt": "2026-12-16T13:51:11.604Z",
+  "today": "2026-12-16",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2479,6 +2479,12 @@
     {
       "date": "2026-12-16",
       "state": "PROCESSING",
+      "summary": "Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.\n\nA steam boi",
+      "cta": "https://aircareprohvac.com/boiler-replacement-cost-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
+      "date": "2026-12-16",
+      "state": "LIVE",
       "summary": "Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed in Lincolnwood.\n\nOn a Lennox furnace we r",
       "cta": "https://aircareprohvac.com/projects/furnace-gas-valve-replacement-lincolnwood/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2555,5 +2561,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 183
+  "mediaCount": 184
 }
