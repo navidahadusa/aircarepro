@@ -10,6 +10,8 @@
 
 The daily run keeps **the next 5 posts ready below** (every 3 days); mark a post ✅ once it's live.
 
+> **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
+
 ---
 
 ## Week of Nov 23 · Button: Call now
@@ -201,5 +203,3 @@ Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed i
 On a Lennox furnace we replaced the gas valve, the part that lets gas into the burners once every safety check has passed. A new Resideo valve went onto the gas line and was wired back to the furnace control.
 
 The same no-flame symptom can come from an igniter, a flame sensor or a pressure switch, so we test the signal at the valve before replacing it. You get the price before any work starts. Furnace repair in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
-
-> **API posting (from 2026-12-06):** `gbp-manage.yml` publishes the post whose image date is today at about 7 AM Chicago (GitHub can start it 1–2 hours late). Its image must also exist at `public/gbp/posts/YYYY-MM-DD.jpg` (copy it there when you make it with `scripts/gbp-post-image.py`). Posts marked "Owner posts" are skipped.
