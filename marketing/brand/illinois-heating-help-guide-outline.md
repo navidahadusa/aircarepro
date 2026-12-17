@@ -37,3 +37,16 @@ Re-check each one on the day the page is written; dates and numbers change every
 | 5. CO alarms | [430 ILCS 135, Carbon Monoxide Alarm Detector Act (ILGA)](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2786&ChapterID=39) | Alarm within 15 ft of every sleeping room; owner installs, tenant tests (quote the current text only) |
 
 Still to find on the writing day: PIPP (utility or ICC page), each utility's hardship page (ComEd, Peoples Gas, Nicor Gas, North Shore Gas, Ameren), City of Chicago 311 heat complaint page (already cited on /chicago-heat-ordinance/). No phone numbers, dollar amounts or income limits from news sites; only from the official page.
+
+## Sources found 2026-12-17 (Olivia Bennett, brand task: PIPP and utility help)
+
+| Section | Source | What it supports |
+|---|---|---|
+| 2. PIPP | [Peoples Gas: Percentage of Income Payment Plan](https://www.peoplesgasdelivery.com/payment-bill/percentage-income-payment-plan) | Peoples Gas page says the State is **not accepting new PIPP applications** (no date on the page) |
+| 2. PIPP | [Nicor Gas: Percentage of Income Payment Plan](https://nicorgas.com/residential/energy-assistance/percentage-of-income-payment-plan) | Nicor says new PIPP applicants are not being taken; current enrollees continue |
+| 2. PIPP | [305 ILCS 20/18 (ILGA)](https://www.ilga.gov/legislation/ilcs/documents/030500200K18.htm) | The law behind PIPP |
+| 2. Utility help | [Peoples Gas: bill assistance](https://www.peoplesgasdelivery.com/payment-bill/assistance) | Assistance options incl. Share the Warmth |
+| 2. Utility help | [North Shore Gas: PIPP page](https://www.northshoregasdelivery.com/payment-bill/percentage-income-payment-plan) | Same status as Peoples Gas |
+
+Decision for the guide: PIPP is described as **closed to new applicants per the utilities' own pages** (link both) and the reader is sent to LIHEAP (DCEO) instead. Re-check on the writing day.
+Still open: an official ComEd page for hardship help (search found only a third-party mention of "Your Neighbor Fund"; not used until the ComEd page itself is found), Nicor Sharing program page, Ameren.
