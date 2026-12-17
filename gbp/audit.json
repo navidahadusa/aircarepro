@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T13:51:11.604Z",
-  "today": "2026-12-16",
+  "generatedAt": "2026-12-17T13:52:04.914Z",
+  "today": "2026-12-17",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2478,7 +2478,7 @@
   "posts": [
     {
       "date": "2026-12-16",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.\n\nA steam boi",
       "cta": "https://aircareprohvac.com/boiler-replacement-cost-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2561,5 +2561,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 184
+  "mediaCount": 185
 }

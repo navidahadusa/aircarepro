@@ -1,9 +1,9 @@
-# GBP audit (2026-12-16)
+# GBP audit (2026-12-17)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 184
+**Hours:** 7 periods · **Photos/videos:** 185
 
 ## Description (679/750)
 
@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 14)
 
-- 2026-12-16 PROCESSING: Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.
+- 2026-12-16 LIVE: Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.
 
 A steam boi
 - 2026-12-16 LIVE: Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed in Lincolnwood.
@@ -285,5 +285,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-16 (PROCESSING)
-- photo: uploaded public/gbp/photos/corroded-boiler-pipe-circulator-flange.jpg
+- post: none scheduled for 2026-12-17
+- photo: uploaded public/gbp/photos/scaled-boiler-feed-valve-removed.jpg
