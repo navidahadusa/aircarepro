@@ -75,6 +75,7 @@ import spacepakOnVan from '../assets/photos/jobs/spacepak-fan-coil-unit-on-van.j
 import furnaceOpenGasValve from '../assets/photos/jobs/lennox-furnace-opened-gas-valve-repair.jpg';
 import newGasValve from '../assets/photos/jobs/new-resideo-gas-valve-lennox-furnace.jpg';
 import oldGasValve from '../assets/photos/jobs/old-honeywell-gas-valve-removed.jpg';
+import blowerMotorSkokie from '../assets/photos/jobs/furnace-blower-motor-removed-skokie.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -120,6 +121,7 @@ export const photos = {
   spacepakOnVan: { src: spacepakOnVan, alt: 'New SpacePak high-velocity central air fan coil unit, still boxed, on the roof rack of our van for an apartment installation in Lincolnwood' },
   furnaceOpenGasValve: { src: furnaceOpenGasValve, alt: 'Lennox gas furnace in Lincolnwood with the upper door off for a gas valve replacement: inducer motor, pressure switch, gas valve and burners' },
   newGasValve: { src: newGasValve, alt: 'New Resideo gas valve installed on the gas line of a Lennox furnace in Lincolnwood, wired to the furnace control' },
+  blowerMotorSkokie: { src: blowerMotorSkokie, alt: 'Furnace blower motor taken out of a gas furnace in Skokie during a blower motor replacement, with the furnace control board lit behind it' },
   oldGasValve: { src: oldGasValve, alt: 'The old Honeywell gas valve taken off the Lennox furnace in Lincolnwood, set in the box of the replacement part' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
