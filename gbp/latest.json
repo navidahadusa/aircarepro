@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T13:25:30.827Z",
+  "generatedAt": "2026-12-17T13:25:03.213Z",
   "errors": [],
   "profile": {
     "title": "CHICAGO AIRCARE PRO",
@@ -14,24 +14,24 @@
       {
         "year": 2026,
         "month": 11,
-        "day": 15
+        "day": 16
       },
       {
         "year": 2026,
         "month": 12,
-        "day": 13
+        "day": 14
       }
     ],
     "previous": [
       {
         "year": 2026,
         "month": 10,
-        "day": 18
+        "day": 19
       },
       {
         "year": 2026,
         "month": 11,
-        "day": 14
+        "day": 15
       }
     ]
   },
@@ -43,9 +43,9 @@
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
       "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 52,
-      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 51,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 18,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 43
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 50,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 16,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 41
     },
     "previous": {
       "CALL_CLICKS": 6,
@@ -53,10 +53,10 @@
       "BUSINESS_DIRECTION_REQUESTS": 0,
       "BUSINESS_CONVERSATIONS": 0,
       "BUSINESS_BOOKINGS": 0,
-      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 106,
-      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 34,
-      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 10,
-      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 24
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 101,
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 35,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 12,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 26
     }
   },
   "searchKeywords": [

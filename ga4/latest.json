@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-16T13:25:18.592Z",
+  "generatedAt": "2026-12-17T13:24:57.115Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 194,
-      "totalUsers": 145,
-      "newUsers": 143,
-      "engagedSessions": 61,
-      "screenPageViews": 334,
+      "sessions": 170,
+      "totalUsers": 126,
+      "newUsers": 123,
+      "engagedSessions": 57,
+      "screenPageViews": 288,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 61,
-      "totalUsers": 51,
-      "newUsers": 53,
-      "engagedSessions": 23,
-      "screenPageViews": 124,
+      "sessions": 86,
+      "totalUsers": 71,
+      "newUsers": 73,
+      "engagedSessions": 28,
+      "screenPageViews": 172,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        140,
+        124,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        39,
+        31,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        136,
+        121,
         0
       ]
     },
@@ -161,15 +161,6 @@
     },
     {
       "dims": [
-        "/hvac-lakeview"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/hvac-logan-square"
       ],
       "vals": [
@@ -192,15 +183,6 @@
       ],
       "vals": [
         2,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        1,
         0
       ]
     },
@@ -251,7 +233,25 @@
     },
     {
       "dims": [
-        "/contact"
+        "/financing"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/furnace-leaking-water"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/furnace-repair"
       ],
       "vals": [
         1,
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        45
+        39
       ]
     },
     {
@@ -289,15 +289,7 @@
         "Warsaw"
       ],
       "vals": [
-        16
-      ]
-    },
-    {
-      "dims": [
-        "New York"
-      ],
-      "vals": [
-        7
+        14
       ]
     },
     {
@@ -310,10 +302,18 @@
     },
     {
       "dims": [
-        "Ashburn"
+        "New York"
       ],
       "vals": [
         5
+      ]
+    },
+    {
+      "dims": [
+        "Ashburn"
+      ],
+      "vals": [
+        4
       ]
     },
     {
@@ -322,22 +322,6 @@
       ],
       "vals": [
         4
-      ]
-    },
-    {
-      "dims": [
-        "Hialeah Gardens"
-      ],
-      "vals": [
-        3
-      ]
-    },
-    {
-      "dims": [
-        "Los Angeles"
-      ],
-      "vals": [
-        3
       ]
     },
     {
@@ -366,7 +350,7 @@
     },
     {
       "dims": [
-        "Glenview"
+        "Hillsboro"
       ],
       "vals": [
         2
@@ -374,7 +358,23 @@
     },
     {
       "dims": [
-        "Hillsboro"
+        "Lahore"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
+        "Los Angeles"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
+        "Mississauga"
       ],
       "vals": [
         2
@@ -384,18 +384,18 @@
   "devices": [
     {
       "dims": [
-        "desktop"
+        "mobile"
       ],
       "vals": [
-        97
+        92
       ]
     },
     {
       "dims": [
-        "mobile"
+        "desktop"
       ],
       "vals": [
-        97
+        78
       ]
     },
     {
@@ -411,14 +411,6 @@
   "outboundBooking": [
     {
       "dims": [
-        "book.housecallpro.com"
-      ],
-      "vals": [
-        4
-      ]
-    },
-    {
-      "dims": [
         "google.com"
       ],
       "vals": [
@@ -431,6 +423,14 @@
       ],
       "vals": [
         3
+      ]
+    },
+    {
+      "dims": [
+        "book.housecallpro.com"
+      ],
+      "vals": [
+        2
       ]
     },
     {
