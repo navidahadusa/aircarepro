@@ -50,3 +50,12 @@ Still to find on the writing day: PIPP (utility or ICC page), each utility's har
 
 Decision for the guide: PIPP is described as **closed to new applicants per the utilities' own pages** (link both) and the reader is sent to LIHEAP (DCEO) instead. Re-check on the writing day.
 Still open: an official ComEd page for hardship help (search found only a third-party mention of "Your Neighbor Fund"; not used until the ComEd page itself is found), Nicor Sharing program page, Ameren.
+
+## Sources found 2026-12-18 (Olivia Bennett, brand task: ComEd)
+
+| Section | Source | What it supports |
+|---|---|---|
+| 2. Utility help | [ComEd: Payment Assistance Programs](https://www.comed.com/MyAccount/CustomerSupport/Pages/ResidentialHardship.aspx) | ComEd's own list: Low-Income Discount, LIHEAP link, payment arrangements, due-date extension, budget billing, Residential Special Hardship (through a Community Action Agency) |
+| 2. Utility help | [ComEd: Your Neighbor Fund](https://www.comed.com/my-account/customer-support/payment-assistance/your-neighbor-fund) | ComEd's page says it is **not accepting new applications** (do not list as open) |
+
+Rule for the guide: name ComEd's programs only as its own page lists them on the writing day; no discount percentages or income limits unless copied from that page. Still open: Nicor Gas Sharing program page, Ameren.
