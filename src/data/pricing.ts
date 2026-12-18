@@ -43,7 +43,7 @@ export const humidifiers = [
   { id: 'hbypass', label: 'AprilAire bypass humidifier', note: 'Uses the furnace airflow; adds moisture through the winter.', price: 1120 },
   { id: 'hpower', label: 'AprilAire fan-powered humidifier', note: 'Its own fan pushes more moisture, for bigger or drier homes.', price: 1310 },
 ];
-export const airCleaner = { label: 'Media filter air cleaner', price: 1100 };
+export const airCleaner = { label: 'Media filter cabinet with a 5-inch filter', price: 1100 }; // owner 2026-12-18: filter rack like Carrier/Lennox, 20x25x5 filter
 export const thermostats = [
   { id: 'ecobee', label: 'ecobee smart thermostat', note: 'Control it from your phone.', price: 430 },
   { id: 'nest', label: 'Google Nest Thermostat', note: 'Control it from your phone.', price: 430 },
