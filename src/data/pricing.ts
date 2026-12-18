@@ -1,6 +1,6 @@
 /**
  * Installed prices for the online price tool (/instant-price/). Owner-supplied 2026-12-16; never change without the owner.
- * Furnace: Comfortmaker, installed. 80% two-stage = 80% single-stage + 5%; 96% single-stage = 80% price + 10%;
+ * Furnace: Comfortmaker, installed. 80% two-stage = 80% single-stage + $200 (owner 2026-12-18; was +5%); 96% single-stage = 80% price + 10%;
  * 96% two-stage variable-speed = 80% price + 20% (owner 2026-12-16).
  * AC: Comfortmaker N5A5S 14.3 SEER2 (R-454B) with matching coil, installed.
  * Packages (owner 2026-12-16): furnace + AC = 5% off; furnace + AC + APCO UV = 10% off. APCO UV light: optional add-on.
@@ -18,10 +18,10 @@ export const furnaceSizes: SizeRow[] = [
 ];
 
 export const furnaceTiers = [
-  { id: 'basic', label: '80% furnace', model: 'Comfortmaker 80% single-stage', factor: 1, note: 'Vents into the chimney like most older Chicago furnaces.' },
-  { id: 'basic2', label: '80% two-stage', model: 'Comfortmaker 80% two-stage', factor: 1.05, note: 'Same chimney venting, but runs on low most of the time: quieter, more even heat.' },
-  { id: 'better', label: '96% high-efficiency', model: 'Comfortmaker 96% single-stage', factor: 1.1, note: 'Burns less gas; vents out the side wall with PVC pipe.' },
-  { id: 'best', label: '96% two-stage, variable speed', model: 'Comfortmaker 96% two-stage variable-speed', factor: 1.2, note: 'Two-stage plus high efficiency: the quietest, most even heat and the lowest gas use.' },
+  { id: 'basic', label: '80% furnace', model: 'Comfortmaker 80% single-stage', factor: 1, add: 0, note: 'Vents into the chimney like most older Chicago furnaces.' },
+  { id: 'basic2', label: '80% two-stage', model: 'Comfortmaker 80% two-stage', factor: 1, add: 200, note: 'Same chimney venting, but runs on low most of the time: quieter, more even heat.' },
+  { id: 'better', label: '96% high-efficiency', model: 'Comfortmaker 96% single-stage', factor: 1.1, add: 0, note: 'Burns less gas; vents out the side wall with PVC pipe.' },
+  { id: 'best', label: '96% two-stage, variable speed', model: 'Comfortmaker 96% two-stage variable-speed', factor: 1.2, add: 0, note: 'Two-stage plus high efficiency: the quietest, most even heat and the lowest gas use.' },
 ] as const;
 
 export const acSizes: SizeRow[] = [
@@ -91,6 +91,6 @@ export const included: { text: string; when: IncludedWhen }[] = [
 
 export const furnacePrice = (sizeId: string, tierId: string) => {
   const s = furnaceSizes.find((x) => x.id === sizeId); const t = furnaceTiers.find((x) => x.id === tierId);
-  return s && t ? Math.round(s.price * t.factor) : 0;
+  return s && t ? Math.round(s.price * t.factor + t.add) : 0;
 };
 export const fromPrice = Math.min(furnaceSizes[0].price, acSizes[0].price);

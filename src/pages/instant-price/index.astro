@@ -43,7 +43,7 @@ const f = furnaceSizes, a = acSizes;
 
 const faqs = [
   { q: 'How much does a new furnace cost in Chicago?',
-    a: `With ${business.displayName}, a ${business.dealerOf} 80% furnace costs ${money(f[0].price)} installed for a ${f[0].label} furnace and up to ${money(f[f.length - 1].price)} for ${f[f.length - 1].label}. A two-stage 80% furnace adds 5%, a 96% high-efficiency furnace adds 10%, and a 96% two-stage variable-speed furnace adds 20%. Removal of the old furnace, the permit and the new plenum, filter base, gas connection and venting are included.` },
+    a: `With ${business.displayName}, a ${business.dealerOf} 80% furnace costs ${money(f[0].price)} installed for a ${f[0].label} furnace and up to ${money(f[f.length - 1].price)} for ${f[f.length - 1].label}. A two-stage 80% furnace adds $200, a 96% high-efficiency furnace adds 10%, and a 96% two-stage variable-speed furnace adds 20%. Removal of the old furnace, the permit and the new plenum, filter base, gas connection and venting are included.` },
   { q: 'How much does a new central air conditioner cost?',
     a: `A ${acModel} costs ${money(a[0].price)} installed for ${a[0].label} and up to ${money(a[a.length - 1].price)} for ${a[a.length - 1].label}. The disconnect box, electrical whip, breaker, line set flush and the sheet metal for the new coil are included.` },
   { q: 'Do you give a discount for replacing the furnace and AC together?',
@@ -226,10 +226,10 @@ const gallery = [
       const full = sys === 'both';
       f.querySelectorAll<HTMLElement>('[data-for]').forEach((el) => { el.hidden = !(full || el.dataset.for === sys); });
       let n = 0; f.querySelectorAll<HTMLElement>('fieldset.step').forEach((el) => { if (!el.hidden) el.querySelector('.n')!.textContent = String(++n); });
-      const fr = (sz: string, factor: number): [number, number] => {
+      const fr = (sz: string, factor: number, add = 0): [number, number] => {
         const rows: Row[] = d.furnaceSizes; const r = pick(rows, sz);
         const vals = r ? [r.price] : rows.map((x) => x.price);
-        return [Math.round(Math.min(...vals) * factor), Math.round(Math.max(...vals) * factor)];
+        return [Math.round(Math.min(...vals) * factor + add), Math.round(Math.max(...vals) * factor + add)];
       };
       const ar = (sz: string): [number, number] => {
         const rows: Row[] = d.acSizes; const r = pick(rows, sz);
@@ -237,11 +237,11 @@ const gallery = [
         return [Math.min(...vals), Math.max(...vals)];
       };
       f.querySelectorAll<HTMLElement>('[data-tier-price]').forEach((el) => {
-        const t = d.furnaceTiers.find((x: { id: string }) => x.id === el.dataset.tierPrice); const [lo] = fr(fsize, t.factor);
+        const t = d.furnaceTiers.find((x: { id: string }) => x.id === el.dataset.tierPrice); const [lo] = fr(fsize, t.factor, t.add);
         el.textContent = fsize === 'unsure' ? `from ${money(lo)}` : money(lo);
       });
       let lo = uv + extras, hi = uv + extras; const parts: string[] = [];
-      if (sys !== 'ac') { const [x, y] = fr(fsize, tier.factor); lo += x; hi += y; parts.push(`${tier.model} furnace, ${pick(d.furnaceSizes, fsize)?.label ?? 'size to be confirmed'}`); }
+      if (sys !== 'ac') { const [x, y] = fr(fsize, tier.factor, tier.add); lo += x; hi += y; parts.push(`${tier.model} furnace, ${pick(d.furnaceSizes, fsize)?.label ?? 'size to be confirmed'}`); }
       if (sys !== 'furnace') { const [x, y] = ar(asize); lo += x; hi += y; parts.push(`central air, ${pick(d.acSizes, asize)?.label ?? 'size to be confirmed'}`); }
       if (uv) parts.push(d.uv.label);
       if (cleaner) parts.push(cleaner.label);
