@@ -223,3 +223,13 @@ The radiators were badly clogged. When we drained the hot-water system, the wate
 If some rooms stay cold while the boiler runs, flushing is one of the things we check, along with air in the radiators and the circulator.
 
 Boiler and radiator service in Edgewater, Andersonville, Rogers Park and across Chicago, 24/7.
+
+## Post · Fri Jan 1 (second slot, owner job 2026-12-17) · Keywords: furnace installation Lincoln Park, new furnace Chicago · Button: Learn more → https://aircareprohvac.com/instant-price/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-01b.jpg`
+New furnace in a Lincoln Park laundry closet, installed this month.
+
+It's an 80% single-stage gas furnace, 40,000 BTU. Tight closets are common in Chicago condos and two-flats, so the job came down to the details: a new sheet-metal transition to the existing ductwork, a new flue pipe to the chimney, and the gas line connected with a shutoff valve.
+
+Thinking about replacing an old furnace? You can see the installed price range for your size online before anyone comes out, then book a free in-home estimate.
+
+Furnace installation in Lincoln Park, Lakeview, Old Town and across Chicago.
