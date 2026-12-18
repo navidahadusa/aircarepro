@@ -33,7 +33,7 @@ Queue (Search Console 2026-12-17, local impressions over 28 days):
 | # | Page | Impr. | Avg pos. | Real job there |
 |---|---|---|---|---|
 | ✓ 2026-12-18 | /furnace-repair-skokie/ | (winter intent) | | Blower motor Dec 2026, water heater project |
-| 2 | /ac-repair-skokie/ | 143 | 55.0 | Skokie jobs (link) |
+| ✓ 2026-12-18 | /ac-repair-skokie/ | 143 | 55.0 | Skokie jobs (link) |
 | 3 | /hvac-andersonville-edgewater/ | 73 | 52.7 | Radiator flush Dec 2026 |
 | 4 | /ac-repair-arlington-heights/ | 142 | 60.2 | none yet |
 | 5 | /hvac-west-town/ | 140 | 74.0 | none yet |

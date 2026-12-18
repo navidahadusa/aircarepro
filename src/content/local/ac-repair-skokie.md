@@ -30,6 +30,14 @@
     {
       "q": "Do you fix refrigerant leaks?",
       "a": "Yes. We locate and repair leaks rather than just topping off the system."
+    },
+    {
+      "q": "Do you install new central air in Skokie?",
+      "a": "Yes. We install Comfortmaker central air with a matching coil, sized for the house. You can see the installed price range for your size on our instant quote page, and we confirm the exact price in writing after a free in-home visit."
+    },
+    {
+      "q": "Do you do AC maintenance in Skokie?",
+      "a": "Yes. A spring AC tune-up catches weak capacitors, dirty coils and clogged drains before the first heat wave. Our Comfort Club maintenance plan includes a spring AC tune-up and a fall furnace tune-up."
     }
   ],
   "source": "https://aircareprohvac.com/ac-repair-skokie/"
@@ -38,6 +46,10 @@
 
 <h2>Air conditioning repair in Skokie</h2>
 <p>Many Skokie air conditioners are 12 to 20 years old, and some still use R-22 refrigerant that&#x27;s no longer produced. We repair what makes sense and explain when replacement is the smarter investment. Common repairs include capacitors, contactors, fan motors and refrigerant leaks.</p>
+
+<h2>Recent work in Skokie</h2>
+<p>This month we were in Skokie for a furnace that ran two minutes and shut off: the blower motor had stopped. We replaced it. In a house with central air, that same furnace blower also moves the cold air in summer. Read <a href="/furnace-blower-motor-replacement/">how a failed blower motor shows up</a>, or see the <a href="/projects/water-heater-leak-repair-skokie/">water heater leak we fixed in Skokie</a>, with before and after photos.</p>
+<p>Thinking about a new system instead of another repair? See the <a href="/instant-price/">installed price of a new AC or furnace online</a>, then book a free in-home estimate.</p>
 
 <h2>About homes in Skokie</h2>
 <p>Skokie grew quickly in the years after World War II, and much of its housing dates from that era: brick ranches, split-levels, raised ranches and Cape Cods on quiet residential streets, along with townhomes and condos near Old Orchard and downtown Skokie. Most of these homes use forced-air furnaces and central air conditioning, often in the same basement or utility room where the original equipment sat.</p><h3>Split-level comfort problems</h3><p>Split-levels often have one level too warm and another too cool. Balancing dampers, adding returns or zoning can even it out.</p><h3>Aging furnaces and ACs</h3><p>Many Skokie systems are at or past their expected life. We&#x27;ll repair what&#x27;s worth repairing and lay out replacement options with prices when it isn&#x27;t.</p>
