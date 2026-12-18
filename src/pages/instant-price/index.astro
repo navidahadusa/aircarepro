@@ -18,6 +18,7 @@ import f96vsImg from '../../assets/products/comfortmaker-96-variable-speed-furna
 import acImg from '../../assets/products/comfortmaker-n5a5s-ac.png';
 import wh40Img from '../../assets/products/aosmith-proline-40-atmospheric.jpg';
 import wh50Img from '../../assets/products/aosmith-proline-50-atmospheric.jpg';
+import wh40pvImg from '../../assets/products/aosmith-proline-xe-40-power-vent.jpg';
 import wh50pvImg from '../../assets/products/aosmith-proline-xe-50-power-vent.jpg';
 import aprBypassImg from '../../assets/products/aprilaire-bypass-humidifier.jpg';
 import aprPowerImg from '../../assets/products/aprilaire-power-humidifier.jpg';
@@ -36,7 +37,7 @@ const data = {
   booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT,
 };
 const tierImg: Record<string, ImageMetadata> = { basic: f80Img, basic2: f80Img, better: f96Img, best: f96vsImg };
-const whImg: Record<string, ImageMetadata> = { wh40: wh40Img, wh50: wh50Img, wh50pv: wh50pvImg };
+const whImg: Record<string, ImageMetadata> = { wh40: wh40Img, wh50: wh50Img, wh40pv: wh40pvImg, wh50pv: wh50pvImg };
 const addonImg: Record<string, ImageMetadata> = { hbypass: aprBypassImg, hpower: aprPowerImg, ecobee: ecobeeImg, nest: nestImg };
 const thumb = { widths: [72, 144], sizes: '72px', quality: 70, loading: 'lazy' as const };
 const money = (n: number) => '$' + n.toLocaleString('en-US');
@@ -259,7 +260,7 @@ const gallery = [
       const wEl = $('ip-wh'); const whOpen = !!wh && wh.price == null;
       wEl.hidden = !whOpen;
       wEl.textContent = whOpen ? `Water heater: priced at your free visit${whOff ? `, then ${Math.round(whOff * 100)}% off with your complete system` : ''}. Not in the range above.` : '';
-      const hasF = sys !== 'ac', hasA = sys !== 'furnace', f96 = tierId === 'better' || tierId === 'best', pv = wh?.id === 'wh50pv';
+      const hasF = sys !== 'ac', hasA = sys !== 'furnace', f96 = tierId === 'better' || tierId === 'best', pv = wh?.id === 'wh50pv' || wh?.id === 'wh40pv';
       f.closest('.ip')!.querySelectorAll<HTMLElement>('[data-when]').forEach((li) => {
         const w = li.dataset.when;
         li.hidden = !(w === 'all' || (w === 'furnace' && hasF) || (w === 'f80' && hasF && !f96) || (w === 'f96' && hasF && f96) || (w === 'ac' && hasA)
