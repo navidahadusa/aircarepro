@@ -1,9 +1,9 @@
-# GBP audit (2026-12-17)
+# GBP audit (2026-12-18)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 185
+**Hours:** 7 periods · **Photos/videos:** 186
 
 ## Description (679/750)
 
@@ -126,8 +126,11 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - attributes/url_text_messaging: [{"uri":"sms:+17736448227"}]
 - attributes/languages_spoken: {"setValues":["english_spoken","american_sign_language_used"],"unsetValues":["arabic_spoken","portuguese_spoken","mandarin_spoken","korean_spoken","romanian_spoken","cantonese_spoken","vietnamese_spoken","french_spoken","hindi_spoken","haitian_creole_spoken","italian_spoken","filipino_spoken","spanish_spoken","german_spoken","ukrainian_spoken","russian_spoken","polish_spoken"]}
 
-## Posts (last 14)
+## Posts (last 15)
 
+- 2026-12-18 PROCESSING: Switched the thermostat to Emergency Heat and the house is still cold?
+
+Emergency Heat turns off the outdoor heat pump a
 - 2026-12-16 LIVE: Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.
 
 A steam boi
@@ -285,5 +288,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-17
-- photo: uploaded public/gbp/photos/scaled-boiler-feed-valve-removed.jpg
+- post: published 2026-12-18 (PROCESSING)
+- photo: uploaded public/gbp/photos/cutting-out-rusted-boiler-circulator-piping.jpg

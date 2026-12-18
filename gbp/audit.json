@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T13:52:04.914Z",
-  "today": "2026-12-17",
+  "generatedAt": "2026-12-18T13:47:43.066Z",
+  "today": "2026-12-18",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,6 +2477,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-18",
+      "state": "PROCESSING",
+      "summary": "Switched the thermostat to Emergency Heat and the house is still cold?\n\nEmergency Heat turns off the outdoor heat pump a",
+      "cta": "https://aircareprohvac.com/emergency-heat-not-working/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-16",
       "state": "LIVE",
       "summary": "Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.\n\nA steam boi",
@@ -2561,5 +2567,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 185
+  "mediaCount": 186
 }
