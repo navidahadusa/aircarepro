@@ -7,6 +7,10 @@
   "intro": "Furnace not heating in Skokie? Our certified technicians repair furnaces in Skokie ranches, split-levels and townhomes, with 24/7 emergency service available.",
   "faqs": [
     {
+      "q": "Why does my furnace in Skokie run for two minutes and then shut off?",
+      "a": "Most often the furnace is overheating and its high-limit switch is shutting the burners off. The usual reason is no airflow: a failed blower motor, a clogged filter or closed vents. That was the cause on a Skokie furnace we repaired in December 2026: the blower motor had stopped, so we replaced it. Check the filter first; if it still cycles, call or text {phone}."
+    },
+    {
       "q": "Is it worth repairing my 18-year-old Skokie furnace?",
       "a": "Sometimes. If the repair is minor and the heat exchanger is sound, repair can make sense. We'll show you both options honestly."
     },
@@ -29,6 +33,10 @@
 
 <h2>Common furnace repairs in Skokie</h2>
 <p>Many Skokie homes have furnaces that are 15 years old or more, sitting in the same basement or utility room as the original. At that age, igniters, inducer motors, blower capacitors and control boards start to fail. Split-levels add another challenge: one level is often warmer than the others, and homeowners crank the thermostat to compensate, making the furnace run longer. We fix the failed part and point out simple improvements, like better return air, that reduce strain on your furnace.</p>
+
+<h2>Recent furnace work in Skokie</h2>
+<p>In December 2026 a Skokie homeowner called because the furnace ran about two minutes and shut off, over and over. The burners were lighting, but the blower motor had stopped, so the heat stayed inside the furnace until the safety limit shut it down. We replaced the blower motor. Here is <a href="/furnace-blower-motor-replacement/">how a failed blower motor shows up and when it gets replaced</a>.</p>
+<p>The same month we fixed a leaking water heater in Skokie: corroded fittings on top of the tank were seeping water. See the <a href="/projects/water-heater-leak-repair-skokie/">before and after photos of that job</a>, or all of our <a href="/hvac-skokie/">HVAC service in Skokie</a>.</p>
 
 <h2>About homes in Skokie</h2>
 <p>Skokie grew quickly in the years after World War II, and much of its housing dates from that era: brick ranches, split-levels, raised ranches and Cape Cods on quiet residential streets, along with townhomes and condos near Old Orchard and downtown Skokie. Most of these homes use forced-air furnaces and central air conditioning, often in the same basement or utility room where the original equipment sat.</p><h3>Split-level comfort problems</h3><p>Split-levels often have one level too warm and another too cool. Balancing dampers, adding returns or zoning can even it out.</p><h3>Aging furnaces and ACs</h3><p>Many Skokie systems are at or past their expected life. We&#x27;ll repair what&#x27;s worth repairing and lay out replacement options with prices when it isn&#x27;t.</p>
