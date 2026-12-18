@@ -20,6 +20,8 @@ import { loadKey, googleClient } from './lib/google-auth.mjs';
 const ORIGIN = 'https://aircareprohvac.com';
 const OUT = process.env.OUT_DIR || 'gsc';
 const key = loadKey();
+// The service account's email is not a secret: logged so the owner can add it in Search Console if access is lost.
+console.error(`Search Console service account: ${key.client_email}`);
 const api = await googleClient(key, ['https://www.googleapis.com/auth/webmasters']);
 
 // Property: GSC_SITE if set, else auto-detect (Domain property first, then URL-prefix).
@@ -86,4 +88,7 @@ const md = [
 writeFileSync(`${OUT}/latest.md`, md);
 writeFileSync(`${OUT}/${out.generatedAt.slice(0, 10)}.md`, md);
 console.log(md);
-if (out.errors.length && !out.topQueries.length && !out.inspections.some((i) => i.verdict !== 'n/a')) process.exit(1);
+if (out.errors.length && !out.topQueries.length && !out.inspections.some((i) => i.verdict !== 'n/a')) {
+  console.error(`Search Console calls failed for ${key.client_email}:\n${out.errors.join('\n')}`);
+  process.exit(1);
+}
