@@ -53,12 +53,13 @@ export const thermostats = [
 
 /** Water heaters (owner 2026-12-16): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).
  *  Models: A.O. Smith ProLine line (hotwater.com). price null = not priced yet: the site says "priced at your free visit"
- *  and leaves it out of the total. Prices: owner 2026-12-16 (40 gal $2,980, 50 gal $3,260 (owner wrote "60"; our option is 50), power vent $3,960). */
+ *  and leaves it out of the total. Prices: owner 2026-12-18 (40 gal $2,580, 50 gal $2,860, 40 gal power vent $3,190, 50 gal power vent $3,430). */
 export interface WaterHeater { id: string; label: string; model: string; note: string; price: number | null }
 export const waterHeaters: WaterHeater[] = [
-  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: 2980 },
-  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: 3260 },
-  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: 3960 },
+  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: 2580 },
+  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: 2860 },
+  { id: 'wh40pv', label: '40-gallon gas, power vent', model: 'A.O. Smith ProLine XE 40-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: 3190 },
+  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: 3430 },
 ];
 export const waterHeaterDiscount = 0.5;
 
