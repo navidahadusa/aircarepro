@@ -23,10 +23,11 @@ import aprBypassImg from '../../assets/products/aprilaire-bypass-humidifier.jpg'
 import aprPowerImg from '../../assets/products/aprilaire-power-humidifier.jpg';
 import nestImg from '../../assets/products/google-nest-thermostat.jpg';
 import apcoImg from '../../assets/products/fresh-aire-apco-x-ultra.jpg';
+import wrImg from '../../assets/products/white-rodgers-80-series-thermostat.jpg';
 import mediaImg from '../../assets/products/comfortmaker-ez-flex-filter-cabinet.jpg';
 import {
   acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers,
-  airCleaner, thermostats, waterHeaters, waterHeaterDiscount,
+  airCleaner, thermostats, standardThermostat, waterHeaters, waterHeaterDiscount,
 } from '../../data/pricing';
 
 const data = {
@@ -133,9 +134,9 @@ const gallery = [
               <label><input type="radio" name="hum" value={h.id} /><Image class="th" src={addonImg[h.id]} alt={h.label} {...thumb} /><span><strong>{h.label}</strong>{h.note}</span><em>+{money(h.price)}</em></label>
             ))}
           </div>
-          <p class="sub">Smart thermostat</p>
+          <p class="sub">Thermostat</p>
           <div class="ip-choices">
-            <label><input type="radio" name="tstat" value="" checked /><span><strong>Keep my thermostat</strong></span></label>
+            <label><input type="radio" name="tstat" value="" checked /><Image class="th" src={wrImg} alt={standardThermostat.label} {...thumb} /><span><strong>{standardThermostat.label}</strong>{standardThermostat.note}</span><em>Included</em></label>
             {thermostats.map((t) => (
               <label><input type="radio" name="tstat" value={t.id} /><Image class="th" src={addonImg[t.id]} alt={t.label} {...thumb} /><span><strong>{t.label}</strong>{t.note}</span><em>+{money(t.price)}</em></label>
             ))}
@@ -166,7 +167,7 @@ const gallery = [
         <ul class="ip-incl">
           {included.map((i) => <li data-when={i.when}>{i.text}</li>)}
         </ul>
-        <p class="hint ip-fine">Product photos: Comfortmaker, A.O. Smith, AprilAire, Fresh-Aire UV and Google. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
+        <p class="hint ip-fine">Product photos: Comfortmaker, A.O. Smith, AprilAire, Fresh-Aire UV, White-Rodgers and Google. Where your price falls in the range depends on your home (venting, ductwork, gas line, access). We confirm the exact price in writing after the free visit, before any work starts.</p>
         <CallSmsCta placement="instant_price" sub="Rather talk it through?" />
       </aside>
     </div>

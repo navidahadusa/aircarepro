@@ -44,8 +44,10 @@ export const humidifiers = [
   { id: 'hpower', label: 'AprilAire fan-powered humidifier', note: 'Its own fan pushes more moisture, for bigger or drier homes.', price: 1310 },
 ];
 export const airCleaner = { label: 'Media filter cabinet with a 5-inch filter', price: 730 }; // owner 2026-12-18: filter rack like Carrier/Lennox, 20x25x5 filter
+/** Standard thermostat: free with any new furnace or AC (owner 2026-12-18). */
+export const standardThermostat = { id: 'standard', label: 'White-Rodgers programmable thermostat', note: 'Included free with your new furnace or AC.' };
 export const thermostats = [
-  { id: 'ecobee', label: 'ecobee smart thermostat', note: 'Control it from your phone.', price: 430 },
+  { id: 'ecobee', label: 'ecobee smart thermostat', note: 'Control it from your phone.', price: 330 }, // owner 2026-12-18: was $430
   { id: 'nest', label: 'Google Nest Thermostat', note: 'Control it from your phone.', price: 430 },
 ];
 
@@ -84,6 +86,7 @@ export const included: { text: string; when: IncludedWhen }[] = [
   { text: 'New gas and water connections for the water heater', when: 'wh' },
   { text: 'Water heater vent connected to the chimney', when: 'whAtm' },
   { text: 'New PVC vent pipe for the power-vent water heater', when: 'whPv' },
+  { text: 'New White-Rodgers programmable thermostat (or upgrade to a smart one)', when: 'all' },
   { text: 'Permit', when: 'all' },
   { text: '10-year manufacturer parts warranty on the Comfortmaker equipment', when: 'all' },
   { text: '1-year labor warranty', when: 'all' },
