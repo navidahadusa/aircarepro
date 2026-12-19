@@ -1,8 +1,8 @@
 ---
-title: "Emergency Heat on the Thermostat Not Working? What to Check"
-description: "Emergency heat on and still no heat? Check the thermostat, the heat strip breakers and the furnace switch in that order, and when the backup heat needs repair."
+title: "Emergency Heat Not Working on a Heat Pump? What to Check"
+description: "Switched the thermostat to Em Heat and the house is still cold? Six safe checks first, and what it means when the air from the vents stays cool."
 pubDate: 2026-12-08
-updatedDate: 2026-12-08
+updatedDate: 2026-12-19
 category: heating
 intent: emergency
 quickAnswer: "Emergency Heat (Em Heat) turns off the outdoor heat pump and runs only the backup heat: electric heat strips in an air handler, or a gas furnace in a dual-fuel system. If you switch to Em Heat and the house stays cold, check that the thermostat really shows Em Heat and is set above room temperature, that it has fresh batteries or power, and that the breakers for the air handler and heat strips (often a separate large double breaker) are on. A furnace in a dual-fuel system needs its switch on and a clean filter. If the blower runs but the air is cool, or nothing runs at all, the heat strips, a sequencer, a limit switch, the thermostat wiring or its setup needs a technician."
