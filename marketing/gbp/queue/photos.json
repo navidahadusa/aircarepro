@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-19",
+  "file": "public/gbp/photos/new-furnace-front-lincoln-park.jpg",
+  "category": "AT_WORK",
+  "description": "New gas furnace installed in Lincoln Park, Chicago, in December 2026"
+ },
+ {
+  "date": "2026-12-19",
+  "file": "public/gbp/photos/new-goodman-furnace-lincoln-park.jpg",
+  "category": "AT_WORK",
+  "description": "New 80% gas furnace installed in a laundry closet in Lincoln Park, Chicago, with new flue pipe and sheet-metal transition"
+ },
+ {
+  "date": "2026-12-19",
+  "file": "public/gbp/photos/new-furnace-gas-line-lincoln-park.jpg",
+  "category": "AT_WORK",
+  "description": "New furnace in Lincoln Park with the gas line, shutoff valve and drip leg connected"
+ },
+ {
   "date": "2026-12-03",
   "file": "public/gbp/photos/wireless-thermostat-equipment-module-furnace.jpg",
   "category": "AT_WORK",
@@ -178,17 +196,5 @@
   "file": "public/gbp/photos/hot-water-boiler-flush-valves-edgewater.jpg",
   "category": "AT_WORK",
   "description": "Hot-water boiler piping with zone valves and the drain valve used to flush the radiators in an Edgewater home"
- },
- {
-  "date": "2027-01-02",
-  "file": "public/gbp/photos/new-goodman-furnace-lincoln-park.jpg",
-  "category": "AT_WORK",
-  "description": "New 80% gas furnace installed in a laundry closet in Lincoln Park, Chicago, with new flue pipe and sheet-metal transition"
- },
- {
-  "date": "2027-01-03",
-  "file": "public/gbp/photos/new-furnace-gas-line-lincoln-park.jpg",
-  "category": "AT_WORK",
-  "description": "New furnace in Lincoln Park with the gas line, shutoff valve and drip leg connected"
  }
 ]
