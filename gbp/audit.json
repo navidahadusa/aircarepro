@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:47:43.066Z",
+  "generatedAt": "2026-12-19T02:59:14.897Z",
   "today": "2026-12-18",
   "errors": [],
   "profile": {
@@ -2478,7 +2478,7 @@
   "posts": [
     {
       "date": "2026-12-18",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Switched the thermostat to Emergency Heat and the house is still cold?\n\nEmergency Heat turns off the outdoor heat pump a",
       "cta": "https://aircareprohvac.com/emergency-heat-not-working/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },

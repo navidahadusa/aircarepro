@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 15)
 
-- 2026-12-18 PROCESSING: Switched the thermostat to Emergency Heat and the house is still cold?
+- 2026-12-18 LIVE: Switched the thermostat to Emergency Heat and the house is still cold?
 
 Emergency Heat turns off the outdoor heat pump a
 - 2026-12-16 LIVE: Thinking about boiler replacement this winter? The kind of system you have matters more than anything else.
@@ -288,5 +288,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-18 (PROCESSING)
-- photo: uploaded public/gbp/photos/cutting-out-rusted-boiler-circulator-piping.jpg
+- post: 2026-12-18 already published or marked for the owner
+- photo: nothing queued
