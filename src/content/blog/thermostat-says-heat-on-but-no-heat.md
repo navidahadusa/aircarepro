@@ -56,7 +56,7 @@ If you have a high-efficiency furnace (two white PVC pipes going out a side wall
 
 **Nothing happens at all.** No hum, no fan, no click. The furnace most likely has no power or isn't getting the signal: the switch, the breaker, the door switch, a blown fuse on the control board or a broken thermostat wire.
 
-**You hear the furnace start, then it stops.** A small fan runs (the inducer), maybe you hear a click, then it shuts off. That's usually the ignition sequence failing: a pressure switch that doesn't close, an igniter that doesn't glow or a dirty flame sensor. Our guide on [a furnace that won't turn on](/furnace-wont-turn-on/) goes through it step by step.
+**You hear the furnace start, then it stops.** A small fan runs (the inducer), maybe you hear a click, then it shuts off. That's usually the ignition sequence failing: a pressure switch that doesn't close, an [igniter that doesn't glow](/furnace-ignitor-not-glowing/) or a dirty flame sensor. Our guide on [a furnace that won't turn on](/furnace-wont-turn-on/) goes through it step by step.
 
 **The fan blows, but the air is cold.** The blower is getting the call but the burners aren't lighting or staying lit. See [furnace blowing cold air](/furnace-blowing-cold-air/).
 
