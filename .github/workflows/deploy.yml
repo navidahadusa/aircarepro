@@ -48,8 +48,12 @@ jobs:
             printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           fi
           rm -rf dist/.prerender
+      # Hostinger's FTP sometimes times out on connect (Dec 2026: 4 times in a week). The upload is incremental
+      # (state file on the server), so retrying is safe. Two retries, 60 s apart.
       - name: Upload to Hostinger (FTP)
+        id: ftp1
         if: env.HAS_FTP == 'true'
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -58,6 +62,38 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          timeout: 120000
+      - name: Wait before retry
+        if: env.HAS_FTP == 'true' && steps.ftp1.outcome == 'failure'
+        run: sleep 60
+      - name: Upload to Hostinger (FTP, retry 1)
+        id: ftp2
+        if: env.HAS_FTP == 'true' && steps.ftp1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          timeout: 120000
+      - name: Wait before last retry
+        if: env.HAS_FTP == 'true' && steps.ftp1.outcome == 'failure' && steps.ftp2.outcome == 'failure'
+        run: sleep 90
+      - name: Upload to Hostinger (FTP, retry 2)
+        id: ftp3
+        if: env.HAS_FTP == 'true' && steps.ftp1.outcome == 'failure' && steps.ftp2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          timeout: 120000
       - name: Notify Bing / IndexNow (production only)
         if: env.DEPLOY_TARGET == 'production' && env.HAS_FTP == 'true'
         continue-on-error: true
