@@ -3,7 +3,7 @@
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 188
+**Hours:** 7 periods · **Photos/videos:** 189
 
 ## Description (679/750)
 
@@ -289,4 +289,4 @@ When the furnace or boiler sto
 
 ## Actions this run
 - post: 2026-12-18 already published or marked for the owner
-- photo: uploaded public/gbp/photos/new-goodman-furnace-lincoln-park.jpg
+- photo: uploaded public/gbp/photos/new-furnace-gas-line-lincoln-park.jpg
