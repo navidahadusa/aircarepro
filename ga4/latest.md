@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-18)
+# Google Analytics 4 snapshot (2026-12-19)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 163 | 99 |
-| totalUsers | 123 | 79 |
-| newUsers | 120 | 81 |
-| engagedSessions | 57 | 33 |
-| screenPageViews | 272 | 201 |
+| sessions | 164 | 103 |
+| totalUsers | 122 | 82 |
+| newUsers | 119 | 84 |
+| engagedSessions | 57 | 36 |
+| screenPageViews | 276 | 206 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -30,7 +30,7 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 115 | 0 |
+| Direct | 116 | 0 |
 | Organic Search | 32 | 0 |
 | Organic Social | 6 | 0 |
 | Paid Search | 6 | 0 |
@@ -41,9 +41,10 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 119 | 0 |
+| / | 117 | 0 |
 | /how-to-clean-furnace-blower-wheel | 6 | 0 |
 | /boiler-losing-pressure | 4 | 0 |
+| /instant-price | 4 | 0 |
 | /boiler-repair | 3 | 0 |
 | /emergency-heat-not-working | 3 | 0 |
 | /furnace-repair-free-estimate | 3 | 0 |
@@ -60,17 +61,15 @@ _No data yet._
 | /how-often-change-furnace-filter | 1 | 0 |
 | /hvac-arlington-heights | 1 | 0 |
 | /hvac-austin | 1 | 0 |
-| /instant-price | 1 | 0 |
 
 ## Cities
 
 | City | Sessions |
 |---|---|
-| Chicago | 36 |
-| (not set) | 21 |
+| Chicago | 40 |
+| (not set) | 22 |
 | Council Bluffs | 16 |
-| Warsaw | 13 |
-| Pune | 6 |
+| Warsaw | 14 |
 | New York | 5 |
 | Ashburn | 4 |
 | Minneapolis | 4 |
@@ -80,13 +79,14 @@ _No data yet._
 | Hillsboro | 2 |
 | Lahore | 2 |
 | Mississauga | 2 |
+| Pune | 2 |
 | Waukesha | 2 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| mobile | 88 |
-| desktop | 75 |
+| mobile | 93 |
+| desktop | 71 |
 | tablet | 1 |
 

@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-18T14:31:36.575Z",
+  "generatedAt": "2026-12-19T13:12:13.689Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 163,
-      "totalUsers": 123,
-      "newUsers": 120,
+      "sessions": 164,
+      "totalUsers": 122,
+      "newUsers": 119,
       "engagedSessions": 57,
-      "screenPageViews": 272,
+      "screenPageViews": 276,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 99,
-      "totalUsers": 79,
-      "newUsers": 81,
-      "engagedSessions": 33,
-      "screenPageViews": 201,
+      "sessions": 103,
+      "totalUsers": 82,
+      "newUsers": 84,
+      "engagedSessions": 36,
+      "screenPageViews": 206,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        115,
+        116,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        119,
+        117,
         0
       ]
     },
@@ -99,6 +99,15 @@
     {
       "dims": [
         "/boiler-losing-pressure"
+      ],
+      "vals": [
+        4,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/instant-price"
       ],
       "vals": [
         4,
@@ -248,15 +257,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/instant-price"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        36
+        40
       ]
     },
     {
@@ -273,7 +273,7 @@
         "(not set)"
       ],
       "vals": [
-        21
+        22
       ]
     },
     {
@@ -289,15 +289,7 @@
         "Warsaw"
       ],
       "vals": [
-        13
-      ]
-    },
-    {
-      "dims": [
-        "Pune"
-      ],
-      "vals": [
-        6
+        14
       ]
     },
     {
@@ -374,6 +366,14 @@
     },
     {
       "dims": [
+        "Pune"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
         "Waukesha"
       ],
       "vals": [
@@ -387,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        88
+        93
       ]
     },
     {
@@ -395,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        75
+        71
       ]
     },
     {
