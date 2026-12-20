@@ -49,7 +49,7 @@ Boiler shut off and the radiators going cold? Call or text us any time, day or n
 
 This is the one we find most. Water expands as it heats, and the expansion tank (the round tank near the boiler, often gray or blue) gives it room. When the tank's air cushion is gone, the pressure jumps every time the boiler fires, the relief valve opens, and water goes out the pipe, often straight into a floor drain where nobody sees it. When the system cools, the pressure is lower than it started.
 
-Weil-McLain's boiler manual says the same: leaks let air escape and waterlog the expansion tank, and that ends in [water loss through the boiler relief valve](https://www.weil-mclain.com/wp-content/uploads/wm97-users-manual_0.pdf). Check the end of that pipe for drips or a damp spot on the floor.
+Weil-McLain's boiler manual says the same: leaks let air escape and waterlog the expansion tank, and that ends in [water loss through the boiler relief valve](https://www.weil-mclain.com/wp-content/uploads/wm97-users-manual_0.pdf). Check the end of that pipe for drips or a damp spot on the floor. If the valve is opening because the pressure climbs too high when the boiler fires, see [why a boiler relief valve keeps dripping](/boiler-pressure-relief-valve-dripping/).
 
 ### 2. A slow leak at a fitting, valve or pump
 

@@ -69,3 +69,8 @@ Rule for the guide: name ComEd's programs only as its own page lists them on the
 | 2. Utility help | [Nicor Gas: Waiver of Deposits and Late Payment Fees](https://www.nicorgas.com/residential/billingandpaymentoptions/bill-payment-assistance/waiver-of-deposits-and-late-payment-fees.html) | Low-income fee waivers |
 
 Note: Nicor's Sharing page and a Nov 2026 Nicor press release give **different grant amounts**: the guide will state no dollar amount, only "a one-time grant; see Nicor's page for the current amount". With ComEd, Peoples Gas/North Shore Gas and Nicor done, the source list covers Chicago and the north and west suburbs. Remaining: Ameren (downstate) for the statewide version.
+
+### Ameren Illinois (found 2026-12-20, Olivia Bennett)
+- Energy assistance hub: https://ameren.com/illinois/residential/energy-assistance (LIHEAP through local agencies, Warm Neighbors Cool Friends, bill-credit programs as the page lists them on the writing day).
+- Payment agreements: https://www.ameren.com/illinois/payment-agreements
+- Rule: no dollar amounts, percentages or phone numbers in the guide; link to the official pages. With Ameren done, every major Illinois gas and electric utility in the outline has an official source. Next: write the guide page.
