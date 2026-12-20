@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T13:35:53.689Z",
-  "today": "2026-12-19",
+  "generatedAt": "2026-12-20T17:38:46.418Z",
+  "today": "2026-12-20",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,6 +2477,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-20",
+      "state": "PROCESSING",
+      "summary": "Water on the floor under your furnace? A furnace burns gas, so the water is coming from something attached to it.\n\nOn a ",
+      "cta": "https://aircareprohvac.com/furnace-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-18",
       "state": "LIVE",
       "summary": "Switched the thermostat to Emergency Heat and the house is still cold?\n\nEmergency Heat turns off the outdoor heat pump a",
@@ -2567,5 +2573,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 190
+  "mediaCount": 191
 }
