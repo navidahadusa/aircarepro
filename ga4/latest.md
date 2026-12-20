@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-19)
+# Google Analytics 4 snapshot (2026-12-20)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 164 | 103 |
-| totalUsers | 122 | 82 |
-| newUsers | 119 | 84 |
-| engagedSessions | 57 | 36 |
-| screenPageViews | 276 | 206 |
+| sessions | 160 | 108 |
+| totalUsers | 120 | 84 |
+| newUsers | 117 | 86 |
+| engagedSessions | 54 | 39 |
+| screenPageViews | 268 | 215 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -20,8 +20,8 @@ _No data yet._
 | Domain | Clicks |
 |---|---|
 | facebook.com | 3 |
-| google.com | 3 |
-| book.housecallpro.com | 2 |
+| google.com | 2 |
+| book.housecallpro.com | 1 |
 | peoplesgasdelivery.com | 1 |
 | weil-mclain.com | 1 |
 | yelp.com | 1 |
@@ -30,8 +30,8 @@ _No data yet._
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 116 | 0 |
-| Organic Search | 32 | 0 |
+| Direct | 113 | 0 |
+| Organic Search | 31 | 0 |
 | Organic Social | 6 | 0 |
 | Paid Search | 6 | 0 |
 | Referral | 3 | 0 |
@@ -41,10 +41,10 @@ _No data yet._
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 117 | 0 |
+| / | 114 | 0 |
 | /how-to-clean-furnace-blower-wheel | 6 | 0 |
+| /instant-price | 5 | 0 |
 | /boiler-losing-pressure | 4 | 0 |
-| /instant-price | 4 | 0 |
 | /boiler-repair | 3 | 0 |
 | /emergency-heat-not-working | 3 | 0 |
 | /furnace-repair-free-estimate | 3 | 0 |
@@ -58,9 +58,9 @@ _No data yet._
 | /boiler-replacement-cost-chicago | 1 | 0 |
 | /furnace-leaking-water | 1 | 0 |
 | /furnace-repair | 1 | 0 |
-| /how-often-change-furnace-filter | 1 | 0 |
 | /hvac-arlington-heights | 1 | 0 |
-| /hvac-austin | 1 | 0 |
+| /projects | 1 | 0 |
+| /service-areas | 1 | 0 |
 
 ## Cities
 
@@ -69,7 +69,7 @@ _No data yet._
 | Chicago | 40 |
 | (not set) | 22 |
 | Council Bluffs | 16 |
-| Warsaw | 14 |
+| Warsaw | 13 |
 | New York | 5 |
 | Ashburn | 4 |
 | Minneapolis | 4 |
@@ -86,7 +86,7 @@ _No data yet._
 
 | Device | Sessions |
 |---|---|
-| mobile | 93 |
-| desktop | 71 |
+| mobile | 91 |
+| desktop | 69 |
 | tablet | 1 |
 
