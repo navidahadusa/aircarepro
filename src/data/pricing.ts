@@ -51,15 +51,15 @@ export const thermostats = [
   { id: 'nest', label: 'Google Nest Thermostat', note: 'Control it from your phone.', price: 430 },
 ];
 
-/** Water heaters (owner 2026-12-16): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).
+/** Water heaters (owner 2026-12-16; prices removed from the site 2026-12-21 at the owner's request: only the 50% complete-system discount is shown): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).
  *  Models: A.O. Smith ProLine line (hotwater.com). price null = not priced yet: the site says "priced at your free visit"
- *  and leaves it out of the total. Prices: owner 2026-12-18 (40 gal $2,580, 50 gal $2,860, 40 gal power vent $3,190, 50 gal power vent $3,430). */
+ *  and leaves it out of the total. The owner's 2026-12-18 prices are no longer published. */
 export interface WaterHeater { id: string; label: string; model: string; note: string; price: number | null }
 export const waterHeaters: WaterHeater[] = [
-  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: 2580 },
-  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: 2860 },
-  { id: 'wh40pv', label: '40-gallon gas, power vent', model: 'A.O. Smith ProLine XE 40-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: 3190 },
-  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: 3430 },
+  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: null },
+  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: null },
+  { id: 'wh40pv', label: '40-gallon gas, power vent', model: 'A.O. Smith ProLine XE 40-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: null },
+  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: null },
 ];
 export const waterHeaterDiscount = 0.5;
 
