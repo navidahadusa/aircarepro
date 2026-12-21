@@ -151,7 +151,7 @@ const gallery = [
           <div class="ip-choices">
             <label><input type="radio" name="wh" value="" checked /><span><strong>No water heater</strong>Keep the one I have</span></label>
             {waterHeaters.map((w) => (
-              <label><input type="radio" name="wh" value={w.id} /><Image class="th" src={whImg[w.id]} alt={`${w.model} water heater`} {...thumb} /><span><strong>{w.label}</strong>{w.model}. {w.note}</span><em>{w.price != null ? `+${money(w.price)}` : 'Priced at your visit'}</em></label>
+              <label><input type="radio" name="wh" value={w.id} /><Image class="th" src={whImg[w.id]} alt={`${w.model} water heater`} {...thumb} /><span><strong>{w.label}</strong>{w.model}. {w.note}</span><em>{w.price != null ? `+${money(w.price)}` : `${pct(waterHeaterDiscount)} off with a complete system`}</em></label>
             ))}
           </div>
         </fieldset>
