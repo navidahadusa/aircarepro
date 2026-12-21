@@ -76,6 +76,14 @@ import furnaceOpenGasValve from '../assets/photos/jobs/lennox-furnace-opened-gas
 import newGasValve from '../assets/photos/jobs/new-resideo-gas-valve-lennox-furnace.jpg';
 import oldGasValve from '../assets/photos/jobs/old-honeywell-gas-valve-removed.jpg';
 import blowerMotorSkokie from '../assets/photos/jobs/furnace-blower-motor-removed-skokie.jpg';
+import lsqOldFurnace from '../assets/photos/jobs/old-furnace-removed-lincoln-square.jpg';
+import lsqOldBlower from '../assets/photos/jobs/old-furnace-blower-dusty-lincoln-square.jpg';
+import lsqOldCoil from '../assets/photos/jobs/old-ac-coil-removed-lincoln-square.jpg';
+import lsqDuctwork from '../assets/photos/jobs/fitting-ductwork-new-furnace-lincoln-square.jpg';
+import lsqGasPiping from '../assets/photos/jobs/new-furnace-gas-piping-lincoln-square.jpg';
+import lsqNewFurnace from '../assets/photos/jobs/new-goodman-furnace-installed-lincoln-square.jpg';
+import lsqNewFurnaceFront from '../assets/photos/jobs/new-goodman-furnace-front-lincoln-square.jpg';
+import lsqCleanup from '../assets/photos/jobs/furnace-install-cleanup-lincoln-square.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -122,6 +130,14 @@ export const photos = {
   furnaceOpenGasValve: { src: furnaceOpenGasValve, alt: 'Lennox gas furnace in Lincolnwood with the upper door off for a gas valve replacement: inducer motor, pressure switch, gas valve and burners' },
   newGasValve: { src: newGasValve, alt: 'New Resideo gas valve installed on the gas line of a Lennox furnace in Lincolnwood, wired to the furnace control' },
   blowerMotorSkokie: { src: blowerMotorSkokie, alt: 'Furnace blower motor taken out of a gas furnace in Skokie during a blower motor replacement, with the furnace control board lit behind it' },
+  lsqOldFurnace: { src: lsqOldFurnace, alt: 'The old gas furnace in a Lincoln Square home with its panels off, on the day it was replaced' },
+  lsqOldBlower: { src: lsqOldBlower, alt: 'The old furnace blower assembly outside after removal, its motor and wheel caked with dust, Lincoln Square' },
+  lsqOldCoil: { src: lsqOldCoil, alt: 'The old AC evaporator coil taken out from above the furnace and set in the hallway during a furnace replacement in Lincoln Square' },
+  lsqDuctwork: { src: lsqDuctwork, alt: 'Technician measuring and fitting the sheet-metal duct connection above a new furnace in Lincoln Square, Chicago' },
+  lsqGasPiping: { src: lsqGasPiping, alt: 'Gas piping with a drip leg connected to the gas valve of the new furnace, wiring and burners visible, Lincoln Square' },
+  lsqNewFurnace: { src: lsqNewFurnace, alt: 'New Goodman gas furnace installed in a Lincoln Square home, with its vent pipe and supply duct connected' },
+  lsqNewFurnaceFront: { src: lsqNewFurnaceFront, alt: 'Front of the new Goodman furnace with its doors on, after an emergency furnace replacement in Lincoln Square' },
+  lsqCleanup: { src: lsqCleanup, alt: 'Technician vacuuming the floor around the new Goodman furnace after the install in Lincoln Square' },
   oldGasValve: { src: oldGasValve, alt: 'The old Honeywell gas valve taken off the Lennox furnace in Lincolnwood, set in the box of the replacement part' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },

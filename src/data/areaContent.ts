@@ -249,6 +249,10 @@ ${glance('Lincoln Park', [
     intro: `${business.displayName} repairs and installs heating and cooling systems in Lincoln Square, including its brick bungalows, two-flats and courtyard buildings. The most common request we hear: a finished bungalow attic that’s too hot in summer and too cold in winter.`,
     sections: [
       {
+        h2: 'Recent work in Lincoln Square',
+        html: `<p><strong>December 20, 2026, emergency furnace replacement.</strong> A Sunday no-heat call. We removed the old furnace, its dust-caked blower and the old AC coil, and installed a new Goodman 80% gas furnace with a new duct connection, gas piping and flue. Photos and details: <a href="/projects/emergency-furnace-replacement-lincoln-square/">emergency furnace replacement in Lincoln Square</a>.</p>`,
+      },
+      {
         h2: 'Homes and HVAC systems in Lincoln Square',
         html: `<p>Lincoln Square has many brick bungalows and two-flats, vintage courtyard buildings and some larger single-family homes. Finished bungalow attics are common and often the hardest rooms to keep comfortable.</p>
 <p>Bungalows here usually heat the main floor from a basement furnace or boiler, and the attic was finished later, often with one small duct or none. Two-flats commonly share a boiler. Courtyard condo owners mostly cool with window units. Each of those has a well-proven fix, and the right one depends on what’s already in the building.</p>`,
