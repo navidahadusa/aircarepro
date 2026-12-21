@@ -295,4 +295,4 @@ When the furnace or boiler sto
 
 ## Actions this run
 - post: 2026-12-21 already published or marked for the owner
-- photo: uploaded public/gbp/photos/gbp-cover-hvac-solutions-2048x1152.jpg
+- photo: nothing queued
