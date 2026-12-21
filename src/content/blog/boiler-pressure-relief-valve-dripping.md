@@ -1,5 +1,5 @@
 ---
-title: "Boiler Pressure Relief Valve Dripping? Why the Pressure Keeps Going Too High"
+title: "Boiler Pressure Relief Valve Dripping? What Is Causing It"
 description: "Water dripping from the boiler relief valve pipe, or a gauge that climbs toward 30 psi when the heat runs? The usual causes, safe checks and when to call."
 pubDate: 2026-12-20
 updatedDate: 2026-12-20

@@ -18,6 +18,7 @@ From `gbp/latest.md` on `seo-data`, snapshot 2026-12-12, period 2026-11-11 → 2
 | Week ending | Posts published | Calls (28d) | Website clicks (28d) | Search views | Maps views | Note |
 |---|---|---|---|---|---|---|
 | 2026-12-14 (snapshot 2026-12-13, period 11-12 → 12-10) | 0 in test yet (first post due 12-14) | 5 (prev 28d: 3) | 6 (12) | 113 | 58 | Still baseline: the test's first post goes out today. |
+| 2026-12-21 (snapshot 2026-12-20, period 11-19 → 12-17) | 9 in the test: every-2-day posts Dec 14, 16, 18, 20 + 5 project posts published early on Dec 15 | 3 (prev 28d: 6) | 5 (12) | 96 | 58 | The 28-day window still includes 3 weeks from before the test, so no verdict yet. Search views fell (113 → 96) while Maps views held (58). Watch the Jan 4 row, the first with mostly test weeks. |
 
 ## Verdict (due 2027-01-15, when the 28-day window covers the test)
 Compare the 28 days ending about 2027-01-12 with the baseline. Also ask the owner how many calls he got that came from Google Maps / the profile, since the profile's call count only covers taps on its Call button.
