@@ -3,7 +3,7 @@
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 191
+**Hours:** 7 periods · **Photos/videos:** 192
 
 ## Description (679/750)
 
@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 17)
 
-- 2026-12-21 PROCESSING: No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
+- 2026-12-21 LIVE: No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
 
 We took out the old fu
 - 2026-12-20 LIVE: Water on the floor under your furnace? A furnace burns gas, so the water is coming from something attached to it.
@@ -294,4 +294,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-21 early on 2026-12-21 (PROCESSING)
+- post: 2026-12-21 already published or marked for the owner
+- photo: uploaded public/gbp/photos/new-copper-boiler-repipe-assembly.jpg
