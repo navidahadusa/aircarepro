@@ -34,7 +34,7 @@ Queue (Search Console 2026-12-17, local impressions over 28 days):
 |---|---|---|---|---|
 | ✓ 2026-12-18 | /furnace-repair-skokie/ | (winter intent) | | Blower motor Dec 2026, water heater project |
 | ✓ 2026-12-18 | /ac-repair-skokie/ | 143 | 55.0 | Skokie jobs (link) |
-| 3 | /hvac-andersonville-edgewater/ | 73 | 52.7 | Radiator flush Dec 2026 |
+| ✓ 2026-12-21 | /hvac-andersonville-edgewater/ | 79 | 52.7 | Radiator flush Dec 2026 (title/H1 "24-Hour HVAC Service in Edgewater", Recent work, FAQ) |
 | 3b (GSC 2026-12-19: 1,160 impr, avg 68.7, the most of any page) | /hvac-portage-park/ | 1,160 | 68.7 | none yet |
 | 4 | /ac-repair-arlington-heights/ | 142 | 60.2 | none yet |
 | 5 | /hvac-west-town/ | 140 | 74.0 | none yet |

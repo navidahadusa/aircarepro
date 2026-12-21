@@ -42,7 +42,7 @@ But the ignitor is the last step before the gas opens, not the first. When the t
 2. waits for the **pressure switch** to prove the vent is clear;
 3. checks that the **limit switches** are closed (the furnace isn't overheating);
 4. heats the **ignitor**;
-5. opens the gas valve, and the **flame sensor** proves the flame.
+5. opens the gas valve, and the **flame sensor** proves the flame (if the burners light and go out within seconds, see [flame sensor: clean or replace](/furnace-flame-sensor-clean-or-replace/)).
 
 If anything in steps 1 to 3 fails, the board never powers the ignitor. From the outside, it looks exactly like a dead ignitor.
 

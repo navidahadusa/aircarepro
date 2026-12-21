@@ -407,11 +407,16 @@ ${glance('Lincoln Park', [
   },
 
   'andersonville-edgewater': {
-    h1: 'Furnace, Boiler & AC Repair in Andersonville & Edgewater',
-    title: 'Furnace Repair & 24-Hour HVAC in Edgewater & Andersonville',
+    h1: '24-Hour HVAC Service in Edgewater & Andersonville: Boiler, Furnace & AC Repair',
+    title: '24-Hour HVAC Service in Edgewater & Andersonville',
     meta: '24-hour HVAC service in Edgewater and Andersonville: boiler, radiator, furnace and AC repair in Edgewater Glen and Lakewood Balmoral, nights and holidays.',
     intro: `${business.displayName} repairs and installs heating and cooling systems in Andersonville and Edgewater, including Edgewater Glen and Lakewood Balmoral. Large older homes with hot-water boilers, two-flats with one warm unit and one cold one, and central air that is reaching replacement age are the jobs we see most.`,
     sections: [
+      {
+        h2: 'Recent work in Edgewater',
+        html: `<p><strong>December 2026, radiator flush in Edgewater.</strong> The homeowner called because the house wouldn’t warm up even though the hot-water boiler was running. The radiators were badly clogged, and when we drained the system the water came out dark with sediment. Sludge slows the flow through the radiators, so the rooms never get the heat the boiler makes. We flushed the radiators and the system.</p>
+<p>If rooms stay cold while your boiler runs, flushing is one of the things we check, along with air in the radiators and the circulator. See <a href="/radiator-not-heating-up/">radiators not heating up</a>. If the boiler’s relief valve is dripping or the gauge climbs when it fires, see <a href="/boiler-pressure-relief-valve-dripping/">why a boiler relief valve keeps dripping</a>.</p>`,
+      },
       {
         h2: 'Homes and HVAC systems in Andersonville & Edgewater',
         html: `<p>Andersonville has brick two-flats, bungalows and courtyard buildings. Edgewater adds large early-20th-century single-family homes in Edgewater Glen and Lakewood Balmoral, plus lakefront high-rises. Large older homes frequently have hot-water boilers.</p>
@@ -441,6 +446,7 @@ ${glance('Lincoln Park', [
       },
     ],
     faqs: [
+      { q: 'Why won’t my Edgewater house warm up when the boiler is running?', a: 'On hot-water systems, sludge and sediment in the radiators and piping are a common cause: the boiler makes heat but the water can’t carry it through the radiators. Air in the radiators and a failing circulator do the same. We check all three, and a flush clears a clogged system.' },
       { q: 'Can a hot-water boiler also heat my water?', a: 'Yes, with an indirect water heater connected to the boiler. It can replace a separate water heater.' },
       { q: 'Why is the upstairs unit of my two-flat always warmer?', a: 'Heat rises and the upper unit gains heat from below. Separate thermostats or zoning by unit is usually the fix.' },
       { q: 'How do you add cooling to a large radiator-heated home?', a: 'With ductless mini-splits, or a high-velocity system that uses small ducts routed through closets and floor cavities. We assess the house first.' },
