@@ -1,4 +1,4 @@
-# GBP audit (2026-12-20)
+# GBP audit (2026-12-21)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
@@ -126,9 +126,12 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - attributes/url_text_messaging: [{"uri":"sms:+17736448227"}]
 - attributes/languages_spoken: {"setValues":["english_spoken","american_sign_language_used"],"unsetValues":["arabic_spoken","portuguese_spoken","mandarin_spoken","korean_spoken","romanian_spoken","cantonese_spoken","vietnamese_spoken","french_spoken","hindi_spoken","haitian_creole_spoken","italian_spoken","filipino_spoken","spanish_spoken","german_spoken","ukrainian_spoken","russian_spoken","polish_spoken"]}
 
-## Posts (last 16)
+## Posts (last 17)
 
-- 2026-12-20 PROCESSING: Water on the floor under your furnace? A furnace burns gas, so the water is coming from something attached to it.
+- 2026-12-21 PROCESSING: No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
+
+We took out the old fu
+- 2026-12-20 LIVE: Water on the floor under your furnace? A furnace burns gas, so the water is coming from something attached to it.
 
 On a 
 - 2026-12-18 LIVE: Switched the thermostat to Emergency Heat and the house is still cold?
@@ -291,5 +294,4 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-20 (PROCESSING)
-- photo: uploaded public/gbp/photos/draining-hot-water-boiler-expansion-tank.jpg
+- post: published 2026-12-21 early on 2026-12-21 (PROCESSING)

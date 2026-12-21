@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T17:38:46.418Z",
-  "today": "2026-12-20",
+  "generatedAt": "2026-12-21T15:22:48.018Z",
+  "today": "2026-12-21",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,8 +2477,14 @@
   ],
   "posts": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "state": "PROCESSING",
+      "summary": "No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.\n\nWe took out the old fu",
+      "cta": "https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
+      "date": "2026-12-20",
+      "state": "LIVE",
       "summary": "Water on the floor under your furnace? A furnace burns gas, so the water is coming from something attached to it.\n\nOn a ",
       "cta": "https://aircareprohvac.com/furnace-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
