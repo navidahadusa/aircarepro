@@ -233,3 +233,13 @@ It's an 80% single-stage gas furnace, 40,000 BTU. Tight closets are common in Ch
 Thinking about replacing an old furnace? You can see the installed price range for your size online before anyone comes out, then book a free in-home estimate.
 
 Furnace installation in Lincoln Park, Lakeview, Old Town and across Chicago.
+
+## Post · Tue Dec 22 (second slot, owner job 2026-12-20) · Keywords: emergency furnace replacement, furnace installation Lincoln Square · Button: Learn more → https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-22b.jpg`
+No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
+
+We took out the old furnace, its dust-caked blower and the old AC coil, then installed a new Goodman 80% gas furnace: new duct connection, gas line with a drip leg, flue pipe connected, and the floor cleaned up before we left.
+
+A no-heat call doesn't automatically mean a new furnace. We diagnose first, and you see the options and prices before any work starts.
+
+Emergency furnace repair and replacement in Lincoln Square, North Center, Ravenswood and across Chicago, 24/7, weekends included.

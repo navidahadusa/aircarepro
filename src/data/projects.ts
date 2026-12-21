@@ -32,6 +32,54 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'emergency-furnace-replacement-lincoln-square',
+    title: 'Emergency Furnace Replacement in Lincoln Square, Chicago',
+    description: 'A Sunday emergency furnace replacement in Lincoln Square, Chicago, on December 20, 2026: the old furnace and AC coil out, a new Goodman 80% gas furnace in. Before and after photos.',
+    city: 'Lincoln Square, Chicago',
+    area: 'Lincoln Square, Chicago, IL (North Side)',
+    areaHref: '/hvac-lincoln-square/',
+    date: '2026-12-20',
+    dateLabel: 'Sunday, December 20, 2026',
+    service: { name: 'Furnace installation', href: '/furnace-installation/' },
+    before: [photos.lsqOldFurnace, photos.lsqOldBlower, photos.lsqOldCoil],
+    after: [photos.lsqDuctwork, photos.lsqGasPiping, photos.lsqNewFurnace, photos.lsqNewFurnaceFront],
+    gbpPostDate: '2026-12-22',
+    related: [
+      { name: 'Furnace installation in Chicago', href: '/furnace-installation/' },
+      { name: 'Instant furnace and AC price', href: '/instant-price/' },
+      { name: 'Emergency HVAC service', href: '/emergency-hvac/' },
+      { name: 'HVAC service in Lincoln Square', href: '/hvac-lincoln-square/' },
+    ],
+    html: `
+<h2>The job</h2>
+<p>On Sunday, December 20, 2026, we replaced a gas furnace in a Lincoln Square home on Chicago's North Side as an emergency job. It's the kind of call nobody wants in December: the heat is out, it's the weekend, and the house is getting colder by the hour. The old furnace came out and a new one went in the same day.</p>
+
+<h2>What came out</h2>
+<p>The before photos show the old furnace with its panels off, and its blower assembly after we carried it outside. The blower motor and wheel were caked with dust, the kind of buildup that chokes airflow over the years. We also removed the old air conditioning evaporator coil that sat above the furnace in the duct, so the new furnace could be set and connected cleanly.</p>
+<p>Dust on a blower wheel matters more than it looks. The wheel's curved blades fill up, the blower moves less air, and the furnace runs hotter than it should, which wears parts and can trip its high-limit switch. Here's <a href="/how-to-clean-furnace-blower-wheel/">how a furnace blower wheel gets cleaned</a> during service.</p>
+
+<h2>What went in</h2>
+<p>The new furnace is a <strong>Goodman 80% gas furnace</strong>. Its rating plate lists model GR9S800403ANAA, with a heating input of 40,000 BTU per hour and an output of 32,000 BTU per hour. An 80% furnace vents through a metal flue pipe, like the one it replaced, instead of the PVC pipes a high-efficiency furnace needs.</p>
+<ul>
+<li><strong>Ductwork:</strong> we measured and fitted the sheet-metal connection between the new furnace and the existing supply duct, leveled the furnace and fastened the duct to it.</li>
+<li><strong>Gas:</strong> the gas line was connected to the new furnace's gas valve, with a drip leg on the line to catch debris before it reaches the valve.</li>
+<li><strong>Venting:</strong> the metal flue pipe was connected to the new furnace's vent outlet.</li>
+<li><strong>Cleanup:</strong> the furnace closet floor was vacuumed once the new furnace was in.</li>
+</ul>
+
+<h2>Repair or replace in an emergency?</h2>
+<p>A no-heat call doesn't automatically mean a new furnace. We diagnose first, and if the furnace can be repaired safely and makes sense to repair, that's the first option you hear. When replacement is the better answer, you see the options and prices before any work starts. For a sense of what a new furnace costs, our <a href="/instant-price/">instant price page</a> shows installed prices by size and efficiency.</p>
+
+<h2>Signs your furnace is near the end</h2>
+<ul>
+<li>Repairs are coming more often, and each one costs more.</li>
+<li>Some rooms never warm up, or the furnace runs a few minutes and shuts off.</li>
+<li>Dust keeps building up inside, or the blower is loud.</li>
+</ul>
+<p>If you're in Lincoln Square, North Center, Ravenswood or anywhere else we serve and the heat is out, call or text us any time, day or night, including weekends and holidays, or book a <a href="/furnace-installation/">furnace installation</a> estimate online. Estimates on new systems are free.</p>
+`,
+  },
+  {
     slug: 'furnace-gas-valve-replacement-lincolnwood',
     title: 'Furnace Gas Valve Replacement in Lincolnwood',
     description: 'A gas valve replacement on a Lennox furnace in Lincolnwood, IL, in December 2026: a new Resideo gas valve installed on the gas line and wired to the furnace control. Before and after photos.',
