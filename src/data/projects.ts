@@ -1,7 +1,8 @@
 /**
  * Project case studies (owner rule 2026-12-15): every finished job with photos becomes a project page
  * (about 450 to 500 words, city + neighborhood, date, before and after photos) AND a Google Business Profile
- * post about the same job. Facts come only from the owner (what was done, where, when) and from what the
+ * post about the same job, linking to the project page and published THE SAME DAY as the page (owner rule 2026-12-21):
+ * draft dated today in gbp-post-drafts.md, merge, then run gbp-manage.yml mode=post-dates with today's date. Facts come only from the owner (what was done, where, when) and from what the
  * photos show. Never invent customer names, street addresses, prices, durations or results.
  * Owners: Maya Lin (text), Chloe Vance (photos), Hannah Carter (GBP post), Elena Brooks (links/schema).
  */
@@ -43,7 +44,7 @@ export const projects: Project[] = [
     service: { name: 'Furnace installation', href: '/furnace-installation/' },
     before: [photos.lsqOldFurnace, photos.lsqOldBlower, photos.lsqOldCoil],
     after: [photos.lsqDuctwork, photos.lsqGasPiping, photos.lsqNewFurnace, photos.lsqNewFurnaceFront],
-    gbpPostDate: '2026-12-22',
+    gbpPostDate: '2026-12-21',
     related: [
       { name: 'Furnace installation in Chicago', href: '/furnace-installation/' },
       { name: 'Instant furnace and AC price', href: '/instant-price/' },

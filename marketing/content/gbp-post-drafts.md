@@ -234,8 +234,8 @@ Thinking about replacing an old furnace? You can see the installed price range f
 
 Furnace installation in Lincoln Park, Lakeview, Old Town and across Chicago.
 
-## Post · Tue Dec 22 (second slot, owner job 2026-12-20) · Keywords: emergency furnace replacement, furnace installation Lincoln Square · Button: Learn more → https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2026-12-22b.jpg`
+## Post · Mon Dec 21 (project, posted the same day as the project page: owner rule 2026-12-21) · Keywords: emergency furnace replacement, furnace installation Lincoln Square · Button: Learn more → https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-21.jpg`
 No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
 
 We took out the old furnace, its dust-caked blower and the old AC coil, then installed a new Goodman 80% gas furnace: new duct connection, gas line with a drip leg, flue pipe connected, and the floor cleaned up before we left.
