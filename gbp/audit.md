@@ -1,9 +1,9 @@
-# GBP audit (2026-12-21)
+# GBP audit (2026-12-22)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 193
+**Hours:** 7 periods · **Photos/videos:** 194
 
 ## Description (679/750)
 
@@ -126,8 +126,11 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - attributes/url_text_messaging: [{"uri":"sms:+17736448227"}]
 - attributes/languages_spoken: {"setValues":["english_spoken","american_sign_language_used"],"unsetValues":["arabic_spoken","portuguese_spoken","mandarin_spoken","korean_spoken","romanian_spoken","cantonese_spoken","vietnamese_spoken","french_spoken","hindi_spoken","haitian_creole_spoken","italian_spoken","filipino_spoken","spanish_spoken","german_spoken","ukrainian_spoken","russian_spoken","polish_spoken"]}
 
-## Posts (last 17)
+## Posts (last 18)
 
+- 2026-12-22 PROCESSING: Boiler leaking water? Where the water comes from tells you most of the story.
+
+A drip from the relief valve pipe on the 
 - 2026-12-21 LIVE: No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
 
 We took out the old fu
@@ -294,5 +297,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: 2026-12-21 already published or marked for the owner
-- photo: nothing queued
+- post: published 2026-12-22 (PROCESSING)
+- photo: uploaded public/gbp/photos/old-ac-condenser-removed-roof.jpg
