@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-21T21:12:21.700Z",
+  "generatedAt": "2026-12-22T19:29:52.165Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 150,
-      "totalUsers": 110,
-      "newUsers": 108,
-      "engagedSessions": 53,
-      "screenPageViews": 255,
+      "sessions": 142,
+      "totalUsers": 105,
+      "newUsers": 103,
+      "engagedSessions": 50,
+      "screenPageViews": 241,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 120,
-      "totalUsers": 93,
-      "newUsers": 95,
-      "engagedSessions": 41,
-      "screenPageViews": 231,
+      "sessions": 131,
+      "totalUsers": 100,
+      "newUsers": 102,
+      "engagedSessions": 45,
+      "screenPageViews": 248,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        104,
+        97,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        30,
+        28,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        6,
+        8,
         0
       ]
     },
@@ -63,7 +63,7 @@
         "Referral"
       ],
       "vals": [
-        3,
+        2,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        103,
+        94,
         0
       ]
     },
@@ -197,6 +197,15 @@
     },
     {
       "dims": [
+        ""
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/about"
       ],
       "vals": [
@@ -248,15 +257,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/service-areas"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -289,20 +289,12 @@
         "Warsaw"
       ],
       "vals": [
-        12
+        10
       ]
     },
     {
       "dims": [
         "Ashburn"
-      ],
-      "vals": [
-        4
-      ]
-    },
-    {
-      "dims": [
-        "Minneapolis"
       ],
       "vals": [
         4
@@ -358,7 +350,7 @@
     },
     {
       "dims": [
-        "Mississauga"
+        "Minneapolis"
       ],
       "vals": [
         2
@@ -366,7 +358,7 @@
     },
     {
       "dims": [
-        "Pune"
+        "Mississauga"
       ],
       "vals": [
         2
@@ -379,6 +371,14 @@
       "vals": [
         2
       ]
+    },
+    {
+      "dims": [
+        "Appleton"
+      ],
+      "vals": [
+        1
+      ]
     }
   ],
   "devices": [
@@ -387,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        84
+        75
       ]
     },
     {
@@ -395,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        66
+        67
       ]
     },
     {
@@ -444,14 +444,6 @@
     {
       "dims": [
         "weil-mclain.com"
-      ],
-      "vals": [
-        1
-      ]
-    },
-    {
-      "dims": [
-        "yelp.com"
       ],
       "vals": [
         1

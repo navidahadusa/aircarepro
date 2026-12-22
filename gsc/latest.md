@@ -1,13 +1,13 @@
-# Search Console snapshot (2026-12-21)
+# Search Console snapshot (2026-12-22)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-21 → 2026-12-18 vs 2026-10-24 → 2026-11-20
+Property: `https://aircareprohvac.com/` · Period 2026-11-22 → 2026-12-19 vs 2026-10-25 → 2026-11-21
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| Clicks | 15 | 0 |
-| Impressions | 7462 | 2238 |
+| Clicks | 14 | 1 |
+| Impressions | 7558 | 2484 |
 | CTR | 0.2% | 0.0% |
-| Avg position | 48.8 | 51.7 |
+| Avg position | 47.7 | 52.5 |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
@@ -20,11 +20,10 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-21 → 2026-12-18 vs 2
 | 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 2 | 73.0 |
 | 24 hour hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 72.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 2 | 76.5 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 79 | 52.8 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 78 | 54.1 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 2 | 73.5 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 2 | 75.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 1 | 44.0 |
-| ac coil cleaning skokie il | /ac-repair-skokie/ | 0 | 1 | 49.0 |
 | ac contractor rogers park | /hvac-portage-park/ | 0 | 2 | 92.5 |
 | ac contractor rogers park | /hvac-rogers-park/ | 0 | 1 | 79.0 |
 | ac contractor rogers park | /hvac-uptown/ | 0 | 1 | 97.0 |
@@ -37,6 +36,7 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-21 → 2026-12-18 vs 2
 | ac installation bucktown il | /hvac-bucktown/ | 0 | 8 | 51.5 |
 | ac installation lincoln park il | /hvac-irving-park/ | 0 | 2 | 87.5 |
 | ac installation lincoln park il | /hvac-uptown/ | 0 | 1 | 91.0 |
+| ac installation lincoln park il | /projects/ac-installation-lincoln-park/ | 0 | 2 | 27.0 |
 
 ## Index status of key pages
 | URL | Verdict | Coverage | Last crawl |
@@ -57,4 +57,4 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-21 → 2026-12-18 vs 2
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-21, 178 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-22, 180 URLs)
