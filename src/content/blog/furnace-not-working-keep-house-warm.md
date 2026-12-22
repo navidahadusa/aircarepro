@@ -84,4 +84,4 @@ Call right away, day or night, if:
 
 In Chicago, the City says to [call 311 if you have no heat](https://www.chicago.gov/city/en/depts/oem/provdrs/emerg_mang/news/2026/November/WinterWeatherPreparedness2026.html); they can connect you with a warming center or a ride to one, and they take reports of inadequate heat in rental buildings.
 
-We answer calls and texts 24/7, nights and holidays included. For a furnace that's out on a cold night, [request emergency service](/emergency-hvac/) or see [furnace repair](/furnace-repair/). We figure out what's wrong first and tell you the price before any work starts.
+If it happens on a holiday, here's [what to do when there's no heat on Christmas Eve](/no-heat-christmas-eve/), and what to tell the HVAC company when you call. We answer calls and texts 24/7, nights and holidays included. For a furnace that's out on a cold night, [request emergency service](/emergency-hvac/) or see [furnace repair](/furnace-repair/). We figure out what's wrong first and tell you the price before any work starts.
