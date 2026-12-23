@@ -720,10 +720,10 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
   },
 
   'portage-park': {
-    h1: '24/7 Furnace, Heating & AC Repair in Portage Park, Chicago',
-    title: '24/7 Furnace & HVAC Repair in Portage Park, Chicago | Chicago Aircare Pro',
-    meta: '24/7 furnace, heating and AC repair in Portage Park, Chicago, around Six Corners. Bungalow furnaces, hot attics, AC tune-ups. Call or text day or night.',
-    intro: `${business.displayName} repairs and installs heating and cooling systems in Portage Park, the Chicago neighborhood on the Northwest Side around Six Corners, next to Jefferson Park and Irving Park. It sits in the heart of the city’s Bungalow Belt. Bungalow furnaces on original ducts, finished attics that never get enough air, and furnaces and ACs reaching the end of their life together are what we see most.`,
+    h1: '24/7 Furnace, Heating & AC Repair in Portage Park, Chicago, Illinois',
+    title: '24/7 Furnace & HVAC Repair in Portage Park, Chicago, IL | Chicago Aircare Pro',
+    meta: '24/7 furnace, heating and AC repair in Portage Park, Chicago, Illinois (Six Corners, Northwest Side; not Portage, Indiana). Call or text day or night.',
+    intro: `${business.displayName} repairs and installs heating and cooling systems in Portage Park, Illinois, the Chicago neighborhood on the Northwest Side around Six Corners, next to Jefferson Park and Irving Park. (Not Portage, Indiana: we serve Chicago and nearby Illinois suburbs only.) It sits in the heart of the city’s Bungalow Belt. Bungalow furnaces on original ducts, finished attics that never get enough air, and furnaces and ACs reaching the end of their life together are what we see most.`,
     sections: [
       {
         h2: 'Homes and HVAC systems in Portage Park',
