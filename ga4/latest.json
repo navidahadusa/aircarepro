@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-22T19:29:52.165Z",
+  "generatedAt": "2026-12-23T19:11:32.260Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 142,
-      "totalUsers": 105,
-      "newUsers": 103,
-      "engagedSessions": 50,
-      "screenPageViews": 241,
+      "sessions": 137,
+      "totalUsers": 102,
+      "newUsers": 101,
+      "engagedSessions": 47,
+      "screenPageViews": 219,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 131,
-      "totalUsers": 100,
-      "newUsers": 102,
-      "engagedSessions": 45,
-      "screenPageViews": 248,
+      "sessions": 137,
+      "totalUsers": 104,
+      "newUsers": 106,
+      "engagedSessions": 49,
+      "screenPageViews": 272,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        97,
+        94,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        8,
+        6,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        94,
+        90,
         0
       ]
     },
@@ -197,7 +197,7 @@
     },
     {
       "dims": [
-        ""
+        "(not set)"
       ],
       "vals": [
         1,
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        37
+        35
       ]
     },
     {
@@ -318,14 +318,6 @@
     },
     {
       "dims": [
-        "Austin"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
         "Des Moines"
       ],
       "vals": [
@@ -358,14 +350,6 @@
     },
     {
       "dims": [
-        "Mississauga"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
         "Waukesha"
       ],
       "vals": [
@@ -379,6 +363,22 @@
       "vals": [
         1
       ]
+    },
+    {
+      "dims": [
+        "Austin"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "Binghamton"
+      ],
+      "vals": [
+        1
+      ]
     }
   ],
   "devices": [
@@ -387,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        75
+        71
       ]
     },
     {
@@ -395,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        67
+        66
       ]
     },
     {
@@ -415,14 +415,6 @@
       ],
       "vals": [
         3
-      ]
-    },
-    {
-      "dims": [
-        "book.housecallpro.com"
-      ],
-      "vals": [
-        1
       ]
     },
     {
