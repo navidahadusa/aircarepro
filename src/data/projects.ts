@@ -34,8 +34,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'emergency-furnace-replacement-lincoln-square',
-    title: 'Emergency Furnace Replacement in Lincoln Square, Chicago',
-    description: 'A Sunday emergency furnace replacement in Lincoln Square, Chicago, on December 20, 2026: the old furnace and AC coil out, a new Goodman 80% gas furnace in. Before and after photos.',
+    title: 'Furnace Replacements in a Lincoln Square Building, Chicago',
+    description: 'Furnace replacements in one Lincoln Square building in Chicago: a Sunday emergency on December 20, 2026, then the next unit; 8 furnaces in all, 2 done so far. Before and after photos.',
     city: 'Lincoln Square, Chicago',
     area: 'Lincoln Square, Chicago, IL (North Side)',
     areaHref: '/hvac-lincoln-square/',
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     dateLabel: 'Sunday, December 20, 2026',
     service: { name: 'Furnace installation', href: '/furnace-installation/' },
     before: [photos.lsqOldFurnace, photos.lsqOldBlower, photos.lsqOldCoil],
-    after: [photos.lsqDuctwork, photos.lsqGasPiping, photos.lsqNewFurnace, photos.lsqNewFurnaceFront],
+    after: [photos.lsqDelivered, photos.lsqSetBeforeVent, photos.lsqDuctwork, photos.lsqDuctSeam, photos.lsqGasPiping, photos.lsqNewFurnace, photos.lsqNewFurnaceFront, photos.lsq2Front, photos.lsq2GasFlue, photos.lsq2VentDuct, photos.lsq2Flame],
     gbpPostDate: '2026-12-21',
     related: [
       { name: 'Furnace installation in Chicago', href: '/furnace-installation/' },
@@ -67,6 +67,10 @@ export const projects: Project[] = [
 <li><strong>Venting:</strong> the metal flue pipe was connected to the new furnace's vent outlet.</li>
 <li><strong>Cleanup:</strong> the furnace closet floor was vacuumed once the new furnace was in.</li>
 </ul>
+
+<h2>The second unit, and the rest of the building</h2>
+<p>The emergency was the first of eight. The building has <strong>eight furnaces to replace</strong> in all, and the second is now done. The after photos of the second unit show the new Goodman furnace in a laundry closet, the gas line with its drip leg and the flue pipe connected, the vent and supply duct tied in on top, and the blue burner flame through the viewport after startup. We're working through the remaining units and will add them here as they're finished.</p>
+<p>Replacing furnaces unit by unit in a multi-unit building has its own logistics: every furnace has to be carried in through the same halls and stairs, and every closet is a little different.</p>
 
 <h2>Repair or replace in an emergency?</h2>
 <p>A no-heat call doesn't automatically mean a new furnace. We diagnose first, and if the furnace can be repaired safely and makes sense to repair, that's the first option you hear. When replacement is the better answer, you see the options and prices before any work starts. For a sense of what a new furnace costs, our <a href="/instant-price/">instant price page</a> shows installed prices by size and efficiency.</p>

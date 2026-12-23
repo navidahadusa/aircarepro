@@ -250,7 +250,7 @@ ${glance('Lincoln Park', [
     sections: [
       {
         h2: 'Recent work in Lincoln Square',
-        html: `<p><strong>December 20, 2026, emergency furnace replacement.</strong> A Sunday no-heat call. We removed the old furnace, its dust-caked blower and the old AC coil, and installed a new Goodman 80% gas furnace with a new duct connection, gas piping and flue. Photos and details: <a href="/projects/emergency-furnace-replacement-lincoln-square/">emergency furnace replacement in Lincoln Square</a>.</p>`,
+        html: `<p><strong>December 20, 2026, emergency furnace replacement.</strong> A Sunday no-heat call. We removed the old furnace, its dust-caked blower and the old AC coil, and installed a new Goodman 80% gas furnace with a new duct connection, gas piping and flue. The building has eight furnaces to replace in all, and the second is done. Photos and details: <a href="/projects/emergency-furnace-replacement-lincoln-square/">furnace replacements in a Lincoln Square building</a>.</p>`,
       },
       {
         h2: 'Homes and HVAC systems in Lincoln Square',

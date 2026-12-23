@@ -243,3 +243,11 @@ We took out the old furnace, its dust-caked blower and the old AC coil, then ins
 A no-heat call doesn't automatically mean a new furnace. We diagnose first, and you see the options and prices before any work starts.
 
 Emergency furnace repair and replacement in Lincoln Square, North Center, Ravenswood and across Chicago, 24/7, weekends included.
+
+## Post · Wed Dec 23 (project update, posted the same day as the page update: owner rule 2026-12-21) · Keywords: furnace replacement Lincoln Square, furnace installation Chicago · Button: Learn more → https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-23.jpg`
+Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnaces to replace in all, and the second one is now in.
+
+New Goodman gas furnace, gas line with a drip leg, flue and supply duct connected, and a clean blue flame at startup. We're working through the rest of the building unit by unit.
+
+Furnace replacement in Lincoln Square, North Center, Ravenswood and across Chicago. Estimates on new systems are free.
