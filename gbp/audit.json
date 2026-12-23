@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:50:56.390Z",
+  "generatedAt": "2026-12-23T03:34:01.498Z",
   "today": "2026-12-22",
   "errors": [],
   "profile": {
@@ -2477,8 +2477,14 @@
   ],
   "posts": [
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "state": "PROCESSING",
+      "summary": "Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnac",
+      "cta": "https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
+      "date": "2026-12-22",
+      "state": "LIVE",
       "summary": "Boiler leaking water? Where the water comes from tells you most of the story.\n\nA drip from the relief valve pipe on the ",
       "cta": "https://aircareprohvac.com/boiler-leaking-water/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },

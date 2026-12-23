@@ -126,9 +126,10 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 - attributes/url_text_messaging: [{"uri":"sms:+17736448227"}]
 - attributes/languages_spoken: {"setValues":["english_spoken","american_sign_language_used"],"unsetValues":["arabic_spoken","portuguese_spoken","mandarin_spoken","korean_spoken","romanian_spoken","cantonese_spoken","vietnamese_spoken","french_spoken","hindi_spoken","haitian_creole_spoken","italian_spoken","filipino_spoken","spanish_spoken","german_spoken","ukrainian_spoken","russian_spoken","polish_spoken"]}
 
-## Posts (last 18)
+## Posts (last 19)
 
-- 2026-12-22 PROCESSING: Boiler leaking water? Where the water comes from tells you most of the story.
+- 2026-12-23 PROCESSING: Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnac
+- 2026-12-22 LIVE: Boiler leaking water? Where the water comes from tells you most of the story.
 
 A drip from the relief valve pipe on the 
 - 2026-12-21 LIVE: No heat on a Sunday in December. That was the call from a home in Lincoln Square on December 20.
@@ -297,5 +298,4 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-22 (PROCESSING)
-- photo: uploaded public/gbp/photos/old-ac-condenser-removed-roof.jpg
+- post: published 2026-12-23 early on 2026-12-22 (PROCESSING)
