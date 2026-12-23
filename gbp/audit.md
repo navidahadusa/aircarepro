@@ -1,9 +1,9 @@
-# GBP audit (2026-12-22)
+# GBP audit (2026-12-23)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 194
+**Hours:** 7 periods · **Photos/videos:** 195
 
 ## Description (679/750)
 
@@ -128,7 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 19)
 
-- 2026-12-23 PROCESSING: Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnac
+- 2026-12-23 LIVE: Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnac
 - 2026-12-22 LIVE: Boiler leaking water? Where the water comes from tells you most of the story.
 
 A drip from the relief valve pipe on the 
@@ -298,4 +298,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: published 2026-12-23 early on 2026-12-22 (PROCESSING)
+- post: 2026-12-23 already published or marked for the owner
+- photo: uploaded public/gbp/photos/new-ac-condenser-installed-flat-roof.jpg

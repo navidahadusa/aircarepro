@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T03:34:01.498Z",
-  "today": "2026-12-22",
+  "generatedAt": "2026-12-23T19:30:05.561Z",
+  "today": "2026-12-23",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2478,7 +2478,7 @@
   "posts": [
     {
       "date": "2026-12-23",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnac",
       "cta": "https://aircareprohvac.com/projects/emergency-furnace-replacement-lincoln-square/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2591,5 +2591,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 194
+  "mediaCount": 195
 }
