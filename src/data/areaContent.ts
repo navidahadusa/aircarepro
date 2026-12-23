@@ -720,9 +720,9 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
   },
 
   'portage-park': {
-    h1: 'Furnace & AC Repair in Portage Park, Chicago (Northwest Side)',
-    title: 'Furnace & AC Repair in Portage Park, Chicago | Chicago Aircare Pro',
-    meta: 'Furnace, boiler and AC repair for Portage Park, Chicago: bungalows around Six Corners on the Northwest Side. Hot attics, added returns, 24/7 service.',
+    h1: '24/7 Furnace, Heating & AC Repair in Portage Park, Chicago',
+    title: '24/7 Furnace & HVAC Repair in Portage Park, Chicago | Chicago Aircare Pro',
+    meta: '24/7 furnace, heating and AC repair in Portage Park, Chicago, around Six Corners. Bungalow furnaces, hot attics, AC tune-ups. Call or text day or night.',
     intro: `${business.displayName} repairs and installs heating and cooling systems in Portage Park, the Chicago neighborhood on the Northwest Side around Six Corners, next to Jefferson Park and Irving Park. It sits in the heart of the city’s Bungalow Belt. Bungalow furnaces on original ducts, finished attics that never get enough air, and furnaces and ACs reaching the end of their life together are what we see most.`,
     sections: [
       {
@@ -740,6 +740,11 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
 <p>When both are near end of life, replacing them together gives a matched system and one installation visit. The indoor coil sits on the furnace, so replacing them at the same time avoids fitting a new coil to an old cabinet.</p>`,
       },
       {
+        h2: '24/7 heating repair in Portage Park',
+        html: `<p>No heat at night or on a weekend? Call or text any time, holidays included, and we’ll tell you when a technician can be there. On a bungalow furnace the usual causes are an ignitor or flame sensor, a blocked filter or condensate line on a high-efficiency unit, or a pressure switch that won’t close. We find the cause first and give you the price before any work starts. See <a href="/furnace-repair/">furnace repair</a> and <a href="/emergency-hvac/">emergency HVAC service</a>.</p>
+<p>In spring, an <a href="/ac-tune-up/">AC tune-up</a> before the first hot week is the cheapest way to avoid a July breakdown in a bungalow attic that already runs hot.</p>`,
+      },
+      {
         h2: 'A typical Portage Park bungalow upgrade',
         html: `<p>For a bungalow with a hot attic and an aging furnace and AC, the plan we price most often has three parts: a right-sized furnace and matched AC in the basement, one or two added returns on the main floor, and a <a href="/mini-split-installation/">ductless mini-split</a> for the attic. You can do all three at once or in stages. We show each part with its own price so you decide the order.</p>`,
       },
@@ -752,6 +757,7 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
       { q: 'Why is my bungalow attic so hot?', a: 'Heat collects under the roof and the attic usually gets little or no conditioned air. A mini-split is often the simplest fix.' },
       { q: 'My registers are noisy. Why?', a: 'Many bungalows have too few or too small returns, so the blower strains. Adding return air often fixes the noise and improves airflow.' },
       { q: 'Should I replace my furnace and AC at the same time?', a: 'If both are near end of life, replacing them together gives a matched system and one installation visit. If one is healthy, we’ll say so.' },
+      { q: 'When should I book an AC tune-up in Portage Park?', a: 'In spring, before the first hot week. A tune-up checks the refrigerant charge, cleans the coils and tests the capacitor and contactor, the parts that most often fail on the first hot day.' },
       { q: 'Do you also serve the neighborhoods around Portage Park?', a: 'Yes. We work across Chicago’s Northwest Side, including Jefferson Park, Irving Park, Norwood Park, Albany Park and Avondale. We don’t serve Portage, Indiana; our area is Chicago and nearby Illinois suburbs.' },
       emergencyFaq('Portage Park'),
     ],
