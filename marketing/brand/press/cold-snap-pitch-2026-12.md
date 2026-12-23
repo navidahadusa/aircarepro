@@ -1,6 +1,6 @@
 # Cold-snap safety pitch: draft for the owner's OK (Natalie Foster, 2026-12-22)
 
-Status: **DRAFT, not sent.** The owner approves the text before anything goes out (brand plan, week 2). No statistics, prices, response times or customer stories are claimed. Spokesperson: "the Chicago Aircare Pro team" (never the founder's name).
+Status: **Approved by the owner 2026-12-22. Sent to Block Club Chicago (newsroom@blockclubchi.org) on 2026-12-22 from the owner's Gmail.** Evanston RoundTable: no tips email found on its site. Evanston Patch: pitches go through Patch's pitch form. The owner approves the text before anything goes out (brand plan, week 2). No statistics, prices, response times or customer stories are claimed. Spokesperson: "the Chicago Aircare Pro team" (never the founder's name).
 
 ## Outlets (local, free, relevant)
 1. **Block Club Chicago** (neighborhood news; North Side and Northwest Side coverage)

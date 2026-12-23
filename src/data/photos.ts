@@ -84,6 +84,13 @@ import lsqGasPiping from '../assets/photos/jobs/new-furnace-gas-piping-lincoln-s
 import lsqNewFurnace from '../assets/photos/jobs/new-goodman-furnace-installed-lincoln-square.jpg';
 import lsqNewFurnaceFront from '../assets/photos/jobs/new-goodman-furnace-front-lincoln-square.jpg';
 import lsqCleanup from '../assets/photos/jobs/furnace-install-cleanup-lincoln-square.jpg';
+import lsqDelivered from '../assets/photos/jobs/new-goodman-furnace-delivered-lincoln-square.jpg';
+import lsqDuctSeam from '../assets/photos/jobs/sheet-metal-duct-work-new-furnace-lincoln-square.jpg';
+import lsqSetBeforeVent from '../assets/photos/jobs/new-furnace-set-before-venting-lincoln-square.jpg';
+import lsq2Front from '../assets/photos/jobs/second-goodman-furnace-installed-lincoln-square.jpg';
+import lsq2GasFlue from '../assets/photos/jobs/second-furnace-gas-piping-flue-lincoln-square.jpg';
+import lsq2VentDuct from '../assets/photos/jobs/second-furnace-vent-and-duct-lincoln-square.jpg';
+import lsq2Flame from '../assets/photos/jobs/second-furnace-flame-viewport-lincoln-square.jpg';
 
 export interface Photo { src: ImageMetadata; alt: string }
 
@@ -138,6 +145,13 @@ export const photos = {
   lsqNewFurnace: { src: lsqNewFurnace, alt: 'New Goodman gas furnace installed in a Lincoln Square home, with its vent pipe and supply duct connected' },
   lsqNewFurnaceFront: { src: lsqNewFurnaceFront, alt: 'Front of the new Goodman furnace with its doors on, after an emergency furnace replacement in Lincoln Square' },
   lsqCleanup: { src: lsqCleanup, alt: 'Technician vacuuming the floor around the new Goodman furnace after the install in Lincoln Square' },
+  lsqDelivered: { src: lsqDelivered, alt: 'New Goodman furnace, still boxed and strapped, on a hand truck outside a yellow-brick building in Lincoln Square' },
+  lsqDuctSeam: { src: lsqDuctSeam, alt: 'Technician fastening the new sheet-metal duct connection above a furnace, inside the duct, in Lincoln Square' },
+  lsqSetBeforeVent: { src: lsqSetBeforeVent, alt: 'New gas furnace set in place with its front open, before the vent and duct were connected, Lincoln Square' },
+  lsq2Front: { src: lsq2Front, alt: 'The second new Goodman furnace in the same Lincoln Square building, doors on, in a laundry closet' },
+  lsq2GasFlue: { src: lsq2GasFlue, alt: 'Second new furnace in the Lincoln Square building with its gas line and drip leg connected and the flue pipe to the vent' },
+  lsq2VentDuct: { src: lsq2VentDuct, alt: 'Vent pipe and supply duct connected on top of the second new furnace in the Lincoln Square building' },
+  lsq2Flame: { src: lsq2Flame, alt: 'Blue burner flame visible through the viewport of the second new Goodman furnace after startup, Lincoln Square' },
   oldGasValve: { src: oldGasValve, alt: 'The old Honeywell gas valve taken off the Lennox furnace in Lincolnwood, set in the box of the replacement part' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },
