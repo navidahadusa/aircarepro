@@ -129,6 +129,18 @@ async function itemId() {
 }
 
 // ---------- invoices ----------
+// The company has a second A/R account ("Allowance for doubtful accounts", a sub-account), and QuickBooks
+// picked it as the default for new invoices. Always post invoices to the main, top-level A/R account.
+let arAccount: string | undefined;
+async function arAccountId() {
+  if (arAccount) return arAccount;
+  const r = await query(`select Id, Name, SubAccount from Account where AccountType = 'Accounts Receivable' and Active = true`);
+  const all = (r.Account ?? []) as { Id: string; Name: string; SubAccount?: boolean }[];
+  const main = all.find((a) => !a.SubAccount && /^accounts receivable/i.test(a.Name)) ?? all.find((a) => !a.SubAccount);
+  arAccount = main?.Id;
+  return arAccount;
+}
+
 async function pushInvoice(invoiceId: string) {
   const { data: inv } = await db.from('invoices').select('*').eq('id', invoiceId).maybeSingle();
   if (!inv) throw new Fail('Invoice not found.');
@@ -147,6 +159,8 @@ async function pushInvoice(invoiceId: string) {
     CustomerRef: { value: custId }, Line: lines, TxnDate: (inv.sent_at ?? inv.created_at).slice(0, 10),
     PrivateNote: `CRM invoice #${inv.number}`, AllowOnlineCreditCardPayment: true, AllowOnlineACHPayment: true,
   };
+  const ar = await arAccountId();
+  if (ar) body.ARAccountRef = { value: ar };
   if (inv.due_date) body.DueDate = inv.due_date;
   if (c.email) body.BillEmail = { Address: c.email };
   if (inv.notes) body.CustomerMemo = { value: String(inv.notes).slice(0, 1000) };
@@ -219,6 +233,8 @@ async function recordPayment(paymentId: string) {
     PrivateNote: `CRM payment on invoice #${inv.number} (${p.method}${p.reference ? ', ' + p.reference : ''})`,
     Line: [{ Amount: Number(p.amount), LinkedTxn: [{ TxnId: inv.qbo_id, TxnType: 'Invoice' }] }],
   };
+  // The payment must use the same A/R account as the invoice it pays
+  if (qi.ARAccountRef?.value) body.ARAccountRef = { value: qi.ARAccountRef.value };
   if (p.reference) body.PaymentRefNum = String(p.reference).slice(0, 21);
   const name = QBO_METHOD[p.method];
   if (name) { const m = (await query(`select Id from PaymentMethod where Name = '${q(name)}'`).catch(() => ({}))) as { PaymentMethod?: { Id: string }[] }; if (m.PaymentMethod?.[0]) body.PaymentMethodRef = { value: m.PaymentMethod[0].Id }; }
