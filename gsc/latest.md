@@ -1,13 +1,13 @@
-# Search Console snapshot (2026-12-23)
+# Search Console snapshot (2026-12-24)
 
-Property: `https://aircareprohvac.com/` · Period 2026-11-23 → 2026-12-20 vs 2026-10-26 → 2026-11-22
+Property: `https://aircareprohvac.com/` · Period 2026-11-24 → 2026-12-21 vs 2026-10-27 → 2026-11-23
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
 | Clicks | 14 | 1 |
-| Impressions | 7615 | 2723 |
+| Impressions | 7763 | 2893 |
 | CTR | 0.2% | 0.0% |
-| Avg position | 46.9 | 53.2 |
+| Avg position | 46.4 | 53.0 |
 
 ## Top local queries
 | Query | Page | Clicks | Impr. | Pos. |
@@ -20,12 +20,14 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-23 → 2026-12-20 vs 2
 | 24 hour heating repair west chicago | /hvac-west-town/ | 0 | 2 | 73.0 |
 | 24 hour hvac repair west chicago | /hvac-west-ridge/ | 0 | 1 | 72.0 |
 | 24 hour hvac repair west chicago | /hvac-west-town/ | 0 | 2 | 76.5 |
-| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 78 | 53.6 |
+| 24 hour hvac service edgewater | /hvac-andersonville-edgewater/ | 0 | 79 | 54.1 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-ridge/ | 0 | 2 | 73.5 |
 | 24 hour mini split hvac repair west chicago | /hvac-west-town/ | 0 | 2 | 75.0 |
 | ac capacitor replacement skokie il | /ac-repair-skokie/ | 0 | 1 | 44.0 |
+| ac contractor rogers park | /hvac-irving-park/ | 0 | 1 | 88.0 |
+| ac contractor rogers park | /hvac-norwood-park/ | 0 | 3 | 67.0 |
 | ac contractor rogers park | /hvac-portage-park/ | 0 | 2 | 92.5 |
-| ac contractor rogers park | /hvac-rogers-park/ | 0 | 1 | 79.0 |
+| ac contractor rogers park | /hvac-rogers-park/ | 0 | 2 | 50.5 |
 | ac contractor rogers park | /hvac-uptown/ | 0 | 1 | 97.0 |
 | ac contractor rogers park | /hvac-west-town/ | 0 | 2 | 66.5 |
 | ac install in bucktown | /hvac-bucktown/ | 0 | 2 | 36.5 |
@@ -35,13 +37,11 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-23 → 2026-12-20 vs 2
 | ac install in rogers park | /hvac-uptown/ | 0 | 1 | 74.0 |
 | ac installation bucktown il | /hvac-bucktown/ | 0 | 11 | 45.1 |
 | ac installation lincoln park il | /hvac-irving-park/ | 0 | 2 | 87.5 |
-| ac installation lincoln park il | /hvac-uptown/ | 0 | 1 | 91.0 |
-| ac installation lincoln park il | /projects/ac-installation-lincoln-park/ | 0 | 2 | 27.0 |
 
 ## Index status of key pages
 | URL | Verdict | Coverage | Last crawl |
 |---|---|---|---|
-| / | PASS | Submitted and indexed | 2026-12-18 |
+| / | PASS | Submitted and indexed | 2026-12-24 |
 | /hvac-chicago/ | PASS | Submitted and indexed | 2026-11-16 |
 | /emergency-hvac/ | PASS | Submitted and indexed | 2026-11-16 |
 | /furnace-repair/ | PASS | Submitted and indexed | 2026-11-16 |
@@ -57,4 +57,4 @@ Property: `https://aircareprohvac.com/` · Period 2026-11-23 → 2026-12-20 vs 2
 | /furnace-wont-turn-on/ | PASS | Submitted and indexed | 2026-11-16 |
 | /service-areas/ | PASS | Submitted and indexed | 2026-11-16 |
 
-Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-23, 181 URLs)
+Sitemaps: https://aircareprohvac.com/sitemap-index.xml (submitted 2026-12-24, 182 URLs)

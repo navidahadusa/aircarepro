@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-23T19:11:32.260Z",
+  "generatedAt": "2026-12-24T18:59:49.594Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 137,
+      "sessions": 131,
       "totalUsers": 102,
       "newUsers": 101,
-      "engagedSessions": 47,
-      "screenPageViews": 219,
+      "engagedSessions": 42,
+      "screenPageViews": 195,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 137,
-      "totalUsers": 104,
-      "newUsers": 106,
-      "engagedSessions": 49,
-      "screenPageViews": 272,
+      "sessions": 147,
+      "totalUsers": 109,
+      "newUsers": 111,
+      "engagedSessions": 55,
+      "screenPageViews": 303,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        94,
+        85,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        28,
+        30,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        6,
+        7,
         0
       ]
     },
@@ -75,6 +75,15 @@
         1,
         0
       ]
+    },
+    {
+      "dims": [
+        "Unassigned"
+      ],
+      "vals": [
+        1,
+        0
+      ]
     }
   ],
   "landingPages": [
@@ -83,7 +92,7 @@
         "/"
       ],
       "vals": [
-        90,
+        84,
         0
       ]
     },
@@ -161,24 +170,6 @@
     },
     {
       "dims": [
-        "/emergency-hvac"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/hvac-logan-square"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/projects/water-heater-leak-repair-skokie"
       ],
       "vals": [
@@ -192,6 +183,15 @@
       ],
       "vals": [
         2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        ""
+      ],
+      "vals": [
+        1,
         0
       ]
     },
@@ -224,7 +224,34 @@
     },
     {
       "dims": [
+        "/boiler-pressure-relief-valve-dripping"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/boiler-replacement-cost-chicago"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/contact"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/emergency-hvac"
       ],
       "vals": [
         1,
@@ -239,24 +266,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/furnace-repair"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/projects"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -265,7 +274,7 @@
         "Chicago"
       ],
       "vals": [
-        35
+        36
       ]
     },
     {
@@ -273,7 +282,7 @@
         "(not set)"
       ],
       "vals": [
-        21
+        17
       ]
     },
     {
@@ -318,6 +327,14 @@
     },
     {
       "dims": [
+        "Delhi"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
         "Des Moines"
       ],
       "vals": [
@@ -326,15 +343,7 @@
     },
     {
       "dims": [
-        "Hillsboro"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
-        "Lahore"
+        "Las Vegas Valley"
       ],
       "vals": [
         2
@@ -358,7 +367,7 @@
     },
     {
       "dims": [
-        "Appleton"
+        "Ann Arbor"
       ],
       "vals": [
         1
@@ -387,7 +396,7 @@
         "mobile"
       ],
       "vals": [
-        71
+        68
       ]
     },
     {
@@ -395,7 +404,7 @@
         "desktop"
       ],
       "vals": [
-        66
+        64
       ]
     },
     {
@@ -412,14 +421,6 @@
     {
       "dims": [
         "facebook.com"
-      ],
-      "vals": [
-        3
-      ]
-    },
-    {
-      "dims": [
-        "google.com"
       ],
       "vals": [
         1
