@@ -893,9 +893,9 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
 /* ------------------------------------------------------------------ */
 const westSide: Record<string, AreaContent> = {
   bucktown: {
-    h1: 'Furnace & AC Repair in Bucktown, Chicago',
-    title: 'Furnace & AC Repair in Bucktown | Chicago Aircare Pro',
-    meta: 'Two-system new construction, attic air handlers, hot top floors and compact cottage furnaces in Bucktown. Furnace and AC repair, 24/7.',
+    h1: 'Furnace Repair & AC Repair in Bucktown, Chicago, IL',
+    title: 'Furnace Repair & AC Repair in Bucktown, Chicago IL | Chicago Aircare Pro',
+    meta: 'Furnace repair, AC repair and maintenance in Bucktown, Chicago: two-system homes, attic air handlers, cottage basements. 24/7, call or text.',
     intro: `${business.displayName} repairs and installs heating and cooling systems in Bucktown homes, from original frame cottages to new-construction single-family homes and condos. Two-system homes with attic equipment and top floors that run hot are our most common Bucktown calls.`,
     sections: [
       {
@@ -913,6 +913,10 @@ const westSide: Record<string, AreaContent> = {
 <p>Third floors and roof decks gain heat fast. Correct duct sizing, returns on the top floor and zoning make the biggest difference.</p>`,
       },
       {
+        h2: 'Furnace repair in Bucktown',
+        html: `<p>On a Bucktown furnace call we start with the system that’s actually cold: in a two-system home that is often the attic furnace or air handler, where a clogged condensate drain or a tripped safety switch shuts the heat off. In a cottage basement it’s more often the ignitor, the flame sensor or a blocked filter. We find the cause and give you the price before any work starts. See <a href="/furnace-repair/">furnace repair</a>, and <a href="/furnace-tune-up/">furnace tune-ups</a> for maintenance before winter.</p>`,
+      },
+      {
         h2: 'Keeping a Bucktown top floor comfortable',
         html: `<p>We check the upstairs system first: filter, coil, refrigerant charge and blower setting. Then airflow: whether the top floor has enough supply and, just as important, enough return. On zoned single-system homes we verify the dampers and zone board. If the upper system is simply undersized for a floor with roof-deck exposure, we’ll say so and size a replacement properly. See <a href="/ac-repair/">AC repair</a> and <a href="/thermostat-installation/">thermostats and zoning</a>.</p>`,
       },
@@ -923,6 +927,7 @@ const westSide: Record<string, AreaContent> = {
     ],
     faqs: [
       { q: 'Why is my top floor always warmer?', a: 'Heat rises, upper floors gain sun through the roof, and returns are often undersized upstairs. Balancing, added returns or zoning usually help.' },
+      { q: 'Why does the upstairs furnace in my Bucktown home stop heating?', a: 'In two-system homes the upstairs unit is often in the attic. A clogged condensate drain trips its safety switch and shuts the heat off; a dirty filter or a failing ignitor can do the same. A service visit finds which one.' },
       { q: 'How often should my attic air handler be serviced?', a: 'Every year before cooling season, including the condensate drain and safety switch.' },
       { q: 'My cottage basement is low. Can a new furnace fit?', a: 'Usually, with a compact or horizontal unit. We check the space before recommending equipment.' },
       { q: "Do you service condo units in Bucktown?", a: "Yes, for equipment that serves your unit, such as your furnace, air handler or condenser. Building-wide systems are handled by the association." },
