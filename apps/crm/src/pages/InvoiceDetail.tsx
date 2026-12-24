@@ -2,8 +2,9 @@ import { ViewedLine } from '../components/NotificationBell';
 import { useEffect, useState } from 'react';
 import {
   copyText, customerName, DEMO, invoiceBalance, list, paidAmount, PAY_METHODS, recordPayment, remove, type InvoicePayment, type PayMethod, fill, get, qbo, type QboStatus, getSettings, invoiceLink, invoiceSubtotal, invoiceTotal, logActivity, mailLink, money, save, smsLink,
-  type Customer, type Invoice, type InvoiceLine, type Job, type Settings,
+  type Customer, type Invoice, type InvoiceLine, type Job, type Settings, type Signature,
 } from '../lib/db';
+import { SignatureView } from '../components/Sign';
 import { useMe } from '../App';
 import { Help } from '../components/Help';
 import { INV_LABEL } from './Invoices';
@@ -12,6 +13,7 @@ import { INV_LABEL } from './Invoices';
 export default function InvoiceDetail({ id }: { id: string }) {
   const me = useMe();
   const [inv, setInv] = useState<Invoice | null>(null);
+  const [sig, setSig] = useState<Signature | null>(null);
   const [cust, setCust] = useState<Customer | null>(null);
   const [job, setJob] = useState<Job | null>(null);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -25,6 +27,11 @@ export default function InvoiceDetail({ id }: { id: string }) {
   const [qb, setQb] = useState<QboStatus | null>(null);
   const [qbBusy, setQbBusy] = useState(false);
 
+  // The customer's drawn signature (saved when they sign the invoice online)
+  useEffect(() => {
+    if (!id) return;
+    list<Signature>('signatures', { eq: ['doc_id', id], order: 'signed_at' }).then((r) => setSig(r.find((x) => x.doc_type === 'invoice') ?? null)).catch(() => {});
+  }, [id, inv?.signed_at]);
   useEffect(() => {
     get<Invoice>('invoices', id).then((i) => {
       setInv(i);
@@ -121,7 +128,7 @@ export default function InvoiceDetail({ id }: { id: string }) {
       </div>
       <ViewedLine doc={inv} />
       {inv.signed_at
-        ? <p className="ok">✓ Signed online by {inv.signer_name} on {new Date(inv.signed_at).toLocaleString()}</p>
+        ? <><p className="ok">✓ Signed online by {inv.signer_name} on {new Date(inv.signed_at).toLocaleString()}</p>{sig && <SignatureView s={sig} />}</>
         : inv.status !== 'draft' && inv.status !== 'void' && inv.status !== 'paid' && <p className="hint">Waiting for the customer to sign. The Pay button on their link shows after they sign.</p>}
       {err && <p className="err" role="alert">{err}</p>}
       <span className="ok toast" aria-live="polite">{msg}</span>
