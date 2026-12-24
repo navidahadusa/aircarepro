@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T19:30:05.561Z",
-  "today": "2026-12-23",
+  "generatedAt": "2026-12-24T19:26:56.565Z",
+  "today": "2026-12-24",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,6 +2477,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-24",
+      "state": "PROCESSING",
+      "summary": "Furnace not turning on now that it's cold? Check the two white PVC pipes outside first.\n\nHigh-efficiency furnaces pull a",
+      "cta": "https://aircareprohvac.com/furnace-not-turning-on-when-cold/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-23",
       "state": "LIVE",
       "summary": "Two down, six to go. The Lincoln Square building where we replaced a furnace on a Sunday emergency call has eight furnac",
@@ -2591,5 +2597,5 @@
       "cta": null
     }
   ],
-  "mediaCount": 195
+  "mediaCount": 196
 }
