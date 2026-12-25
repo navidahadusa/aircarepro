@@ -462,9 +462,9 @@ ${glance('Lincoln Park', [
   },
 
   'rogers-park': {
-    h1: 'Heating & Cooling in Rogers Park, Chicago: Furnace, Steam Boiler & AC',
-    title: 'Furnace Installation & AC Service in Rogers Park, Chicago',
-    meta: 'Furnace installation and repair, AC maintenance and installation, and steam boiler service in Rogers Park, near Loyola and the lake. 24/7.',
+    h1: 'Furnace Repair, Steam Boiler & AC Service in Rogers Park, Chicago, IL',
+    title: 'Furnace Repair & Maintenance in Rogers Park, Chicago IL | Chicago Aircare Pro',
+    meta: 'Furnace repair, maintenance and installation, steam boiler service and AC in Rogers Park, Chicago, near Loyola and the lake. 24/7, call or text.',
     intro: `${business.displayName} services heating and cooling equipment in Rogers Park homes and condo units, near Loyola and the lakefront. Steam heat is everywhere here, and so are window AC units, so steam repairs and ductless upgrades are our most common Rogers Park calls.`,
     sections: [
       {
@@ -505,6 +505,7 @@ ${glance('Lincoln Park', [
       { q: 'One radiator never gets hot. What’s wrong?', a: 'On steam systems it’s often a radiator vent stuck closed, so air can’t escape and steam can’t enter. Replacing the vent usually fixes it.' },
       { q: 'Can I replace window AC units with a ductless system?', a: 'Yes. Ductless mini-splits give quieter cooling and supplemental heat. In condos, the association approves the outdoor unit location.' },
       { q: 'Do you do furnace tune-ups and replacements in Rogers Park?', a: 'Yes. We tune up, repair and replace furnaces in Rogers Park homes, two-flats and condo units, as well as steam and hot-water boilers. New-system estimates are free, and you get prices before any work starts.' },
+      { q: 'What does furnace maintenance in Rogers Park include?', a: 'A tune-up checks the ignitor and flame sensor, burners, gas pressure, heat exchanger and venting, the blower, the filter and the condensate drain on high-efficiency furnaces, then tests a full heating cycle. On steam boilers we check the water level, the low-water cutoff, the pressure control and the radiator vents.' },
       { q: "Should I get my older furnace checked even if it still runs?", a: "Yes. A yearly safety check of the heat exchanger and venting catches problems a running furnace won’t show, such as a crack or a blocked flue. Working carbon monoxide alarms matter too." },
       emergencyFaq('Rogers Park'),
     ],

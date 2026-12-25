@@ -27,3 +27,7 @@ limits and phone numbers change each season; nothing below is final until verifi
 - Maya: write the page from the outline after reading each source page (target: week of Dec 28).
 - Natalie: list of Illinois library / community-org resource pages that could link to it.
 - Chloe: no new design; use the existing guide template.
+
+## 2026-12-25 update
+- Tried to read the DCEO pages to verify dates, how to apply and the call center number: the host dceo.illinois.gov is not on this environment's network allowlist, so nothing was verified. The page stays a draft until each fact is read on the official page (allow the host, or verify from a browser).
+- Added to the outline: section 6 can link the ENERGY STAR / energy.gov heating tips the blog already cites.
