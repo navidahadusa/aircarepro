@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-24T18:59:49.594Z",
+  "generatedAt": "2026-12-25T18:53:17.626Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 131,
-      "totalUsers": 102,
-      "newUsers": 101,
-      "engagedSessions": 42,
-      "screenPageViews": 195,
+      "sessions": 127,
+      "totalUsers": 100,
+      "newUsers": 99,
+      "engagedSessions": 41,
+      "screenPageViews": 183,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 147,
-      "totalUsers": 109,
-      "newUsers": 111,
-      "engagedSessions": 55,
-      "screenPageViews": 303,
+      "sessions": 155,
+      "totalUsers": 114,
+      "newUsers": 116,
+      "engagedSessions": 59,
+      "screenPageViews": 319,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        85,
+        79,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        30,
+        33,
         0
       ]
     },
@@ -45,7 +45,7 @@
         "Organic Social"
       ],
       "vals": [
-        7,
+        6,
         0
       ]
     },
@@ -75,15 +75,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "Unassigned"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "landingPages": [
@@ -92,16 +83,7 @@
         "/"
       ],
       "vals": [
-        84,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/how-to-clean-furnace-blower-wheel"
-      ],
-      "vals": [
-        6,
+        78,
         0
       ]
     },
@@ -116,19 +98,19 @@
     },
     {
       "dims": [
-        "/boiler-losing-pressure"
+        "/how-to-clean-furnace-blower-wheel"
       ],
       "vals": [
-        4,
+        5,
         0
       ]
     },
     {
       "dims": [
-        "/boiler-repair"
+        "/boiler-losing-pressure"
       ],
       "vals": [
-        3,
+        4,
         0
       ]
     },
@@ -161,7 +143,34 @@
     },
     {
       "dims": [
+        "/about"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/boiler-leaking-water"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/boiler-repair"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/no-heat-christmas-eve"
       ],
       "vals": [
         2,
@@ -188,25 +197,7 @@
     },
     {
       "dims": [
-        ""
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
         "(not set)"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/about"
       ],
       "vals": [
         1,
@@ -274,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        36
+        34
       ]
     },
     {
@@ -335,14 +326,6 @@
     },
     {
       "dims": [
-        "Des Moines"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
         "Las Vegas Valley"
       ],
       "vals": [
@@ -352,14 +335,6 @@
     {
       "dims": [
         "Minneapolis"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
-        "Waukesha"
       ],
       "vals": [
         2
@@ -388,6 +363,22 @@
       "vals": [
         1
       ]
+    },
+    {
+      "dims": [
+        "Birmingham"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "Bolingbrook"
+      ],
+      "vals": [
+        1
+      ]
     }
   ],
   "devices": [
@@ -396,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        68
+        66
       ]
     },
     {
@@ -404,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        64
+        60
       ]
     },
     {
