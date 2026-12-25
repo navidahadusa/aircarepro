@@ -57,7 +57,7 @@ On a high-efficiency furnace these are the usual causes, in the order we find th
 
 1. **Clogged condensate trap.** The trap is the small plastic loop where the drain hose leaves the furnace. Over a few years it fills with sludge, the water backs up, and it spills out the bottom of the cabinet. A pressure switch often shuts the furnace down at the same time, so you get a leak and no heat together.
 2. **Cracked, sagging or disconnected drain hose.** The hose has to run downhill all the way to the floor drain or pump. A hose that slipped off its fitting or has a low spot where water sits will leak or back up.
-3. **Failed condensate pump.** If there's no floor drain close by, a small pump with a reservoir pushes the water out. When the pump dies or its float sticks, the reservoir overflows onto the floor.
+3. **Failed condensate pump.** If there's no floor drain close by, a small pump with a reservoir pushes the water out. When the pump dies or its float sticks, the reservoir overflows onto the floor. More in [condensate pump not working](/condensate-pump-not-working/).
 4. **Frozen drain line.** In a cold snap, a line that runs through a crawl space, garage or outside wall can freeze. The water backs up into the furnace. We wrote a separate guide on a [frozen furnace condensate line](/frozen-furnace-condensate/).
 5. **Leak from inside the furnace.** Less common: a crack in the secondary heat exchanger or a leaking collector box. Water dripping from deep inside the cabinet, with the drain clear, points here. That's a job for a technician, and on an older furnace it's one of the moments to weigh [repair against replacement](/furnace-replacement-vs-repair/).
 

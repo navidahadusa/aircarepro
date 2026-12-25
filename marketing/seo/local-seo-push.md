@@ -36,6 +36,7 @@ Queue (Search Console 2026-12-17, local impressions over 28 days):
 | ✓ 2026-12-18 | /ac-repair-skokie/ | 143 | 55.0 | Skokie jobs (link) |
 | ✓ 2026-12-21 | /hvac-andersonville-edgewater/ | 79 | 52.7 | Radiator flush Dec 2026 (title/H1 "24-Hour HVAC Service in Edgewater", Recent work, FAQ) |
 | ✓ 2026-12-23 | /hvac-portage-park/ | 1,066 | 68.4 | none yet (title/H1 "24/7 Furnace, Heating & AC Repair in Portage Park", 24/7 section, AC tune-up FAQ; Rogers Park queries also land here) |
+| ✓ 2026-12-25 | /hvac-rogers-park/ | (Rogers Park queries spread over 8 pages) | 18–70 | none yet (title/H1/meta lead with "Furnace Repair & Maintenance in Rogers Park", furnace maintenance FAQ) |
 | 4 | /ac-repair-arlington-heights/ | 142 | 60.2 | none yet |
 | 5 | /hvac-west-town/ | 140 | 74.0 | none yet |
 | 6 | /ac-repair-schaumburg/ | 99 | 72.4 | none yet |
