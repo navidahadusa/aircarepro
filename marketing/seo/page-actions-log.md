@@ -93,3 +93,5 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-24 | /air-in-boiler-system/ | Cluster with new post | Calendar | Link to /boiler-making-noise/ | Check 2027-01-07 |
 | 2026-12-25 | /hvac-rogers-park/ | Rogers Park queries spread over 8 pages; "furnace maintenance in rogers park" @18, "furnace repair in rogers park" @70 | GSC 2026-12-24 | Title/H1/meta "Furnace Repair & Maintenance in Rogers Park, Chicago IL"; FAQ on furnace maintenance | Check 2027-01-08 |
 | 2026-12-25 | /furnace-leaking-water/ | Cluster with new post | Calendar | Link to /condensate-pump-not-working/ | Check 2027-01-08 |
+| 2026-12-26 | /hvac-edison-park/ | "boiler repair edison park chicago" @15.3 | GSC 2026-12-25 | Title "Furnace & Boiler Repair in Edison Park, Chicago IL", H1 adds Boiler | Check 2027-01-09 |
+| 2026-12-26 | /furnace-noises/ | Cluster with new post | Calendar | Link to /furnace-clicking-but-not-turning-on/ | Check 2027-01-09 |
