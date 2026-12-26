@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../config';
 
-export type LeadSource = 'google-ads' | 'lsa' | 'gbp' | 'website' | 'yelp' | 'thumbtack' | 'meta' | 'referral' | 'repeat' | 'nextdoor' | 'phone' | 'other';
+export type LeadSource = 'google-ads' | 'lsa' | 'gbp' | 'website' | 'yelp' | 'meta' | 'referral' | 'repeat' | 'nextdoor' | 'phone' | 'other';
 export type LeadStatus = 'new' | 'contacted' | 'estimate-sent' | 'booked' | 'won' | 'lost';
 export type Role = 'admin' | 'office' | 'tech';
 export type JobStatus = 'unscheduled' | 'scheduled' | 'on-the-way' | 'in-progress' | 'completed' | 'canceled';
@@ -57,7 +57,7 @@ type Row = { id: string; created_at?: string };
 
 export const LEAD_SOURCES: Record<LeadSource, string> = {
   'google-ads': 'Google Ads', lsa: 'Local Services Ads', gbp: 'Google Business Profile', website: 'Website',
-  yelp: 'Yelp', thumbtack: 'Thumbtack', meta: 'Facebook / Instagram', referral: 'Referral', repeat: 'Repeat customer', nextdoor: 'Nextdoor', phone: 'Phone (unknown)', other: 'Other',
+  yelp: 'Yelp', meta: 'Facebook / Instagram', referral: 'Referral', repeat: 'Repeat customer', nextdoor: 'Nextdoor', phone: 'Phone (unknown)', other: 'Other',
 };
 export const LEAD_STATUSES: LeadStatus[] = ['new', 'contacted', 'estimate-sent', 'booked', 'won', 'lost'];
 export const JOB_STATUSES: JobStatus[] = ['unscheduled', 'scheduled', 'on-the-way', 'in-progress', 'completed', 'canceled'];
@@ -450,7 +450,7 @@ export async function qbo<T = Record<string, unknown>>(action: string, body: Rec
 }
 
 /* ---------- Notifications (customer opened an estimate/invoice/portal, approved, paid online, booked online) ---------- */
-export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking' | 'invoice_signed' | 'job_assigned' | 'job_changed' | 'job_removed' | 'job_canceled' | 'lead';
+export type NotifKind = 'estimate_viewed' | 'invoice_viewed' | 'portal_viewed' | 'estimate_approved' | 'payment' | 'booking' | 'invoice_signed' | 'job_assigned' | 'job_changed' | 'job_removed' | 'job_canceled';
 export interface Notif { id: string; kind: NotifKind; title: string; body: string; customer_id: string | null; estimate_id: string | null; invoice_id: string | null; lead_id: string | null; job_id?: string | null; staff_id?: string | null; created_at: string; read_at: string | null }
 export async function listNotifications(limit = 50): Promise<Notif[]> {
   if (supabase) {

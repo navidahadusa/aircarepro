@@ -8,7 +8,3 @@ verify_jwt = false
 [functions.push]
 # Called by the database trigger with a secret header (no Supabase login); CRM calls are checked inside the function.
 verify_jwt = false
-
-[functions.leads-in]
-# Called by Zapier / email forwarding with the intake key (no Supabase login).
-verify_jwt = false

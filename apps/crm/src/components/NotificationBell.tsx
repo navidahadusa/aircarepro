@@ -16,7 +16,7 @@ function target(n: Notif) {
   if (n.job_id) return `#/job/${n.job_id}`;
   if (n.estimate_id) return `#/estimate/${n.estimate_id}`;
   if (n.invoice_id) return `#/invoice/${n.invoice_id}`;
-  if (n.kind === 'booking' || n.kind === 'lead') return '#/leads';
+  if (n.kind === 'booking') return '#/leads';
   if (n.customer_id) return `#/customer/${n.customer_id}`;
   return '#/today';
 }
