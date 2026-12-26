@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-25T18:53:17.626Z",
+  "generatedAt": "2026-12-26T17:46:51.522Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 127,
-      "totalUsers": 100,
-      "newUsers": 99,
-      "engagedSessions": 41,
-      "screenPageViews": 183,
+      "sessions": 124,
+      "totalUsers": 103,
+      "newUsers": 101,
+      "engagedSessions": 36,
+      "screenPageViews": 168,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 155,
-      "totalUsers": 114,
-      "newUsers": 116,
-      "engagedSessions": 59,
-      "screenPageViews": 319,
+      "sessions": 164,
+      "totalUsers": 117,
+      "newUsers": 119,
+      "engagedSessions": 66,
+      "screenPageViews": 341,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        79,
+        74,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        33,
+        34,
         0
       ]
     },
@@ -60,16 +60,25 @@
     },
     {
       "dims": [
-        "Referral"
+        "AI Assistant"
       ],
       "vals": [
-        2,
+        3,
         0
       ]
     },
     {
       "dims": [
-        "AI Assistant"
+        "Referral"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "Unassigned"
       ],
       "vals": [
         1,
@@ -83,7 +92,7 @@
         "/"
       ],
       "vals": [
-        78,
+        72,
         0
       ]
     },
@@ -92,7 +101,16 @@
         "/instant-price"
       ],
       "vals": [
-        6,
+        8,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/boiler-losing-pressure"
+      ],
+      "vals": [
+        4,
         0
       ]
     },
@@ -101,13 +119,13 @@
         "/how-to-clean-furnace-blower-wheel"
       ],
       "vals": [
-        5,
+        4,
         0
       ]
     },
     {
       "dims": [
-        "/boiler-losing-pressure"
+        "/no-heat-christmas-eve"
       ],
       "vals": [
         4,
@@ -170,15 +188,6 @@
     },
     {
       "dims": [
-        "/no-heat-christmas-eve"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/projects/water-heater-leak-repair-skokie"
       ],
       "vals": [
@@ -188,16 +197,16 @@
     },
     {
       "dims": [
-        "/thermostat-installation"
+        "(not set)"
       ],
       "vals": [
-        2,
+        1,
         0
       ]
     },
     {
       "dims": [
-        "(not set)"
+        "/boiler-making-noise"
       ],
       "vals": [
         1,
@@ -251,7 +260,7 @@
     },
     {
       "dims": [
-        "/furnace-leaking-water"
+        "/furnace-flame-sensor-clean-or-replace"
       ],
       "vals": [
         1,
@@ -265,7 +274,7 @@
         "Chicago"
       ],
       "vals": [
-        34
+        32
       ]
     },
     {
@@ -273,7 +282,7 @@
         "(not set)"
       ],
       "vals": [
-        17
+        16
       ]
     },
     {
@@ -318,6 +327,14 @@
     },
     {
       "dims": [
+        "Dallas"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
         "Delhi"
       ],
       "vals": [
@@ -327,14 +344,6 @@
     {
       "dims": [
         "Las Vegas Valley"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
-        "Minneapolis"
       ],
       "vals": [
         2
@@ -358,6 +367,14 @@
     },
     {
       "dims": [
+        "Berwyn"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
         "Binghamton"
       ],
       "vals": [
@@ -371,14 +388,6 @@
       "vals": [
         1
       ]
-    },
-    {
-      "dims": [
-        "Bolingbrook"
-      ],
-      "vals": [
-        1
-      ]
     }
   ],
   "devices": [
@@ -387,7 +396,7 @@
         "mobile"
       ],
       "vals": [
-        66
+        64
       ]
     },
     {
@@ -395,7 +404,7 @@
         "desktop"
       ],
       "vals": [
-        60
+        58
       ]
     },
     {
@@ -403,20 +412,12 @@
         "tablet"
       ],
       "vals": [
-        1
+        2
       ]
     }
   ],
   "leadEvents": [],
   "outboundBooking": [
-    {
-      "dims": [
-        "facebook.com"
-      ],
-      "vals": [
-        1
-      ]
-    },
     {
       "dims": [
         "peoplesgasdelivery.com"
