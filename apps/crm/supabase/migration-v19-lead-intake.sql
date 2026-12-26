@@ -27,3 +27,26 @@ revoke all on public.lead_intake_config from anon, authenticated;
 create table if not exists public.lead_intake_seen (tag text primary key, created_at timestamptz not null default now());
 alter table public.lead_intake_seen enable row level security;
 revoke all on public.lead_intake_seen from anon, authenticated;
+
+-- v19 follow-up (2026-12-26): no webhook needed. The database checks info@ every 2 minutes through the function,
+-- and the Mail API token lives in this server-only row (stored by the function's set_mail_token action).
+alter table public.lead_intake_config add column if not exists mail_token text not null default '';
+alter table public.lead_intake_config add column if not exists mailbox_id text not null default '';
+grant select, insert, update on public.lead_intake_config to service_role;
+grant select, insert, update on public.lead_intake_seen to service_role;
+grant select, insert, update on public.leads to service_role;
+
+create or replace function public.lead_mail_check_tick() returns void language plpgsql security definer set search_path = public, extensions as $$
+declare k text;
+begin
+  select intake_key into k from public.lead_intake_config where id = 1;
+  if k is null then return; end if;
+  perform net.http_post(
+    url := 'https://psancmlklgssvbhbtkeu.supabase.co/functions/v1/leads-in?action=check_mail',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-intake-key', k),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 20000
+  );
+end $$;
+revoke all on function public.lead_mail_check_tick() from public, anon, authenticated;
+select cron.schedule('lead-mail-check', '*/2 * * * *', 'select public.lead_mail_check_tick()');

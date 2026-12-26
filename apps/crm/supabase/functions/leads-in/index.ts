@@ -39,8 +39,9 @@ const emailIn = (t: string) => (t.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i
 
 // ---------- email leads (Hostinger Mail API) ----------
 const MAIL = 'https://api.mail.hostinger.com/api/v1';
-const MAIL_TOKEN = Deno.env.get('MAIL_API_TOKEN') ?? '';
-const MAILBOX = Deno.env.get('MAIL_MAILBOX_ID') ?? '';
+// The Mail API token and mailbox id: function secrets if set, otherwise the server-only lead_intake_config row
+let MAIL_TOKEN = Deno.env.get('MAIL_API_TOKEN') ?? '';
+let MAILBOX = Deno.env.get('MAIL_MAILBOX_ID') ?? '';
 async function mail(path: string) {
   const r = await fetch(`${MAIL}/mailboxes/${MAILBOX}${path}`, { headers: { Authorization: `Bearer ${MAIL_TOKEN}` } });
   if (!r.ok) throw new Error(`Mail API ${r.status}`);
@@ -112,8 +113,10 @@ function parseOther(sub: string, text: string) {
 async function markSeen(tag: string) { await db.from('lead_intake_seen').upsert({ tag }); }
 async function seen(tag: string) { const { data } = await db.from('lead_intake_seen').select('tag').eq('tag', tag).maybeSingle(); return !!data; }
 
-async function importMailLeads() {
-  if (!MAIL_TOKEN || !MAILBOX) return { error: 'MAIL_API_TOKEN / MAIL_MAILBOX_ID not set' };
+async function importMailLeads(cfg?: { mail_token?: string; mailbox_id?: string } | null) {
+  if (!MAIL_TOKEN && cfg?.mail_token) MAIL_TOKEN = cfg.mail_token;
+  if (!MAILBOX && cfg?.mailbox_id) MAILBOX = cfg.mailbox_id;
+  if (!MAIL_TOKEN || !MAILBOX) return { error: 'Mail API token / mailbox not set' };
   const list = (await mail('/folders/INBOX/messages?perPage=15')) as Msg[];
   const made: string[] = [];
   for (const m of list) {
@@ -168,18 +171,26 @@ async function addLead(l: NewLead): Promise<{ lead_id?: string; error?: string }
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   const url = new URL(req.url);
-  const { data: cfg } = await db.from('lead_intake_config').select('intake_key, webhook_secret').eq('id', 1).single();
+  const { data: cfg } = await db.from('lead_intake_config').select('intake_key, webhook_secret, mail_token, mailbox_id').eq('id', 1).single();
 
   // Hostinger mailbox webhook: a new email arrived in info@
   const bearer = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (bearer && cfg?.webhook_secret && bearer === cfg.webhook_secret) {
-    try { return json(await importMailLeads()); } catch (e) { return json({ error: String((e as Error).message ?? e) }, 500); }
+    try { return json(await importMailLeads(cfg)); } catch (e) { return json({ error: String((e as Error).message ?? e) }, 500); }
   }
 
   const key = url.searchParams.get('key') ?? req.headers.get('x-intake-key') ?? '';
   if (!cfg?.intake_key || key !== cfg.intake_key) return json({ error: 'Not allowed' }, 401);
   if (url.searchParams.get('action') === 'check_mail') {
-    try { return json(await importMailLeads()); } catch (e) { return json({ error: String((e as Error).message ?? e) }, 500); }
+    try { return json(await importMailLeads(cfg)); } catch (e) { return json({ error: String((e as Error).message ?? e) }, 500); }
+  }
+  // Store the Mail API token server-side (sent from the agency's machine, never shown anywhere); checked against the API first
+  if (url.searchParams.get('action') === 'set_mail_token') {
+    const { token } = await req.json().catch(() => ({ token: '' }));
+    const r = await fetch(`${MAIL}/me`, { headers: { Authorization: `Bearer ${token}` } });
+    if (!token || !r.ok) return json({ error: 'That token does not work with the Mail API' }, 400);
+    await db.from('lead_intake_config').update({ mail_token: token, updated_at: new Date().toISOString() }).eq('id', 1);
+    return json({ ok: true });
   }
 
   let b: Record<string, unknown> = {};
