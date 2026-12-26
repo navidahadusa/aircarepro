@@ -1,9 +1,9 @@
-# GBP audit (2026-12-25)
+# GBP audit (2026-12-26)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
 **Service area:** Skokie, IL, USA, Chicago, IL, USA, Evanston, IL, USA, Naperville, IL, USA, Schaumburg, IL, USA, Des Plaines, IL, USA, Wilmette, IL 60091, USA, Uptown, Chicago, IL, USA, Arlington Heights, IL, USA, Avondale, Chicago, IL, USA, Bucktown, Chicago, IL, USA, Edgewater, Chicago, IL, USA, Lake View, Chicago, IL, USA, Highland Park, IL 60035, USA, Irving Park, Chicago, IL, USA, Rogers Park, Chicago, IL, USA, Wicker Park, Chicago, IL, USA, Lincoln Park, Chicago, IL, USA, Logan Square, Chicago, IL, USA
-**Hours:** 7 periods · **Photos/videos:** 197
+**Hours:** 7 periods · **Photos/videos:** 198
 
 ## Description (679/750)
 
@@ -128,6 +128,9 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 20)
 
+- 2026-12-26 PROCESSING: One radiator cold while the rest of the house is warm? Start with the valve and the vent.
+
+On a steam system, a radiator
 - 2026-12-24 LIVE: Furnace not turning on now that it's cold? Check the two white PVC pipes outside first.
 
 High-efficiency furnaces pull a
@@ -177,9 +180,6 @@ CO has no smell and no color. Illinois requires a w
 - 2026-11-24 LIVE: Hosting Thanksgiving this week? Check your heat before the guests arrive.
 
 Run the furnace or boiler through a full cycl
-- 2026-11-23 LIVE: No heat tonight? We answer calls and texts 24/7, nights, weekends and holidays included.
-
-When the furnace or boiler sto
 
 ## Reviews (57) · without reply: 0
 
@@ -301,5 +301,5 @@ When the furnace or boiler sto
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-25
-- photo: uploaded public/gbp/photos/a2l-refrigerant-leak-control-board.jpg
+- post: published 2026-12-26 (PROCESSING)
+- photo: uploaded public/gbp/photos/hz322-zone-panel-normal-mode.jpg

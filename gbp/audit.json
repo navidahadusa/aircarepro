@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T19:14:38.192Z",
-  "today": "2026-12-25",
+  "generatedAt": "2026-12-26T17:57:11.152Z",
+  "today": "2026-12-26",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,6 +2477,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-26",
+      "state": "PROCESSING",
+      "summary": "One radiator cold while the rest of the house is warm? Start with the valve and the vent.\n\nOn a steam system, a radiator",
+      "cta": "https://aircareprohvac.com/radiator-not-heating-up/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-24",
       "state": "LIVE",
       "summary": "Furnace not turning on now that it's cold? Check the two white PVC pipes outside first.\n\nHigh-efficiency furnaces pull a",
@@ -2589,13 +2595,7 @@
       "state": "LIVE",
       "summary": "Hosting Thanksgiving this week? Check your heat before the guests arrive.\n\nRun the furnace or boiler through a full cycl",
       "cta": "https://aircareprohvac.com/thanksgiving-thermostat-furnace-prep/"
-    },
-    {
-      "date": "2026-11-23",
-      "state": "LIVE",
-      "summary": "No heat tonight? We answer calls and texts 24/7, nights, weekends and holidays included.\n\nWhen the furnace or boiler sto",
-      "cta": null
     }
   ],
-  "mediaCount": 197
+  "mediaCount": 198
 }
