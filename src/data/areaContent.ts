@@ -845,8 +845,8 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
   },
 
   'edison-park': {
-    h1: 'Furnace & AC Repair in Edison Park, Chicago',
-    title: 'Furnace & AC Repair in Edison Park | Chicago Aircare Pro',
+    h1: 'Furnace, Boiler & AC Repair in Edison Park, Chicago',
+    title: 'Furnace & Boiler Repair in Edison Park, Chicago IL | Chicago Aircare Pro',
     meta: 'Furnace, boiler and AC repair in Edison Park: high-efficiency furnaces, two-system homes, hot-water and steam boilers, on Chicago’s far Northwest Side. 24/7.',
     intro: `${business.displayName} provides heating and cooling service in Edison Park, on Chicago’s far Northwest Side. Larger newer homes with two systems, raised ranches with uneven levels, and high-efficiency furnaces that need their condensate systems kept clear are typical here.`,
     sections: [
