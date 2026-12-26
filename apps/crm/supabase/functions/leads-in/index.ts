@@ -128,7 +128,9 @@ async function importMailLeads(cfg?: { mail_token?: string; mailbox_id?: string 
     const body = await mail(`/folders/INBOX/messages/${m.uid}/text`) as { text?: string };
     if (source === 'phone') {
       const p = parseReception(m.subject ?? '', body.text ?? '');
-      if (!p.useful) { await markSeen(tag); continue; }
+      // Owner 2026-12-26: every caller is saved (for follow-ups and group emails later), even with no booking.
+      // A call with no request gets no phone alert, and no lead at all when there is no number to reach.
+      if (!p.useful && !p.phone) { await markSeen(tag); continue; }
       // The summary and the urgent message for the same call: one lead, the second email is added to its notes
       const digits = p.phone.replace(/\D/g, '').slice(-10);
       if (digits) {
@@ -140,7 +142,7 @@ async function importMailLeads(cfg?: { mail_token?: string; mailbox_id?: string 
           continue;
         }
       }
-      const r = await addLead({ source: 'phone', name: p.name, phone: p.phone, address: p.address, service: p.service, zip: p.zip, text: p.notes, tags: ['reception-ai', tag], urgency: p.urgent ? 'emergency' : 'normal', label: 'phone call (AI receptionist)' });
+      const r = await addLead({ source: 'phone', name: p.name, phone: p.phone, address: p.address, service: p.service, zip: p.zip, text: p.notes, tags: ['reception-ai', tag, ...(p.useful ? [] : ['call-no-request'])], urgency: p.urgent ? 'emergency' : 'normal', label: 'phone call (AI receptionist)', notify: p.useful });
       if (r.lead_id) made.push(r.lead_id);
       continue;
     }
@@ -151,7 +153,7 @@ async function importMailLeads(cfg?: { mail_token?: string; mailbox_id?: string 
   return { ok: true, created: made.length };
 }
 
-type NewLead = { label?: string; source: string; name?: string; phone?: string; email?: string; city?: string; address?: string; service?: string; zip?: string; text?: string; tags: string[]; urgency?: string };
+type NewLead = { notify?: boolean; label?: string; source: string; name?: string; phone?: string; email?: string; city?: string; address?: string; service?: string; zip?: string; text?: string; tags: string[]; urgency?: string };
 async function addLead(l: NewLead): Promise<{ lead_id?: string; error?: string }> {
   const notes = clip([`From ${l.label ?? LABEL[l.source] ?? l.source}${l.zip ? ` · ZIP ${l.zip}` : ''}`, l.text ?? ''].filter(Boolean).join('\n\n'), 4000);
   const { data: lead, error } = await db.from('leads').insert({
@@ -159,6 +161,7 @@ async function addLead(l: NewLead): Promise<{ lead_id?: string; error?: string }
     address: clip(l.address ?? '', 300), service: clip(l.service ?? '', 200), source: l.source, status: 'new', urgency: l.urgency ?? 'normal', notes, tags: l.tags,
   }).select('id').single();
   if (error) return { error: error.message };
+  if (l.notify === false) return { lead_id: lead.id };
   const who = l.name || l.phone || l.email || 'Someone';
   await db.from('notifications').insert({
     kind: 'lead', lead_id: lead.id,
