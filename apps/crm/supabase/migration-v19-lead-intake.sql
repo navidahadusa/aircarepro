@@ -22,3 +22,8 @@ create table if not exists public.lead_intake_config (
 insert into public.lead_intake_config (id) values (1) on conflict (id) do nothing;
 alter table public.lead_intake_config enable row level security;
 revoke all on public.lead_intake_config from anon, authenticated;
+
+-- Emails the intake looked at but did not turn into a lead (e.g. a receptionist call that was only transferred).
+create table if not exists public.lead_intake_seen (tag text primary key, created_at timestamptz not null default now());
+alter table public.lead_intake_seen enable row level security;
+revoke all on public.lead_intake_seen from anon, authenticated;

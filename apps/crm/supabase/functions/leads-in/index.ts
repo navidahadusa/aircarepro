@@ -1,7 +1,8 @@
 // CHICAGO AIRCARE PRO CRM: leads from Yelp, Thumbtack and other lead sites (owner 2026-12-26).
 // Supabase Edge Function (Deno), deployed with verify_jwt = false. Two ways in:
 //
-// 1. Email (no Zapier needed): Yelp and Thumbtack email every new lead to info@aircareprohvac.com. A Hostinger
+// 1. Email (no Zapier needed): Yelp and Thumbtack email every new lead to info@aircareprohvac.com, and the
+//    owner's Gmail forwards the AI receptionist's (Reception.ai) call summaries there. A Hostinger
 //    mailbox webhook ("message.received") calls this function with `Authorization: Bearer <webhook secret>`.
 //    The function then reads the newest messages in the inbox through the Hostinger Mail API, picks the lead
 //    emails from Yelp and Thumbtack, and turns each one into a lead. Function secrets: MAIL_API_TOKEN, MAIL_MAILBOX_ID.
@@ -48,8 +49,10 @@ async function mail(path: string) {
 type Msg = { uid: number; subject?: string; from?: { address?: string; name?: string }; date?: string };
 
 // Which emails are new leads (not reviews, tips or score updates)
-function leadSource(m: Msg): 'yelp' | 'thumbtack' | '' {
+function leadSource(m: Msg): 'yelp' | 'thumbtack' | 'phone' | '' {
   const from = (m.from?.address ?? '').toLowerCase(), sub = m.subject ?? '';
+  // Reception.ai (the AI receptionist on the business line), forwarded from the owner's Gmail
+  if (/^(Fwd?:\s*)?(Call summary:|New urgent message|New message from)/i.test(sub) && /Reception\.ai|elevenlabs/i.test(`${from} ${m.from?.name ?? ''} ${sub}`)) return 'phone';
   if (from.endsWith('yelp.com') && /^(New Lead:|You received a new lead|New request|New Message from)/i.test(sub)) return 'yelp';
   if (from.includes('thumbtack.com') && /(new lead|lead from|new request|wants|needs|quote|direct lead|message from)/i.test(sub)) return 'thumbtack';
   return '';
@@ -75,12 +78,39 @@ function parseYelp(sub: string, text: string) {
   return { name, service, zip, notes: [qa.join('\n'), link ? `Reply in Yelp: ${link}` : ''].filter(Boolean).join('\n\n'), urgent };
 }
 
+// Reception.ai: "Call summary: Edward Moses (+1 773-914-1284) · Dec 25, 2026, 11:09 AM · Chicago Aircare Pro"
+// A call where nothing was asked for (a transfer, a hang-up) has no "Messages" or "New bookings" part: skip it.
+function parseReception(sub: string, text: string) {
+  const t = text.replace(/&apos;/g, "'").replace(/[ \t]+/g, ' ');
+  const s2 = sub.replace(/^Fwd?:\s*/i, '');
+  const phone = (s2.match(/\+?1?[\s(.-]*\d{3}[\s).-]*\d{3}[\s.-]*\d{4}/)?.[0] ?? (t.match(/\+1\d{10}/)?.[0]) ?? '').trim();
+  let name = (s2.match(/^Call summary:\s*([^(·]+?)\s*\(/i)?.[1] ?? '').trim();
+  if (!name) name = (t.match(/Caller name:\s*([^.\n]+)/i)?.[1] ?? '').trim();
+  if (/unknown caller/i.test(name)) name = '';
+  const summary = (t.match(/Call summary\s*\n+([\s\S]*?)\n\s*\n(?:New client|Existing client|New bookings|Messages|\s*View in dashboard)/i)?.[1] ?? '').trim();
+  const messages = (t.match(/\n\s*Messages\s*\n+([\s\S]*?)\n\s*View in dashboard/i)?.[1] ?? (t.match(/\n\s*Message\s*\n+([\s\S]*?)\n\s*(?:View in dashboard|—)/i)?.[1]) ?? '').trim();
+  const booking = (t.match(/New bookings\s*\n+\s*Appointment\s*\n+\s*([^\n]+)/i)?.[1] ?? '').trim();
+  const urgentMsg = /^(Fwd?:\s*)?New urgent message/i.test(sub);
+  const useful = !!(messages || booking || urgentMsg);
+  const zip = (t.match(/ZIP code:\s*(\d{5})/i)?.[1]) ?? '';
+  const address = (t.match(/Service address:\s*([^.\n]+(?:\.[^\n]*?Illinois)?)/i)?.[1] ?? '').replace(/\.\s*No gas.*$/i, '').trim();
+  const link = (t.match(/https:\/\/app\.reception\.ai\/inbox\?item=[^\s)]+/)?.[0]) ?? '';
+  const service = /no heat|furnace|heating|boiler/i.test(messages + summary) ? 'Heating repair' : /\bac\b|cooling|air condition/i.test(messages + summary) ? 'AC repair' : '';
+  const notes = [booking ? `Booked by the receptionist: ${booking}` : '', summary, messages, link ? `Call in Reception.ai: ${link}` : ''].filter(Boolean).join('\n\n');
+  const urgent = urgentMsg || /emergency|no heat|urgent/i.test(messages + summary);
+  return { name, phone, zip, address, service, notes, urgent, useful };
+}
+
 // Thumbtack: keep the subject and the readable text; the customer details are in the Thumbtack app.
 function parseOther(sub: string, text: string) {
   const t = text.replace(/[\u034f\u200b-\u200d\ufeff]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   const name = (sub.match(/(?:from|:)\s*([A-Z][a-z]+(?: [A-Z]\.?)?)/)?.[1]) ?? '';
   return { name, service: '', zip: (t.match(/\b(6\d{4})\b/)?.[1]) ?? '', notes: clip(`${sub}\n\n${t}`, 3500), urgent: /as soon as possible|urgent|emergency|asap/i.test(t) };
 }
+
+// Emails looked at but not turned into a lead (a transferred call, a hang-up), so they are not read again
+async function markSeen(tag: string) { await db.from('lead_intake_seen').upsert({ tag }); }
+async function seen(tag: string) { const { data } = await db.from('lead_intake_seen').select('tag').eq('tag', tag).maybeSingle(); return !!data; }
 
 async function importMailLeads() {
   if (!MAIL_TOKEN || !MAILBOX) return { error: 'MAIL_API_TOKEN / MAIL_MAILBOX_ID not set' };
@@ -91,8 +121,26 @@ async function importMailLeads() {
     if (!source) continue;
     const tag = `ext:mail:${m.uid}`;
     const { data: dup } = await db.from('leads').select('id').contains('tags', [tag]).limit(1);
-    if (dup?.length) continue;
+    if (dup?.length || await seen(tag)) continue;
     const body = await mail(`/folders/INBOX/messages/${m.uid}/text`) as { text?: string };
+    if (source === 'phone') {
+      const p = parseReception(m.subject ?? '', body.text ?? '');
+      if (!p.useful) { await markSeen(tag); continue; }
+      // The summary and the urgent message for the same call: one lead, the second email is added to its notes
+      const digits = p.phone.replace(/\D/g, '').slice(-10);
+      if (digits) {
+        const since = new Date(Date.now() - 12 * 3600e3).toISOString();
+        const { data: same } = await db.from('leads').select('id, notes, tags, name, address').ilike('phone', `%${digits.slice(-4)}`).gte('created_at', since).limit(5);
+        const hit = (same ?? []).find((l) => String(l.tags ?? '').includes('reception-ai'));
+        if (hit) {
+          await db.from('leads').update({ notes: clip(`${hit.notes}\n\n---\n${p.notes}`, 4000), tags: [...(hit.tags as string[]), tag], name: hit.name || p.name, address: hit.address || p.address, ...(p.urgent ? { urgency: 'emergency' } : {}) }).eq('id', hit.id);
+          continue;
+        }
+      }
+      const r = await addLead({ source: 'phone', name: p.name, phone: p.phone, address: p.address, service: p.service, zip: p.zip, text: p.notes, tags: ['reception-ai', tag], urgency: p.urgent ? 'emergency' : 'normal', label: 'phone call (AI receptionist)' });
+      if (r.lead_id) made.push(r.lead_id);
+      continue;
+    }
     const p = source === 'yelp' ? parseYelp(m.subject ?? '', body.text ?? '') : parseOther(m.subject ?? '', body.text ?? '');
     const r = await addLead({ source, name: p.name, service: p.service, zip: p.zip, text: p.notes, tags: [source, tag], urgency: p.urgent ? 'soon' : 'normal' });
     if (r.lead_id) made.push(r.lead_id);
@@ -100,9 +148,9 @@ async function importMailLeads() {
   return { ok: true, created: made.length };
 }
 
-type NewLead = { source: string; name?: string; phone?: string; email?: string; city?: string; address?: string; service?: string; zip?: string; text?: string; tags: string[]; urgency?: string };
+type NewLead = { label?: string; source: string; name?: string; phone?: string; email?: string; city?: string; address?: string; service?: string; zip?: string; text?: string; tags: string[]; urgency?: string };
 async function addLead(l: NewLead): Promise<{ lead_id?: string; error?: string }> {
-  const notes = clip([`From ${LABEL[l.source] ?? l.source}${l.zip ? ` · ZIP ${l.zip}` : ''}`, l.text ?? ''].filter(Boolean).join('\n\n'), 4000);
+  const notes = clip([`From ${l.label ?? LABEL[l.source] ?? l.source}${l.zip ? ` · ZIP ${l.zip}` : ''}`, l.text ?? ''].filter(Boolean).join('\n\n'), 4000);
   const { data: lead, error } = await db.from('leads').insert({
     name: clip(l.name ?? '', 200), phone: clip(l.phone ?? '', 40), email: clip(l.email ?? '', 200), city: clip(l.city ?? '', 100),
     address: clip(l.address ?? '', 300), service: clip(l.service ?? '', 200), source: l.source, status: 'new', urgency: l.urgency ?? 'normal', notes, tags: l.tags,
@@ -111,7 +159,7 @@ async function addLead(l: NewLead): Promise<{ lead_id?: string; error?: string }
   const who = l.name || l.phone || l.email || 'Someone';
   await db.from('notifications').insert({
     kind: 'lead', lead_id: lead.id,
-    title: `New ${LABEL[l.source] ?? 'lead site'} lead`,
+    title: l.source === 'phone' ? `New call lead${l.urgency === 'emergency' ? ' (urgent)' : ''}` : `New ${LABEL[l.source] ?? 'lead site'} lead`,
     body: clip(`${who}${l.service ? ': ' + l.service : ''}${l.city ? ' (' + l.city + ')' : l.zip ? ' (' + l.zip + ')' : ''}. Reply fast.`, 300),
   });
   return { lead_id: lead.id };
