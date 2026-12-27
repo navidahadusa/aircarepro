@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
     '',
     `- Phone (calls and texts, 24/7): ${business.phoneDisplay}`,
     `- Website: ${base}/`,
-    `- Online booking: through the website (Housecall Pro)`,
+    `- Online booking: ${business.bookingUrl}`,
     `- Email: ${business.email}`,
     `- Service area: ${business.serviceAreas.map((a) => a.name).join(', ')}`,
     `- Credentials: ${business.credentials.join('; ')}`,
