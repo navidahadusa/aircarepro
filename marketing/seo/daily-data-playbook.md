@@ -20,6 +20,7 @@ git show origin/seo-data:ga4/latest.md    # + ga4/latest.json
 | **Many impressions, CTR under 1%** (page at position ≤ 10) | Rewrite the title and meta description (benefit + place, ≤ 60/160 chars). Don't change the URL | Elena |
 | Page with the **most impressions** this week | Check it's the strongest version: local proof, FAQs, clear Call/Book CTA | Elena + Chloe |
 | Query lands on the **wrong page** (e.g. a blog post for "near me") | Link from the post to the right service/area page with that query as anchor text; adjust the content of both | Elena |
+| **Long question** in the "Long questions" table of `gsc/latest.md` (5+ words; ★ = 8+ words, prompt-like), with impressions and few clicks (GEO / AI answers; tip added 2026-12-27) | On the page that already ranks for it: add the question as an H2 or FAQ, answered in 2–3 plain sentences right under it (the answer first, then details), with the town if the query has one. Skip junk queries (operators like `-site:`, other companies' names, places we don't serve) | Elena + Maya |
 | GA4 landing page **with sessions but no lead events/booking clicks** | Improve CTAs: Call/Text above the fold, booking panel, emergency box for urgent topics | Rachel + Chloe |
 | GA4 page with **low engagement** (engaged sessions much lower than sessions) | Shorter intro, quick answer at the top, photo, clearer headings | Maya + Chloe |
 | **New query** we have no page for (local or service) | Add it to `marketing/content/editorial-calendar.md` or the keyword map | Maya + Elena |

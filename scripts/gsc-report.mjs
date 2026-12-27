@@ -56,6 +56,10 @@ out.topQueries = (await safe('queries', () => query(cur[0], cur[1], ['query'], 1
 out.topPages = (await safe('pages', () => query(cur[0], cur[1], ['page'], 100)))?.rows ?? [];
 const localRe = /chicago|evanston|skokie|wilmette|highland park|des plaines|arlington heights|schaumburg|naperville|lincoln park|lakeview|logan square|edgewater|andersonville|rogers park|uptown|ravenswood|lincoln square|north center|avondale|irving park|albany park|portage park|jefferson park|norwood park|edison park|bucktown|wicker park|humboldt park|ukrainian village|west town|austin|west ridge|old town|gold coast|near me/i;
 out.localQueries = out.topQueries.length ? (await safe('local', () => query(cur[0], cur[1], ['query', 'page'], 500)))?.rows?.filter((r) => localRe.test(r.keys[0])) ?? [] : [];
+// Long, question-like queries (5+ words; 8+ = prompt-like). These are the AI-answer / GEO targets:
+// high impressions + few clicks -> add a direct 2-3 sentence answer (and FAQ) to the page that already ranks.
+out.longQueries = (await safe('long queries', () => query(cur[0], cur[1], ['query', 'page'], 250, [{ dimension: 'query', operator: 'includingRegex', expression: '^(\\S+\\s+){4,}\\S+$' }])))?.rows ?? [];
+out.longQueries.sort((a, b) => b.impressions - a.impressions);
 
 // 3) Index status of key URLs
 const keyUrls = ['/', '/hvac-chicago/', '/emergency-hvac/', '/furnace-repair/', '/ac-repair/', '/boiler-repair/', '/furnace-repair-chicago/', '/ac-repair-chicago/', '/hvac-evanston/', '/hvac-skokie/', '/blog/', '/free-estimate/', '/maintenance-plan/', '/furnace-wont-turn-on/', '/service-areas/'];
@@ -80,6 +84,8 @@ const md = [
   `| Avg position | ${f(c.position, 1)} | ${f(pv.position, 1)} |`, '',
   '## Top local queries', '| Query | Page | Clicks | Impr. | Pos. |', '|---|---|---|---|---|',
   ...out.localQueries.slice(0, 25).map((r) => `| ${r.keys[0]} | ${r.keys[1].replace(ORIGIN, '')} | ${r.clicks} | ${r.impressions} | ${f(r.position, 1)} |`), '',
+  '## Long questions (5+ words; ★ = 8+ words, prompt-like): add a direct answer to the ranking page', '| Query | Page | Clicks | Impr. | Pos. |', '|---|---|---|---|---|',
+  ...out.longQueries.slice(0, 25).map((r) => `| ${r.keys[0].split(/\s+/).length >= 8 ? '★ ' : ''}${r.keys[0]} | ${r.keys[1].replace(ORIGIN, '')} | ${r.clicks} | ${r.impressions} | ${f(r.position, 1)} |`), '',
   '## Index status of key pages', '| URL | Verdict | Coverage | Last crawl |', '|---|---|---|---|',
   ...out.inspections.map((i) => `| ${i.url} | ${i.verdict} | ${i.coverage} | ${i.lastCrawl?.slice(0, 10) ?? '—'} |`), '',
   `Sitemaps: ${out.sitemaps.map((s) => `${s.path} (submitted ${s.lastSubmitted?.slice(0, 10) ?? '—'}, ${s.contents?.[0]?.submitted ?? '?'} URLs)`).join('; ') || '—'}`,
