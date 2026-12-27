@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-26T17:46:51.522Z",
+  "generatedAt": "2026-12-27T16:37:02.795Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 124,
-      "totalUsers": 103,
-      "newUsers": 101,
-      "engagedSessions": 36,
-      "screenPageViews": 168,
+      "sessions": 129,
+      "totalUsers": 106,
+      "newUsers": 105,
+      "engagedSessions": 37,
+      "screenPageViews": 171,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 164,
-      "totalUsers": 117,
-      "newUsers": 119,
-      "engagedSessions": 66,
-      "screenPageViews": 341,
+      "sessions": 167,
+      "totalUsers": 119,
+      "newUsers": 121,
+      "engagedSessions": 68,
+      "screenPageViews": 345,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        74,
+        78,
         0
       ]
     },
@@ -36,16 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        34,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "Organic Social"
-      ],
-      "vals": [
-        6,
+        37,
         0
       ]
     },
@@ -55,6 +46,15 @@
       ],
       "vals": [
         6,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "Organic Social"
+      ],
+      "vals": [
+        4,
         0
       ]
     },
@@ -75,15 +75,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "Unassigned"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "landingPages": [
@@ -92,7 +83,7 @@
         "/"
       ],
       "vals": [
-        72,
+        74,
         0
       ]
     },
@@ -102,6 +93,15 @@
       ],
       "vals": [
         8,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/no-heat-christmas-eve"
+      ],
+      "vals": [
+        5,
         0
       ]
     },
@@ -117,15 +117,6 @@
     {
       "dims": [
         "/how-to-clean-furnace-blower-wheel"
-      ],
-      "vals": [
-        4,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/no-heat-christmas-eve"
       ],
       "vals": [
         4,
@@ -188,10 +179,28 @@
     },
     {
       "dims": [
+        "/furnace-flame-sensor-clean-or-replace"
+      ],
+      "vals": [
+        2,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/projects/water-heater-leak-repair-skokie"
       ],
       "vals": [
         2,
+        0
+      ]
+    },
+    {
+      "dims": [
+        ""
+      ],
+      "vals": [
+        1,
         0
       ]
     },
@@ -248,24 +257,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/emergency-hvac"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/furnace-flame-sensor-clean-or-replace"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -274,15 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        32
-      ]
-    },
-    {
-      "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        16
+        35
       ]
     },
     {
@@ -291,6 +274,14 @@
       ],
       "vals": [
         16
+      ]
+    },
+    {
+      "dims": [
+        "(not set)"
+      ],
+      "vals": [
+        15
       ]
     },
     {
@@ -311,15 +302,15 @@
     },
     {
       "dims": [
-        "New York"
+        "Moses Lake"
       ],
       "vals": [
-        4
+        3
       ]
     },
     {
       "dims": [
-        "Moses Lake"
+        "New York"
       ],
       "vals": [
         3
@@ -343,10 +334,26 @@
     },
     {
       "dims": [
+        "Lahore"
+      ],
+      "vals": [
+        2
+      ]
+    },
+    {
+      "dims": [
         "Las Vegas Valley"
       ],
       "vals": [
         2
+      ]
+    },
+    {
+      "dims": [
+        ""
+      ],
+      "vals": [
+        1
       ]
     },
     {
@@ -359,31 +366,15 @@
     },
     {
       "dims": [
+        "Atlanta"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
         "Austin"
-      ],
-      "vals": [
-        1
-      ]
-    },
-    {
-      "dims": [
-        "Berwyn"
-      ],
-      "vals": [
-        1
-      ]
-    },
-    {
-      "dims": [
-        "Binghamton"
-      ],
-      "vals": [
-        1
-      ]
-    },
-    {
-      "dims": [
-        "Birmingham"
       ],
       "vals": [
         1
@@ -396,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        64
+        67
       ]
     },
     {
@@ -404,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        58
+        60
       ]
     },
     {
