@@ -13,6 +13,7 @@ import FaqSection from '../components/FaqSection.astro';
 import Icon from '../components/Icon.astro';
 import RecentWork from '../components/RecentWork.astro';
 import WinterScene from '../components/WinterScene.astro';
+import { holidayPromo, isHolidayPromo } from '../data/promo';
 import { business, areasByGroup, heroHeadline, isHeatingSeason } from '../data/business';
 import { photos } from '../data/photos';
 import { categories, servicesIn } from '../data/services';
@@ -24,6 +25,7 @@ const hero = heroHeadline();
 // Winter hero (owner 2026-11-24): Nov–Feb shows an illustrated winter scene (no equipment, owner's call) in the style
 // of the GBP cover; the rest of the year the condenser-cleaning photo returns. Chloe Vance.
 const winter = isHeatingSeason();
+const holiday = isHolidayPromo(); // owner 2026-12-27: holiday look + offer through Jan 5, 2027
 const heroPhoto = photos.coilBrushing;
 const heroCrops = await Promise.all([480, 760, 1050].map((w) => getImage({ src: heroPhoto.src, width: w, height: Math.round(w * 0.625), fit: 'cover', position: 'center', format: 'webp', quality: 40 })));
 const heroMobileSrcset = heroCrops.map((c, i) => `${c.src} ${[480, 760, 1050][i]}w`).join(', ');
@@ -67,6 +69,7 @@ const faqs = [
   <section class="home-hero2">
     <div class="h2-copy">
       <div class="h2-inner">
+        {holiday && <p class="h2-holiday holiday-only"><span aria-hidden="true">✦</span> Happy holidays · <span class="hh-long">{holidayPromo.offer} through {holidayPromo.until}</span><span class="hh-short">{holidayPromo.offerShort}</span></p>}
         {!hero.h1Lead && <p class="hero-kicker">{hero.eyebrow}</p>}
         <h1>{hero.h1Lead && <span class="h1-lead">{hero.h1Lead}<span class="sr-only">. </span></span>}{hero.h1}</h1>
         <p class="h2-lead">{hero.sub}</p>
@@ -83,7 +86,20 @@ const faqs = [
       )}
       {winter && <>
         <div class="h2-winter" aria-hidden="true"></div>
-        <p class="h2-tag"><strong>Furnace · Boiler · Heat pump</strong><span>Chicago &amp; suburbs · 24/7, nights and holidays</span></p>
+        {holiday ? <>
+          <svg class="h2-tree holiday-only" viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+            <polygon points="60,6 64,16 75,16 66,22 70,33 60,26 50,33 54,22 45,16 56,16" fill="#ffd166" />
+            <polygon points="60,24 92,76 28,76" fill="#1f6b46" /><polygon points="60,52 102,112 18,112" fill="#185c3c" /><polygon points="60,86 112,152 8,152" fill="#124d32" />
+            <rect x="52" y="152" width="16" height="14" fill="#5b3a1e" />
+            <path d="M34 70 Q60 84 86 68 M26 106 Q60 122 96 104 M18 144 Q60 162 104 142" fill="none" stroke="#ffd166" stroke-opacity="0.7" stroke-width="2" />
+            {[[44,72,'#ef6f5e'],[74,74,'#7dd3fc'],[36,108,'#ffd166'],[60,114,'#ef6f5e'],[86,108,'#9ae6b4'],[28,146,'#7dd3fc'],[52,150,'#ffd166'],[78,150,'#ef6f5e'],[98,144,'#ffd166']].map(([x, y, c], i) => <circle class={`bulb b${i % 3}`} cx={x} cy={y} r="3.6" fill={c as string} />)}
+          </svg>
+          <svg class="h2-lights holiday-only" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 8 Q75 46 150 10 T300 10 T450 10 T600 8" fill="none" stroke="#c9d8e8" stroke-opacity="0.6" stroke-width="1.5" />
+            {[[30,22,'#ffd166'],[75,32,'#ef6f5e'],[120,22,'#7dd3fc'],[180,24,'#9ae6b4'],[225,32,'#ffd166'],[270,22,'#ef6f5e'],[330,24,'#7dd3fc'],[375,32,'#9ae6b4'],[420,22,'#ffd166'],[480,24,'#ef6f5e'],[525,32,'#7dd3fc'],[570,20,'#9ae6b4']].map(([x, y, c], i) => <circle class={`bulb b${i % 3}`} cx={x} cy={y} r="5" fill={c as string} />)}
+          </svg>
+          <p class="h2-tag h2-gift holiday-only"><strong>Happy holidays from {business.displayName}</strong><span>{holidayPromo.offer}, booked through {holidayPromo.until}</span></p>
+        </> : <p class="h2-tag"><strong>Furnace · Boiler · Heat pump</strong><span>Chicago &amp; suburbs · 24/7, nights and holidays</span></p>}
       </>}
     </div>
   </section>
@@ -209,9 +225,8 @@ const faqs = [
   /* Hero v2 (Chloe, Unslop redesign 2026-11-21): split editorial layout, real crew photo edge to edge, no floating card. */
   .home-hero2 { display: grid; grid-template-columns: 1.1fr 0.9fr; background: var(--navy-900); color: #e8f0f8; min-height: min(640px, 82vh); }
   .h2-copy { display: flex; align-items: center; justify-content: flex-end; padding: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5rem) 1rem; }
-  /* Owner 2026-12-15: faint American flag behind the hero text, kept dark enough that the white text stays fully readable. */
+  /* Owner 2026-12-27: American flag removed from behind the hero text (too busy). */
   .h2-copy { position: relative; isolation: isolate; overflow: hidden; }
-  .h2-copy::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('/img/us-flag.svg') center / cover no-repeat; opacity: 0.2; }
   .h2-copy::after { content: ""; position: absolute; inset: 0; z-index: -1;
     background: radial-gradient(120% 90% at 30% 50%, rgb(14 38 72 / 0.55) 0%, rgb(14 38 72 / 0.25) 70%, rgb(14 38 72 / 0.05) 100%); }
   .h2-inner { max-width: 38rem; }
@@ -237,6 +252,20 @@ const faqs = [
     .h2-photo.is-winter { aspect-ratio: 4 / 3; }
   }
 
+  /* Holiday lights over the winter scene (through Jan 5, 2027). Gentle twinkle, off for reduced motion. */
+  .h2-lights { position: absolute; top: 0; left: 0; width: 100%; height: clamp(40px, 7vw, 64px); pointer-events: none; }
+  .h2-lights .bulb { animation: twinkle 3.2s ease-in-out infinite; }
+  .h2-lights .b1 { animation-delay: -1.1s; } .h2-lights .b2 { animation-delay: -2.2s; }
+  @keyframes twinkle { 50% { opacity: 0.45; } }
+  .h2-tree { position: absolute; right: 3%; bottom: 3%; width: clamp(90px, 13vw, 150px); height: auto; pointer-events: none; filter: drop-shadow(0 4px 10px rgb(4 14 30 / 0.45)); }
+  .hh-short { display: none; }
+  @media (max-width: 600px) { .hh-long { display: none; } .hh-short { display: inline; } }
+  .h2-gift { max-width: 58%; border-top: 4px solid #c8102e; padding-top: 0.6rem; }
+  .h2-gift span { color: #ffd166; font-weight: 700; }
+  .h2-holiday { display: inline-block; margin: 0 0 1rem; padding: 0.4rem 0.85rem; border-radius: 999px;
+    background: #0f4d36; color: #ffd166; font-weight: 800; font-size: 0.95rem; box-shadow: inset 0 0 0 1px rgb(255 209 102 / 0.45); }
+  @media (max-width: 900px) { .h2-tree { right: 5%; bottom: 2%; width: 84px; } }
+  @media (prefers-reduced-motion: reduce) { .h2-lights .bulb { animation: none; } }
   .h2-proof a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .brands { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
   .brands p { margin: 0 0 0.5rem; color: #c9d8e8; font-weight: 600; font-size: 0.95rem; }

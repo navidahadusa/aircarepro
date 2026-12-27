@@ -1,0 +1,51 @@
+---
+/**
+ * Site-wide holiday offer strip (owner 2026-12-27, through Jan 5, 2027). Sits under the emergency strip.
+ * Hidden in the browser after the end date by the inline script. Owners: Rachel Morgan + Chloe Vance.
+ */
+import { business, telHref } from '../data/business';
+import { holidayPromo, isHolidayPromo } from '../data/promo';
+const on = isHolidayPromo();
+---
+{on && (
+  <aside class="holiday-promo" aria-label="Holiday offer" data-promo-end={holidayPromo.endUtc}>
+    <div class="container hp-inner">
+      <svg class="hp-lights" viewBox="0 0 120 18" aria-hidden="true" focusable="false">
+        <path d="M0 4 Q30 16 60 4 T120 4" fill="none" stroke="#cfe3d8" stroke-width="1.2" />
+        <circle cx="14" cy="9" r="3.2" fill="#ffd166" /><circle cx="36" cy="11.5" r="3.2" fill="#ef6f5e" />
+        <circle cx="60" cy="5" r="3.2" fill="#7dd3fc" /><circle cx="84" cy="9" r="3.2" fill="#9ae6b4" /><circle cx="106" cy="11.5" r="3.2" fill="#ffd166" />
+      </svg>
+      <p class="hp-msg"><strong><span class="hp-long">Holiday offer: {holidayPromo.offer}</span><span class="hp-short">{holidayPromo.offerShort}</span></strong><span class="hp-long"> through {holidayPromo.until}. Mention it when you book.</span><span class="hp-short"> · thru {holidayPromo.untilShort}</span></p>
+      <span class="hp-actions">
+        <a class="hp-book" href={business.bookingUrl} target="_blank" rel="noopener" data-track="click_book_online" data-placement="holiday_promo">Book<span class="hp-long">&nbsp;online</span></a>
+        <a class="hp-call" href={telHref()} data-track="click_to_call" data-placement="holiday_promo">Call {business.phoneDisplay}</a>
+      </span>
+    </div>
+  </aside>
+)}
+{on && <script is:inline>(function(){var el=document.querySelector('[data-promo-end]');if(el&&Date.now()>=Date.parse(el.getAttribute('data-promo-end'))){document.querySelectorAll('.holiday-promo,.holiday-only').forEach(function(n){n.remove();});document.documentElement.classList.remove('is-holiday');}})();</script>}
+
+<style>
+  .holiday-promo { position: relative; background: #0f4d36; color: #fff; font-size: 0.95rem;
+    background-image: radial-gradient(circle at 12% 30%, rgb(255 255 255 / 0.18) 0 1.5px, transparent 2px), radial-gradient(circle at 63% 70%, rgb(255 255 255 / 0.15) 0 1.5px, transparent 2px), radial-gradient(circle at 88% 25%, rgb(255 255 255 / 0.18) 0 1.5px, transparent 2px);
+    background-size: 140px 40px, 170px 40px, 120px 40px; }
+  .holiday-promo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: repeating-linear-gradient(135deg, #c8102e 0 10px, #fff 10px 20px); }
+  .hp-msg strong { color: #ffd166; }
+  .hp-inner { padding-bottom: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1rem; padding-block: 0.5rem; }
+  .hp-lights { width: 72px; height: 14px; flex: none; }
+  .hp-msg { margin: 0; }
+  .hp-short { display: none; }
+  @media (min-width: 1100px) { .hp-inner { flex-wrap: nowrap; } }
+  .hp-actions { display: inline-flex; gap: 0.5rem; align-items: center; }
+  .hp-book, .hp-call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border-radius: 999px; font-weight: 800; text-decoration: none; }
+  .hp-book { background: #fff; color: #0f4d36; }
+  .hp-call { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .hp-book:focus-visible, .hp-call:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+  @media (max-width: 760px) {
+    .hp-inner { flex-wrap: nowrap; gap: 0.6rem; padding-block: 0.3rem; font-size: 0.88rem; }
+    .hp-lights, .hp-long, .hp-call { display: none; }
+    .hp-short { display: inline; }
+    .hp-book { min-height: 40px; padding: 0 0.8rem; }
+  }
+</style>
