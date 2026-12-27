@@ -95,3 +95,4 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-25 | /furnace-leaking-water/ | Cluster with new post | Calendar | Link to /condensate-pump-not-working/ | Check 2027-01-08 |
 | 2026-12-26 | /hvac-edison-park/ | "boiler repair edison park chicago" @15.3 | GSC 2026-12-25 | Title "Furnace & Boiler Repair in Edison Park, Chicago IL", H1 adds Boiler | Check 2027-01-09 |
 | 2026-12-26 | /furnace-noises/ | Cluster with new post | Calendar | Link to /furnace-clicking-but-not-turning-on/ | Check 2027-01-09 |
+| 2026-12-27 | /projects/boiler-repipe-lincolnwood/, /boiler-losing-pressure/ | Cluster with new post | Calendar | Links to /boiler-pipe-replacement/ (project related list, pressure article) | Check 2027-01-10 |

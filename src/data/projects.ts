@@ -275,6 +275,7 @@ export const projects: Project[] = [
     after: [photos.boilerRepipeAssembly],
     gbpPostDate: '2026-12-28',
     related: [
+      { name: 'Boiler pipe replacement: repipe or spot repair?', href: '/boiler-pipe-replacement/' },
       { name: 'Boiler keeps losing pressure? Finding the leak', href: '/boiler-losing-pressure/' },
       { name: 'Boiler leaking water: what it means', href: '/boiler-leaking-water/' },
       { name: 'Boiler pressure too high or too low', href: '/boiler-pressure-guide/' },
