@@ -81,7 +81,7 @@ Don't cap or plug the relief valve, and don't keep refilling the system every fe
 
 We start with your gauge readings and a look at the relief valve, the expansion tank and the feed valve, because those three explain most cases. Then we follow the piping and check the radiators, pump flanges, zone valves and air vents. If nothing shows, we isolate the system zone by zone and pressure-test to find a hidden leak.
 
-Most repairs are one of these: recharging or replacing the expansion tank, replacing the relief valve, replacing a scaled feed valve, or replacing a corroded fitting, valve or section of pipe. On older systems we often find several worn parts at once around the boiler, and we'll show you each one with the price before any work starts. If the leak is inside the boiler itself, we explain the options, including what a [replacement](/boiler-replacement-cost-chicago/) involves, so you can decide.
+Most repairs are one of these: recharging or replacing the expansion tank, replacing the relief valve, replacing a scaled feed valve, or replacing a corroded fitting, valve or section of pipe. On older systems we often find several worn parts at once around the boiler (see [boiler pipe replacement](/boiler-pipe-replacement/)), and we'll show you each one with the price before any work starts. If the leak is inside the boiler itself, we explain the options, including what a [replacement](/boiler-replacement-cost-chicago/) involves, so you can decide.
 
 For more on reading the gauge, see our [boiler pressure guide](/boiler-pressure-guide/). If the pressure is fine but some radiators stay cold, it may be [air in the system](/air-in-boiler-system/) instead.
 
