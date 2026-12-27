@@ -22,3 +22,14 @@ priority,tier,directory,url_to_submit,listing_url,status,nap_match,claimed,login
 20,3,Porch,https://pro.porch.com,,ready-owner-submits,,,,,,,no,
 21,1,ChatGPT business profile (OpenAI),,managed in ChatGPT (no public URL),live,match: CHICAGO AIRCARE PRO,yes,,2026-11-22,2026-11-22,2026-11-22,no,APPROVED by OpenAI 2026-11-22 after DNS TXT verification of aircareprohvac.com. Text: listing-fields-kit.md
 4c,1,LinkedIn company page,https://www.linkedin.com/company/,,created-owner,name fixed by owner 2026-11-30; public URL TODO(owner),yes,owner,2026-11-29,,2026-11-29,no,Owner screenshot 2026-11-29: page exists; add description; send page URL for sameAs; kit marketing/citations/linkedin-page-kit.md
+22,2,Manta,https://www.manta.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+23,2,Hotfrog,https://www.hotfrog.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+24,3,BuildZoom (claim licensed-contractor profile),https://www.buildzoom.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+25,2,Yellow Pages,https://www.yellowpages.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+26,2,MerchantCircle,https://www.merchantcircle.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+27,2,ChamberofCommerce.com,https://www.chamberofcommerce.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+28,2,Alignable,https://www.alignable.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+29,2,Brownbook,https://www.brownbook.net,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+30,2,EZlocal,https://www.ezlocal.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+31,2,Cylex,https://www.cylex.us.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
+32,2,Trustpilot (free business profile),https://business.trustpilot.com,,ready-owner-submits,,no,,,,2026-12-27,no,Free basic listing only (owner list 2026-12-27); no paid upgrades
