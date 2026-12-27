@@ -14,6 +14,7 @@ import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
 import JsonLd from '../components/JsonLd.astro';
 import EmergencyBanner from '../components/EmergencyBanner.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import HolidayPromo from '../components/HolidayPromo.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import MobileCtaBar from '../components/MobileCtaBar.astro';
 import { business } from '../data/business';
@@ -117,6 +118,7 @@ const website = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     {!hideBanner && <EmergencyBanner />}
+    <HolidayPromo />
     <SiteHeader />
     <main id="main">
       <slot />

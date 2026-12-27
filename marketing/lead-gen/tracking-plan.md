@@ -51,3 +51,5 @@ Placements include `mobile_bar`, `emergency_banner`, `emergency_banner_mobile`, 
 - Tag `AW-17854617709` loads with GTM on production (first interaction), from `src/layouts/BaseLayout.astro`.
 - Conversion `AW-17854617709/i8luCNykmeUcEO2w38FC` (named "Contact form submission" in Google Ads) fires from `src/lib/tracking.ts` on `click_book_online`, `click_to_call` and `click_to_sms`, because leads go to Housecall Pro, phone and text (forms are off). Verified locally: gtag config, viewthrough and conversion requests to googleadservices.com.
 - Suggestion for Grace Whitman: in Google Ads, rename that action to "Lead: call/text/booking click", or create separate actions per type.
+
+- **Holiday offer strip (2026-12-27 → 2027-01-05):** placement `holiday_promo` on `click_book_online` and `click_to_call` (site-wide strip, `src/components/HolidayPromo.astro`). Compare its clicks with `emergency_banner` to see whether the offer pulls calls.
