@@ -37,7 +37,8 @@ Placements include `mobile_bar`, `emergency_banner`, `emergency_banner_mobile`, 
 
 ## GA4 status (Rachel Morgan, 2026-11-19)
 - **Installed:** GA4 property `G-J25SG73ES5` runs through GTM `GTM-K3PBQCR9` (read from the public container). Enhanced measurement is on: page views, scrolls, outbound clicks (includes Housecall Pro booking clicks), form and file events.
-- **Not yet in GA4:** our own dataLayer events (`click_to_call`, `click_to_sms`, `click_book_online`, `click_review_link`, `click_form_link`). The container has no GA4 Event tag for them, so **phone and text taps are not counted as conversions yet**.
+- **Done 2026-12-26 (owner, GTM version 3 "lead click event"):** GA4 Event tag "GA4-lead clicks" on trigger "ACP clicks" with the `placement` variable. Verified on the live site: tapping Call sends `click_to_call` with `placement` to GA4. Left: mark `click_to_call`, `click_to_sms`, `click_book_online` as Key events in GA4 once they appear.
+- **Before that, not in GA4:** our own dataLayer events (`click_to_call`, `click_to_sms`, `click_book_online`, `click_review_link`, `click_form_link`). The container has no GA4 Event tag for them, so **phone and text taps are not counted as conversions yet**.
 
 ### Owner step in Google Tag Manager (about 5 minutes)
 1. tagmanager.google.com → container GTM-K3PBQCR9 → **Variables** → User-Defined → New → *Data Layer Variable*, name `placement`, variable name `placement`. Save.
