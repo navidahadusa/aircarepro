@@ -66,7 +66,7 @@ const gallery = [
 ];
 ---
 <BaseLayout title={`Furnace, AC & Water Heater Prices in Chicago: Instant Quote | ${business.displayName}`}
-  description={`Get an instant online quote for a new ${business.dealerOf} furnace, central air or complete system in Chicago, from ${money(fromPrice)} installed. Permit and haul-away included. Book a free in-home visit to confirm.`}>
+  description={`Instant online quote for a new ${business.dealerOf} furnace, AC or complete system in Chicago, from ${money(fromPrice)} installed, permit and haul-away included.`}>
   <section class="iq-hero">
     <Breadcrumbs items={[{ name: 'Free Estimate', href: '/free-estimate/' }, { name: 'Instant quote', href: '/instant-price/' }]} />
     <div class="container">
@@ -92,7 +92,7 @@ const gallery = [
           <div class="ip-tiles">
             <label><input type="radio" name="sys" value="furnace" checked /><span class="pics"><Image src={f80Img} alt="Comfortmaker gas furnace" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Furnace</strong><span>Heat only</span></label>
             <label><input type="radio" name="sys" value="ac" /><span class="pics"><Image src={acImg} alt="Comfortmaker central air conditioner" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Air conditioner</strong><span>Cooling only</span></label>
-            <label class="best"><input type="radio" name="sys" value="both" /><span class="pics"><Image src={f80Img} alt="" widths={[96, 192]} sizes="96px" quality={70} /><Image src={acImg} alt="" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Complete system</strong><span>Furnace + AC, {pct(packageDiscount.furnaceAc)}–{pct(packageDiscount.furnaceAcUv)} off</span></label>
+            <label class="best"><input type="radio" name="sys" value="both" /><span class="pics"><Image src={f80Img} alt="Comfortmaker gas furnace" widths={[96, 192]} sizes="96px" quality={70} /><Image src={acImg} alt="Comfortmaker central air conditioner" widths={[96, 192]} sizes="96px" quality={70} /></span><strong>Complete system</strong><span>Furnace + AC, {pct(packageDiscount.furnaceAc)}–{pct(packageDiscount.furnaceAcUv)} off</span></label>
           </div>
         </fieldset>
 

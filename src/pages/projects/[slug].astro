@@ -22,7 +22,7 @@ const schema = {
   contentLocation: { '@type': 'Place', name: p.area },
 };
 ---
-<BaseLayout title={`${p.title} | ${business.displayName}`} description={p.description}>
+<BaseLayout title={`${p.title} | ${business.displayName}`} description={p.meta ?? p.description}>
   <JsonLd data={schema} />
   <Breadcrumbs items={[{ name: 'Projects', href: '/projects/' }, { name: p.title, href: `/projects/${p.slug}/` }]} />
   <article class="section project">

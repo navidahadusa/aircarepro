@@ -13,7 +13,7 @@
     },
     {
       "q": "How fast can you get to Skokie for ac repair?",
-      "a": "We serve Skokie regularly and offer 24/7 emergency service. Call or text {phone} and we'll give you the earliest available time."
+      "a": "We serve Skokie and offer 24/7 emergency service. Call or text {phone} and we'll give you the earliest available time."
     },
     {
       "q": "Should I repair or replace my AC in Skokie?",
