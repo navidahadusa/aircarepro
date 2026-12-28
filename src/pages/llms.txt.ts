@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
     `- Website: ${base}/`,
     `- Online booking: ${business.bookingUrl}`,
     `- Email: ${business.email}`,
-    `- Service area: Chicago North, Northwest and West Sides (not Austin or Humboldt Park) and the north suburbs up to Ingleside, plus Schaumburg and Naperville (nothing south of downtown): ${business.serviceAreas.map((a) => a.name).join(', ')}`,
+    `- Service area: Chicago North, Northwest and West Sides and the north suburbs up to Ingleside, plus Schaumburg and Naperville: ${business.serviceAreas.map((a) => a.name).join(', ')}`,
     `- Credentials: ${business.credentials.join('; ')}`,
     `- Brands serviced: ${business.brandsServiced.join(', ')}`,
     ...(business.financingPartner ? [`- Financing: through ${business.financingPartner}, subject to credit approval`] : []),

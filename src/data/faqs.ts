@@ -3,7 +3,7 @@ import type { Faq } from './services';
 export const siteFaqs: Faq[] = [
   {
     "q": "What areas do you serve?",
-    "a": "Chicago’s North, Northwest and West Sides (not Austin or Humboldt Park) and the north suburbs up to Ingleside, plus the northwest suburbs, Schaumburg and Naperville. We don’t take jobs south of downtown."
+    "a": "Chicago’s North, Northwest and West Sides and the north suburbs up to Ingleside, plus the northwest suburbs, Schaumburg and Naperville."
   },
   {
     "q": "Do you offer emergency service?",
