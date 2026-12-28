@@ -30,6 +30,7 @@ export interface OpeningHours {
 export type AreaGroup =
   | 'Chicago North Side'
   | 'Chicago Northwest Side'
+  | 'Chicago West Side'
   | 'North suburbs'
   | 'Northwest & west suburbs';
 
@@ -181,30 +182,34 @@ export const business: Business = {
   hours: [{ days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '00:00', closes: '23:59' }],
   emergency24x7: true,
   priceRange: '$$',
-  // Owner 2026-12-28: north side and north/northwest suburbs only, up to Ingleside; no West Side, nothing south of downtown.
-  // Schaumburg and Naperville stay (real jobs). Pages only where we have real work; the rest are listed without a page.
+  // Owner 2026-12-28: Austin and Humboldt Park removed (301 to the Chicago hub); north suburbs up to Ingleside; nothing south of downtown.
   serviceAreas: [
     { name: 'Chicago', slug: 'chicago', type: 'City', primary: true },
     // Chicago North Side
     area('Lincoln Park', 'Chicago North Side'),
     area('Lakeview', 'Chicago North Side'),
-    listed(area('Old Town & Gold Coast', 'Chicago North Side', 'old-town-gold-coast'), 'lincoln-park'),
+    area('Old Town & Gold Coast', 'Chicago North Side', 'old-town-gold-coast'),
     area('Lincoln Square', 'Chicago North Side'),
-    listed(area('North Center', 'Chicago North Side'), 'lincoln-square'),
-    listed(area('Ravenswood', 'Chicago North Side'), 'lincoln-square'),
+    area('North Center', 'Chicago North Side'),
+    area('Ravenswood', 'Chicago North Side'),
     area('Uptown', 'Chicago North Side'),
     area('Andersonville & Edgewater', 'Chicago North Side', 'andersonville-edgewater'),
     area('Rogers Park', 'Chicago North Side'),
     area('West Ridge', 'Chicago North Side'),
     // Chicago Northwest Side
     area('Logan Square', 'Chicago Northwest Side'),
-    listed(area('Avondale', 'Chicago Northwest Side'), 'logan-square'),
+    area('Avondale', 'Chicago Northwest Side'),
     area('Irving Park', 'Chicago Northwest Side'),
-    listed(area('Albany Park', 'Chicago Northwest Side'), 'irving-park'),
+    area('Albany Park', 'Chicago Northwest Side'),
     area('Portage Park', 'Chicago Northwest Side'),
-    listed(area('Jefferson Park', 'Chicago Northwest Side'), 'portage-park'),
-    listed(area('Norwood Park', 'Chicago Northwest Side'), 'portage-park'),
-    listed(area('Edison Park', 'Chicago Northwest Side'), 'portage-park'),
+    area('Jefferson Park', 'Chicago Northwest Side'),
+    area('Norwood Park', 'Chicago Northwest Side'),
+    area('Edison Park', 'Chicago Northwest Side'),
+    // Chicago West Side (owner 2026-12-28: Austin and Humboldt Park removed, the rest stay)
+    area('Bucktown', 'Chicago West Side'),
+    area('Wicker Park', 'Chicago West Side'),
+    area('Ukrainian Village', 'Chicago West Side'),
+    area('West Town', 'Chicago West Side'),
     // North suburbs (up to Ingleside, owner 2026-12-28)
     area('Evanston', 'North suburbs'),
     area('Skokie', 'North suburbs'),
@@ -212,10 +217,10 @@ export const business: Business = {
     area('Highland Park', 'North suburbs'),
     area('Lincolnwood', 'North suburbs'), // owner 2026-11-28
     area('Morton Grove', 'North suburbs'), // owner 2026-11-28
-    listed(area('Niles', 'North suburbs'), 'morton-grove'), // owner 2026-11-28
-    listed(area('Ingleside', 'North suburbs'), 'service-areas'), // owner 2026-12-28: northern limit
+    area('Niles', 'North suburbs'), // owner 2026-11-28
+    listed(area('Ingleside', 'North suburbs'), 'service-areas'), // owner 2026-12-28: northern limit, listed without a page
     // Northwest & west suburbs
-    listed(area('Park Ridge', 'Northwest & west suburbs'), 'des-plaines'), // owner 2026-11-28
+    area('Park Ridge', 'Northwest & west suburbs'), // owner 2026-11-28
     area('Norridge', 'Northwest & west suburbs'), // owner 2026-12-15
     area('Des Plaines', 'Northwest & west suburbs'),
     area('Arlington Heights', 'Northwest & west suburbs'),
@@ -249,8 +254,7 @@ export const business: Business = {
   dealerOf: 'Comfortmaker',
   // foundingYear removed 2026-11-25: 2026 is the rebrand year, not the founding year. TODO(owner): the year the company started.
   maintenancePlanName: 'Comfort Club',
-  // TODO(owner 2026-12-28): owner asked to show the plan price; waiting for the amount. Set the exact text the owner gives.
-  maintenancePlanPrice: undefined,
+  maintenancePlanPrice: '$199 a year, regular filter included free', // owner 2026-12-28
   serviceCategories,
   services: serviceCategories.flatMap((c) => c.services.map((s) => s.name)),
 };

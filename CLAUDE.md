@@ -46,7 +46,7 @@ Owner shortcuts (`.claude/commands/`): `/daily [focus]` · `/sprint <goal>` · `
 - **Leads:** all leads go to the **CRM's own booking page** `https://aircareprohvac.com/crm/#/book` (`business.bookingUrl`; owner 2026-12-16: Housecall Pro is being closed, **cancelled by the owner 2026-12-27**; before that the Housecall Pro booking link). Each booking lands in the CRM Pipeline and fires a "New online booking" bell + phone alert. `business.leadCapture = 'housecall-pro'` makes every `LeadForm` render `BookingPanel`. Emergencies lead with Call. Don't re-enable forms without the owner.
 - **Headline:** `heroHeadline()` in `business.ts`, one sentence (owner 2026-12-28): "Chicago furnace and boiler repair, day or night." (Nov–Feb), "Furnace, boiler and AC service from one Chicago crew." (rest of year). Menu: Services · Instant Quote · Service Areas · Projects · Comfort Club · Emergency. One holiday banner only (the site-wide strip).
 - **Google rating (owner 2026-12-28):** show the real rating and count with a link to the reviews: `googleRating` in `src/data/reviews.ts` (from `gbp/latest.md`; update it, never estimate). Area pages show it, plus "Recent work in <town>" from `projects.ts` and Google reviews that name the place.
-- **Payment plans (owner 2026-12-28):** the site says "Payment plans are available for new installations" (no lender named). Comfort Club price: owner asked to show it; set `business.maintenancePlanPrice` once the owner gives the amount.
+- **Payment plans (owner 2026-12-28):** the site says "Payment plans are available for new installations" (no lender named). Comfort Club: **$199 a year, regular filter included free** (owner 2026-12-28, `business.maintenancePlanPrice`).
 - **Photos:** use the owner's real job photos (`src/data/photos.ts`, from aircareprohvac.com). No stock photos posing as the team.
 - **Approval:** Sophia Reynolds gives final approval inside the team. Publishing happens only when the owner merges to `main`.
 - **Daily articles auto-publish (owner, 2026-11-27):** Sophia merges the day's article PR to `main` herself once CI passes (merge with the head SHA, then check the live URL). Topics are lead-first: real Autocomplete/GSC phrases with repair, emergency or replacement intent. This covers articles and calendar/report files only; design, ads, settings, NAP and deploy changes still wait for the owner's "merge".
@@ -125,7 +125,7 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | `src/components/ServiceCards.astro`, `TrustBlock.astro`, `ReviewsBlock.astro` | Conversion blocks | Chloe / Maya |
 | `src/components/FaqSection.astro`, `Breadcrumbs.astro`, `JsonLd.astro`, `LocalBusinessSchema.astro` | FAQPage / BreadcrumbList / JSON-LD | Elena / Maya |
 | `src/components/LeadForm.astro`, `NapBlock.astro` | Forms; canonical NAP display | Rachel / Hannah |
-| `src/pages/hvac-[slug].astro` | 22 area pages (Chicago hub + towns with real work; others listed without a page) | Elena |
+| `src/pages/hvac-[slug].astro` | 36 area pages (Chicago hub + 35 neighborhoods/suburbs; Ingleside listed without a page) | Elena |
 | `src/content/blog/*.md`, `src/content.config.ts`, `src/data/blog.ts` | Blog: 34 posts migrated from the live site at their **root URLs**, plus daily new posts | Maya / Elena |
 | `src/components/BlogPost.astro`, `BlogIndex.astro`, `src/pages/blog/` | Post template (BlogPosting/FAQ schema, intent-aware CTAs), `/blog/` + category hubs | Maya / Elena / Rachel |
 | `src/components/ServicePage.astro` | Service + category page template (routed by `src/pages/[slug].astro`, which also routes posts) | Maya / Elena |
@@ -161,16 +161,16 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | License | City of Chicago License #3065598 |
 | Credentials | NATE-certified techs · EPA 608 · BBB accredited · Comfortmaker dealer |
 | Brands serviced | Carrier, Lennox, Trane, Goodman, Rheem, York, Comfortmaker (installs Comfortmaker) |
-| Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29: **never publish it anywhere** (site, schema, posts, ads, GBP/Yelp/LSA); reception tells callers by phone; internal call script only) · Free estimates on new systems · financing: **Wisetack** (owner 2026-12-16: direct Wisetack merchant account; the CRM's customer invoice page offers "Prefer monthly payments?" with the Wisetack Prequal Link on balances of $2,000 or more, set in CRM Settings → Financing. Optimus dropped 2026-12-15. On the website and listings: still no lender named until the owner says so) · **Comfort Club** maintenance plan (pricing TODO) · utility rebate help |
+| Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29: **never publish it anywhere** (site, schema, posts, ads, GBP/Yelp/LSA); reception tells callers by phone; internal call script only) · Free estimates on new systems · financing: **Wisetack** (owner 2026-12-16: direct Wisetack merchant account; the CRM's customer invoice page offers "Prefer monthly payments?" with the Wisetack Prequal Link on balances of $2,000 or more, set in CRM Settings → Financing. Optimus dropped 2026-12-15. On the website and listings: still no lender named until the owner says so) · **Comfort Club** maintenance plan: $199/year, regular filter included free (owner 2026-12-28) · utility rebate help |
 | Positioning | "One crew for both seasons." Diagnosis first, options with prices before any work, repair what can be repaired; Chicago two-flat, greystone and bungalow know-how |
 
-### Service areas (owner 2026-12-28: north and northwest only, up to Ingleside; no West Side, nothing south of downtown)
-Pages (`/hvac-<slug>/`) only where we have real work; the rest are listed (service-areas page, footer, schema `areaServed`) without a page and their old URLs 301 to the page they merged into (`deploy/htaccess.production`). West Side pages removed.
-- **Chicago, North Side:** Lincoln Park, Lakeview, Lincoln Square, Uptown, Andersonville & Edgewater, Rogers Park, West Ridge (pages) · Old Town & Gold Coast, North Center, Ravenswood (listed)
-- **Chicago, Northwest Side:** Logan Square, Irving Park, Portage Park (pages) · Avondale, Albany Park, Jefferson Park, Norwood Park, Edison Park (listed)
-- **North suburbs (up to Ingleside):** Evanston, Skokie, Wilmette, Highland Park, Lincolnwood, Morton Grove (pages) · Niles, Ingleside (listed)
-- **Northwest & west suburbs:** Norridge, Des Plaines, Arlington Heights, Schaumburg, Naperville (pages) · Park Ridge (listed)
-- A listed town gets its page back once there is a real job there (set it to `area(...)` in `business.ts` and add a project).
+### Service areas (Chicago hub + 35 neighborhoods & suburbs; owner 2026-12-28: Austin and Humboldt Park removed, north suburbs up to Ingleside, nothing south of downtown)
+- **Chicago, North Side:** Lincoln Park, Lakeview, Old Town & Gold Coast, Lincoln Square, North Center, Ravenswood, Uptown, Andersonville & Edgewater, Rogers Park, West Ridge
+- **Chicago, Northwest Side:** Logan Square, Avondale, Irving Park, Albany Park, Portage Park, Jefferson Park, Norwood Park, Edison Park
+- **Chicago, West Side:** Bucktown, Wicker Park, Ukrainian Village, West Town (Austin and Humboldt Park pages removed 2026-12-28, 301 to `/hvac-chicago/`)
+- **North suburbs:** Evanston, Skokie, Wilmette, Highland Park, Lincolnwood, Morton Grove, Niles, up to **Ingleside** (listed, no page)
+- **Northwest & west suburbs:** Park Ridge, Norridge, Des Plaines, Arlington Heights, Schaumburg, Naperville
+- `listed(...)` in `business.ts` = served and in schema but no page (`page: false`); area pages show "Recent work in <town>" from `projects.ts`.
 
 ### Services (20)
 - **Heating:** Furnace repair, installation and tune-up · Boiler repair and installation (hot-water and steam) · Heat pump repair and installation · Thermostats & zoning
@@ -213,5 +213,5 @@ Known NAP issues: duplicate LocalBusiness schema on the live site (unformatted p
 - **Lead playbook (owner to-do, ranked channels):** `marketing/lead-gen/lead-channels-playbook.md` (Olivia Bennett).
 - **Lead destination:** **CRM booking page** `/crm/#/book` (owner 2026-12-16; Housecall Pro link before). On-page forms are off (`leadCapture: 'housecall-pro'`).
 - **Analytics:** GTM `GTM-K3PBQCR9` (installed on the live site) → GA4 `G-J25SG73ES5` (Google tag inside GTM, enhanced measurement on; verified 2026-11-19). Reporting: `ga4/latest.md` on the `seo-data` branch (free service account). Custom click events → GA4: owner step in GTM, see `marketing/lead-gen/tracking-plan.md`
-- **Built in this repo (Sprint 1):** forms on 60 pages, tap-to-text on every page, tracked booking clicks, lead scoring, Comfort Club signup. **Still open:** Comfort Club pricing, CRM endpoint. Google review link live (`business.googleReviewUrl`, `/review/` page, QR in `marketing/reviews/`)
+- **Built in this repo (Sprint 1):** forms on 60 pages, tap-to-text on every page, tracked booking clicks, lead scoring, Comfort Club signup. **Still open:** CRM endpoint. Google review link live (`business.googleReviewUrl`, `/review/` page, QR in `marketing/reviews/`)
 - **Financing partner:** Wisetack, direct merchant account (owner 2026-12-16), shown only on CRM customer invoices of $2,000+ (CRM Settings → Financing). Website and listings: no lender named until the owner says so. **Call tracking / baseline leads:** TODO
