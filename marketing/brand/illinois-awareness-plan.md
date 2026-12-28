@@ -25,6 +25,7 @@ We do jobs in Chicago and the north and northwest suburbs (`business.ts` service
 |---|---|---|---|---|
 | 2026-12-14 | 0 (none in top/local query lists, snapshot 2026-12-13) | 5 | 113 + 58 | 56, avg 5 |
 | 2026-12-21 | 0 (none in top/local query lists, snapshot 2026-12-20) | 3 | 96 + 58 | 57, avg 5 |
+| 2026-12-28 | 0 (none in top/local query lists, snapshot 2026-12-27) | 2 | 89 + 73 | 57, avg 5 |
 
 ## Channels, in order of cost (free first)
 ### A. Owned (free, starts now)

@@ -1,6 +1,6 @@
 ---
 title: "Boiler Keeps Losing Pressure? Finding the Leak and Fixing It"
-description: "Boiler pressure keeps dropping, even with no leak in sight? Where the water goes, what to check first, and how a hot-water boiler that loses pressure gets fixed."
+description: "Boiler pressure keeps dropping with no leak in sight? Where the water goes, what to check first, and how a hot-water boiler that loses pressure gets fixed."
 pubDate: 2026-12-14
 updatedDate: 2026-12-14
 category: heating

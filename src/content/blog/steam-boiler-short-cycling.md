@@ -1,6 +1,6 @@
 ---
 title: "Steam Boiler Short Cycling: Why It Keeps Turning On and Off"
-description: "Your steam boiler fires, runs a few minutes, shuts off and starts again while the radiators stay lukewarm. What causes it, what you can safely check, and when to call."
+description: "Steam boiler fires, runs a few minutes, shuts off and starts again while radiators stay lukewarm? What causes it, what you can check, and when to call."
 pubDate: 2026-12-16
 updatedDate: 2026-12-16
 category: heating

@@ -96,3 +96,11 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 2026-12-26 | /hvac-edison-park/ | "boiler repair edison park chicago" @15.3 | GSC 2026-12-25 | Title "Furnace & Boiler Repair in Edison Park, Chicago IL", H1 adds Boiler | Check 2027-01-09 |
 | 2026-12-26 | /furnace-noises/ | Cluster with new post | Calendar | Link to /furnace-clicking-but-not-turning-on/ | Check 2027-01-09 |
 | 2026-12-27 | /projects/boiler-repipe-lincolnwood/, /boiler-losing-pressure/ | Cluster with new post | Calendar | Links to /boiler-pipe-replacement/ (project related list, pressure article) | Check 2027-01-10 |
+
+## 2026-12-28 (Elena Brooks, Maya Lin)
+| Page | Data | Change | Check on |
+|---|---|---|---|
+| /ac-repair-arlington-heights/ | No GSC queries yet; Autocomplete: "ac repair arlington heights", "hvac repair arlington heights il" | Meta rewritten around "HVAC repair"; FAQ added for HVAC repair beyond AC; unverified "regularly" claim removed (also on 26 other service+city pages); financing line → "Payment plans are available for new installations" | 2027-01-11 |
+| 6 project pages, 4 posts, /instant-price/, /service-areas/ | Weekly audit: meta descriptions over 160 | Project pages get a short `meta` (lead unchanged); 4 post descriptions and 2 page metas trimmed; 0 over 160 now | 2027-01-11 |
+| /instant-price/ | Weekly audit medium: 2 images without alt | Alt text added to the complete-system images | 2027-01-04 audit |
+| /hot-water-heater-replacement-chicago/ (new) | Autocomplete: hot water heater replacement (cost) chicago, permit, how long to install | Daily article; linked from the Skokie water heater project | 2027-01-11 |

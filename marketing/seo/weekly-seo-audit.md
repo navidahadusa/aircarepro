@@ -56,3 +56,4 @@ Keep one row per week here:
 | 2026-12-08 | 94 | 0 / 2 / 4 | 158/158 | 0 | 0 | 96 / 100 | 0.1 | 6 + BBB | 0 |
 | 2026-12-14 | 94 | 0 / 2 / 5 | 163/163 | 0 | 0 | 95 / 100 | 0.1 | 4 live + BBB renamed | 0 |
 | 2026-12-21 | 87 | 0 / 3 / 14 | all OK (live crawl) | 0 | 0 | not measured (PageSpeed API daily quota used up; the session browser is blocked from the live site) | 0.0 | 4 live + BBB renamed | 0 |
+| 2026-12-28 | 85 → fixes shipped same day (medium alt text + 13 long metas) | 0 / 3 / 18 | 184/184 | 0 | 0 | not measured (PageSpeed API not run this week) | not checked | 4 live + BBB renamed | 0 |

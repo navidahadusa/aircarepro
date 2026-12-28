@@ -1,6 +1,6 @@
 ---
 title: "Furnace Ignitor Not Glowing? Causes, Fixes and Replacement"
-description: "No orange glow through the furnace window and no heat? Why a hot surface ignitor stops glowing, what to check first, and when it's the ignitor or something else."
+description: "No orange glow in the furnace window and no heat? Why a hot surface ignitor stops glowing, what to check first, and when it's the ignitor or something else."
 pubDate: 2026-12-19
 updatedDate: 2026-12-19
 category: heating

@@ -12,6 +12,8 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
+  /** Meta description, ≤ 155 characters (the description above is the longer page lead). */
+  meta?: string;
   /** Town or Chicago neighborhood, and the wider place. */
   city: string;
   area: string;
@@ -34,6 +36,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'emergency-furnace-replacement-lincoln-square',
+    meta: 'Sunday emergency furnace replacement in a Lincoln Square building, Chicago: the first of 8 units. Before and after photos of the work.',
     title: 'Furnace Replacements in a Lincoln Square Building, Chicago',
     description: 'Furnace replacements in one Lincoln Square building in Chicago: a Sunday emergency on December 20, 2026, then the next unit; 8 furnaces in all, 2 done so far. Before and after photos.',
     city: 'Lincoln Square, Chicago',
@@ -86,6 +89,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'furnace-gas-valve-replacement-lincolnwood',
+    meta: 'Gas valve replacement on a Lennox furnace in Lincolnwood, IL: new Resideo valve on the gas line, wired to the furnace control. Before and after photos.',
     title: 'Furnace Gas Valve Replacement in Lincolnwood',
     description: 'A gas valve replacement on a Lennox furnace in Lincolnwood, IL, in December 2026: a new Resideo gas valve installed on the gas line and wired to the furnace control. Before and after photos.',
     city: 'Lincolnwood',
@@ -132,6 +136,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'water-heater-leak-repair-skokie',
+    meta: 'Water heater leaking at the top in Skokie, IL: corroded fittings replaced with stainless flex connectors, so the tank could stay. Before and after photos.',
     title: 'Leaking Water Heater Repair in Skokie',
     description: 'A gas water heater leaking at the top in Skokie, IL: corroded copper and old fittings replaced with new stainless steel flexible connectors, so the tank could stay. Before and after photos.',
     city: 'Skokie',
@@ -144,6 +149,7 @@ export const projects: Project[] = [
     after: [photos.waterHeaterAfter],
     gbpPostDate: '2027-01-03',
     related: [
+      { name: 'Hot water heater replacement in Chicago', href: '/hot-water-heater-replacement-chicago/' },
       { name: 'Carbon monoxide safety checks', href: '/carbon-monoxide-safety/' },
       { name: 'Furnace leaking water: what it means', href: '/furnace-leaking-water/' },
       { name: 'HVAC service in Skokie', href: '/hvac-skokie/' },
@@ -167,7 +173,7 @@ export const projects: Project[] = [
 <h2>Repair or replace a leaking water heater?</h2>
 <ul>
 <li>If the water is coming from the fittings, valves or connectors on top, a repair like this one usually fixes it.</li>
-<li>If the water is coming from the bottom of the tank or the tank wall, the tank has rusted through and needs to be replaced.</li>
+<li>If the water is coming from the bottom of the tank or the tank wall, the tank has rusted through and needs to be replaced. Our guide to <a href="/hot-water-heater-replacement-chicago/">hot water heater replacement in Chicago</a> covers what sets the cost and what the install includes.</li>
 <li>Rust-colored hot water, rumbling and an older tank point toward replacement sooner rather than later.</li>
 <li>Water heaters burn gas and vent through the flue, so any repair should also leave the venting and the gas connection in safe shape.</li>
 </ul>
@@ -176,6 +182,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'hvac-zoning-installation-norridge',
+    meta: 'HVAC zoning in Norridge, IL: a Honeywell zone panel on a high-efficiency Payne furnace, with an ecobee thermostat in each zone. Before and after photos.',
     title: 'HVAC Zoning with an ecobee in Every Zone, Norridge',
     description: 'A zoning installation in Norridge, IL, next to Chicago’s Northwest Side: a Honeywell HZ322 zone panel wired to a high-efficiency Payne furnace, with its own ecobee smart thermostat in each zone. Before and after photos.',
     city: 'Norridge',
@@ -222,6 +229,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ac-installation-lincoln-park',
+    meta: 'Rooftop AC replacement in Lincoln Park, Chicago: old condenser out, new R-454B condenser in, with a refrigerant leak sensor. Before and after photos.',
     title: 'Rooftop AC Replacement in Lincoln Park, Chicago',
     description: 'A central air conditioner replacement on a flat roof in Lincoln Park, Chicago: the old condenser removed, a new R-454B condenser installed with a refrigerant leak sensor at the indoor unit. Before and after photos and video.',
     city: 'Lincoln Park, Chicago',
@@ -263,6 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'boiler-repipe-lincolnwood',
+    meta: 'Boiler repipe in Lincolnwood, IL: corroded fittings, an old circulator and a scaled feed valve replaced with new copper piping. Before and after photos.',
     title: 'Full Hot-Water Boiler Repipe in Lincolnwood',
     description: 'A full repipe of a hot-water boiler in Lincolnwood, IL: corroded steel fittings, an old circulator pump and a scaled feed valve replaced with new copper piping. Before and after photos.',
     city: 'Lincolnwood',

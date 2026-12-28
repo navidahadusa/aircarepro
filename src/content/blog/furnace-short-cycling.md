@@ -1,7 +1,7 @@
 ---
 {
   "title": "Furnace Keeps Shutting Off After a Few Minutes? Why",
-  "description": "Furnace turns on, runs a few minutes, then shuts off? What causes short cycling, from a dead blower motor or dirty flame sensor to an oversized furnace, and the fix.",
+  "description": "Furnace turns on, runs a few minutes, then shuts off? What causes short cycling, from a bad blower motor or dirty flame sensor to an oversized furnace.",
   "pubDate": "2026-11-15",
   "updatedDate": "2026-12-17",
   "category": "heating",

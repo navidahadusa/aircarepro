@@ -13,7 +13,7 @@
     },
     {
       "q": "How fast can you get to Schaumburg for ac repair?",
-      "a": "We serve Schaumburg regularly and offer 24/7 emergency service. Call or text {phone} and we'll give you the earliest available time."
+      "a": "We serve Schaumburg and offer 24/7 emergency service. Call or text {phone} and we'll give you the earliest available time."
     },
     {
       "q": "Do you repair and maintain heat pumps in Schaumburg?",

@@ -29,7 +29,7 @@ Not: salesy, cute, alarmist, corporate, "luxury".
 4. **There when it breaks:** calls and texts answered 24/7, nights, weekends and holidays.
 
 ## 5. Approved lines
-- Seasonal hero: "No heat tonight? Call or text, day or night." (Nov–Feb) · "Furnace, boiler and AC service from one Chicago crew." (rest of year)
+- Seasonal hero (one sentence, owner 2026-12-28): "Chicago furnace and boiler repair, day or night." (Nov–Feb) · "Furnace, boiler and AC service from one Chicago crew." (rest of year)
 - Sign-off line: "Chicago Aircare Pro. One crew for both seasons."
 - Short boilerplate (25 words): "Chicago Aircare Pro repairs and installs furnaces, boilers and air conditioners for Chicago-area homes, with calls and texts answered 24/7 and prices before any work."
 - Long boilerplate (60 words): "Chicago Aircare Pro is a licensed Chicago heating and cooling company (City of Chicago License #3065598) serving homeowners and landlords across the city and the north and northwest suburbs. NATE-certified technicians repair and install furnaces, steam and hot-water boilers, air conditioners and heat pumps. Every visit starts with a diagnosis, and customers see their options and prices before any work. Calls and texts are answered 24/7."

@@ -4,16 +4,20 @@
   "h1": "AC and Heat Pump Repair in Arlington Heights, IL",
   "service": "ac-repair",
   "city": "arlington-heights",
-  "meta": "AC repair, AC installation and heat pump repair in Arlington Heights, IL. 24/7 emergency HVAC service by NATE-certified techs. Options and prices first.",
+  "meta": "AC, heat pump and HVAC repair in Arlington Heights, IL, 24/7. NATE-certified techs diagnose first and give you options and prices before any work.",
   "intro": "AC repair, AC installation and heat pump repair in Arlington Heights from NATE-certified technicians, with 24/7 emergency HVAC service. We diagnose first and show you options with prices before any work starts.",
   "faqs": [
+    {
+      "q": "Do you do HVAC repair in Arlington Heights, IL, not just AC?",
+      "a": "Yes. Furnaces, boilers, heat pumps, central air and ductless mini-splits, day or night. We find the cause first and give you the price before any work starts."
+    },
     {
       "q": "Is a hot second floor an AC problem?",
       "a": "Sometimes, but often it's airflow. We'll check both."
     },
     {
       "q": "How fast can you get to Arlington Heights for ac repair?",
-      "a": "We serve Arlington Heights regularly and offer 24/7 emergency service. Call or text {phone} and we'll give you the earliest available time."
+      "a": "We serve Arlington Heights and offer 24/7 emergency service. Call or text {phone} and we'll give you the earliest available time."
     },
     {
       "q": "Do you repair heat pumps in Arlington Heights?",
@@ -21,7 +25,7 @@
     },
     {
       "q": "Do you install new air conditioners in Arlington Heights?",
-      "a": "Yes. New-system estimates are free. We size the AC to your home, check whether the existing ductwork and coil can support it, and show you options, including a heat pump, before you decide. Ask us about financing options."
+      "a": "Yes. New-system estimates are free. We size the AC to your home, check whether the existing ductwork and coil can support it, and show you options, including a heat pump, before you decide. Payment plans are available for new installations."
     },
     {
       "q": "Why is my AC blowing warm air?",
