@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-27T18:09:56.693Z",
+  "generatedAt": "2026-12-28T22:46:31.058Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 129,
+      "sessions": 132,
       "totalUsers": 106,
-      "newUsers": 105,
-      "engagedSessions": 37,
-      "screenPageViews": 171,
+      "newUsers": 106,
+      "engagedSessions": 41,
+      "screenPageViews": 177,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 167,
-      "totalUsers": 119,
-      "newUsers": 121,
+      "sessions": 171,
+      "totalUsers": 122,
+      "newUsers": 124,
       "engagedSessions": 68,
-      "screenPageViews": 345,
+      "screenPageViews": 349,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        78,
+        79,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        37,
+        39,
         0
       ]
     },
@@ -54,7 +54,7 @@
         "Organic Social"
       ],
       "vals": [
-        4,
+        5,
         0
       ]
     },
@@ -63,7 +63,7 @@
         "AI Assistant"
       ],
       "vals": [
-        3,
+        2,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        74,
+        76,
         0
       ]
     },
@@ -116,7 +116,7 @@
     },
     {
       "dims": [
-        "/how-to-clean-furnace-blower-wheel"
+        "/emergency-heat-not-working"
       ],
       "vals": [
         4,
@@ -125,10 +125,10 @@
     },
     {
       "dims": [
-        "/emergency-heat-not-working"
+        "/how-to-clean-furnace-blower-wheel"
       ],
       "vals": [
-        3,
+        4,
         0
       ]
     },
@@ -147,6 +147,15 @@
       ],
       "vals": [
         3,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "(not set)"
+      ],
+      "vals": [
+        2,
         0
       ]
     },
@@ -197,24 +206,6 @@
     },
     {
       "dims": [
-        ""
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/boiler-making-noise"
       ],
       "vals": [
@@ -251,6 +242,15 @@
     },
     {
       "dims": [
+        "/condensate-pump-not-working"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/contact"
       ],
       "vals": [
@@ -265,7 +265,15 @@
         "Chicago"
       ],
       "vals": [
-        35
+        36
+      ]
+    },
+    {
+      "dims": [
+        "(not set)"
+      ],
+      "vals": [
+        18
       ]
     },
     {
@@ -278,26 +286,10 @@
     },
     {
       "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        15
-      ]
-    },
-    {
-      "dims": [
         "Warsaw"
       ],
       "vals": [
         10
-      ]
-    },
-    {
-      "dims": [
-        "Ashburn"
-      ],
-      "vals": [
-        4
       ]
     },
     {
@@ -314,6 +306,14 @@
       ],
       "vals": [
         3
+      ]
+    },
+    {
+      "dims": [
+        "Ashburn"
+      ],
+      "vals": [
+        2
       ]
     },
     {
@@ -350,10 +350,10 @@
     },
     {
       "dims": [
-        ""
+        "Mumbai"
       ],
       "vals": [
-        1
+        2
       ]
     },
     {
@@ -387,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        67
+        71
       ]
     },
     {
@@ -395,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        60
+        59
       ]
     },
     {
@@ -407,11 +407,44 @@
       ]
     }
   ],
-  "leadEvents": [],
+  "leadEvents": [
+    {
+      "dims": [
+        "click_review_link"
+      ],
+      "vals": [
+        2
+      ]
+    }
+  ],
   "outboundBooking": [
     {
       "dims": [
+        "facebook.com"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "instagram.com"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
         "peoplesgasdelivery.com"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "support.google.com"
       ],
       "vals": [
         1
