@@ -11,7 +11,7 @@ export default function PublicInvoicePage({ token }: { token: string }) {
   const [sig, setSig] = useState<string | null>(null);
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [fin, setFin] = useState<{ url: string; min: number }>({ url: '', min: 2000 });
+  const [fin, setFin] = useState<{ url: string; min: number; zelle: string }>({ url: '', min: 2000, zelle: '' });
   const load = () => publicInvoice(token).then((x) => { setInv(x); setLoading(false); }).catch((x) => { setErr(x.message); setLoading(false); });
   useEffect(() => { markViewed('invoice', token); load(); publicFinancing().then(setFin).catch(() => {}); }, [token]);
   async function sign() {
@@ -76,6 +76,13 @@ export default function PublicInvoicePage({ token }: { token: string }) {
         </>
       ) : (
         <><p className="ok">✓ Signed by {inv.signer_name ?? 'you'}. Thank you.</p><p className="card">To pay, call or text {inv.company.phone}.</p></>
+      )}
+      {fin.zelle && inv.signed_at && balance > 0 && inv.status !== 'paid' && inv.status !== 'void' && (
+        <div className="card noprint">
+          <h2>Prefer Zelle?</h2>
+          <p>Send {money(balance)} with Zelle to <b>{fin.zelle}</b> and write <b>Invoice #{inv.number}</b> in the memo. We'll mark this invoice paid once it arrives.</p>
+          <p className="hint">Please use this email, not a phone number, so the payment goes to the right account.</p>
+        </div>
       )}
       {fin.url && balance >= fin.min && inv.status !== 'paid' && inv.status !== 'void' && (
         <div className="card finance noprint">
