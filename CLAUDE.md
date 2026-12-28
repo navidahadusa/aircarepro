@@ -44,7 +44,9 @@ Owner shortcuts (`.claude/commands/`): `/daily [focus]` · `/sprint <goal>` · `
 ### Owner decisions (2026-11-19)
 - **Design:** Direction A "Lakefront Trust", selected by the team (Chloe, Elena, Rachel, Maya) and approved by Sophia Reynolds. Self-hosted Plus Jakarta Sans + Inter, Lucide icons (`Icon.astro`), skyline SVG, license ribbon. Record: `marketing/design-review-2026-11-19.md`.
 - **Leads:** all leads go to the **CRM's own booking page** `https://aircareprohvac.com/crm/#/book` (`business.bookingUrl`; owner 2026-12-16: Housecall Pro is being closed, **cancelled by the owner 2026-12-27**; before that the Housecall Pro booking link). Each booking lands in the CRM Pipeline and fires a "New online booking" bell + phone alert. `business.leadCapture = 'housecall-pro'` makes every `LeadForm` render `BookingPanel`. Emergencies lead with Call. Don't re-enable forms without the owner.
-- **Headline:** `heroHeadline()` in `business.ts`: "No heat tonight? Call or text, day or night." (Nov–Feb), "Furnace, boiler and AC service from one Chicago crew." (rest of year).
+- **Headline:** `heroHeadline()` in `business.ts`, one sentence (owner 2026-12-28): "Chicago furnace and boiler repair, day or night." (Nov–Feb), "Furnace, boiler and AC service from one Chicago crew." (rest of year). Menu: Services · Instant Quote · Service Areas · Projects · Comfort Club · Emergency. One holiday banner only (the site-wide strip).
+- **Google rating (owner 2026-12-28):** show the real rating and count with a link to the reviews: `googleRating` in `src/data/reviews.ts` (from `gbp/latest.md`; update it, never estimate). Area pages show it, plus "Recent work in <town>" from `projects.ts` and Google reviews that name the place.
+- **Payment plans (owner 2026-12-28):** the site says "Payment plans are available for new installations" (no lender named). Comfort Club price: owner asked to show it; set `business.maintenancePlanPrice` once the owner gives the amount.
 - **Photos:** use the owner's real job photos (`src/data/photos.ts`, from aircareprohvac.com). No stock photos posing as the team.
 - **Approval:** Sophia Reynolds gives final approval inside the team. Publishing happens only when the owner merges to `main`.
 - **Daily articles auto-publish (owner, 2026-11-27):** Sophia merges the day's article PR to `main` herself once CI passes (merge with the head SHA, then check the live URL). Topics are lead-first: real Autocomplete/GSC phrases with repair, emergency or replacement intent. This covers articles and calendar/report files only; design, ads, settings, NAP and deploy changes still wait for the owner's "merge".
@@ -123,7 +125,7 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | `src/components/ServiceCards.astro`, `TrustBlock.astro`, `ReviewsBlock.astro` | Conversion blocks | Chloe / Maya |
 | `src/components/FaqSection.astro`, `Breadcrumbs.astro`, `JsonLd.astro`, `LocalBusinessSchema.astro` | FAQPage / BreadcrumbList / JSON-LD | Elena / Maya |
 | `src/components/LeadForm.astro`, `NapBlock.astro` | Forms; canonical NAP display | Rachel / Hannah |
-| `src/pages/hvac-[slug].astro` | 38 area pages (Chicago hub + 37 neighborhoods/suburbs) | Elena |
+| `src/pages/hvac-[slug].astro` | 22 area pages (Chicago hub + towns with real work; others listed without a page) | Elena |
 | `src/content/blog/*.md`, `src/content.config.ts`, `src/data/blog.ts` | Blog: 34 posts migrated from the live site at their **root URLs**, plus daily new posts | Maya / Elena |
 | `src/components/BlogPost.astro`, `BlogIndex.astro`, `src/pages/blog/` | Post template (BlogPosting/FAQ schema, intent-aware CTAs), `/blog/` + category hubs | Maya / Elena / Rachel |
 | `src/components/ServicePage.astro` | Service + category page template (routed by `src/pages/[slug].astro`, which also routes posts) | Maya / Elena |
@@ -162,12 +164,13 @@ File: `marketing/daily-reports/YYYY-MM-DD.md` (template: `marketing/daily-report
 | Offers | **Service call fee $85, waived if the customer approves the repair** (owner 2026-11-29: **never publish it anywhere** (site, schema, posts, ads, GBP/Yelp/LSA); reception tells callers by phone; internal call script only) · Free estimates on new systems · financing: **Wisetack** (owner 2026-12-16: direct Wisetack merchant account; the CRM's customer invoice page offers "Prefer monthly payments?" with the Wisetack Prequal Link on balances of $2,000 or more, set in CRM Settings → Financing. Optimus dropped 2026-12-15. On the website and listings: still no lender named until the owner says so) · **Comfort Club** maintenance plan (pricing TODO) · utility rebate help |
 | Positioning | "One crew for both seasons." Diagnosis first, options with prices before any work, repair what can be repaired; Chicago two-flat, greystone and bungalow know-how |
 
-### Service areas (Chicago hub + 37 neighborhoods & suburbs)
-- **Chicago, North Side:** Lincoln Park, Lakeview, Old Town & Gold Coast, Lincoln Square, North Center, Ravenswood, Uptown, Andersonville & Edgewater, Rogers Park, West Ridge
-- **Chicago, Northwest Side:** Logan Square, Avondale, Irving Park, Albany Park, Portage Park, Jefferson Park, Norwood Park, Edison Park
-- **Chicago, West Side:** Bucktown, Wicker Park, Humboldt Park, Ukrainian Village, West Town, Austin
-- **North suburbs:** Evanston, Skokie, Wilmette, Highland Park, Lincolnwood, Morton Grove, Niles (last three added by the owner 2026-11-28)
-- **Northwest & west suburbs:** Park Ridge (owner 2026-11-28), Norridge (owner 2026-12-15), Des Plaines, Arlington Heights, Schaumburg, Naperville
+### Service areas (owner 2026-12-28: north and northwest only, up to Ingleside; no West Side, nothing south of downtown)
+Pages (`/hvac-<slug>/`) only where we have real work; the rest are listed (service-areas page, footer, schema `areaServed`) without a page and their old URLs 301 to the page they merged into (`deploy/htaccess.production`). West Side pages removed.
+- **Chicago, North Side:** Lincoln Park, Lakeview, Lincoln Square, Uptown, Andersonville & Edgewater, Rogers Park, West Ridge (pages) · Old Town & Gold Coast, North Center, Ravenswood (listed)
+- **Chicago, Northwest Side:** Logan Square, Irving Park, Portage Park (pages) · Avondale, Albany Park, Jefferson Park, Norwood Park, Edison Park (listed)
+- **North suburbs (up to Ingleside):** Evanston, Skokie, Wilmette, Highland Park, Lincolnwood, Morton Grove (pages) · Niles, Ingleside (listed)
+- **Northwest & west suburbs:** Norridge, Des Plaines, Arlington Heights, Schaumburg, Naperville (pages) · Park Ridge (listed)
+- A listed town gets its page back once there is a real job there (set it to `area(...)` in `business.ts` and add a project).
 
 ### Services (20)
 - **Heating:** Furnace repair, installation and tune-up · Boiler repair and installation (hot-water and steam) · Heat pump repair and installation · Thermostats & zoning

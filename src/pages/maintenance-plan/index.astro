@@ -26,11 +26,11 @@ const faqs = [
           <li>Priority appointments when you need a repair</li>
           <li>Member discounts on repairs</li>
         </ul>
-        <!-- TODO(owner): publish membership pricing. "Call for pricing" adds friction. -->
+        {business.maintenancePlanPrice && <p class="price"><strong>{business.maintenancePlanPrice}</strong></p>}
       </div>
       <div id="quote"><LeadForm funnel="maintenance" placement="maintenance_hero" /></div>
     </div>
   </section>
   <section class="section"><div class="container prose"><FaqSection faqs={faqs} heading={`${plan} questions`} /></div></section>
 </BaseLayout>
-<style>.light li { color: #e8f0f8; } .light strong { color: #fff; }</style>
+<style>.price { font-size: 1.5rem; color: #fff; margin-top: 1rem; } .light li { color: #e8f0f8; } .light strong { color: #fff; }</style>

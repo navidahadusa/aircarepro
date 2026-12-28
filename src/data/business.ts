@@ -30,7 +30,6 @@ export interface OpeningHours {
 export type AreaGroup =
   | 'Chicago North Side'
   | 'Chicago Northwest Side'
-  | 'Chicago West Side'
   | 'North suburbs'
   | 'Northwest & west suburbs';
 
@@ -41,6 +40,10 @@ export interface ServiceArea {
   type: 'City' | 'AdministrativeArea' | 'Place';
   group?: AreaGroup;
   primary?: boolean;
+  /** false: we serve it (listed + schema areaServed) but it has no /hvac-<slug>/ page, because no real jobs there yet
+   *  (owner 2026-12-28: merge or remove city pages without real work). Its old URL 301s to `mergedInto`. */
+  page?: false;
+  mergedInto?: string;
 }
 
 export interface ServiceCategory {
@@ -112,6 +115,8 @@ export interface Business {
   dealerOf?: string;
   foundingYear?: number;
   maintenancePlanName: string;
+  /** Comfort Club price as the owner gives it, e.g. '$X per year'. Shown on /maintenance-plan/ only when set. Never guess. */
+  maintenancePlanPrice?: string;
   /** Financing lender (owner-confirmed 2026-11-19). */
   financingPartner?: string;
   serviceCategories: ServiceCategory[];
@@ -132,6 +137,8 @@ const area = (name: string, group: AreaGroup, slug?: string): ServiceArea => ({
   type: group.startsWith('Chicago') ? 'Place' : 'City',
   group,
 });
+/** Served, but no page of its own yet (no real jobs there): listed and in schema, links go to the page it merged into. */
+const listed = (a: ServiceArea, mergedInto: string): ServiceArea => ({ ...a, page: false, mergedInto });
 
 export const business: Business = {
   name: 'CHICAGO AIRCARE PRO',
@@ -174,45 +181,41 @@ export const business: Business = {
   hours: [{ days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '00:00', closes: '23:59' }],
   emergency24x7: true,
   priceRange: '$$',
+  // Owner 2026-12-28: north side and north/northwest suburbs only, up to Ingleside; no West Side, nothing south of downtown.
+  // Schaumburg and Naperville stay (real jobs). Pages only where we have real work; the rest are listed without a page.
   serviceAreas: [
     { name: 'Chicago', slug: 'chicago', type: 'City', primary: true },
     // Chicago North Side
     area('Lincoln Park', 'Chicago North Side'),
     area('Lakeview', 'Chicago North Side'),
-    area('Old Town & Gold Coast', 'Chicago North Side', 'old-town-gold-coast'),
+    listed(area('Old Town & Gold Coast', 'Chicago North Side', 'old-town-gold-coast'), 'lincoln-park'),
     area('Lincoln Square', 'Chicago North Side'),
-    area('North Center', 'Chicago North Side'),
-    area('Ravenswood', 'Chicago North Side'),
+    listed(area('North Center', 'Chicago North Side'), 'lincoln-square'),
+    listed(area('Ravenswood', 'Chicago North Side'), 'lincoln-square'),
     area('Uptown', 'Chicago North Side'),
     area('Andersonville & Edgewater', 'Chicago North Side', 'andersonville-edgewater'),
     area('Rogers Park', 'Chicago North Side'),
     area('West Ridge', 'Chicago North Side'),
     // Chicago Northwest Side
     area('Logan Square', 'Chicago Northwest Side'),
-    area('Avondale', 'Chicago Northwest Side'),
+    listed(area('Avondale', 'Chicago Northwest Side'), 'logan-square'),
     area('Irving Park', 'Chicago Northwest Side'),
-    area('Albany Park', 'Chicago Northwest Side'),
+    listed(area('Albany Park', 'Chicago Northwest Side'), 'irving-park'),
     area('Portage Park', 'Chicago Northwest Side'),
-    area('Jefferson Park', 'Chicago Northwest Side'),
-    area('Norwood Park', 'Chicago Northwest Side'),
-    area('Edison Park', 'Chicago Northwest Side'),
-    // Chicago West Side
-    area('Bucktown', 'Chicago West Side'),
-    area('Wicker Park', 'Chicago West Side'),
-    area('Humboldt Park', 'Chicago West Side'),
-    area('Ukrainian Village', 'Chicago West Side'),
-    area('West Town', 'Chicago West Side'),
-    area('Austin', 'Chicago West Side'),
-    // North suburbs
+    listed(area('Jefferson Park', 'Chicago Northwest Side'), 'portage-park'),
+    listed(area('Norwood Park', 'Chicago Northwest Side'), 'portage-park'),
+    listed(area('Edison Park', 'Chicago Northwest Side'), 'portage-park'),
+    // North suburbs (up to Ingleside, owner 2026-12-28)
     area('Evanston', 'North suburbs'),
     area('Skokie', 'North suburbs'),
     area('Wilmette', 'North suburbs'),
     area('Highland Park', 'North suburbs'),
     area('Lincolnwood', 'North suburbs'), // owner 2026-11-28
     area('Morton Grove', 'North suburbs'), // owner 2026-11-28
-    area('Niles', 'North suburbs'), // owner 2026-11-28
+    listed(area('Niles', 'North suburbs'), 'morton-grove'), // owner 2026-11-28
+    listed(area('Ingleside', 'North suburbs'), 'service-areas'), // owner 2026-12-28: northern limit
     // Northwest & west suburbs
-    area('Park Ridge', 'Northwest & west suburbs'), // owner 2026-11-28
+    listed(area('Park Ridge', 'Northwest & west suburbs'), 'des-plaines'), // owner 2026-11-28
     area('Norridge', 'Northwest & west suburbs'), // owner 2026-12-15
     area('Des Plaines', 'Northwest & west suburbs'),
     area('Arlington Heights', 'Northwest & west suburbs'),
@@ -246,6 +249,8 @@ export const business: Business = {
   dealerOf: 'Comfortmaker',
   // foundingYear removed 2026-11-25: 2026 is the rebrand year, not the founding year. TODO(owner): the year the company started.
   maintenancePlanName: 'Comfort Club',
+  // TODO(owner 2026-12-28): owner asked to show the plan price; waiting for the amount. Set the exact text the owner gives.
+  maintenancePlanPrice: undefined,
   serviceCategories,
   services: serviceCategories.flatMap((c) => c.services.map((s) => s.name)),
 };
@@ -262,6 +267,11 @@ export const SMS_BODY = 'Hi, I need HVAC service at ';
 export const smsHref = (b: Business = business, _body?: string) =>
   `sms:${b.smsE164 ?? b.phoneE164}?&body=${encodeURIComponent(SMS_BODY)}`;
 
+/** Areas that have their own /hvac-<slug>/ page. */
+export const areaPages = (b: Business = business) => b.serviceAreas.filter((a) => a.page !== false);
+/** Link for an area: its own page, or the page it was merged into. */
+export const areaHref = (a: ServiceArea) =>
+  a.page === false ? (a.mergedInto === 'service-areas' ? '/service-areas/' : `/hvac-${a.mergedInto}/`) : `/hvac-${a.slug}/`;
 export const areasByGroup = (b: Business = business) => {
   const groups = new Map<AreaGroup, ServiceArea[]>();
   for (const a of b.serviceAreas) {
@@ -285,7 +295,7 @@ export const isHeatingSeason = (date = new Date()) => { const m = date.getMonth(
 export const heroHeadline = (date = new Date()) => {
   const heatingSeason = isHeatingSeason(date);
   return heatingSeason
-    ? { eyebrow: 'Answering 24/7 · nights & holidays', h1Lead: 'Chicago furnace and boiler repair', h1: 'No heat tonight? Call or text, day or night.', sub: 'Furnaces, hot-water and steam boilers. Diagnosis first, then options and prices before any work.' }
+    ? { eyebrow: 'Answering 24/7 · nights & holidays', h1Lead: '', h1: 'Chicago furnace and boiler repair, day or night.', sub: 'No heat tonight? Call or text and we diagnose first, then give you options and prices before any work.' }
     : { eyebrow: 'One crew for both seasons', h1Lead: '', h1: 'Furnace, boiler and AC service from one Chicago crew.', sub: 'Diagnosis first, then options and prices before any work. Two-flats, greystones, bungalows, steam boilers. Call or text 24/7.' };
 };
 

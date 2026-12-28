@@ -19,6 +19,23 @@ RedirectMatch 301 ^/(contact-us|contactus|get-in-touch)/?$ /contact/
 RedirectMatch 301 ^/(book|book-now|booking|schedule|schedule-service|appointment)/?$ /free-estimate/
 RedirectMatch 301 ^/(hvac-services|our-services)/?$ /services/
 RedirectMatch 301 ^/(emergency|24-7|emergency-service|emergency-hvac-service)/?$ /emergency-hvac/
+# Area pages merged or removed (owner 2026-12-28: no West Side jobs; pages only where we have real work)
+RedirectMatch 301 ^/hvac-bucktown/?$ /hvac-logan-square/
+RedirectMatch 301 ^/hvac-wicker-park/?$ /hvac-logan-square/
+RedirectMatch 301 ^/hvac-humboldt-park/?$ /hvac-chicago/
+RedirectMatch 301 ^/hvac-ukrainian-village/?$ /hvac-chicago/
+RedirectMatch 301 ^/hvac-west-town/?$ /hvac-chicago/
+RedirectMatch 301 ^/hvac-austin/?$ /hvac-chicago/
+RedirectMatch 301 ^/hvac-old-town-gold-coast/?$ /hvac-lincoln-park/
+RedirectMatch 301 ^/hvac-north-center/?$ /hvac-lincoln-square/
+RedirectMatch 301 ^/hvac-ravenswood/?$ /hvac-lincoln-square/
+RedirectMatch 301 ^/hvac-avondale/?$ /hvac-logan-square/
+RedirectMatch 301 ^/hvac-albany-park/?$ /hvac-irving-park/
+RedirectMatch 301 ^/hvac-jefferson-park/?$ /hvac-portage-park/
+RedirectMatch 301 ^/hvac-norwood-park/?$ /hvac-portage-park/
+RedirectMatch 301 ^/hvac-edison-park/?$ /hvac-portage-park/
+RedirectMatch 301 ^/hvac-niles/?$ /hvac-morton-grove/
+RedirectMatch 301 ^/hvac-park-ridge/?$ /hvac-des-plaines/
 RedirectMatch 404 ^/(wp-admin|wp-includes|wp-json)(/.*)?$
 RedirectMatch 404 ^/wp-content/(plugins|themes|upgrade|cache)/.*$
 <FilesMatch "^(wp-config\.php|readme\.html|license\.txt|\.user\.ini|error_log)$">

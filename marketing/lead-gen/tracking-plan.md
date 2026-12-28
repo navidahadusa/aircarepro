@@ -53,3 +53,5 @@ Placements include `mobile_bar`, `emergency_banner`, `emergency_banner_mobile`, 
 - Suggestion for Grace Whitman: in Google Ads, rename that action to "Lead: call/text/booking click", or create separate actions per type.
 
 - **Holiday offer strip (2026-12-27 → 2027-01-05):** placement `holiday_promo` on `click_book_online` and `click_to_call` (site-wide strip, `src/components/HolidayPromo.astro`). Compare its clicks with `emergency_banner` to see whether the offer pulls calls.
+
+- 2026-12-28: `click_review_link` placements added: `area_<slug>_rating`, `area_<slug>_reviews` (area pages), `<placement>_rating` and `<placement>_google` (ReviewsBlock), `home_hero` now shows the Google rating.

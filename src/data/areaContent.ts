@@ -64,8 +64,8 @@ const hub: Record<string, AreaContent> = {
   chicago: {
     h1: 'HVAC Repair in Chicago: Furnace, Boiler & AC Service',
     title: 'HVAC Repair in Chicago, IL | 24/7 | Chicago Aircare Pro',
-    meta: 'Furnace, boiler and AC repair and installation across Chicago’s North, Northwest and West Sides. Two-flat, greystone and bungalow know-how. 24/7.',
-    intro: `${business.displayName} repairs, replaces and maintains furnaces, boilers, air conditioners, heat pumps and mini-splits in homes across Chicago’s North Side, Northwest Side and West Side neighborhoods, with 24/7 emergency service. We diagnose first, show you options with prices before any work starts, and repair what can be repaired.`,
+    meta: 'Furnace, boiler and AC repair and installation on Chicago’s North and Northwest Sides. Two-flat, greystone and bungalow know-how. 24/7.',
+    intro: `${business.displayName} repairs, replaces and maintains furnaces, boilers, air conditioners, heat pumps and mini-splits in homes across Chicago’s North Side and Northwest Side neighborhoods, with 24/7 emergency service. We diagnose first, show you options with prices before any work starts, and repair what can be repaired.`,
     sections: [
       {
         h2: 'Homes and HVAC systems in Chicago',
@@ -94,11 +94,10 @@ ${glance('Chicago', [['Chicago has about 1.27 million housing units, from bungal
       },
       {
         h2: 'Chicago neighborhoods we serve',
-        html: `<p>We focus on the North Side, Northwest Side and West Side. Each neighborhood page covers its own housing stock and the problems we see there:</p>
+        html: `<p>We work on the North Side and the Northwest Side, not the West Side or south of downtown. Each neighborhood page covers its own housing stock and the problems we see there:</p>
 <ul>
 <li><strong>North Side:</strong> greystones and cast-iron radiators in <a href="/hvac-lincoln-park/">Lincoln Park</a>, condo closet furnaces in <a href="/hvac-lakeview/">Lakeview</a>, vintage steam buildings in <a href="/hvac-uptown/">Uptown</a> and <a href="/hvac-rogers-park/">Rogers Park</a>, and finished bungalow attics in <a href="/hvac-lincoln-square/">Lincoln Square</a>.</li>
-<li><strong>Northwest Side:</strong> the Bungalow Belt around <a href="/hvac-portage-park/">Portage Park</a>, Cape Cods in <a href="/hvac-jefferson-park/">Jefferson Park</a>, converted gravity ductwork in <a href="/hvac-irving-park/">Irving Park</a>, and boulevard greystones in <a href="/hvac-logan-square/">Logan Square</a>.</li>
-<li><strong>West Side:</strong> two-system new construction in <a href="/hvac-bucktown/">Bucktown</a>, lofts and rooftop condensers in <a href="/hvac-wicker-park/">Wicker Park</a> and <a href="/hvac-west-town/">West Town</a>, and large radiator-heated homes in <a href="/hvac-austin/">Austin</a>.</li>
+<li><strong>Northwest Side:</strong> the Bungalow Belt around <a href="/hvac-portage-park/">Portage Park</a>, Cape Cods in Jefferson Park, converted gravity ductwork in <a href="/hvac-irving-park/">Irving Park</a>, and boulevard greystones in <a href="/hvac-logan-square/">Logan Square</a>.</li>
 </ul>
 <p>Not sure your block is covered? Call or text ${phone} with your address.</p>`,
       },
@@ -109,7 +108,7 @@ ${glance('Chicago', [['Chicago has about 1.27 million housing units, from bungal
       },
     ],
     faqs: [
-      { q: 'Do you serve all of Chicago?', a: 'We focus on North Side and West Side neighborhoods, including the Northwest Side. See the full list of service areas, or call to confirm your address.' },
+      { q: 'Do you serve all of Chicago?', a: 'No. We work on the North Side and the Northwest Side. We don’t take jobs on the West Side or south of downtown. See the full list of service areas, or call to confirm your address.' },
       { q: 'Can a shared boiler in a Chicago two-flat be split by unit?', a: 'Often, yes. If the piping already runs separately to each floor, zone valves or separate circulators can give each unit its own thermostat. If it doesn’t, separate systems may be the better route. We inspect the piping before recommending either.' },
       { q: 'Do you service condo units with their own furnace or AC?', a: 'Yes, when the equipment serves only your unit. Central boilers and rooftop equipment serving several units belong to the association, which decides who services them.' },
       { q: 'Are estimates free in Chicago?', a: 'Estimates for new furnaces, boilers, air conditioners and heat pumps are free. Repair visits start with a diagnosis, and you get the price before any work begins.' },
@@ -890,256 +889,6 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
 };
 
 /* ------------------------------------------------------------------ */
-/* Chicago West Side                                                 */
-/* ------------------------------------------------------------------ */
-const westSide: Record<string, AreaContent> = {
-  bucktown: {
-    h1: 'Furnace Repair & AC Repair in Bucktown, Chicago, IL',
-    title: 'Furnace Repair & AC Repair in Bucktown, Chicago IL | Chicago Aircare Pro',
-    meta: 'Furnace repair, AC repair and maintenance in Bucktown, Chicago: two-system homes, attic air handlers, cottage basements. 24/7, call or text.',
-    intro: `${business.displayName} repairs and installs heating and cooling systems in Bucktown homes, from original frame cottages to new-construction single-family homes and condos. Two-system homes with attic equipment and top floors that run hot are our most common Bucktown calls.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Bucktown',
-        html: `<p>Bucktown’s housing ranges from frame workers’ cottages and brick two-flats to the many single-family homes and condo buildings built since the late 1990s. Newer homes typically have two forced-air systems or zoned equipment; older cottages often have low basements and limited space.</p>
-<p>So a Bucktown service day can mean squeezing a compact furnace into a cottage basement in the morning and clearing an attic air handler’s condensate drain on a three-story home in the afternoon. The equipment differs; the method doesn’t: find the cause, show the options, then fix it.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Bucktown',
-        html: `<h3>Two-system new construction</h3>
-<p>Many newer homes have a basement furnace for lower floors and an attic air handler or furnace for upper floors. Attic equipment needs condensate safety switches and regular drain cleaning. Attic units also work hardest in summer, in the hottest part of the house.</p>
-<h3>Low basements in cottages</h3>
-<p>Older cottages may have low ceilings where the furnace sits, limiting equipment choices and making horizontal or compact units the practical option.</p>
-<h3>Upper floors running hot</h3>
-<p>Third floors and roof decks gain heat fast. Correct duct sizing, returns on the top floor and zoning make the biggest difference.</p>`,
-      },
-      {
-        h2: 'Furnace repair in Bucktown',
-        html: `<p>On a Bucktown furnace call we start with the system that’s actually cold: in a two-system home that is often the attic furnace or air handler, where a clogged condensate drain or a tripped safety switch shuts the heat off. In a cottage basement it’s more often the ignitor, the flame sensor or a blocked filter. We find the cause and give you the price before any work starts. See <a href="/furnace-repair/">furnace repair</a>, and <a href="/furnace-tune-up/">furnace tune-ups</a> for maintenance before winter.</p>`,
-      },
-      {
-        h2: 'Keeping a Bucktown top floor comfortable',
-        html: `<p>We check the upstairs system first: filter, coil, refrigerant charge and blower setting. Then airflow: whether the top floor has enough supply and, just as important, enough return. On zoned single-system homes we verify the dampers and zone board. If the upper system is simply undersized for a floor with roof-deck exposure, we’ll say so and size a replacement properly. See <a href="/ac-repair/">AC repair</a> and <a href="/thermostat-installation/">thermostats and zoning</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Bucktown',
-        html: peoplesGas('Bucktown', 'Two-system homes replacing both furnaces may qualify for a rebate on each high-efficiency furnace. Individually metered condos qualify as well.'),
-      },
-    ],
-    faqs: [
-      { q: 'Why is my top floor always warmer?', a: 'Heat rises, upper floors gain sun through the roof, and returns are often undersized upstairs. Balancing, added returns or zoning usually help.' },
-      { q: 'Why does the upstairs furnace in my Bucktown home stop heating?', a: 'In two-system homes the upstairs unit is often in the attic. A clogged condensate drain trips its safety switch and shuts the heat off; a dirty filter or a failing ignitor can do the same. A service visit finds which one.' },
-      { q: 'How often should my attic air handler be serviced?', a: 'Every year before cooling season, including the condensate drain and safety switch.' },
-      { q: 'My cottage basement is low. Can a new furnace fit?', a: 'Usually, with a compact or horizontal unit. We check the space before recommending equipment.' },
-      { q: "Do you service condo units in Bucktown?", a: "Yes, for equipment that serves your unit, such as your furnace, air handler or condenser. Building-wide systems are handled by the association." },
-      { q: "Our top floor has a roof deck. Do we need a bigger AC?", a: "Not always. We check duct sizing, top-floor returns and zoning first. If the upper system is undersized for the floor, we size a replacement properly." },
-      emergencyFaq('Bucktown'),
-    ],
-    nearbySlugs: ['wicker-park', 'logan-square', 'lincoln-park'],
-  },
-
-  'wicker-park': {
-    h1: 'Furnace, Boiler & AC Repair in Wicker Park, Chicago',
-    title: 'HVAC Repair in Wicker Park, Chicago | Chicago Aircare Pro',
-    meta: 'Loft split systems, rooftop condensers, greystone boilers and ductless cooling in Wicker Park, from historic greystones to lofts. 24/7 HVAC.',
-    intro: `${business.displayName} services furnaces, boilers, central air and mini-splits in Wicker Park, from historic greystones to converted lofts. Greystones usually need boiler care and a way to add cooling; lofts need split systems kept running and condensate drains kept clear.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Wicker Park',
-        html: `<p>Wicker Park’s historic district has large Victorian greystones and mansions, surrounded by brick two- and three-flats and loft conversions along the commercial corridors. Lofts often have high ceilings and ducted split systems; greystones often still have boilers.</p>
-<p>Those are two very different kinds of HVAC. Greystone boilers are about water, pressure and balance. Loft split systems are about airflow in tall spaces, drains above finished ceilings, and condensers on the roof.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Wicker Park',
-        html: `<h3>Lofts with high ceilings</h3>
-<p>Warm air collects near tall ceilings. Return placement, ceiling fans and correct supply sizing keep lofts comfortable.</p>
-<h3>Greystones with boilers</h3>
-<p>Large boiler-heated homes need balanced radiators and well-maintained boilers; ductless systems are a common way to add cooling.</p>
-<h3>Split systems in condo lofts</h3>
-<p>Air handlers above ceilings or in closets with condensers on the roof require good access and well-maintained condensate drains. A drain that clogs above a finished ceiling shows up as a stain or drip below, so we clear it and test the safety switch on every visit.</p>`,
-      },
-      {
-        h2: 'Servicing loft systems in Wicker Park',
-        html: `<p>A loft visit covers both halves of the split system. Inside: filter, blower, coil and condensate drain and pan. On the roof: condenser coil, refrigerant pressures, electrical connections and secure mounting. We coordinate roof access with building management when required, and we only work where access is safe. If the condenser is reaching the end of its life, we size the replacement to the loft, not just the old nameplate. See <a href="/ac-tune-up/">AC tune-up</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Wicker Park',
-        html: peoplesGas('Wicker Park', 'Greystone owners replacing a boiler can use the hot-water or steam boiler rebates. Individually metered condo lofts with their own gas furnace can use the furnace and smart thermostat rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'Do you service rooftop condensers on loft buildings?', a: 'Yes, where there is safe roof access. We coordinate with building management when required.' },
-      { q: 'How do I keep a high-ceiling loft comfortable?', a: 'Return placement, ceiling fans and correct supply sizing keep warm air from collecting near the ceiling.' },
-      { q: 'Can I add cooling to a greystone heated by a boiler?', a: 'Yes. Ductless mini-splits are a common way to add cooling to boiler-heated homes without ductwork.' },
-      { q: "Why is there a water stain on the ceiling under my loft air handler?", a: "Usually a clogged condensate drain or an overflowing pan. Turn the system off and call. We clear the drain and test the safety switch." },
-      { q: "Do you service boilers in Wicker Park greystones?", a: "Yes. Large boiler-heated homes need balanced radiators and well-maintained boilers, and we work on both hot-water and steam systems." },
-      emergencyFaq('Wicker Park'),
-    ],
-    nearbySlugs: ['bucktown', 'ukrainian-village', 'west-town'],
-  },
-
-  'humboldt-park': {
-    h1: 'Boiler, Furnace & AC Repair in Humboldt Park, Chicago',
-    title: 'Boiler & Furnace Repair Humboldt Park | Chicago Aircare Pro',
-    meta: 'Older boiler safety checks, unit-by-unit furnace venting and rehab HVAC planning for Humboldt Park greystones, two-flats and frame homes. 24/7.',
-    intro: `${business.displayName} repairs and installs heating and cooling systems in Humboldt Park homes, including greystones, two-flats and frame houses around the park. Older boilers, buildings with a furnace per unit and gut rehabs are the work we see most.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Humboldt Park',
-        html: `<p>Humboldt Park has greystones and brick two- and three-flats along its boulevards and around the park, plus frame houses and newer rehabs. Many buildings have older boilers or furnaces per unit.</p>
-<p>Older equipment can run safely for a long time, but only if its safety controls are tested. And in buildings with several furnaces, a change to one affects the others, because they often share a chimney.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Humboldt Park',
-        html: `<h3>Older boilers</h3>
-<p>Old boilers need their low-water cutoffs, pressure controls and venting checked to stay safe. The low-water cutoff shuts the burner off if the water level drops; the pressure control limits how hard the boiler fires. Both should be tested, not just looked at.</p>
-<h3>Unit-by-unit furnaces</h3>
-<p>Buildings with a furnace per unit need each one’s venting and combustion checked, especially after another furnace is replaced. When one furnace leaves a shared chimney for PVC venting, the remaining appliances can draft differently.</p>
-<h3>Rehab planning</h3>
-<p>Gut rehabs are the best time to plan duct routes, returns and equipment locations.</p>`,
-      },
-      {
-        h2: 'Planning HVAC in a Humboldt Park rehab',
-        html: `<p>Bring us in before framing is finished. We size equipment for each unit from its heat loss, lay out supply and return routes that fit the framing, choose equipment locations with service access, and plan venting for high-efficiency furnaces and the water heater. Planned early, ducts go where they should; planned late, they go where they fit. New-system estimates are free. See <a href="/furnace-installation/">furnace installation</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Humboldt Park',
-        html: peoplesGas('Humboldt Park', 'Two-flats qualify, so a rehab that installs a high-efficiency furnace in each unit may be eligible for a rebate per furnace. Older boilers being replaced can use the boiler rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'I’m rehabbing a two-flat. When should HVAC be planned?', a: 'Before framing is finished, so ducts, returns, venting and equipment locations fit.' },
-      { q: 'Is my old boiler safe?', a: 'It can be, if the low-water cutoff, pressure controls and venting test properly. A yearly service checks all three.' },
-      { q: 'We replaced one furnace in our building. Do the others need checking?', a: 'Yes. If the furnaces shared a chimney, the remaining appliances’ venting and combustion should be checked after the change.' },
-      { q: "Do you work on the furnace in each unit of a three-flat?", a: "Yes. We check each furnace’s venting and combustion, which matters most after one of the furnaces has been replaced." },
-      { q: "Are estimates free for a rehab?", a: "Estimates for new furnaces, boilers, air conditioners and heat pumps are free. Bring us in before framing is finished so the plan fits." },
-      emergencyFaq('Humboldt Park'),
-    ],
-    nearbySlugs: ['logan-square', 'west-town', 'ukrainian-village'],
-  },
-
-  'ukrainian-village': {
-    h1: 'Furnace, Boiler & AC Repair in Ukrainian Village, Chicago',
-    title: 'HVAC Repair in Ukrainian Village | Chicago Aircare Pro',
-    meta: 'Closet furnaces, gangway and rooftop condensers and shared boilers in Ukrainian Village two-flats, cottages and condos. Furnace and AC repair, 24/7.',
-    intro: `${business.displayName} services furnaces, boilers and air conditioners in Ukrainian Village homes and condo buildings. Renovated two-flats with compact equipment in closets, condensers in narrow gangways and older buildings still on a shared boiler are typical here.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Ukrainian Village',
-        html: `<p>Ukrainian Village has brick two- and three-flats, workers’ cottages and some newer condo buildings. Many two-flats have been renovated with new forced-air systems in tight spaces.</p>
-<p>Fitting a furnace, ducts and a condenser into a narrow two-flat takes compromises, and the most common one is return air. Equipment that can’t breathe gets loud, runs hot and wears out early. Outdoor units squeezed into gangways face the same problem from the other side.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Ukrainian Village',
-        html: `<h3>Compact equipment in renovations</h3>
-<p>Renovated units often put furnaces and air handlers in closets; return air and service access must be adequate. If a technician can’t reach the filter, blower or drain, maintenance gets skipped.</p>
-<h3>Condensers in gangways and on roofs</h3>
-<p>Outdoor units in narrow spaces need clearance for airflow and service. A condenser that breathes its own exhaust loses capacity on the hottest days.</p>
-<h3>Boilers in older buildings</h3>
-<p>Unrenovated buildings may still share a boiler that needs regular service.</p>`,
-      },
-      {
-        h2: 'Diagnosing a loud closet furnace',
-        html: `<p>We measure static pressure, the pressure the blower works against. High readings point to an undersized return, a restrictive filter, a dirty coil or undersized ducts. The fix can be as simple as a different filter, or as involved as an added return grille. Either way, you get the reading and the options before any work. See <a href="/furnace-repair/">furnace repair</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Ukrainian Village',
-        html: peoplesGas('Ukrainian Village', 'Renovated two-flats and individually metered condos with their own furnace can qualify for the furnace and smart thermostat rebates. Shared-boiler buildings can use the boiler rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'My closet furnace is loud. Why?', a: 'Often an undersized return or a restrictive filter. We measure static pressure to find the cause.' },
-      { q: 'Does my gangway condenser have enough room?', a: 'It needs clearance on its sides and top for airflow and service. We check clearance on every AC visit.' },
-      { q: 'Do you service shared boilers in older two-flats?', a: 'Yes. Shared boilers need regular service, including safety controls and venting.' },
-      { q: "Can a new furnace fit in my renovated closet?", a: "Usually, if there is adequate return air and room for service access. We measure the space and check both before recommending equipment." },
-      { q: "Can you work on a roof-mounted condenser in Ukrainian Village?", a: "Yes, where there is safe access and enough clearance for airflow and service." },
-      emergencyFaq('Ukrainian Village'),
-    ],
-    nearbySlugs: ['wicker-park', 'west-town', 'humboldt-park'],
-  },
-
-  'west-town': {
-    h1: 'HVAC Repair in West Town, Chicago: Condos, Lofts & Townhomes',
-    title: 'HVAC Repair in West Town, Chicago | Chicago Aircare Pro',
-    meta: 'Condo split systems, ceiling leaks from air handlers, rooftop condensers and townhome zoning in River West, Noble Square and East Village. 24/7.',
-    intro: `${business.displayName} provides heating and cooling service across West Town, including River West, Noble Square and East Village. Condo and loft split systems with air handlers above ceilings, rooftop condensers and multi-level townhomes are most of our work here.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in West Town',
-        html: `<p>West Town includes loft conversions, new-construction condos and townhomes, and older two- and three-flats. Condos and lofts commonly use split systems with air handlers in closets or above ceilings and condensers on the roof.</p>
-<p>Split systems are reliable, but their weak point in a condo is the condensate drain. Air conditioning pulls water out of the air, and that water has to drain away; when it can’t, it ends up in the ceiling.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in West Town',
-        html: `<h3>Condo split systems</h3>
-<p>Air handlers above ceilings need accessible filters and clean condensate drains; clogged drains cause ceiling leaks.</p>
-<h3>Rooftop condensers</h3>
-<p>Roof units need safe access and secure mounting; we coordinate with building management.</p>
-<h3>Townhome zoning</h3>
-<p>Multi-level townhomes often need zoning or two systems to keep top floors comfortable. The bottom floor wants heat while the top floor wants cooling, and one thermostat can’t satisfy both.</p>`,
-      },
-      {
-        h2: 'If water is dripping from your ceiling',
-        html: `<p>Turn the system off at the thermostat to stop more water from forming, put a container under the drip, and call. It’s usually a clogged condensate drain or an overflowing pan. We clear and flush the drain, check the pan, and test or add a float switch that shuts the system off before it overflows again. A yearly <a href="/ac-tune-up/">AC tune-up</a> includes the drain.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in West Town',
-        html: peoplesGas('West Town', 'Individually metered condos and townhomes qualify, so owners with their own gas furnace can use the furnace and smart thermostat rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'Water is dripping from my ceiling under the air handler. What should I do?', a: 'Turn the system off at the thermostat and call. It’s usually a clogged condensate drain or an overflowing pan.' },
-      { q: 'Can you service a rooftop condenser for my condo?', a: 'Yes, with safe roof access. We coordinate with building management.' },
-      { q: 'Why is the top floor of my townhome too warm?', a: 'One system serving several levels struggles to satisfy all of them. Zoning or a second system usually fixes it.' },
-      { q: "Where is the filter for an air handler above my ceiling?", a: "Usually in a return grille or at the air handler itself, behind an access panel. If it is hard to reach, filters get skipped, so we look at improving access." },
-      { q: "Do you work in River West, Noble Square and East Village?", a: "Yes. We serve all of West Town, including River West, Noble Square and East Village." },
-      emergencyFaq('West Town'),
-    ],
-    nearbySlugs: ['wicker-park', 'ukrainian-village', 'old-town-gold-coast'],
-  },
-
-  austin: {
-    h1: 'Furnace, Boiler & AC Repair in Austin, Chicago',
-    title: 'Furnace & Boiler Repair in Austin | Chicago Aircare Pro',
-    meta: 'Boiler and radiator service for Austin’s Victorian homes, bungalow furnace safety checks and repair-first HVAC service on the West Side. 24/7.',
-    intro: `${business.displayName} repairs and replaces furnaces, boilers and air conditioners in Austin homes on Chicago’s West Side. We show repair options first and recommend replacement only when a system is unsafe or no longer worth repairing.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Austin',
-        html: `<p>Austin has large Victorian and Queen Anne homes in its historic districts, brick bungalows, two-flats and apartment buildings. Many larger homes still heat with boilers and radiators; bungalows typically have forced-air furnaces.</p>
-<p>That gives Austin two distinct kinds of service call: big radiator-heated homes where the boiler, venting and radiator balance matter most, and bungalows where an older furnace needs a careful safety check before another winter.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Austin',
-        html: `<h3>Large homes with radiators</h3>
-<p>Boiler service, radiator balancing and safe venting keep large older homes warm. In a big house, the radiators farthest from the boiler are the first to go lukewarm when air, pressure or flow is off.</p>
-<h3>Bungalow furnaces</h3>
-<p>Older furnaces benefit from a safety check of the heat exchanger and venting before winter. We inspect the heat exchanger, test the flame and safety switches, and confirm the flue is drafting.</p>
-<h3>Repair-first approach</h3>
-<p>We show repair options first and recommend replacement only when a system is unsafe or no longer worth repairing.</p>`,
-      },
-      {
-        h2: 'How we decide between repair and replacement in Austin',
-        html: `<p>Safety comes first: a cracked heat exchanger, a failing vent or bypassed safety controls are reasons to stop. If the system is safe, we price the repair and compare it with the equipment’s age, condition and recent repair history. You see both numbers and decide. When replacement is the answer, new-system estimates are free and ask us about financing options. Working carbon monoxide alarms are a must in any home with gas heat. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Austin',
-        html: peoplesGas('Austin', 'Large radiator-heated homes can use the hot-water or steam boiler rebates when a boiler is replaced; bungalows moving to a condensing furnace can use the furnace rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'Is it safe to keep running a very old furnace?', a: 'It can be, if the heat exchanger, venting and safety controls check out. A yearly safety check tells you.' },
-      { q: 'Do you repair boilers in large Austin homes?', a: 'Yes, both hot-water and steam. Boiler service, radiator balancing and venting checks keep large older homes warm.' },
-      { q: 'Will you tell me if a repair isn’t worth it?', a: 'Yes. We show repair options first and recommend replacement only when a system is unsafe or no longer worth repairing.' },
-      { q: "Do you service furnaces in Austin bungalows?", a: "Yes. Bungalows in Austin typically have forced-air furnaces, and we recommend a safety check of the heat exchanger and venting before winter." },
-      { q: "Do you work in Austin’s historic districts?", a: "Yes. Large Victorian and Queen Anne homes there often still heat with boilers and radiators, and we service both hot-water and steam systems." },
-      emergencyFaq('Austin'),
-    ],
-    nearbySlugs: ['humboldt-park', 'portage-park', 'chicago'],
-  },
-};
-
-/* ------------------------------------------------------------------ */
 /* North suburbs                                                       */
 /* ------------------------------------------------------------------ */
 const northSuburbs: Record<string, AreaContent> = {
@@ -1660,12 +1409,12 @@ ${glance('Norridge', [['The median Norridge home was built in 1962 (ACS data via
   },
 };
 
-/** All 38 area pages keyed by slug (must match business.serviceAreas). */
+/** Area page content keyed by slug. Pages are built only for areas with a page (areaPages()); content of towns listed
+ *  without a page (owner 2026-12-28: no real jobs yet) is kept so a page can come back once there is real work there. */
 export const areaContent: Record<string, AreaContent> = {
   ...hub,
   ...northSide,
   ...northwestSide,
-  ...westSide,
   ...northSuburbs,
   ...westSuburbs,
   ...addedSuburbs,
