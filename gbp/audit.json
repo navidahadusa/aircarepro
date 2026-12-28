@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T18:23:54.091Z",
-  "today": "2026-12-27",
+  "generatedAt": "2026-12-28T23:15:35.883Z",
+  "today": "2026-12-28",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,6 +2477,12 @@
   ],
   "posts": [
     {
+      "date": "2026-12-28",
+      "state": "PROCESSING",
+      "summary": "Furnace runs for two minutes, then shuts off? That's what a homeowner in Skokie called us about this month.\n\nThe blower ",
+      "cta": "https://aircareprohvac.com/furnace-short-cycling/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-26",
       "state": "LIVE",
       "summary": "One radiator cold while the rest of the house is warm? Start with the valve and the vent.\n\nOn a steam system, a radiator",
@@ -2589,13 +2595,7 @@
       "state": "LIVE",
       "summary": "Heating season is carbon monoxide season. Is your CO alarm working?\n\nCO has no smell and no color. Illinois requires a w",
       "cta": "https://aircareprohvac.com/carbon-monoxide-safety-tips/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
-    },
-    {
-      "date": "2026-11-24",
-      "state": "LIVE",
-      "summary": "Hosting Thanksgiving this week? Check your heat before the guests arrive.\n\nRun the furnace or boiler through a full cycl",
-      "cta": "https://aircareprohvac.com/thanksgiving-thermostat-furnace-prep/"
     }
   ],
-  "mediaCount": 199
+  "mediaCount": 200
 }
