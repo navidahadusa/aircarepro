@@ -13,7 +13,8 @@ import FaqSection from '../components/FaqSection.astro';
 import Icon from '../components/Icon.astro';
 import RecentWork from '../components/RecentWork.astro';
 import WinterScene from '../components/WinterScene.astro';
-import { holidayPromo, isHolidayPromo } from '../data/promo';
+import { isHolidayPromo } from '../data/promo';
+import { googleRating } from '../data/reviews';
 import { business, areasByGroup, heroHeadline, isHeatingSeason } from '../data/business';
 import { photos } from '../data/photos';
 import { categories, servicesIn } from '../data/services';
@@ -56,7 +57,7 @@ const triage = [
 const faqs = [
   { q: 'Do you offer 24/7 emergency service?', a: `Yes. Call or text ${business.phoneDisplay} any time for no heat, no cooling or other urgent HVAC problems, including nights and holidays.` },
   { q: 'How do I book?', a: 'Use Book Online to pick a time on our scheduling page, or call or text us 24/7.' },
-  { q: 'Which areas do you serve?', a: 'Chicago’s North, Northwest and West Sides and nearby suburbs including Evanston, Skokie, Wilmette, Highland Park, Des Plaines, Arlington Heights, Schaumburg and Naperville.' },
+  { q: 'Which areas do you serve?', a: 'Chicago’s North, Northwest and West Sides (not Austin or Humboldt Park) and the north suburbs up to Ingleside, including Evanston, Skokie, Wilmette, Highland Park, Morton Grove, Des Plaines and Arlington Heights, plus Schaumburg and Naperville. We don’t take jobs south of downtown.' },
   { q: 'Are estimates free?', a: 'Estimates for new heating and cooling systems are free. Repair visits include a diagnosis, and you get the price before any repair starts.' },
   { q: 'Which brands do you work on?', a: `We service the brands common in Chicago homes, including ${business.brandsServiced.join(', ')}, and install ${business.dealerOf} equipment.` },
 ];
@@ -69,12 +70,11 @@ const faqs = [
   <section class="home-hero2">
     <div class="h2-copy">
       <div class="h2-inner">
-        {holiday && <p class="h2-holiday holiday-only"><span aria-hidden="true">✦</span> Happy holidays · <span class="hh-long">{holidayPromo.offer} through {holidayPromo.until}</span><span class="hh-short">{holidayPromo.offerShort}</span></p>}
         {!hero.h1Lead && <p class="hero-kicker">{hero.eyebrow}</p>}
         <h1>{hero.h1Lead && <span class="h1-lead">{hero.h1Lead}<span class="sr-only">. </span></span>}{hero.h1}</h1>
         <p class="h2-lead">{hero.sub}</p>
         <CallSmsCta placement="home_hero" />
-        <p class="h2-proof">City of Chicago License #{business.licenseNumber} · NATE-certified technicians · BBB accredited{googleUrl && <> · <a href={googleUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero">See our Google reviews</a></>}{yelpUrl && <> · <a href={yelpUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero_yelp">Yelp</a></>}</p>
+        <p class="h2-proof">City of Chicago License #{business.licenseNumber} · NATE-certified technicians · BBB accredited{googleUrl && <> · <a href={googleUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero" class="nowrap"><span aria-hidden="true">★</span> {googleRating.value.toFixed(1)} on Google ({googleRating.count} reviews)</a></>}{yelpUrl && <> · <a href={yelpUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero_yelp">Yelp</a></>}</p>
       </div>
     </div>
     <div class:list={['h2-photo', { 'is-winter': winter }]}>
@@ -98,8 +98,8 @@ const faqs = [
             <path d="M0 8 Q75 46 150 10 T300 10 T450 10 T600 8" fill="none" stroke="#c9d8e8" stroke-opacity="0.6" stroke-width="1.5" />
             {[[30,22,'#ffd166'],[75,32,'#ef6f5e'],[120,22,'#7dd3fc'],[180,24,'#9ae6b4'],[225,32,'#ffd166'],[270,22,'#ef6f5e'],[330,24,'#7dd3fc'],[375,32,'#9ae6b4'],[420,22,'#ffd166'],[480,24,'#ef6f5e'],[525,32,'#7dd3fc'],[570,20,'#9ae6b4']].map(([x, y, c], i) => <circle class={`bulb b${i % 3}`} cx={x} cy={y} r="5" fill={c as string} />)}
           </svg>
-          <p class="h2-tag h2-gift holiday-only"><strong>Happy holidays from {business.displayName}</strong><span>{holidayPromo.offer}, booked through {holidayPromo.until}</span></p>
-        </> : <p class="h2-tag"><strong>Furnace · Boiler · Heat pump</strong><span>Chicago &amp; suburbs · 24/7, nights and holidays</span></p>}
+        </> : null}
+        <p class="h2-tag"><strong>Furnace · Boiler · Heat pump</strong><span>Chicago &amp; north suburbs · 24/7, nights and holidays</span></p>
       </>}
     </div>
   </section>
@@ -191,7 +191,7 @@ const faqs = [
         <p><a href="/hvac-chicago/">HVAC service in Chicago</a> · <a href="/service-areas/">All service areas</a></p></div>
       <div class="grid grid-4 areas">
         {[...areasByGroup()].map(([g, list]) => (
-          <div><h3>{g}</h3><ul role="list">{list.map((a) => <li><a href={`/hvac-${a.slug}/`}>{a.name}</a></li>)}</ul></div>
+          <div><h3>{g}</h3><ul role="list">{list.map((a) => <li>{a.page === false ? a.name : <a href={`/hvac-${a.slug}/`}>{a.name}</a>}</li>)}</ul></div>
         ))}
       </div>
     </div>
@@ -258,12 +258,6 @@ const faqs = [
   .h2-lights .b1 { animation-delay: -1.1s; } .h2-lights .b2 { animation-delay: -2.2s; }
   @keyframes twinkle { 50% { opacity: 0.45; } }
   .h2-tree { position: absolute; right: 3%; bottom: 3%; width: clamp(90px, 13vw, 150px); height: auto; pointer-events: none; filter: drop-shadow(0 4px 10px rgb(4 14 30 / 0.45)); }
-  .hh-short { display: none; }
-  @media (max-width: 600px) { .hh-long { display: none; } .hh-short { display: inline; } }
-  .h2-gift { max-width: 58%; border-top: 4px solid #c8102e; padding-top: 0.6rem; }
-  .h2-gift span { color: #ffd166; font-weight: 700; }
-  .h2-holiday { display: inline-block; margin: 0 0 1rem; padding: 0.4rem 0.85rem; border-radius: 999px;
-    background: #0f4d36; color: #ffd166; font-weight: 800; font-size: 0.95rem; box-shadow: inset 0 0 0 1px rgb(255 209 102 / 0.45); }
   @media (max-width: 900px) { .h2-tree { right: 5%; bottom: 2%; width: 84px; } }
   @media (prefers-reduced-motion: reduce) { .h2-lights .bulb { animation: none; } }
   .h2-proof a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
@@ -356,4 +350,5 @@ const faqs = [
   .faq-wrap { display: grid; justify-items: center; }
   .faq-wrap .prose { width: 100%; }
   .faq-wrap .prose :global(h2:first-child) { margin-top: 0; }
+  .nowrap { white-space: nowrap; }
 </style>

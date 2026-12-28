@@ -98,7 +98,7 @@ ${glance('Chicago', [['Chicago has about 1.27 million housing units, from bungal
 <ul>
 <li><strong>North Side:</strong> greystones and cast-iron radiators in <a href="/hvac-lincoln-park/">Lincoln Park</a>, condo closet furnaces in <a href="/hvac-lakeview/">Lakeview</a>, vintage steam buildings in <a href="/hvac-uptown/">Uptown</a> and <a href="/hvac-rogers-park/">Rogers Park</a>, and finished bungalow attics in <a href="/hvac-lincoln-square/">Lincoln Square</a>.</li>
 <li><strong>Northwest Side:</strong> the Bungalow Belt around <a href="/hvac-portage-park/">Portage Park</a>, Cape Cods in <a href="/hvac-jefferson-park/">Jefferson Park</a>, converted gravity ductwork in <a href="/hvac-irving-park/">Irving Park</a>, and boulevard greystones in <a href="/hvac-logan-square/">Logan Square</a>.</li>
-<li><strong>West Side:</strong> two-system new construction in <a href="/hvac-bucktown/">Bucktown</a>, lofts and rooftop condensers in <a href="/hvac-wicker-park/">Wicker Park</a> and <a href="/hvac-west-town/">West Town</a>, and large radiator-heated homes in <a href="/hvac-austin/">Austin</a>.</li>
+<li><strong>West Side:</strong> two-system new construction in <a href="/hvac-bucktown/">Bucktown</a>, lofts and rooftop condensers in <a href="/hvac-wicker-park/">Wicker Park</a> and <a href="/hvac-west-town/">West Town</a>.</li>
 </ul>
 <p>Not sure your block is covered? Call or text ${phone} with your address.</p>`,
       },
@@ -978,46 +978,6 @@ const westSide: Record<string, AreaContent> = {
     nearbySlugs: ['bucktown', 'ukrainian-village', 'west-town'],
   },
 
-  'humboldt-park': {
-    h1: 'Boiler, Furnace & AC Repair in Humboldt Park, Chicago',
-    title: 'Boiler & Furnace Repair Humboldt Park | Chicago Aircare Pro',
-    meta: 'Older boiler safety checks, unit-by-unit furnace venting and rehab HVAC planning for Humboldt Park greystones, two-flats and frame homes. 24/7.',
-    intro: `${business.displayName} repairs and installs heating and cooling systems in Humboldt Park homes, including greystones, two-flats and frame houses around the park. Older boilers, buildings with a furnace per unit and gut rehabs are the work we see most.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Humboldt Park',
-        html: `<p>Humboldt Park has greystones and brick two- and three-flats along its boulevards and around the park, plus frame houses and newer rehabs. Many buildings have older boilers or furnaces per unit.</p>
-<p>Older equipment can run safely for a long time, but only if its safety controls are tested. And in buildings with several furnaces, a change to one affects the others, because they often share a chimney.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Humboldt Park',
-        html: `<h3>Older boilers</h3>
-<p>Old boilers need their low-water cutoffs, pressure controls and venting checked to stay safe. The low-water cutoff shuts the burner off if the water level drops; the pressure control limits how hard the boiler fires. Both should be tested, not just looked at.</p>
-<h3>Unit-by-unit furnaces</h3>
-<p>Buildings with a furnace per unit need each one’s venting and combustion checked, especially after another furnace is replaced. When one furnace leaves a shared chimney for PVC venting, the remaining appliances can draft differently.</p>
-<h3>Rehab planning</h3>
-<p>Gut rehabs are the best time to plan duct routes, returns and equipment locations.</p>`,
-      },
-      {
-        h2: 'Planning HVAC in a Humboldt Park rehab',
-        html: `<p>Bring us in before framing is finished. We size equipment for each unit from its heat loss, lay out supply and return routes that fit the framing, choose equipment locations with service access, and plan venting for high-efficiency furnaces and the water heater. Planned early, ducts go where they should; planned late, they go where they fit. New-system estimates are free. See <a href="/furnace-installation/">furnace installation</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Humboldt Park',
-        html: peoplesGas('Humboldt Park', 'Two-flats qualify, so a rehab that installs a high-efficiency furnace in each unit may be eligible for a rebate per furnace. Older boilers being replaced can use the boiler rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'I’m rehabbing a two-flat. When should HVAC be planned?', a: 'Before framing is finished, so ducts, returns, venting and equipment locations fit.' },
-      { q: 'Is my old boiler safe?', a: 'It can be, if the low-water cutoff, pressure controls and venting test properly. A yearly service checks all three.' },
-      { q: 'We replaced one furnace in our building. Do the others need checking?', a: 'Yes. If the furnaces shared a chimney, the remaining appliances’ venting and combustion should be checked after the change.' },
-      { q: "Do you work on the furnace in each unit of a three-flat?", a: "Yes. We check each furnace’s venting and combustion, which matters most after one of the furnaces has been replaced." },
-      { q: "Are estimates free for a rehab?", a: "Estimates for new furnaces, boilers, air conditioners and heat pumps are free. Bring us in before framing is finished so the plan fits." },
-      emergencyFaq('Humboldt Park'),
-    ],
-    nearbySlugs: ['logan-square', 'west-town', 'ukrainian-village'],
-  },
-
   'ukrainian-village': {
     h1: 'Furnace, Boiler & AC Repair in Ukrainian Village, Chicago',
     title: 'HVAC Repair in Ukrainian Village | Chicago Aircare Pro',
@@ -1098,45 +1058,6 @@ const westSide: Record<string, AreaContent> = {
     nearbySlugs: ['wicker-park', 'ukrainian-village', 'old-town-gold-coast'],
   },
 
-  austin: {
-    h1: 'Furnace, Boiler & AC Repair in Austin, Chicago',
-    title: 'Furnace & Boiler Repair in Austin | Chicago Aircare Pro',
-    meta: 'Boiler and radiator service for Austin’s Victorian homes, bungalow furnace safety checks and repair-first HVAC service on the West Side. 24/7.',
-    intro: `${business.displayName} repairs and replaces furnaces, boilers and air conditioners in Austin homes on Chicago’s West Side. We show repair options first and recommend replacement only when a system is unsafe or no longer worth repairing.`,
-    sections: [
-      {
-        h2: 'Homes and HVAC systems in Austin',
-        html: `<p>Austin has large Victorian and Queen Anne homes in its historic districts, brick bungalows, two-flats and apartment buildings. Many larger homes still heat with boilers and radiators; bungalows typically have forced-air furnaces.</p>
-<p>That gives Austin two distinct kinds of service call: big radiator-heated homes where the boiler, venting and radiator balance matter most, and bungalows where an older furnace needs a careful safety check before another winter.</p>`,
-      },
-      {
-        h2: 'Common heating and cooling issues in Austin',
-        html: `<h3>Large homes with radiators</h3>
-<p>Boiler service, radiator balancing and safe venting keep large older homes warm. In a big house, the radiators farthest from the boiler are the first to go lukewarm when air, pressure or flow is off.</p>
-<h3>Bungalow furnaces</h3>
-<p>Older furnaces benefit from a safety check of the heat exchanger and venting before winter. We inspect the heat exchanger, test the flame and safety switches, and confirm the flue is drafting.</p>
-<h3>Repair-first approach</h3>
-<p>We show repair options first and recommend replacement only when a system is unsafe or no longer worth repairing.</p>`,
-      },
-      {
-        h2: 'How we decide between repair and replacement in Austin',
-        html: `<p>Safety comes first: a cracked heat exchanger, a failing vent or bypassed safety controls are reasons to stop. If the system is safe, we price the repair and compare it with the equipment’s age, condition and recent repair history. You see both numbers and decide. When replacement is the answer, new-system estimates are free and ask us about financing options. Working carbon monoxide alarms are a must in any home with gas heat. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
-      },
-      {
-        h2: 'Utilities and rebates in Austin',
-        html: peoplesGas('Austin', 'Large radiator-heated homes can use the hot-water or steam boiler rebates when a boiler is replaced; bungalows moving to a condensing furnace can use the furnace rebates.'),
-      },
-    ],
-    faqs: [
-      { q: 'Is it safe to keep running a very old furnace?', a: 'It can be, if the heat exchanger, venting and safety controls check out. A yearly safety check tells you.' },
-      { q: 'Do you repair boilers in large Austin homes?', a: 'Yes, both hot-water and steam. Boiler service, radiator balancing and venting checks keep large older homes warm.' },
-      { q: 'Will you tell me if a repair isn’t worth it?', a: 'Yes. We show repair options first and recommend replacement only when a system is unsafe or no longer worth repairing.' },
-      { q: "Do you service furnaces in Austin bungalows?", a: "Yes. Bungalows in Austin typically have forced-air furnaces, and we recommend a safety check of the heat exchanger and venting before winter." },
-      { q: "Do you work in Austin’s historic districts?", a: "Yes. Large Victorian and Queen Anne homes there often still heat with boilers and radiators, and we service both hot-water and steam systems." },
-      emergencyFaq('Austin'),
-    ],
-    nearbySlugs: ['humboldt-park', 'portage-park', 'chicago'],
-  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -1660,7 +1581,7 @@ ${glance('Norridge', [['The median Norridge home was built in 1962 (ACS data via
   },
 };
 
-/** All 38 area pages keyed by slug (must match business.serviceAreas). */
+/** Area page content keyed by slug (must match the areas with a page in business.serviceAreas). Austin and Humboldt Park removed 2026-12-28 (owner). */
 export const areaContent: Record<string, AreaContent> = {
   ...hub,
   ...northSide,

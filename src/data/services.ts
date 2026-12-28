@@ -256,7 +256,7 @@ export const services: Service[] = [
       { q: 'Should I repair or replace my furnace?', a: 'Repair usually makes sense when a furnace is under about 12–15 years old and one part has failed. Replacement deserves a look when it is 15–20+ years old, the heat exchanger is cracked, or repairs keep adding up. We show you what we found, and estimates on new systems are free.' },
       { q: 'Can I reset my furnace myself?', a: 'You can check the thermostat, the furnace power switch, the breaker and the filter. Don’t reset rollout switches, bypass safety switches or open the gas valve yourself; those trips mean something needs a technician’s diagnosis.' },
       { q: 'Which furnace brands do you repair?', a: `The brands common in Chicago homes, including ${BRANDS_SERVICED}.` },
-      { q: 'Which areas do you cover?', a: 'Chicago’s North, Northwest and West Sides and nearby suburbs, including Evanston, Skokie, Wilmette, Highland Park, Des Plaines, Arlington Heights, Schaumburg and Naperville.' },
+      { q: 'Which areas do you cover?', a: 'Chicago’s North, Northwest and West Sides (not Austin or Humboldt Park) and the north suburbs up to Ingleside, including Evanston, Skokie, Wilmette, Highland Park, Morton Grove, Des Plaines and Arlington Heights, plus Schaumburg and Naperville. We don’t take jobs south of downtown.' },
     ],
     related: ['furnace-installation', 'furnace-tune-up', 'carbon-monoxide-safety'],
   },

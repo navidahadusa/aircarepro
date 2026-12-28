@@ -7,12 +7,14 @@
 import { business, telHref } from '../data/business';
 import Icon from './Icon.astro';
 import ReviewsCarousel from './ReviewsCarousel.astro';
+import { googleRating } from '../data/reviews';
 interface Props { placement?: string }
 const { placement = 'reviews' } = Astro.props;
 ---
 <div class="reviews">
   <div>
-    <h2>Real reviews, on independent platforms</h2>
+    <h2>Rated {googleRating.value.toFixed(1)} on Google from {googleRating.count} reviews</h2>
+    <p class="g-rating"><a href={googleRating.url} target="_blank" rel="noopener" data-track="click_review_link" data-placement={`${placement}_rating`}><span aria-hidden="true">★★★★★</span> {googleRating.value.toFixed(1)} · {googleRating.count} Google reviews · read them on Google</a></p>
     <p>Reviews of {business.displayName} are written by customers on Google, Yelp and the BBB. We don’t edit, filter or write reviews, and we read and respond to every one.</p>
     <p>Had a visit from us? We’d appreciate an honest review, good or bad. It takes about 30 seconds and helps your neighbors choose an HVAC company. Questions about your service? Call <a href={telHref()} data-track="click_to_call" data-placement={placement}>{business.phoneDisplay}</a>.</p>
     {business.googleReviewUrl && (
@@ -25,7 +27,7 @@ const { placement = 'reviews' } = Astro.props;
     {business.reviewProfiles.map((p) => (
       <li class:list={['platform', { pending: !p.url }]}>
         {p.url ? (
-          <a href={p.url} rel="noopener" target="_blank"><strong>{p.platform}</strong><span>Read our reviews →</span></a>
+          <a href={p.url} rel="noopener" target="_blank" data-track="click_review_link" data-placement={`${placement}_${p.platform.toLowerCase()}`}><strong>{p.platform}</strong><span>{p.platform === 'Google' ? `${googleRating.value.toFixed(1)} ★ · ${googleRating.count} reviews →` : 'Read our reviews →'}</span></a>
         ) : (
           p.writeReviewUrl ? (
             <a href={p.writeReviewUrl} rel="noopener" target="_blank" data-track="click_review_link" data-placement={`${placement}_platform`}><strong>{p.platform}</strong><span>Write a review →</span></a>
@@ -43,6 +45,8 @@ const { placement = 'reviews' } = Astro.props;
 <style>
   .reviews { display: grid; gap: 2rem; grid-template-columns: 1.3fr 1fr; align-items: center; }
   @media (max-width: 860px) { .reviews { grid-template-columns: 1fr; } }
+  .g-rating a { font-weight: 800; text-decoration: none; }
+  .g-rating span { color: #b7791f; letter-spacing: 0.05em; }
   .platforms { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
   .platform > a, .platform > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); text-decoration: none; color: var(--text); }
   .platform > a:hover { border-color: var(--blue-500); box-shadow: var(--shadow); }

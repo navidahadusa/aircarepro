@@ -12,7 +12,7 @@ const company = [['Home', '/'], ['Services', '/services/'], ['24/7 Emergency', '
     <div class="container smap">
       <div><h2>Company</h2><ul>{company.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>
       {categories.map((c) => <div><h2><a href={`/${c.slug}/`}>{c.name}</a></h2><ul>{servicesIn(c.name).map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}</ul></div>)}
-      {[...areasByGroup()].map(([g, list]) => <div><h2>{g}</h2><ul>{list.map((a) => <li><a href={`/hvac-${a.slug}/`}>{a.name}</a></li>)}</ul></div>)}
+      {[...areasByGroup()].map(([g, list]) => <div><h2>{g}</h2><ul>{list.map((a) => <li>{a.page === false ? a.name : <a href={`/hvac-${a.slug}/`}>{a.name}</a>}</li>)}</ul></div>)}
       <div class="wide"><h2><a href="/blog/">Blog</a></h2><ul class="cols">{posts.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}</ul></div>
     </div>
   </section>

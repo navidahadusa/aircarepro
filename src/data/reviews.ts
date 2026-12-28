@@ -32,3 +32,14 @@ export const reviews: Review[] = [
   { author: 'Kenneth W.', stars: 5, date: '', source: 'Google', excerpt: true, text: 'They are a great company. They offer great and fast reliable service. They installed my air conditioner perfectly.' },
   { author: 'Brittani', stars: 5, date: '', source: 'Google', excerpt: true, text: 'This hvac company does excellent work! They are very transparent with what needs to be done. Very reliable. (Residential & commercial too).' },
 ];
+
+/**
+ * Real Google rating from the Business Profile API (gbp-report.mjs → seo-data branch gbp/latest.md).
+ * Update `value`, `count` and `asOf` from the latest snapshot; never round up or estimate (owner 2026-12-28: show the real rating).
+ */
+export const googleRating = {
+  value: 5,
+  count: 57,
+  asOf: '2026-12-27',
+  url: 'https://www.google.com/maps?cid=18088581127472759753',
+};

@@ -15,13 +15,16 @@ import ServiceCards from '../components/ServiceCards.astro';
 import TrustBlock from '../components/TrustBlock.astro';
 import FaqSection from '../components/FaqSection.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { business, type ServiceArea } from '../data/business';
+import { business, areaPages, type ServiceArea } from '../data/business';
+import { projects } from '../data/projects';
+import { googleRating, reviews } from '../data/reviews';
+import { Image } from 'astro:assets';
 import { serviceBySlug, type Service } from '../data/services';
 import { areaContent, serviceCitySlugs } from '../data/areaContent';
 import { buildServiceSchema } from '../lib/schema';
 
 export function getStaticPaths() {
-  return business.serviceAreas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+  return areaPages().map((area) => ({ params: { slug: area.slug }, props: { area } }));
 }
 const { area } = Astro.props as { area: ServiceArea };
 const content = areaContent[area.slug];
@@ -32,14 +35,14 @@ const isNeighborhood = Boolean(area.group?.startsWith('Chicago'));
 const place = isHub ? 'Chicago' : isNeighborhood ? `${area.name}, Chicago` : `${area.name}, IL`;
 const short = isHub ? 'Chicago' : area.name;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? business.url).toString();
-const bySlug = (slug: string) => business.serviceAreas.find((a) => a.slug === slug);
+const bySlug = (slug: string) => areaPages().find((a) => a.slug === slug);
 
 // Geographic neighbors (from the source page), then the rest of the same group.
 const nearby = content.nearbySlugs.map(bySlug).filter((a): a is ServiceArea => Boolean(a));
-const sameGroup = business.serviceAreas.filter(
+const sameGroup = areaPages().filter(
   (a) => a.group && a.group === area.group && a.slug !== area.slug && !content.nearbySlugs.includes(a.slug),
 );
-const otherGroups = [...new Set(business.serviceAreas.map((a) => a.group).filter(Boolean))].filter((g) => g !== area.group);
+const otherGroups = [...new Set(areaPages().map((a) => a.group).filter(Boolean))].filter((g) => g !== area.group);
 
 // Service+city pages: suburbs with their own pages link to them; Chicago neighborhoods link to the Chicago versions.
 const cityPagesSlug = (serviceCitySlugs as readonly string[]).includes(area.slug) ? area.slug : isNeighborhood ? 'chicago' : undefined;
@@ -66,6 +69,12 @@ const schema = buildServiceSchema({
   areas: [area],
 });
 const tocId = (i: number) => `local-${i + 1}`;
+// Towns we serve without their own page: shown on the page they merged into (owner 2026-12-28).
+const alsoCovers = business.serviceAreas.filter((a) => a.page === false && a.mergedInto === area.slug).map((a) => a.name);
+// Real jobs in this town (src/data/projects.ts): the proof that makes each city page its own.
+// Reviews that name the place in their own words (copied exactly from Google): Chicago pages only, since no review names a suburb yet.
+const localReviews = isHub || isNeighborhood ? reviews.filter((r) => /chicago/i.test(r.text)) : [];
+const localProjects = projects.filter((p) => p.areaHref === `/hvac-${area.slug}/` || (isHub && p.city.endsWith('Chicago')));
 ---
 
 <BaseLayout title={content.title} description={content.meta}>
@@ -77,6 +86,8 @@ const tocId = (i: number) => `local-${i + 1}`;
       <div>
         <h1>{content.h1}</h1>
         <p class="lead">{content.intro}</p>
+        {alsoCovers.length > 0 && <p class="also">This page also covers {alsoCovers.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>}
+        <p class="rating"><a href={googleRating.url} target="_blank" rel="noopener" data-track="click_review_link" data-placement={`area_${area.slug}_rating`}><span aria-hidden="true">★★★★★</span> {googleRating.value.toFixed(1)} on Google · {googleRating.count} reviews</a></p>
         <CallSmsCta placement={`area_${area.slug}`} />
         <ul class="badge-row"><li>NATE &amp; EPA 608</li><li>License #{business.licenseNumber}</li><li>BBB accredited</li></ul>
       </div>
@@ -122,6 +133,43 @@ const tocId = (i: number) => `local-${i + 1}`;
     </div>
   </section>
 
+  {localProjects.length > 0 && (
+    <section class="section" aria-labelledby="recent-work">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="recent-work">Recent work in {short}</h2>
+          <p>Real jobs, with the before and after photos from the day.</p>
+        </div>
+        <ul class="work" role="list">
+          {localProjects.map((p) => (
+            <li class="card">
+              <a href={`/projects/${p.slug}/`}>
+                <div class="pair">
+                  {p.before[0] && <Image src={p.before[0].src} alt={`Before: ${p.before[0].alt}`} widths={[320, 480]} sizes="(min-width: 960px) 14rem, 45vw" loading="lazy" />}
+                  {p.after[0] && <Image src={(p.after.find((x) => /new/i.test(x.alt)) ?? p.after[0]).src} alt={`After: ${(p.after.find((x) => /new/i.test(x.alt)) ?? p.after[0]).alt}`} widths={[320, 480]} sizes="(min-width: 960px) 14rem, 45vw" loading="lazy" />}
+                </div>
+                <strong>{p.title}</strong>
+                <span>{p.dateLabel} · {p.city}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {localReviews.length > 0 && (
+    <section class="section section-alt" aria-labelledby="local-reviews">
+      <div class="container">
+        <h2 id="local-reviews">What Chicago customers wrote on Google</h2>
+        <ul class="quotes" role="list">
+          {localReviews.map((r) => <li class="card"><blockquote><p>“{r.text}”</p><footer>{r.author} · {'★'.repeat(r.stars)} · Google</footer></blockquote></li>)}
+        </ul>
+        <p><a href={googleRating.url} target="_blank" rel="noopener" data-track="click_review_link" data-placement={`area_${area.slug}_reviews`}>Read all {googleRating.count} reviews on Google</a></p>
+      </div>
+    </section>
+  )}
+
   <section class="section section-alt">
     <div class="container">
       <div class="section-head">
@@ -156,7 +204,7 @@ const tocId = (i: number) => `local-${i + 1}`;
         {isHub && (
           <>
             <h2 class="mt">All Chicago neighborhoods</h2>
-            <ul class="pills" role="list">{business.serviceAreas.filter((a) => a.group?.startsWith('Chicago')).map((a) => <li><a href={`/hvac-${a.slug}/`}>{a.name}</a></li>)}</ul>
+            <ul class="pills" role="list">{areaPages().filter((a) => a.group?.startsWith('Chicago')).map((a) => <li><a href={`/hvac-${a.slug}/`}>{a.name}</a></li>)}</ul>
           </>
         )}
         <h2 class="mt">Also serving</h2>
@@ -186,5 +234,17 @@ const tocId = (i: number) => `local-${i + 1}`;
   .mt { margin-top: 2rem; }
   .mt-sm { margin-top: 1rem; }
   .pills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .also { font-weight: 600; }
+  .quotes { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .quotes blockquote { margin: 0; }
+  .quotes footer { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+  .rating a { font-weight: 800; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .rating span { color: #ffd166; }
+  .rating span { letter-spacing: 0.05em; }
+  .work { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 24rem)); }
+  .work a { display: grid; gap: 0.4rem; text-decoration: none; color: inherit; }
+  .work .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+  .work img { width: 100%; height: 9rem; object-fit: cover; border-radius: var(--radius-sm); }
+  .work span { color: var(--muted); font-size: 0.9rem; }
   .pills a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--blue-50); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
 </style>

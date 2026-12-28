@@ -19,6 +19,9 @@ RedirectMatch 301 ^/(contact-us|contactus|get-in-touch)/?$ /contact/
 RedirectMatch 301 ^/(book|book-now|booking|schedule|schedule-service|appointment)/?$ /free-estimate/
 RedirectMatch 301 ^/(hvac-services|our-services)/?$ /services/
 RedirectMatch 301 ^/(emergency|24-7|emergency-service|emergency-hvac-service)/?$ /emergency-hvac/
+# Area pages removed (owner 2026-12-28: no jobs in Austin or Humboldt Park)
+RedirectMatch 301 ^/hvac-austin/?$ /hvac-chicago/
+RedirectMatch 301 ^/hvac-humboldt-park/?$ /hvac-chicago/
 RedirectMatch 404 ^/(wp-admin|wp-includes|wp-json)(/.*)?$
 RedirectMatch 404 ^/wp-content/(plugins|themes|upgrade|cache)/.*$
 <FilesMatch "^(wp-config\.php|readme\.html|license\.txt|\.user\.ini|error_log)$">

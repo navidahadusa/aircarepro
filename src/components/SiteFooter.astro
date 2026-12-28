@@ -52,7 +52,7 @@ const year = new Date().getFullYear();
     {[...areasByGroup()].map(([group, areas]) => (
       <div>
         <h3>{group}</h3>
-        <ul>{areas.map((a) => <li><a href={`/hvac-${a.slug}/`}>{a.name}</a></li>)}</ul>
+        <ul>{areas.map((a) => <li>{a.page === false ? a.name : <a href={`/hvac-${a.slug}/`}>{a.name}</a>}</li>)}</ul>
       </div>
     ))}
   </div>

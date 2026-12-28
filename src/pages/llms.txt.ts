@@ -4,7 +4,7 @@
  * Only verified facts from business.ts; no prices, response times or ratings.
  */
 import type { APIRoute } from 'astro';
-import { business } from '../data/business';
+import { business, areaPages } from '../data/business';
 import { categories, servicesIn } from '../data/services';
 import { getPosts } from '../data/blog';
 
@@ -18,9 +18,9 @@ export const GET: APIRoute = async () => {
     '',
     `- Phone (calls and texts, 24/7): ${business.phoneDisplay}`,
     `- Website: ${base}/`,
-    `- Online booking: through the website (Housecall Pro)`,
+    `- Online booking: ${business.bookingUrl}`,
     `- Email: ${business.email}`,
-    `- Service area: ${business.serviceAreas.map((a) => a.name).join(', ')}`,
+    `- Service area: Chicago North, Northwest and West Sides (not Austin or Humboldt Park) and the north suburbs up to Ingleside, plus Schaumburg and Naperville (nothing south of downtown): ${business.serviceAreas.map((a) => a.name).join(', ')}`,
     `- Credentials: ${business.credentials.join('; ')}`,
     `- Brands serviced: ${business.brandsServiced.join(', ')}`,
     ...(business.financingPartner ? [`- Financing: through ${business.financingPartner}, subject to credit approval`] : []),
@@ -37,7 +37,7 @@ export const GET: APIRoute = async () => {
     '',
     ...categories.flatMap((c) => [`## ${c.name}`, ...servicesIn(c.name).map((s) => `- [${s.name}](${base}/${s.slug}/)`), '']),
     '## Areas',
-    ...business.serviceAreas.map((a) => `- [HVAC in ${a.name}](${base}/hvac-${a.slug}/)`),
+    ...areaPages().map((a) => `- [HVAC in ${a.name}](${base}/hvac-${a.slug}/)`),
     '',
     '## Homeowner guides',
     ...posts.slice(0, 40).map((p) => `- [${p.data.title}](${base}/${p.id}/)`),
