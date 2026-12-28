@@ -83,6 +83,11 @@ export default function SettingsPage() {
           <label>Invoice due in (days, 0 = on receipt)<input inputMode="numeric" value={s.invoice_due_days ?? 0} onChange={num('invoice_due_days')} /></label>
         </div>
         <div className="card grid">
+          <h2 className="wide">Zelle</h2>
+          <p className="hint wide">Shown on the customer's invoice page after they sign, with the balance and the invoice number for the memo. Leave empty to hide it.</p>
+          <label className="wide">Zelle email for the business account<span className="hint">The email that receives Zelle into the business checking account.</span><input type="email" value={s.zelle_handle ?? ''} onChange={set('zelle_handle')} placeholder="name@example.com" /></label>
+        </div>
+        <div className="card grid">
           <h2 className="wide">Financing (Wisetack)</h2>
           <p className="hint wide">Shown on the customer's invoice page when the balance is at or above the minimum. Leave the link empty to hide financing everywhere.</p>
           <label className="wide">Wisetack Prequal Link<span className="hint">Wisetack merchant portal → Account settings → Merchant information → copy the Prequal Link.</span><input type="url" value={s.financing_url ?? ''} onChange={set('financing_url')} placeholder="https://…" /></label>
