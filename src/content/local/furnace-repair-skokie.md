@@ -52,3 +52,5 @@
 
 <h2>Furnace Repair cost in Skokie</h2>
 <p>The cost of a furnace repair depends on which part failed, whether it&#x27;s on our van or needs to be ordered, the furnace&#x27;s brand and age, and whether the problem is a simple component or a deeper issue like a cracked heat exchanger. Before we do any work, our technician explains exactly what failed and gives you your options in writing, so there are no surprises. If a furnace is old and the repair is major, we&#x27;ll also show you what a replacement would look like so you can make the decision that makes sense for your home and budget.</p>
+
+<p>Recent Skokie job: <a href="/projects/furnace-inducer-motor-flue-pipe-replacement-skokie/">furnace inducer motor and flue pipe replacement</a> (December 28, 2026).</p>

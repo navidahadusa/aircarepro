@@ -39,14 +39,16 @@ const schema = {
         <div><dt>Crew</dt><dd>The {business.displayName} team</dd></div>
       </dl>
 
-      <h2>Before</h2>
+      <h2>{p.after.length > 0 ? 'Before' : 'Photos from the job'}</h2>
       <div class="project-photos">
         {p.before.map((ph) => <figure><Image src={ph.src} alt={ph.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 100vw, 33vw" quality={55} loading="lazy" /><figcaption>{ph.alt}</figcaption></figure>)}
       </div>
+      {p.after.length > 0 && (<>
       <h2>After</h2>
       <div class="project-photos">
         {p.after.map((ph) => <figure><Image src={ph.src} alt={ph.alt} widths={[360, 560, 800]} sizes="(max-width: 700px) 100vw, 33vw" quality={55} loading="lazy" /><figcaption>{ph.alt}</figcaption></figure>)}
       </div>
+      </>)}
 
       {p.video && (
         <figure class="project-video">

@@ -170,6 +170,16 @@ If your boiler keeps losing pressure or you see green crust and rust on its fitt
 
 Boiler repair and boiler pipe replacement in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
 
+## Post · Tue Dec 29 · Project page (owner rule 2026-12-15, posted the same day as the page) · Keywords: furnace inducer motor replacement, furnace repair Skokie · Button: Learn more → https://aircareprohvac.com/projects/furnace-inducer-motor-flue-pipe-replacement-skokie/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-29.jpg`
+Furnace fan runs but the burners never light? Sometimes it's the inducer motor, the small fan that has to move air before the furnace is allowed to start.
+
+In Skokie we replaced the inducer motor on a Luxaire gas furnace. The old one came out with its wheel packed with dust. The flue pipe from the furnace to the chimney had rust around its edge and seams, so we replaced that too.
+
+The flue pipe carries the furnace exhaust out of the house, so rust or gaps there are worth having checked.
+
+Furnace repair in Skokie, Evanston, Lincolnwood and across Chicago, 24/7. We find the cause first and give you the price before any work starts.
+
 ## Post · Wed Dec 30 · Project page (owner rule 2026-12-15) · Keywords: AC replacement Chicago, AC installation Lincoln Park · Button: Learn more → https://aircareprohvac.com/projects/ac-installation-lincoln-park/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-12-30.jpg`
 AC on the roof and near the end of its life? Here's how a rooftop replacement went in Lincoln Park.
