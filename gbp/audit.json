@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T23:15:35.883Z",
-  "today": "2026-12-28",
+  "generatedAt": "2026-12-29T20:40:16.033Z",
+  "today": "2026-12-29",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2478,7 +2478,7 @@
   "posts": [
     {
       "date": "2026-12-28",
-      "state": "PROCESSING",
+      "state": "LIVE",
       "summary": "Furnace runs for two minutes, then shuts off? That's what a homeowner in Skokie called us about this month.\n\nThe blower ",
       "cta": "https://aircareprohvac.com/furnace-short-cycling/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2597,5 +2597,5 @@
       "cta": "https://aircareprohvac.com/carbon-monoxide-safety-tips/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     }
   ],
-  "mediaCount": 200
+  "mediaCount": 201
 }
