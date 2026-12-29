@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-28)
+# Google Analytics 4 snapshot (2026-12-29)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 132 | 171 |
-| totalUsers | 106 | 122 |
-| newUsers | 106 | 124 |
-| engagedSessions | 41 | 68 |
-| screenPageViews | 177 | 349 |
+| sessions | 127 | 177 |
+| totalUsers | 103 | 126 |
+| newUsers | 103 | 128 |
+| engagedSessions | 39 | 70 |
+| screenPageViews | 170 | 357 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -31,10 +31,10 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 79 | 0 |
-| Organic Search | 39 | 0 |
+| Direct | 74 | 0 |
+| Organic Search | 40 | 0 |
 | Paid Search | 6 | 0 |
-| Organic Social | 5 | 0 |
+| Organic Social | 4 | 0 |
 | AI Assistant | 2 | 0 |
 | Referral | 1 | 0 |
 
@@ -42,7 +42,7 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 76 | 0 |
+| / | 72 | 0 |
 | /instant-price | 8 | 0 |
 | /no-heat-christmas-eve | 5 | 0 |
 | /boiler-losing-pressure | 4 | 0 |
@@ -53,12 +53,12 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | (not set) | 2 | 0 |
 | /about | 2 | 0 |
 | /boiler-leaking-water | 2 | 0 |
-| /boiler-repair | 2 | 0 |
 | /furnace-flame-sensor-clean-or-replace | 2 | 0 |
 | /projects/water-heater-leak-repair-skokie | 2 | 0 |
 | /boiler-making-noise | 1 | 0 |
 | /boiler-not-heating | 1 | 0 |
 | /boiler-pressure-relief-valve-dripping | 1 | 0 |
+| /boiler-repair | 1 | 0 |
 | /boiler-replacement-cost-chicago | 1 | 0 |
 | /condensate-pump-not-working | 1 | 0 |
 | /contact | 1 | 0 |
@@ -67,8 +67,8 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | City | Sessions |
 |---|---|
-| Chicago | 36 |
-| (not set) | 18 |
+| Chicago | 35 |
+| (not set) | 16 |
 | Council Bluffs | 16 |
 | Warsaw | 10 |
 | Moses Lake | 3 |
@@ -77,17 +77,17 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | Dallas | 2 |
 | Delhi | 2 |
 | Lahore | 2 |
-| Las Vegas Valley | 2 |
 | Mumbai | 2 |
 | Ann Arbor | 1 |
 | Atlanta | 1 |
 | Austin | 1 |
+| Bengaluru | 1 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| mobile | 71 |
-| desktop | 59 |
+| mobile | 68 |
+| desktop | 57 |
 | tablet | 2 |
 

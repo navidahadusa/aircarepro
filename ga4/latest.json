@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-28T22:46:31.058Z",
+  "generatedAt": "2026-12-29T20:12:55.803Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 132,
-      "totalUsers": 106,
-      "newUsers": 106,
-      "engagedSessions": 41,
-      "screenPageViews": 177,
+      "sessions": 127,
+      "totalUsers": 103,
+      "newUsers": 103,
+      "engagedSessions": 39,
+      "screenPageViews": 170,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 171,
-      "totalUsers": 122,
-      "newUsers": 124,
-      "engagedSessions": 68,
-      "screenPageViews": 349,
+      "sessions": 177,
+      "totalUsers": 126,
+      "newUsers": 128,
+      "engagedSessions": 70,
+      "screenPageViews": 357,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        79,
+        74,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        39,
+        40,
         0
       ]
     },
@@ -54,7 +54,7 @@
         "Organic Social"
       ],
       "vals": [
-        5,
+        4,
         0
       ]
     },
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        76,
+        72,
         0
       ]
     },
@@ -179,15 +179,6 @@
     },
     {
       "dims": [
-        "/boiler-repair"
-      ],
-      "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
         "/furnace-flame-sensor-clean-or-replace"
       ],
       "vals": [
@@ -233,6 +224,15 @@
     },
     {
       "dims": [
+        "/boiler-repair"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
         "/boiler-replacement-cost-chicago"
       ],
       "vals": [
@@ -265,7 +265,7 @@
         "Chicago"
       ],
       "vals": [
-        36
+        35
       ]
     },
     {
@@ -273,7 +273,7 @@
         "(not set)"
       ],
       "vals": [
-        18
+        16
       ]
     },
     {
@@ -342,14 +342,6 @@
     },
     {
       "dims": [
-        "Las Vegas Valley"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
         "Mumbai"
       ],
       "vals": [
@@ -379,6 +371,14 @@
       "vals": [
         1
       ]
+    },
+    {
+      "dims": [
+        "Bengaluru"
+      ],
+      "vals": [
+        1
+      ]
     }
   ],
   "devices": [
@@ -387,7 +387,7 @@
         "mobile"
       ],
       "vals": [
-        71
+        68
       ]
     },
     {
@@ -395,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        59
+        57
       ]
     },
     {
