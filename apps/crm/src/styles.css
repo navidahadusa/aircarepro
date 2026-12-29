@@ -404,7 +404,3 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
 .public .finance { border-left: 4px solid var(--brand, #12305a); }
 .public .finance h2 { margin-top: 0; }
 .public .fin-note { margin: -.25rem 0 .5rem; color: var(--brand, #12305a); font-weight: 600; }
-.tech-guide summary { cursor: pointer; }
-.tech-guide ol { margin: 0.75rem 0 0; padding-left: 1.25rem; }
-.tech-guide li { margin-bottom: 0.4rem; line-height: 1.45; }
-.tech-guide ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
