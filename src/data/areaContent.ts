@@ -413,7 +413,7 @@ ${glance('Lincoln Park', [
   'andersonville-edgewater': {
     h1: '24-Hour HVAC Service in Edgewater & Andersonville: Boiler, Furnace & AC Repair',
     title: '24-Hour HVAC Service in Edgewater & Andersonville',
-    meta: '24-hour HVAC service in Edgewater and Andersonville: boiler, radiator, furnace and AC repair in Edgewater Glen and Lakewood Balmoral, nights and holidays.',
+    meta: '24-hour HVAC service in Edgewater and Andersonville: boiler, furnace and AC repair and heat pump maintenance, nights and holidays. Prices before any work.',
     intro: `${business.displayName} repairs and installs heating and cooling systems in Andersonville and Edgewater, including Edgewater Glen and Lakewood Balmoral. Large older homes with hot-water boilers, two-flats with one warm unit and one cold one, and central air that is reaching replacement age are the jobs we see most.`,
     sections: [
       {
