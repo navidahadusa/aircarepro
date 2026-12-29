@@ -128,6 +128,7 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 20)
 
+- 2026-12-29 PROCESSING: Furnace fan runs but the burners never light? Sometimes it's the inducer motor, the small fan that has to move air befor
 - 2026-12-28 LIVE: Furnace runs for two minutes, then shuts off? That's what a homeowner in Skokie called us about this month.
 
 The blower 
@@ -177,9 +178,6 @@ Look at the thermostat, the boiler's power
 
 Forced-air heat dries a house ou
 - 2026-12-02 LIVE: Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flat
-- 2026-11-30 LIVE: Heating season is carbon monoxide season. Is your CO alarm working?
-
-CO has no smell and no color. Illinois requires a w
 
 ## Reviews (57) · without reply: 0
 
@@ -301,5 +299,4 @@ CO has no smell and no color. Illinois requires a w
 
 
 ## Actions this run
-- post: none scheduled for 2026-12-29
-- photo: uploaded public/gbp/photos/spacepak-fan-coil-unit-on-van.jpg
+- post: published 2026-12-29 early on 2026-12-29 (PROCESSING)
