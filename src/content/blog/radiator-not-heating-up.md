@@ -47,7 +47,7 @@ If you're not sure, our guide on [steam vs. hot-water boilers](/steam-vs-hot-wat
 
 **3. Make sure the valve is open.** The valve at the radiator can get turned off by accident or seize after summer. If it won't turn, don't force it.
 
-**4. Feel the radiator.** Cold at the top means air. Cold at the bottom and warm at the top usually means sludge settled inside. That needs a flush, not more bleeding.
+**4. Feel the radiator.** Cold at the top means air. Cold at the bottom and warm at the top usually means sludge settled inside. That needs a flush, not more bleeding: see [flushing a boiler system](/flush-boiler-system/).
 
 ### Why is my radiator not heating up after bleeding?
 

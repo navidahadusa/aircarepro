@@ -104,3 +104,9 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 | 6 project pages, 4 posts, /instant-price/, /service-areas/ | Weekly audit: meta descriptions over 160 | Project pages get a short `meta` (lead unchanged); 4 post descriptions and 2 page metas trimmed; 0 over 160 now | 2027-01-11 |
 | /instant-price/ | Weekly audit medium: 2 images without alt | Alt text added to the complete-system images | 2027-01-04 audit |
 | /hot-water-heater-replacement-chicago/ (new) | Autocomplete: hot water heater replacement (cost) chicago, permit, how long to install | Daily article; linked from the Skokie water heater project | 2027-01-11 |
+
+## 2026-12-29 (Elena Brooks, Maya Lin)
+| Page | Data | Change | Check on |
+|---|---|---|---|
+| /hvac-andersonville-edgewater/ | GSC 28d: "24 hour hvac service edgewater" 79 impr pos 56.3; "heat pump maintenance in edgewater" 66 impr pos 49.7 | Meta now names heat pump maintenance (title/H1 already lead with 24-hour HVAC service; heat pump FAQ already on the page) | 2027-01-12 |
+| /flush-boiler-system/ (new) | Autocomplete: flush boiler system, flush system before new boiler, how often / cost | Daily article; linked from /radiator-not-heating-up/ and /air-in-boiler-system/ | 2027-01-12 |
