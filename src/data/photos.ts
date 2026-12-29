@@ -74,6 +74,11 @@ import waterHeaterAfter from '../assets/photos/jobs/water-heater-new-flex-connec
 import spacepakOnVan from '../assets/photos/jobs/spacepak-fan-coil-unit-on-van.jpg';
 import furnaceOpenGasValve from '../assets/photos/jobs/lennox-furnace-opened-gas-valve-repair.jpg';
 import newGasValve from '../assets/photos/jobs/new-resideo-gas-valve-lennox-furnace.jpg';
+// Owner's Skokie job 2026-12-28 (inducer motor + flue pipe replacement), sent 2026-12-28; resized, location data removed
+import skInducerDusty from '../assets/photos/jobs/skokie-inducer-motor-dusty-wheel.jpg';
+import skOldFlue from '../assets/photos/jobs/skokie-old-flue-pipe-rust.jpg';
+import skChimneyLiner from '../assets/photos/jobs/skokie-chimney-liner-flue-removed.jpg';
+import skLuxaire from '../assets/photos/jobs/skokie-luxaire-furnace.jpg';
 import oldGasValve from '../assets/photos/jobs/old-honeywell-gas-valve-removed.jpg';
 import blowerMotorSkokie from '../assets/photos/jobs/furnace-blower-motor-removed-skokie.jpg';
 import lsqOldFurnace from '../assets/photos/jobs/old-furnace-removed-lincoln-square.jpg';
@@ -152,6 +157,10 @@ export const photos = {
   lsq2GasFlue: { src: lsq2GasFlue, alt: 'Second new furnace in the Lincoln Square building with its gas line and drip leg connected and the flue pipe to the vent' },
   lsq2VentDuct: { src: lsq2VentDuct, alt: 'Vent pipe and supply duct connected on top of the second new furnace in the Lincoln Square building' },
   lsq2Flame: { src: lsq2Flame, alt: 'Blue burner flame visible through the viewport of the second new Goodman furnace after startup, Lincoln Square' },
+  skInducerDusty: { src: skInducerDusty, alt: 'Old furnace inducer motor taken out of a Luxaire furnace in Skokie, its blower wheel caked with dust, next to the open burner compartment and gas valve' },
+  skOldFlue: { src: skOldFlue, alt: 'The old flue pipe from the same Skokie furnace seen from above, with rust around its edge and seams' },
+  skChimneyLiner: { src: skChimneyLiner, alt: 'The chimney liner opening in the basement wall in Skokie, with the old flue pipe taken off' },
+  skLuxaire: { src: skLuxaire, alt: 'The Luxaire gas furnace in a Skokie basement, with a PVC drain line across the top and a Honeywell electronic air cleaner beside it' },
   oldGasValve: { src: oldGasValve, alt: 'The old Honeywell gas valve taken off the Lennox furnace in Lincolnwood, set in the box of the replacement part' },
   boilerRepipeAssembly: { src: boilerRepipeAssembly, alt: 'New copper near-boiler piping brazed and assembled ahead of time for a full hot-water boiler repipe in Lincolnwood' },
   drainingExpansionTank: { src: drainingExpansionTank, alt: 'Technician draining a hot-water boiler system at the expansion tank before a full repipe of the corroded boiler piping in Lincolnwood' },

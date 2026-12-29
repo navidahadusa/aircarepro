@@ -35,6 +35,56 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'furnace-inducer-motor-flue-pipe-replacement-skokie',
+    meta: 'Furnace inducer motor and flue pipe replaced on a Luxaire furnace in Skokie, IL, on December 28, 2026. Photos of the old inducer and the rusted flue pipe.',
+    title: 'Furnace Inducer Motor and Flue Pipe Replacement in Skokie',
+    description: 'On December 28, 2026 we replaced the inducer motor and the flue pipe on a Luxaire gas furnace in Skokie, IL. Photos of the dust-caked old inducer, the rusted old flue pipe and the chimney connection.',
+    city: 'Skokie',
+    area: 'Skokie, IL (north suburbs of Chicago)',
+    areaHref: '/hvac-skokie/',
+    date: '2026-12-28',
+    dateLabel: 'December 28, 2026',
+    service: { name: 'Furnace repair', href: '/furnace-repair-skokie/' },
+    before: [photos.skInducerDusty, photos.skOldFlue, photos.skChimneyLiner, photos.skLuxaire],
+    after: [],
+    gbpPostDate: '2026-12-29',
+    related: [
+      { name: 'Furnace repair in Skokie', href: '/furnace-repair-skokie/' },
+      { name: 'HVAC service in Skokie', href: '/hvac-skokie/' },
+      { name: 'Furnace clicking but not turning on', href: '/furnace-clicking-but-not-turning-on/' },
+    ],
+    html: `
+<h2>The job</h2>
+<p>On December 28, 2026 we worked on a Luxaire gas furnace in a basement in Skokie. We replaced two parts: the inducer motor and the flue pipe that carries the furnace exhaust to the chimney.</p>
+
+<h2>What we found</h2>
+<p>The first photo is the old inducer motor after it came off the furnace. Its blower wheel is caked with dust and lint, packed between the blades. Behind it you can see the open burner compartment, the opening where the inducer mounts, and the gas valve and wiring below.</p>
+<p>The second photo is the old flue pipe seen from above, with rust around its edge and seams. The third is the chimney liner opening in the basement wall, with the old pipe taken off, ready for the new connection.</p>
+
+<h2>What we did</h2>
+<ul>
+<li>Removed the old inducer motor and installed a new one in its place.</li>
+<li>Took out the old flue pipe and put in new flue pipe from the furnace to the chimney connection.</li>
+</ul>
+<p>We didn't get photos after the new parts went in on this job. The before photos show what came out.</p>
+
+<h2>What the inducer motor does</h2>
+<p>On most gas furnaces, the inducer is the small fan that starts first when the thermostat calls for heat. It pulls air through the burners and pushes the exhaust out through the flue pipe. The furnace checks that the inducer is running and moving air before it lets the burners light. When the inducer is worn out or can't move enough air, the furnace won't start, even though the thermostat is calling for heat. A clicking sound with no flame can be part of that: see our guide to a <a href="/furnace-clicking-but-not-turning-on/">furnace clicking but not turning on</a>.</p>
+<p>Signs the inducer may be the problem:</p>
+<ul>
+<li>A hum, rattle or grinding from the small motor near the top of the furnace when the heat starts.</li>
+<li>The inducer runs, but the burners never light and the furnace tries again a few minutes later.</li>
+<li>Nothing at all from the inducer when the thermostat calls for heat.</li>
+</ul>
+
+<h2>Why the flue pipe matters</h2>
+<p>The flue pipe carries combustion gases, including carbon monoxide, from the furnace to the chimney. Rust and gaps in that pipe are not something to wait on. If your furnace's flue pipe is rusted or loose at its joints, have it looked at, and make sure you have a working carbon monoxide detector. More on our <a href="/carbon-monoxide-safety/">carbon monoxide safety</a> page.</p>
+
+<h2>Furnace not starting in Skokie?</h2>
+<p>If your furnace runs its fan but never lights, or you can see rust on the pipe between the furnace and the chimney, call or text us any time, day or night, or book a <a href="/furnace-repair-skokie/">furnace repair in Skokie</a> online. We find the cause first and you get the price before any work starts.</p>
+`,
+  },
+  {
     slug: 'emergency-furnace-replacement-lincoln-square',
     meta: 'Sunday emergency furnace replacement in a Lincoln Square building, Chicago: the first of 8 units. Before and after photos of the work.',
     title: 'Furnace Replacements in a Lincoln Square Building, Chicago',
