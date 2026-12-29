@@ -197,6 +197,22 @@ export default function InvoiceDetail({ id }: { id: string }) {
           <p className="hint">Message preview: {text}</p>
         </div>
       )}
+      {inv.status !== 'void' && inv.status !== 'paid' && (
+        <div className="card noprint">
+          <h2>Take payment at the customer’s home</h2>
+          <Help>Card payments go through QuickBooks, so card numbers never touch the CRM. When the payment goes through, this invoice is marked paid within a few minutes.</Help>
+          {inv.payment_link ? (
+            <>
+              <p><b>Type in the card:</b> open the payment page on your phone and let the customer enter their card (or Apple Pay / Google Pay) themselves.</p>
+              <div className="row"><a className="btn" href={inv.payment_link} target="_blank" rel="noopener">Open card payment page</a></div>
+            </>
+          ) : (
+            <p className="notice">No QuickBooks payment page yet: create the invoice in QuickBooks above first (the customer needs an email on file).</p>
+          )}
+          <p><b>Tap to Pay:</b> in the QuickBooks app on your iPhone, open Menu → Sales → <b>Invoice payment</b>, pick {inv.qbo_doc_number || inv.qbo_id ? `invoice ${inv.qbo_doc_number || inv.qbo_id}` : 'this invoice'} for {cust ? customerName(cust) : 'the customer'}, and let the customer tap their card or phone. (One-time setup: QuickBooks app → Menu → gear → Tap to Pay on iPhone → Enable.)</p>
+          <p className="hint">Cash, check or Zelle: record it under Payments on this page.</p>
+        </div>
+      )}
 
       <div className="card pay-card">
         <h2>Payments {inv.status === 'partial' && <span className="pill i-sent">partly paid</span>}</h2>
