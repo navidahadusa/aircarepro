@@ -66,10 +66,14 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .pre-footer { background: var(--orange-50); border-top: 1px solid #f6d6c0; }
+  .pre-footer { background: linear-gradient(120deg, #9a3412 0%, var(--cta) 100%); color: #fff; }
+  .pre-footer :global(h2), .pre-footer :global(p) { color: #fff; }
+  .pre-footer :global(.btn-primary) { background: #fff; color: var(--ink, #0a1a33); }
+  .pre-footer :global(.btn-secondary) { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.7); }
   .pf-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding-block: 2rem; }
-  .pf-inner h2 { margin: 0 0 0.25rem; } .pf-inner p { margin: 0; color: var(--muted); }
-  .site-footer { background: var(--navy-900); color: #b9c9da; font-size: 0.92rem; padding-top: 3rem; }
+  .pf-inner h2 { margin: 0 0 0.25rem; color: #fff; } .pf-inner p { margin: 0; color: #fff4ec; }
+  .pf-inner { padding-block: 3rem; }
+  .site-footer { background: var(--ink, #0a1a33); border-top: 6px solid transparent; border-image: repeating-linear-gradient(90deg, var(--brand-sky) 0 33.3%, #fff 33.3% 66.6%, var(--brand-sky) 66.6% 100%) 6; color: #b9c9da; font-size: 0.92rem; padding-top: 3rem; }
   .site-footer a { color: #e3ecf5; text-decoration: none; }
   .site-footer a:hover { text-decoration: underline; color: #fff; }
   .site-footer h3 { color: #fff; font-size: 1rem; margin-bottom: 0.6rem; }

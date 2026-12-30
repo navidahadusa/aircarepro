@@ -170,3 +170,48 @@ p { margin: 0 0 1rem; }
 /* Secondary CTAs on dark heroes: outline so Call stays the primary action (Chloe) */
 .hero .cta .btn-secondary, .post-hero .btn-secondary { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.55); }
 .hero .cta .btn-secondary:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+
+/* ======================================================================================================
+   "North Shore" site-wide visual layer (owner approved 2026-12-30: 100% new look, same content and colors).
+   Chloe Vance + Sophia Reynolds. 8-point spacing, modular type, warm canvas, layered depth, soft ambient
+   shadows, light micro-interactions. Page templates keep their markup; this layer restyles shared classes.
+   ====================================================================================================== */
+:root {
+  --canvas: #f5f2ec; --paper: #fffdf9; --line: #e2dcd0; --ink: #0a1a33;
+  --surface-alt: var(--paper);
+  --border: #e2dcd0;
+  --radius: 20px; --radius-sm: 12px;
+  --shadow: 0 1px 1px rgb(10 26 51 / 0.04), 0 6px 18px rgb(10 26 51 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(10 26 51 / 0.05), 0 22px 50px rgb(10 26 51 / 0.12);
+}
+body { background: var(--canvas); }
+h1, h2, h3 { letter-spacing: -0.03em; }
+h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); line-height: 1.02; }
+h2 { font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.6rem); line-height: 1.06; }
+.section { padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem); }
+.section-alt { background: var(--paper); }
+.section-dark { background: var(--ink); }
+.section-head { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+
+/* Dark page heroes: navy with a soft sky glow and the Chicago-flag stripe along the bottom */
+.hero, .post-hero { background: var(--navy-900); isolation: isolate; }
+.hero::before, .post-hero::before { content: ""; position: absolute; right: -15%; bottom: -45%; width: 65vw; height: 65vw; border-radius: 50%; background: radial-gradient(closest-side, rgb(65 182 230 / 0.2), transparent); z-index: 0; pointer-events: none; }
+.hero::after, .post-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--brand-sky) 0 33.3%, #fff 33.3% 66.6%, var(--brand-sky) 66.6% 100%); z-index: 1; }
+.post-hero { position: relative; overflow: hidden; }
+.post-hero > * { position: relative; z-index: 1; }
+.hero h1, .post-hero h1 { letter-spacing: -0.045em; line-height: 0.98; }
+.hero-grid { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem); }
+
+/* Cards, photos, buttons */
+.card { background: var(--paper); border-color: var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 1.2rem + 1vw, 2rem); box-shadow: var(--shadow); transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+@media (hover: hover) { a.card:hover, .card:has(> a:only-child):hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); } }
+.photo { border-radius: var(--radius); box-shadow: var(--shadow-lift); }
+.btn { border-radius: 12px; }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
+.btn-secondary { background: var(--paper); }
+.note { border-radius: var(--radius-sm); }
+.ruled a { transition: padding 160ms var(--ease-out); }
+@media (hover: hover) { .ruled a:hover { padding-left: 0.6rem; } }
+.icon-tile { border-radius: 14px; background: var(--canvas); }
+.license-ribbon { background: var(--paper); }
+::selection { background: #ffd9b8; color: var(--ink); }
