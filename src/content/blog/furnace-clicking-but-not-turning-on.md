@@ -73,3 +73,5 @@ Don't bypass the pressure switch or any other safety switch to make it run. They
 We watch the furnace through its start-up to see exactly where it stops, read the code, test the inducer and measure the draft at the pressure switch, check the vent, intake and condensate drain, test the ignitor and the gas valve, and measure the gas pressure. Then you get what we found and the price before any work starts.
 
 Furnace clicking but not turning on? Call or text us any time, day or night, or book a [furnace repair](/furnace-repair/) visit online. We serve Chicago and the nearby suburbs.
+
+If the furnace's light code points to the pressure switch, see [furnace pressure switch error: why the furnace won't light](/furnace-pressure-switch-error/).

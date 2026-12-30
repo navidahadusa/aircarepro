@@ -32,6 +32,7 @@ Not: salesy, cute, alarmist, corporate, "luxury".
 - Seasonal hero (one sentence, owner 2026-12-28): "Chicago furnace and boiler repair, day or night." (Nov–Feb) · "Furnace, boiler and AC service from one Chicago crew." (rest of year)
 - Sign-off line: "Chicago Aircare Pro. One crew for both seasons."
 - Short boilerplate (25 words): "Chicago Aircare Pro repairs and installs furnaces, boilers and air conditioners for Chicago-area homes, with calls and texts answered 24/7 and prices before any work."
+- Service-area line (owner 2026-12-28; say where we work, never where we don't): "Chicago's North, Northwest and West Sides and the north suburbs up to Ingleside, plus the northwest suburbs, Schaumburg and Naperville." Short form: "Chicago and the north and northwest suburbs."
 - Long boilerplate (60 words): "Chicago Aircare Pro is a licensed Chicago heating and cooling company (City of Chicago License #3065598) serving homeowners and landlords across the city and the north and northwest suburbs. NATE-certified technicians repair and install furnaces, steam and hot-water boilers, air conditioners and heat pumps. Every visit starts with a diagnosis, and customers see their options and prices before any work. Calls and texts are answered 24/7."
 Never use: "best", "#1", "cheapest", "guaranteed", response times, prices, the service call fee, or the founder's name.
 

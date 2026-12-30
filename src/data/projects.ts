@@ -69,7 +69,7 @@ export const projects: Project[] = [
 <p>We didn't get photos after the new parts went in on this job. The before photos show what came out.</p>
 
 <h2>What the inducer motor does</h2>
-<p>On most gas furnaces, the inducer is the small fan that starts first when the thermostat calls for heat. It pulls air through the burners and pushes the exhaust out through the flue pipe. The furnace checks that the inducer is running and moving air before it lets the burners light. When the inducer is worn out or can't move enough air, the furnace won't start, even though the thermostat is calling for heat. A clicking sound with no flame can be part of that: see our guide to a <a href="/furnace-clicking-but-not-turning-on/">furnace clicking but not turning on</a>.</p>
+<p>On most gas furnaces, the inducer is the small fan that starts first when the thermostat calls for heat. It pulls air through the burners and pushes the exhaust out through the flue pipe. The furnace checks that the inducer is running and moving air before it lets the burners light. When the inducer is worn out or can't move enough air, the furnace won't start, even though the thermostat is calling for heat. A clicking sound with no flame can be part of that: see our guide to a <a href="/furnace-clicking-but-not-turning-on/">furnace clicking but not turning on</a>. When the control shows a pressure switch error, see <a href="/furnace-pressure-switch-error/">why the pressure switch won't close</a>.</p>
 <p>Signs the inducer may be the problem:</p>
 <ul>
 <li>A hum, rattle or grinding from the small motor near the top of the furnace when the heat starts.</li>
