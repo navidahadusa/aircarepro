@@ -214,6 +214,24 @@ On a Lennox furnace we replaced the gas valve, the part that lets gas into the b
 
 The same no-flame symptom can come from an igniter, a flame sensor or a pressure switch, so we test the signal at the valve before replacing it. You get the price before any work starts. Furnace repair in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
 
+## Post · Thu Jan 7 · Keywords: furnace pressure switch error, furnace repair Evanston · Button: Learn more → https://aircareprohvac.com/furnace-pressure-switch-error/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-07.jpg`
+The small motor at the top of the furnace runs, but the burners never light? The light code points to the pressure switch.
+
+That switch keeps the burners off until the exhaust is actually leaving the house. Most of the time the switch isn't what's broken: a blocked vent pipe, a clogged condensate drain, a cracked hose or a weak inducer motor keeps it from closing.
+
+Please don't bypass it to get heat. It's there to keep carbon monoxide out of the house.
+
+Furnace repair in Evanston, Skokie and across Chicago, 24/7. We find the real cause and give you the price before any work starts.
+
+## Post · Sat Jan 9 · Keywords: flush boiler system, boiler repair Rogers Park · Button: Learn more → https://aircareprohvac.com/flush-boiler-system/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-09.jpg`
+Radiator cold at the bottom, and black water when you bleed it? That's sludge settling in a hot-water heating system.
+
+Bleeding won't clear it. A flush circulates a cleaner through the pipes and radiators, then drains and refills each zone with clean water. It's also the step boiler makers want before a new boiler goes in, so old sludge doesn't end up in the new heat exchanger.
+
+Boiler repair in Rogers Park, Edgewater and across Chicago's North Side, 24/7. We find the cause first and give you the price before any work starts.
+
 ## Post · Mon Dec 28 (second slot, owner job 2026-12-16) · Keywords: furnace blower motor replacement, furnace repair Skokie · Button: Learn more → https://aircareprohvac.com/furnace-short-cycling/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-12-28b.jpg`
 Furnace runs for two minutes, then shuts off? That's what a homeowner in Skokie called us about this month.

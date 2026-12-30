@@ -110,3 +110,9 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 |---|---|---|---|
 | /hvac-andersonville-edgewater/ | GSC 28d: "24 hour hvac service edgewater" 79 impr pos 56.3; "heat pump maintenance in edgewater" 66 impr pos 49.7 | Meta now names heat pump maintenance (title/H1 already lead with 24-hour HVAC service; heat pump FAQ already on the page) | 2027-01-12 |
 | /flush-boiler-system/ (new) | Autocomplete: flush boiler system, flush system before new boiler, how often / cost | Daily article; linked from /radiator-not-heating-up/ and /air-in-boiler-system/ | 2027-01-12 |
+
+## 2026-12-30 (Elena Brooks, Maya Lin)
+| Page | Data | Change | Check on |
+|---|---|---|---|
+| /ac-repair-skokie/ | GSC: "ac capacitor replacement skokie il" pos 44 | Title "AC Repair & Capacitor Replacement in Skokie, IL"; removed "12 to 20 years old" and "most common call" claims; links to Skokie projects | 2027-01-13 |
+| /furnace-pressure-switch-error/ (new) | Autocomplete: furnace pressure switch error, did not close, has water in it, can it go bad | Daily article; linked from the Skokie inducer project and /furnace-clicking-but-not-turning-on/ | 2027-01-13 |

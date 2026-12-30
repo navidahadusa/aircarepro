@@ -1,6 +1,6 @@
 ---
 {
-  "title": "AC Repair in Skokie, IL",
+  "title": "AC Repair & Capacitor Replacement in Skokie, IL",
   "h1": "AC Repair in Skokie, IL",
   "service": "ac-repair",
   "city": "skokie",
@@ -45,7 +45,7 @@
 ---
 
 <h2>Air conditioning repair in Skokie</h2>
-<p>Many Skokie air conditioners are 12 to 20 years old, and some still use R-22 refrigerant that&#x27;s no longer produced. We repair what makes sense and explain when replacement is the smarter investment. Common repairs include capacitors, contactors, fan motors and refrigerant leaks.</p>
+<p>Some older Skokie air conditioners still use R-22 refrigerant that&#x27;s no longer produced. We repair what makes sense and explain when replacement is the smarter investment. Common repairs include capacitors, contactors, fan motors and refrigerant leaks.</p>
 
 <h2>Recent work in Skokie</h2>
 <p>This month we were in Skokie for a furnace that ran two minutes and shut off: the blower motor had stopped. We replaced it. In a house with central air, that same furnace blower also moves the cold air in summer. Read <a href="/furnace-blower-motor-replacement/">how a failed blower motor shows up</a>, or see the <a href="/projects/water-heater-leak-repair-skokie/">water heater leak we fixed in Skokie</a>, with before and after photos.</p>
@@ -67,7 +67,9 @@
 <p>AC repair cost depends on the part, refrigerant type and amount, access and the age of your system. Our technician explains the diagnosis and your options before starting any work. If your AC is old or uses an outdated refrigerant, we&#x27;ll compare repair and replacement honestly.</p>
 
 <h2>Common AC repairs in Skokie: capacitors, coils and refrigerant</h2>
-<p>The most common summer call is an outdoor unit that hums but won't start, which is usually a failed capacitor or contactor. Those are tested and replaced on the spot when we have the part. A frozen indoor coil usually points to low airflow (a clogged filter or dirty coil) or low refrigerant from a leak. A dirty outdoor coil packed with cottonwood makes the system run hot and lose capacity. Cleaning it is part of every <a href="/ac-tune-up/">AC tune-up</a>.</p>
+<p>An outdoor unit that hums but won't start is usually a failed capacitor or contactor. Those are tested and replaced on the spot when we have the part. A frozen indoor coil usually points to low airflow (a clogged filter or dirty coil) or low refrigerant from a leak. A dirty outdoor coil packed with cottonwood makes the system run hot and lose capacity. Cleaning it is part of every <a href="/ac-tune-up/">AC tune-up</a>.</p>
 
 <h2>AC replacement and installation in Skokie</h2>
 <p>Many Skokie homes have air conditioners that are 15 years old or more, and some still run on R-22, a refrigerant that's no longer produced. When a repair doesn't make sense, we size a new system to the house, match the indoor coil to the furnace and check the ductwork before quoting. New-system estimates are free, and financing is available, subject to credit approval. See <a href="/ac-installation/">AC installation</a> or <a href="/hvac-skokie/">all heating and cooling services in Skokie</a>.</p>
+
+<p>Recent Skokie jobs: <a href="/projects/furnace-inducer-motor-flue-pipe-replacement-skokie/">furnace inducer motor and flue pipe replacement</a> and <a href="/projects/water-heater-leak-repair-skokie/">water heater leak repair</a>.</p>
