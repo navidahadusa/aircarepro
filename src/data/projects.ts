@@ -36,12 +36,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'boiler-cleaning-check-chicago',
-    meta: 'Gas boiler cleaned and checked in Chicago on December 30, 2026: all nine burners taken out and brushed clean. Photos of the burners in and out.',
-    title: 'Boiler Cleaning and Check in Chicago',
-    description: 'On December 30, 2026 we cleaned and checked a gas boiler in Chicago. All nine burner tubes came out of the boiler and were brushed clean. Photos of the burners in place and after cleaning.',
-    city: 'Chicago',
-    area: 'Chicago, IL',
-    areaHref: '/hvac-chicago/',
+    meta: 'Gas boiler cleaned and checked in Lakeview, Chicago, on December 30, 2026: all nine burners taken out and brushed clean. Photos of the burners in and out.',
+    title: 'Boiler Cleaning and Check in Lakeview, Chicago',
+    description: 'On December 30, 2026 we cleaned and checked a gas boiler in Lakeview, on Chicago’s North Side. All nine burner tubes came out of the boiler and were brushed clean. Photos of the burners in place and after cleaning.',
+    city: 'Lakeview, Chicago',
+    area: 'Lakeview, Chicago, IL (North Side)',
+    areaHref: '/hvac-lakeview/',
     date: '2026-12-30',
     dateLabel: 'December 30, 2026',
     service: { name: 'Boiler repair', href: '/boiler-repair/' },
@@ -50,13 +50,14 @@ export const projects: Project[] = [
     gbpPostDate: '2026-12-30',
     related: [
       { name: 'Boiler repair in Chicago', href: '/boiler-repair/' },
+      { name: 'HVAC service in Lakeview', href: '/hvac-lakeview/' },
       { name: 'How to flush a boiler system', href: '/flush-boiler-system/' },
       { name: 'Boiler not heating: what to check', href: '/boiler-not-heating/' },
       { name: 'Comfort Club maintenance plan', href: '/maintenance-plan/' },
     ],
     html: `
 <h2>The job</h2>
-<p>On December 30, 2026 we cleaned and checked a gas boiler in a Chicago basement. The main part of the work was the burners: we took every burner tube out of the boiler, cleaned it, and checked the boiler before putting it back in service.</p>
+<p>On December 30, 2026 we cleaned and checked a gas boiler in a basement in Lakeview, on Chicago’s North Side. The main part of the work was the burners: we took every burner tube out of the boiler, cleaned it, and checked the boiler before putting it back in service.</p>
 
 <h2>What the photos show</h2>
 <p>The first photo is the burner area with the front panel off and the burners still in place. You can see the row of burner tubes sitting under the heat exchanger, the black gas manifold that feeds them, and the Honeywell gas valve at the top left.</p>
@@ -79,8 +80,8 @@ export const projects: Project[] = [
 </ul>
 <p>Any of these is a reason to have the boiler looked at, and a working carbon monoxide detector near the boiler and the bedrooms matters with any gas appliance. More on our <a href="/carbon-monoxide-safety/">carbon monoxide safety</a> page.</p>
 
-<h2>Boiler due for a cleaning in Chicago?</h2>
-<p>Steam and hot-water boilers heat a lot of Chicago two-flats, greystones and bungalows, and a yearly check keeps them running through the cold months. If your boiler hasn't been cleaned in a while, or it's making noise or not heating like it used to, call or text us any time, day or night, or book a <a href="/boiler-repair/">boiler repair</a> visit online. For yearly service, see our <a href="/maintenance-plan/">Comfort Club</a>. We find the cause first and you get the price before any work starts.</p>
+<h2>Boiler due for a cleaning in Lakeview?</h2>
+<p>Steam and hot-water boilers heat a lot of two-flats, greystones and older buildings in Lakeview and across Chicago, and a yearly check keeps them running through the cold months. If your boiler hasn't been cleaned in a while, or it's making noise or not heating like it used to, call or text us any time, day or night, or book a <a href="/boiler-repair/">boiler repair</a> visit online. For yearly service, see our <a href="/maintenance-plan/">Comfort Club</a>. We find the cause first and you get the price before any work starts.</p>
 `,
   },
   {
