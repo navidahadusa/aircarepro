@@ -74,6 +74,10 @@ import waterHeaterAfter from '../assets/photos/jobs/water-heater-new-flex-connec
 import spacepakOnVan from '../assets/photos/jobs/spacepak-fan-coil-unit-on-van.jpg';
 import furnaceOpenGasValve from '../assets/photos/jobs/lennox-furnace-opened-gas-valve-repair.jpg';
 import newGasValve from '../assets/photos/jobs/new-resideo-gas-valve-lennox-furnace.jpg';
+// Owner's Chicago boiler clean-and-check, sent 2026-12-30; resized, location data removed
+import chiBoilerBurnersIn from '../assets/photos/jobs/chicago-boiler-burners-in-place.jpg';
+import chiBoilerBurnersOut from '../assets/photos/jobs/chicago-boiler-burners-cleaned.jpg';
+import chiBoilerBurnersWide from '../assets/photos/jobs/chicago-boiler-burners-cleaned-wide.jpg';
 // Owner's Skokie job 2026-12-28 (inducer motor + flue pipe replacement), sent 2026-12-28; resized, location data removed
 import skInducerDusty from '../assets/photos/jobs/skokie-inducer-motor-dusty-wheel.jpg';
 import skOldFlue from '../assets/photos/jobs/skokie-old-flue-pipe-rust.jpg';
@@ -157,6 +161,9 @@ export const photos = {
   lsq2GasFlue: { src: lsq2GasFlue, alt: 'Second new furnace in the Lincoln Square building with its gas line and drip leg connected and the flue pipe to the vent' },
   lsq2VentDuct: { src: lsq2VentDuct, alt: 'Vent pipe and supply duct connected on top of the second new furnace in the Lincoln Square building' },
   lsq2Flame: { src: lsq2Flame, alt: 'Blue burner flame visible through the viewport of the second new Goodman furnace after startup, Lincoln Square' },
+  chiBoilerBurnersIn: { src: chiBoilerBurnersIn, alt: 'The burner tubes of a gas boiler in a Chicago basement, still in place under the heat exchanger, below the gas manifold and the Honeywell gas valve' },
+  chiBoilerBurnersOut: { src: chiBoilerBurnersOut, alt: 'Nine burner tubes taken out of the same Chicago boiler and laid on the basement floor after brushing, with the wire brush and the burner clips beside them' },
+  chiBoilerBurnersWide: { src: chiBoilerBurnersWide, alt: 'The open Chicago boiler with its burners out, showing the empty burner rack, the gas manifold and the gas valve above the cleaned burner tubes' },
   skInducerDusty: { src: skInducerDusty, alt: 'Old furnace inducer motor taken out of a Luxaire furnace in Skokie, its blower wheel caked with dust, next to the open burner compartment and gas valve' },
   skOldFlue: { src: skOldFlue, alt: 'The old flue pipe from the same Skokie furnace seen from above, with rust around its edge and seams' },
   skChimneyLiner: { src: skChimneyLiner, alt: 'The chimney liner opening in the basement wall in Skokie, with the old flue pipe taken off' },

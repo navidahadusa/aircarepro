@@ -35,6 +35,55 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'boiler-cleaning-check-chicago',
+    meta: 'Gas boiler cleaned and checked in Chicago on December 30, 2026: all nine burners taken out and brushed clean. Photos of the burners in and out.',
+    title: 'Boiler Cleaning and Check in Chicago',
+    description: 'On December 30, 2026 we cleaned and checked a gas boiler in Chicago. All nine burner tubes came out of the boiler and were brushed clean. Photos of the burners in place and after cleaning.',
+    city: 'Chicago',
+    area: 'Chicago, IL',
+    areaHref: '/hvac-chicago/',
+    date: '2026-12-30',
+    dateLabel: 'December 30, 2026',
+    service: { name: 'Boiler repair', href: '/boiler-repair/' },
+    before: [photos.chiBoilerBurnersIn],
+    after: [photos.chiBoilerBurnersWide, photos.chiBoilerBurnersOut],
+    gbpPostDate: '2026-12-30',
+    related: [
+      { name: 'Boiler repair in Chicago', href: '/boiler-repair/' },
+      { name: 'How to flush a boiler system', href: '/flush-boiler-system/' },
+      { name: 'Boiler not heating: what to check', href: '/boiler-not-heating/' },
+      { name: 'Comfort Club maintenance plan', href: '/maintenance-plan/' },
+    ],
+    html: `
+<h2>The job</h2>
+<p>On December 30, 2026 we cleaned and checked a gas boiler in a Chicago basement. The main part of the work was the burners: we took every burner tube out of the boiler, cleaned it, and checked the boiler before putting it back in service.</p>
+
+<h2>What the photos show</h2>
+<p>The first photo is the burner area with the front panel off and the burners still in place. You can see the row of burner tubes sitting under the heat exchanger, the black gas manifold that feeds them, and the Honeywell gas valve at the top left.</p>
+<p>The other two photos are the same boiler with the burners out. All nine burner tubes are laid side by side on the floor after brushing, with the wire brush and the clips that hold the burners in place next to them. In the wider photo you can see the empty burner rack and the manifold with its gas outlets, one for each burner.</p>
+
+<h2>What we did</h2>
+<ul>
+<li>Took the front panel off and removed all nine burner tubes.</li>
+<li>Brushed each burner clean, including the slotted ports along the top where the flame burns.</li>
+<li>Checked the boiler and put the burners back in place.</li>
+</ul>
+
+<h2>Why boiler burners get cleaned</h2>
+<p>A gas boiler like this one burns gas at a row of burner tubes. Gas from the manifold mixes with air inside each tube and burns at the small ports along the top. Over the seasons, dust, lint and rust flakes from above can settle on and inside the burners. When the ports are partly blocked, the flame can't burn the way it should. Cleaning the burners is part of a proper boiler check, and it's a good time to look at everything around them.</p>
+<p>Things you might notice when a boiler's burners need attention:</p>
+<ul>
+<li>Flames that look lazy, uneven or yellow instead of mostly blue.</li>
+<li>A louder start, a puff or a rumble when the burners light.</li>
+<li>Soot or dark marks around the burner opening.</li>
+</ul>
+<p>Any of these is a reason to have the boiler looked at, and a working carbon monoxide detector near the boiler and the bedrooms matters with any gas appliance. More on our <a href="/carbon-monoxide-safety/">carbon monoxide safety</a> page.</p>
+
+<h2>Boiler due for a cleaning in Chicago?</h2>
+<p>Steam and hot-water boilers heat a lot of Chicago two-flats, greystones and bungalows, and a yearly check keeps them running through the cold months. If your boiler hasn't been cleaned in a while, or it's making noise or not heating like it used to, call or text us any time, day or night, or book a <a href="/boiler-repair/">boiler repair</a> visit online. For yearly service, see our <a href="/maintenance-plan/">Comfort Club</a>. We find the cause first and you get the price before any work starts.</p>
+`,
+  },
+  {
     slug: 'furnace-inducer-motor-flue-pipe-replacement-skokie',
     meta: 'Furnace inducer motor and flue pipe replaced on a Luxaire furnace in Skokie, IL, on December 28, 2026. Photos of the old inducer and the rusted flue pipe.',
     title: 'Furnace Inducer Motor and Flue Pipe Replacement in Skokie',

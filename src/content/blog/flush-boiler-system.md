@@ -74,4 +74,4 @@ Sometimes the sludge comes with a second problem: the piping right around the bo
 
 ## Radiators still cold?
 
-Call or text us, day or night. We'll find out whether it's sludge, air, a pump or a valve, and give you the price before any work starts. More on cold radiators in our [radiator not heating up](/radiator-not-heating-up/) guide, and on our [boiler repair](/boiler-repair/) page.
+Call or text us, day or night. We'll find out whether it's sludge, air, a pump or a valve, and give you the price before any work starts. More on cold radiators in our [radiator not heating up](/radiator-not-heating-up/) guide, and on our [boiler repair](/boiler-repair/) page. For a recent job, see our [boiler cleaning and check in Chicago](/projects/boiler-cleaning-check-chicago/), with photos of the burners out.
