@@ -95,3 +95,10 @@ Our own site, schema and llms.txt are clean (checked 2026-11-29). MapQuest copie
 Then MapQuest: claim the listing or wait for the Yelp update. Recheck the Google AI answer in 1–2 weeks. Status: **fixed by the owner 2026-11-30** (AI answer recheck due 2026-12-14).
 - 2026-11-30: **owner confirmed: Yelp phone corrected to (773) 644-8227, "duct cleaning" removed, MapQuest fixed, LinkedIn name corrected.** Google's AI answer and data aggregators can take days to weeks to pick it up; Elena rechecks on 2026-12-14.
 - 2026-11-29: the owner **doesn't recognize** (773) 644-3493. Next step: call it from another phone. If it rings the owner's phone, it's a forwarding/tracking number (Yelp Ads). If someone else answers, a wrong number was attached to our listing; report it to Yelp support.
+
+### Yelp profile check (owner via browser agent, 2026-12-30)
+- Done and live: logo centered, all 6 projects added (105 photos), name/website/description/services/highlights corrected, messages and Request a Quote on (response: 10 min, 100%), no duplicate or old Shad page, owner is the only user, street address hidden.
+- **Phone:** Yelp shows its own call-tracking number (773) 644-3493 on the public page (Yelp ads are running). The real number (773) 644-8227 is on the account. Calls forward to us. If ads stop, check that the public number goes back to (773) 644-8227. Never copy the Yelp tracking number into any other listing or the site.
+- Not possible on free Yelp: saved reply templates, a booking link on the button, keyword and spend detail for the ads.
+- **Reviews:** the 2 five-star reviews (Nov 23 and 24) are "not recommended" by Yelp's automatic software, so the page shows no rating. Nothing to do on Yelp: never ask for Yelp reviews. Real customers who find us on Yelp will add reviews over time.
+- Running from now on: leads every 15 min, reviews and report Mondays, refresh on the 1st (`marketing/citations/yelp-muse-prompts.md`).
