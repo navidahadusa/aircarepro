@@ -1,0 +1,327 @@
+---
+/**
+ * Homepage redesign PREVIEW (owner brief 2026-12-30). Not linked, noindex, not in the sitemap.
+ * Owner reviews screenshots first; nothing replaces "/" until the owner approves.
+ * Design: Chloe Vance + Sophia Reynolds · Copy: Maya Lin · CTAs/tracking: Rachel Morgan · Structure: Elena Brooks.
+ * System: 12-column grid, 8-point spacing (--s-*), modular type scale (--step-*), semantic tokens below.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Icon from '../../components/Icon.astro';
+import { business, telHref } from '../../data/business';
+import { googleRating, reviews } from '../../data/reviews';
+import { photos } from '../../data/photos';
+
+const book = business.bookingUrl!;
+const yelpUrl = business.reviewProfiles.find((p) => p.platform === 'Yelp')?.url;
+const bbbUrl = business.reviewProfiles.find((p) => p.platform === 'BBB')?.url;
+const areaLine = 'Chicago’s North and Northwest Sides and the northern and northwest suburbs up to Ingleside, including Evanston, Skokie, Wilmette, Highland Park, Morton Grove, Des Plaines, Arlington Heights, Schaumburg, and Naperville.';
+
+const services = [
+  { t: 'Gas furnace repair and installation', d: 'No heat, a furnace that clicks but won’t light, short cycling, or an old furnace ready to replace. We test the gas pressure, ignition and venting first.', icon: 'flame' as const, links: [['Furnace repair', '/furnace-repair/'], ['Furnace installation', '/furnace-installation/']], photo: photos.inducerInstalled },
+  { t: 'Boiler repair and installation', d: 'Hot-water and steam boilers in two-flats, greystones and bungalows: cold radiators, pressure loss, leaks, noise, and full replacements.', icon: 'thermometer' as const, links: [['Boiler repair', '/boiler-repair/'], ['Boiler installation', '/boiler-installation/']], photo: photos.newBoiler },
+  { t: 'Central AC repair and installation', d: 'Warm air from the vents, a condenser that won’t start, ice on the lines, or a system that’s reached the end of its life.', icon: 'snowflake' as const, links: [['AC repair', '/ac-repair/'], ['AC installation', '/ac-installation/']], photo: photos.newAcRoof },
+  { t: 'Heat pumps', d: 'Repair and installation of ducted heat pumps, including cold-climate models that keep heating through a Chicago winter.', icon: 'zap' as const, links: [['Heat pump repair', '/heat-pump-repair/'], ['Heat pump installation', '/heat-pump-installation/']], photo: null },
+  { t: 'Ductless mini-splits', d: 'Cooling and heating for rooms and homes without ducts: top floors, additions and older buildings with radiators.', icon: 'wind' as const, links: [['Mini-split installation', '/mini-split-installation/'], ['Mini-split repair', '/mini-split-repair/']], photo: null },
+  { t: 'Seasonal tune-ups', d: 'A furnace or boiler check before winter and an AC check before summer, or both with the Comfort Club.', icon: 'gauge' as const, links: [['Furnace tune-up', '/furnace-tune-up/'], ['AC tune-up', '/ac-tune-up/'], ['Comfort Club', '/maintenance-plan/']], photo: null },
+];
+
+const badges = [
+  { t: `City of Chicago License #${business.licenseNumber}`, icon: 'license' as const },
+  { t: 'BBB Accredited', icon: 'shield' as const, href: bbbUrl },
+  { t: 'NATE-certified technicians', icon: 'badge' as const },
+  { t: 'EPA 608 certified', icon: 'award' as const },
+  { t: 'Comfortmaker authorized dealer', icon: 'house' as const },
+  { t: '24/7 answering', icon: 'clock' as const },
+  { t: 'Free estimates on new systems', icon: 'clipboard' as const },
+  { t: 'Payment plans for new installs', icon: 'calendar' as const },
+];
+
+const steps = [
+  { t: 'We test first', d: 'Gas pressure, temperature rise, refrigerant and electrical readings are measured before any part is replaced.' },
+  { t: 'You see options and prices', d: 'We explain what we found and give you choices with prices, before any work begins.' },
+  { t: 'We repair with your approval', d: 'Nothing starts until you say yes. We repair what can be repaired.' },
+  { t: 'We leave it clean', d: 'Shoe covers, protected floors, and the work area left the way we found it.' },
+];
+
+const shown = reviews.filter((r) => r.source === 'Google').slice(0, 3);
+
+const faqs = [
+  { q: 'Do you offer 24/7 emergency service?', a: `Yes. Call or text ${business.phoneDisplay} any time for no heat, no cooling or other urgent heating and cooling problems, including nights, weekends and holidays.` },
+  { q: 'How do I book?', a: 'Tap Book Online to pick a time on our scheduling page, or call or text us 24/7.' },
+  { q: 'Which areas do you serve?', a: `We serve ${areaLine}` },
+  { q: 'Are estimates free?', a: 'Estimates on new heating and cooling systems are free. For repairs, we diagnose first and you get the price before any repair starts.' },
+  { q: 'Which brands do you work on?', a: `We service the brands common in Chicago homes, including ${business.brandsServiced.join(', ')}, and install ${business.dealerOf} equipment as an authorized dealer.` },
+];
+---
+
+<BaseLayout
+  title="Home preview (not live) | Chicago Aircare Pro"
+  description="Homepage redesign preview for owner review."
+  noindex
+  hideBanner
+>
+  <div class="hp">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="wrap grid">
+        <div class="hero-copy">
+          <h1>Chicago furnace and boiler repair, day or night.</h1>
+          <p class="lead">No heat at 2 a.m. or a boiler that won’t fire on a Sunday: call and a licensed technician picks up the job. We test first and you get the price before any work starts.</p>
+          <div class="cta-row">
+            <a class="btn btn-call" href={telHref()} data-track="click_to_call" data-placement="hero"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+            <a class="btn btn-ghost" href={book} target="_blank" rel="noopener" data-track="click_book_online" data-placement="hero"><Icon name="calendar" size={20} /> Book Online</a>
+          </div>
+          <ul class="proof">
+            <li><a href={googleRating.url} target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> <strong>{googleRating.value.toFixed(1)}</strong> on Google · {googleRating.count} reviews</a></li>
+            <li><Icon name="license" size={18} /> City of Chicago License #{business.licenseNumber}</li>
+            <li><Icon name="clock" size={18} /> Answering 24/7</li>
+          </ul>
+        </div>
+        <figure class="hero-photo">
+          <Image src={photos.gasPressureTest.src} alt={photos.gasPressureTest.alt} widths={[480, 760, 1000]} sizes="(max-width: 900px) 100vw, 42vw" format="webp" quality={55} loading="eager" fetchpriority="high" />
+          <figcaption>Gas pressure measured before anything is replaced.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Trust badges -->
+    <section class="badges" aria-label="Licenses and credentials">
+      <ul class="wrap badge-list">
+        {badges.map((b) => (
+          <li>{b.href ? <a href={b.href} target="_blank" rel="noopener"><Icon name={b.icon} size={20} />{b.t}</a> : <span><Icon name={b.icon} size={20} />{b.t}</span>}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 3. Services -->
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>What we fix and install</h2>
+          <p>One crew for heating and cooling, in houses, two-flats and condos.</p>
+        </div>
+        <div class="svc-grid">
+          {services.map((s, i) => (
+            <article class={`svc${s.photo && i < 2 ? ' svc-wide' : ''}`}>
+              {s.photo && i < 2 && <Image class="svc-img" src={s.photo.src} alt={s.photo.alt} widths={[400, 640]} sizes="(max-width: 900px) 100vw, 30vw" format="webp" quality={50} />}
+              <div class="svc-body">
+                <h3><Icon name={s.icon} size={22} /> {s.t}</h3>
+                <p>{s.d}</p>
+                <p class="svc-links">{s.links.map(([n, h], j) => <>{j > 0 && ' · '}<a href={h}>{n}</a></>)}</p>
+                <a class="btn btn-call btn-sm" href={telHref()} data-track="click_to_call" data-placement={`service_card_${i + 1}`}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Process -->
+    <section class="sec sec-alt">
+      <div class="wrap grid">
+        <div class="proc-head">
+          <h2>Diagnosis first. Your price before any work.</h2>
+          <p>Every visit runs the same way, whether it’s a 2 a.m. no-heat call or a planned replacement.</p>
+        </div>
+        <ol class="steps">
+          {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Reviews -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head row">
+          <div>
+            <h2>Rated {googleRating.value.toFixed(1)} on Google from {googleRating.count} reviews</h2>
+            <p>Reviews from real customers, as they wrote them.</p>
+          </div>
+          <p class="rev-links"><a href={googleRating.url} target="_blank" rel="noopener">Read all Google reviews</a>{yelpUrl && <> · <a href={yelpUrl} target="_blank" rel="noopener">Yelp</a></>}</p>
+        </div>
+        <div class="rev-grid">
+          {shown.map((r) => (
+            <blockquote class="rev">
+              <span class="stars" aria-label={`${r.stars} out of 5 stars`}>{'★'.repeat(r.stars)}</span>
+              <p>“{r.text}”</p>
+              <footer>{r.author} · Google</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Service area -->
+    <section class="sec sec-navy">
+      <div class="wrap grid">
+        <div class="area-copy">
+          <h2>Where we work</h2>
+          <p>{areaLine}</p>
+          <a class="link-light" href="/service-areas/">See every neighborhood and town</a>
+        </div>
+        <div class="area-cta">
+          <p class="area-k">Call or text, day or night</p>
+          <a class="btn btn-call" href={telHref()} data-track="click_to_call" data-placement="service_area"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+          <a class="btn btn-light" href={book} target="_blank" rel="noopener" data-track="click_book_online" data-placement="service_area"><Icon name="calendar" size={20} /> Book Online</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="sec">
+      <div class="wrap narrow">
+        <FaqSection faqs={faqs} heading="Questions homeowners ask us" />
+      </div>
+    </section>
+
+    <!-- 8. Closing CTA -->
+    <section class="close">
+      <div class="wrap">
+        <h2>Heat out? Call now.</h2>
+        <p>A technician answers 24/7. Payment plans are available for new installations.</p>
+        <div class="cta-row center">
+          <a class="btn btn-call" href={telHref()} data-track="click_to_call" data-placement="closing"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+          <a class="btn btn-ghost" href={book} target="_blank" rel="noopener" data-track="click_book_online" data-placement="closing"><Icon name="calendar" size={20} /> Book Online</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Two-button sticky bar for this preview (owner brief: Call + Book Online) -->
+  <nav class="hp-bar" aria-label="Quick contact">
+    <a class="hp-call" href={telHref()} data-track="click_to_call" data-placement="mobile_bar"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+    <a class="hp-book" href={book} target="_blank" rel="noopener" data-track="click_book_online" data-placement="mobile_bar"><Icon name="calendar" size={20} /> Book Online</a>
+  </nav>
+</BaseLayout>
+
+<style>
+  /* Semantic tokens (8-point spacing, modular scale built on global --step-*) */
+  .hp {
+    --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 40px; --s-6: 48px; --s-8: 64px; --s-12: 96px;
+    --c-ink: var(--text); --c-ink-soft: var(--muted); --c-surface: #fff; --c-surface-alt: #f3f6fa;
+    --c-line: var(--border); --c-brand: var(--navy-900); --c-action: var(--cta); --c-action-hover: var(--cta-hover);
+    --elev-1: 0 1px 2px rgb(14 38 72 / 0.06), 0 4px 12px rgb(14 38 72 / 0.05);
+    --elev-2: 0 2px 6px rgb(14 38 72 / 0.07), 0 16px 40px rgb(14 38 72 / 0.1);
+    --r-card: 12px; --r-btn: 10px;
+    color: var(--c-ink);
+  }
+  .wrap { width: min(1200px, 100% - 2 * var(--s-3)); margin-inline: auto; }
+  .narrow { width: min(800px, 100% - 2 * var(--s-3)); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); row-gap: var(--s-5); align-items: center; }
+  h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.015em; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem); line-height: 1.08; color: var(--c-brand); }
+  h2 { font-size: var(--step-3); line-height: 1.15; color: var(--c-brand); }
+  h3 { font-size: var(--step-1); line-height: 1.3; }
+  p { margin: 0; line-height: 1.6; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1); min-height: 48px; padding: 0 var(--s-3); border-radius: var(--r-btn); font-weight: 700; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible, .hp a:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
+  .btn-call { background: var(--c-action); color: #fff; box-shadow: var(--elev-1); }
+  .btn-call:hover { background: var(--c-action-hover); }
+  .btn-ghost { border: 2px solid var(--c-brand); color: var(--c-brand); background: #fff; }
+  .btn-ghost:hover { background: var(--c-surface-alt); }
+  .btn-light { background: #fff; color: var(--c-brand); }
+  .btn-sm { min-height: 44px; padding: 0 var(--s-2); font-size: 0.95rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .cta-row.center { justify-content: center; }
+
+  /* Hero */
+  .hero { padding: var(--s-8) 0 var(--s-6); background: linear-gradient(180deg, #f3f6fa 0%, #fff 100%); }
+  .hero-copy { grid-column: 1 / span 7; display: grid; gap: var(--s-3); }
+  .lead { font-size: var(--step-1); color: var(--c-ink-soft); max-width: 36em; }
+  .proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: 0.95rem; color: var(--c-ink); }
+  .proof li { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .proof a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--c-line); }
+  .stars { color: #b45309; letter-spacing: 1px; }
+  .hero-photo { grid-column: 9 / span 4; margin: 0; position: relative; }
+  .hero-photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: var(--elev-2); display: block; }
+  .hero-photo figcaption { position: absolute; left: var(--s-2); right: var(--s-2); bottom: var(--s-2); background: rgb(255 255 255 / 0.94); color: var(--text); font-weight: 600; padding: var(--s-1) var(--s-2); border-radius: 8px; font-size: 0.875rem; box-shadow: var(--elev-1); }
+
+  /* Badges */
+  .badges { border-block: 1px solid var(--c-line); background: #fff; padding: var(--s-3) 0; }
+  .badge-list { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2) var(--s-3); }
+  .badge-list li > * { display: flex; align-items: center; gap: var(--s-1); font-weight: 600; font-size: 0.95rem; color: var(--c-brand); text-decoration: none; min-height: 44px; }
+  .badge-list :global(svg) { color: var(--brand-blue); flex: none; }
+
+  /* Sections */
+  .sec { padding: var(--s-12) 0; }
+  .sec-alt { background: var(--c-surface-alt); }
+  .sec-head { display: grid; gap: var(--s-1); margin-bottom: var(--s-5); max-width: 40em; }
+  .sec-head p { color: var(--c-ink-soft); }
+  .sec-head.row { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: var(--s-3); flex-wrap: wrap; }
+
+  .svc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3); }
+  .svc { grid-column: span 3; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+  .svc-wide { grid-column: span 6; }
+  @media (hover: hover) { .svc:hover { box-shadow: var(--elev-2); transform: translateY(-2px); } }
+  .svc :global(.svc-img) { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .svc-body { padding: var(--s-3); display: grid; gap: var(--s-2); align-content: start; flex: 1; }
+  .svc-body h3 { display: flex; gap: var(--s-1); align-items: flex-start; color: var(--c-brand); }
+  .svc-body h3 :global(svg) { color: var(--c-action); margin-top: 3px; flex: none; }
+  .svc-body p { color: var(--c-ink-soft); }
+  .svc-links { font-size: 0.95rem; }
+  .svc-links a { color: var(--blue-500); font-weight: 600; }
+  .svc-body .btn { justify-self: start; margin-top: auto; }
+
+  .proc-head { grid-column: 1 / span 4; display: grid; gap: var(--s-2); align-self: start; }
+  .proc-head p { color: var(--c-ink-soft); }
+  .steps { grid-column: 6 / span 7; list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: var(--s-3); }
+  .steps li { counter-increment: st; display: grid; grid-template-columns: 48px 1fr; column-gap: var(--s-2); padding-bottom: var(--s-3); border-bottom: 1px solid var(--c-line); }
+  .steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .steps li::before { content: counter(st, decimal-leading-zero); grid-row: span 2; font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; color: var(--c-action); }
+  .steps p { color: var(--c-ink-soft); }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+  .rev { margin: 0; padding: var(--s-3); border-radius: var(--r-card); background: var(--c-surface); border: 1px solid var(--c-line); box-shadow: var(--elev-1); display: grid; gap: var(--s-2); align-content: start; }
+  .rev footer { font-weight: 700; font-size: 0.95rem; color: var(--c-brand); }
+  .rev-links a { font-weight: 700; color: var(--blue-500); }
+
+  .sec-navy { background: var(--c-brand); color: #fff; }
+  .sec-navy h2 { color: #fff; }
+  .area-copy { grid-column: 1 / span 7; display: grid; gap: var(--s-2); }
+  .area-copy p { font-size: var(--step-1); color: rgb(255 255 255 / 0.9); }
+  .link-light { color: #fff; font-weight: 700; }
+  .area-cta { grid-column: 9 / span 4; display: grid; gap: var(--s-2); }
+  .area-k { font-weight: 700; color: var(--brand-sky-light); }
+
+  .close { padding: var(--s-12) 0 calc(var(--s-12) + var(--s-4)); text-align: center; background: var(--c-surface-alt); }
+  .close .wrap { display: grid; gap: var(--s-2); justify-items: center; }
+  .close p { color: var(--c-ink-soft); }
+
+  /* Sticky mobile bar: replaces the 3-button bar on this preview only */
+  :global(.mobile-cta) { display: none !important; }
+  .hp-bar { display: none; }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc, .svc-wide { grid-column: span 6; }
+    .svc:not(.svc-wide) { grid-column: span 6; }
+    .rev-grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* Mobile */
+  @media (max-width: 760px) {
+    .hero { padding: var(--s-3) 0 var(--s-4); }
+    h1 { font-size: 2rem; }
+    .hero-copy { gap: var(--s-2); }
+    .lead { font-size: 1rem; }
+    .proof { order: 3; font-size: 0.9rem; gap: var(--s-1) var(--s-2); }
+    .cta-row { order: 4; }
+    .lead { order: 2; }
+    .hero-copy, .hero-photo, .proc-head, .steps, .area-copy, .area-cta { grid-column: 1 / -1; }
+    .hero-photo :global(img) { aspect-ratio: 16 / 10; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .sec { padding: var(--s-8) 0; }
+    .svc, .svc-wide, .svc:not(.svc-wide) { grid-column: 1 / -1; }
+    .rev-grid { grid-template-columns: 1fr; }
+    .badge-list { grid-template-columns: 1fr 1fr; gap: var(--s-1) var(--s-2); }
+    .badge-list li > * { font-size: 0.875rem; }
+    .hp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-1); padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom)); background: rgb(14 38 72 / 0.97); box-shadow: 0 -8px 24px rgb(0 0 0 / 0.18); }
+    .hp-bar a { display: flex; --r-btn: 10px; align-items: center; justify-content: center; gap: 6px; min-height: 52px; border-radius: var(--r-btn); font-weight: 800; color: #fff; text-decoration: none; border: 2px solid rgb(255 255 255 / 0.35); font-size: 0.95rem; }
+    .hp-call { background: var(--cta); border-color: var(--cta) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .svc { transition: none; } }
+</style>
