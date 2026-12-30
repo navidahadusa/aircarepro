@@ -1,4 +1,4 @@
-# GBP audit (2026-12-29)
+# GBP audit (2026-12-30)
 
 **Name:** CHICAGO AIRCARE PRO · **Primary category:** HVAC contractor · **Additional:** Heating contractor, Furnace repair service, Air conditioning contractor, Air conditioning repair service
 **Phone:** (773) 644-8227 · **Website:** https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp · **Open since:** {"year":2026,"month":1,"day":1}
@@ -128,7 +128,8 @@ CHICAGO AIRCARE PRO is a licensed HVAC company (City of Chicago License #3065598
 
 ## Posts (last 20)
 
-- 2026-12-29 PROCESSING: Furnace fan runs but the burners never light? Sometimes it's the inducer motor, the small fan that has to move air befor
+- 2026-12-30 PROCESSING: When did your boiler last have its burners out? Dust and rust flakes settle on them over the seasons, and a partly block
+- 2026-12-29 LIVE: Furnace fan runs but the burners never light? Sometimes it's the inducer motor, the small fan that has to move air befor
 - 2026-12-28 LIVE: Furnace runs for two minutes, then shuts off? That's what a homeowner in Skokie called us about this month.
 
 The blower 
@@ -177,7 +178,6 @@ Look at the thermostat, the boiler's power
 - 2026-12-06 LIVE: Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.
 
 Forced-air heat dries a house ou
-- 2026-12-02 LIVE: Banging radiators or a boiler that won't fire? We do steam boiler repair and hot-water boiler repair in Chicago two-flat
 
 ## Reviews (57) · without reply: 0
 
@@ -299,4 +299,4 @@ Forced-air heat dries a house ou
 
 
 ## Actions this run
-- post: published 2026-12-29 early on 2026-12-29 (PROCESSING)
+- post: published 2026-12-30 early on 2026-12-30 (PROCESSING)
