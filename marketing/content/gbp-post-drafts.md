@@ -242,6 +242,16 @@ If your furnace keeps turning on and off, check the filter first. If it still cy
 
 Furnace repair in Skokie, Evanston, Lincolnwood and across Chicago, 24/7.
 
+## Post · Wed Dec 30 (third slot: project page, posted the same day as the page, owner rule 2026-12-21) · Keywords: boiler cleaning Chicago, boiler repair Chicago · Button: Learn more → https://aircareprohvac.com/projects/boiler-cleaning-check-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2026-12-30c.jpg`
+When did your boiler last have its burners out? Dust and rust flakes settle on them over the seasons, and a partly blocked burner can't burn the way it should.
+
+Today in Chicago we cleaned and checked a gas boiler. All nine burner tubes came out, each one was brushed clean, ports included, and the boiler was checked before going back in service.
+
+Flames that look yellow or lazy, a rumble when the burners light, or soot around the burner opening are all reasons to have a boiler looked at.
+
+Boiler repair and cleaning across Chicago and the north suburbs, 24/7. We find the cause first and give you the price before any work starts.
+
 ## Post · Wed Dec 30 (second slot, owner job) · Keywords: radiator not heating, boiler repair Edgewater · Button: Learn more → https://aircareprohvac.com/radiator-not-heating-up/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2026-12-30b.jpg`
 The house won't warm up, but the boiler is running? A homeowner in Edgewater called us with exactly that.
