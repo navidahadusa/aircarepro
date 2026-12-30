@@ -1,6 +1,6 @@
 ---
 /**
- * Homepage: Direction A "Lakefront Trust" (team-selected 2026-11-19; final approval: Sophia Reynolds).
+ * Homepage (North Shore redesign, owner approved 2026-12-30; earlier: Direction A): Direction A "Lakefront Trust" (team-selected 2026-11-19; final approval: Sophia Reynolds).
  * Design: Chloe Vance · Copy/photos: Maya Lin · CTAs: Rachel Morgan · Structure: Elena Brooks.
  * Leads go to Housecall Pro (owner decision): BookingPanel replaces on-page forms.
  */
@@ -67,288 +67,336 @@ const faqs = [
   title={`${business.displayName} | Heating, Cooling & HVAC Repair 24/7`}
   description={`Furnace, boiler and AC repair, installation and maintenance for Chicago homes. NATE-certified, 24/7 emergency service, free estimates. ${business.phoneDisplay}.`}
 >
-  <section class="home-hero2">
-    <div class="h2-copy">
-      <div class="h2-inner">
-        {!hero.h1Lead && <p class="hero-kicker">{hero.eyebrow}</p>}
-        <h1>{hero.h1Lead && <span class="h1-lead">{hero.h1Lead}<span class="sr-only">. </span></span>}{hero.h1}</h1>
-        <p class="h2-lead">{hero.sub}</p>
+<div class="nx">
+  <!-- HERO: full-bleed, oversized type, photo stack, floating status card -->
+  <section class="nx-hero">
+    <div class="nx-wrap nx-hero-grid">
+      <div class="nx-hero-copy">
+        {hero.h1Lead && <p class="nx-pre">{hero.h1Lead}</p>}
+        {!hero.h1Lead && <p class="nx-pre">{hero.eyebrow}</p>}
+        <h1>{hero.h1}</h1>
+        <p class="nx-sub">{hero.sub}</p>
         <CallSmsCta placement="home_hero" />
-        <p class="h2-proof">City of Chicago License #{business.licenseNumber} · NATE-certified technicians · BBB accredited{googleUrl && <> · <a href={googleUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero" class="nowrap"><span aria-hidden="true">★</span> {googleRating.value.toFixed(1)} on Google ({googleRating.count} reviews)</a></>}{yelpUrl && <> · <a href={yelpUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero_yelp">Yelp</a></>}</p>
+        <dl class="nx-facts">
+          {googleUrl && <div><dt><a href={googleUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero">{googleRating.value.toFixed(1)}<span aria-hidden="true"> ★</span></a></dt><dd>Google, {googleRating.count} reviews</dd></div>}
+          <div><dt>#{business.licenseNumber}</dt><dd>City of Chicago License</dd></div>
+          <div><dt>NATE</dt><dd>Certified technicians</dd></div>
+          <div><dt>BBB</dt><dd>Accredited{yelpUrl && <> · <a href={yelpUrl} target="_blank" rel="noopener" data-track="click_review_link" data-placement="home_hero_yelp">Yelp</a></>}</dd></div>
+        </dl>
       </div>
-    </div>
-    <div class:list={['h2-photo', { 'is-winter': winter }]}>
-      {winter ? <WinterScene /> : (
-      <picture>
-        <source media="(max-width: 900px)" srcset={heroMobileSrcset} sizes="100vw" type="image/webp" />
-        <Image quality={45} src={heroPhoto.src} alt={heroPhoto.alt} widths={[400, 640, 900]} sizes="45vw" loading="eager" fetchpriority="high" decoding="sync" />
-      </picture>
-      )}
-      {winter && <>
-        <div class="h2-winter" aria-hidden="true"></div>
-        {holiday ? <>
-          <svg class="h2-tree holiday-only" viewBox="0 0 120 170" aria-hidden="true" focusable="false">
-            <polygon points="60,6 64,16 75,16 66,22 70,33 60,26 50,33 54,22 45,16 56,16" fill="#ffd166" />
-            <polygon points="60,24 92,76 28,76" fill="#1f6b46" /><polygon points="60,52 102,112 18,112" fill="#185c3c" /><polygon points="60,86 112,152 8,152" fill="#124d32" />
-            <rect x="52" y="152" width="16" height="14" fill="#5b3a1e" />
-            <path d="M34 70 Q60 84 86 68 M26 106 Q60 122 96 104 M18 144 Q60 162 104 142" fill="none" stroke="#ffd166" stroke-opacity="0.7" stroke-width="2" />
-            {[[44,72,'#ef6f5e'],[74,74,'#7dd3fc'],[36,108,'#ffd166'],[60,114,'#ef6f5e'],[86,108,'#9ae6b4'],[28,146,'#7dd3fc'],[52,150,'#ffd166'],[78,150,'#ef6f5e'],[98,144,'#ffd166']].map(([x, y, c], i) => <circle class={`bulb b${i % 3}`} cx={x} cy={y} r="3.6" fill={c as string} />)}
-          </svg>
-          <svg class="h2-lights holiday-only" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path d="M0 8 Q75 46 150 10 T300 10 T450 10 T600 8" fill="none" stroke="#c9d8e8" stroke-opacity="0.6" stroke-width="1.5" />
-            {[[30,22,'#ffd166'],[75,32,'#ef6f5e'],[120,22,'#7dd3fc'],[180,24,'#9ae6b4'],[225,32,'#ffd166'],[270,22,'#ef6f5e'],[330,24,'#7dd3fc'],[375,32,'#9ae6b4'],[420,22,'#ffd166'],[480,24,'#ef6f5e'],[525,32,'#7dd3fc'],[570,20,'#9ae6b4']].map(([x, y, c], i) => <circle class={`bulb b${i % 3}`} cx={x} cy={y} r="5" fill={c as string} />)}
-          </svg>
-        </> : null}
-        <p class="h2-tag"><strong>Furnace · Boiler · Heat pump</strong><span>Chicago &amp; north suburbs · 24/7, nights and holidays</span></p>
-      </>}
+      <div class="nx-stack" aria-hidden="false">
+        <figure class="nx-s1"><Image src={photos.newBoiler.src} alt={photos.newBoiler.alt} widths={[360, 560]} sizes="(max-width: 900px) 60vw, 24vw" format="webp" quality={50} loading="eager" fetchpriority="high" /></figure>
+        <figure class="nx-s2"><Image src={photos.inducerInstalled.src} alt={photos.inducerInstalled.alt} widths={[300, 460]} sizes="(max-width: 900px) 45vw, 18vw" format="webp" quality={50} loading="eager" /></figure>
+        <figure class="nx-s3"><Image src={photos.coilBrushing.src} alt={photos.coilBrushing.alt} widths={[300, 460]} sizes="(max-width: 900px) 45vw, 18vw" format="webp" quality={50} /></figure>
+      </div>
     </div>
   </section>
 
-  <nav class="quick" aria-label="What do you need help with?">
-    <div class="container quick-row">
-      <p class="quick-title">What’s going on at your place?</p>
-      <ul role="list">{triage.map((x) => <li><a href={x.href}>{x.t}<span aria-hidden="true">→</span></a></li>)}</ul>
+  <!-- TRIAGE: big numbered tiles -->
+  <nav class="nx-triage" aria-label="What do you need help with?">
+    <div class="nx-wrap">
+      <p class="nx-label">What’s going on at your place?</p>
+      <ul role="list">{triage.map((x, i) => <li><a href={x.href}><span class="n">0{i + 1}</span><Icon name={x.icon} size={26} /><strong>{x.t}</strong><span class="go" aria-hidden="true">→</span></a></li>)}</ul>
     </div>
   </nav>
 
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><h2>Heating, cooling and air quality for Chicago homes</h2>
-        <p class="lead">Gas furnaces, hot-water and steam boilers, central air, heat pumps and ductless mini-splits, in bungalows, two-flats, greystones and suburban homes.</p></div>
-      <div class="svc3">
-        {svcGroups.map((g) => (
-          <article class="svc3-col">
+  <!-- SERVICES: bento -->
+  <section class="nx-sec">
+    <div class="nx-wrap">
+      <header class="nx-head"><h2>Heating, cooling and air quality for Chicago homes</h2>
+        <p>Gas furnaces, hot-water and steam boilers, central air, heat pumps and ductless mini-splits, in bungalows, two-flats, greystones and suburban homes.</p></header>
+      <div class="nx-bento">
+        {svcGroups.map((g, i) => (
+          <article class={`nx-tile t${i + 1}`}>
             <h3><a href={`/${g.cat.slug}/`}>{g.cat.name}</a></h3>
-            <ul role="list">{servicesIn(g.cat.name).map((sv) => <li><a href={`/${sv.slug}/`}>{sv.name}</a></li>)}</ul>
-            <a class="svc3-all" href={`/${g.cat.slug}/`}>All {g.cat.name.toLowerCase()} services →</a>
+            <ul role="list" class="pills">{servicesIn(g.cat.name).map((sv) => <li><a href={`/${sv.slug}/`}>{sv.name}</a></li>)}</ul>
+            <a class="nx-more" href={`/${g.cat.slug}/`}>All {g.cat.name.toLowerCase()} services <Icon name="arrow" size={18} /></a>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <h2 class="process-h">Diagnosis first. Options and prices before any work.</h2>
-      <ol class="steps steps-row">
-        {steps.map((s, i) => (
-          <li><span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><div><strong>{s.t}</strong><p>{s.d}</p></div></li>
-        ))}
+  <!-- PROCESS: timeline -->
+  <section class="nx-sec nx-ink">
+    <div class="nx-wrap">
+      <h2 class="nx-proc-h">Diagnosis first. Options and prices before any work.</h2>
+      <ol class="nx-timeline">
+        {steps.map((s, i) => <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><strong>{s.t}</strong><p>{s.d}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <RecentWork title="Recent work from our crew" intro={`Every photo here is from a ${business.displayName} job. No stock photos.`} items={homeWork} />
+  <div class="nx-work"><RecentWork title="Recent work from our crew" intro={`Every photo here is from a ${business.displayName} job. No stock photos.`} items={homeWork} /></div>
 
-  {(
-    <section class="finance">
-      <div class="container finance-row">
-        <div><h2>Replacing a furnace, boiler or AC?</h2><p>Free written estimates on new systems, with your options and prices side by side. Ask us about financing.</p></div>
-        <div class="finance-cta"><a class="btn btn-primary" href="/free-estimate/">Get a free estimate</a><a class="finance-link" href="/financing/">How financing works →</a></div>
-      </div>
-    </section>
-  )}
+  <!-- FINANCE: split band -->
+  <section class="nx-finance">
+    <div class="nx-wrap nx-fin-grid">
+      <h2>Replacing a furnace, boiler or AC?</h2>
+      <div><p>Free written estimates on new systems, with your options and prices side by side. Ask us about financing.</p>
+        <div class="nx-fin-cta"><a class="btn btn-primary" href="/free-estimate/">Get a free estimate</a><a class="nx-link" href="/financing/">How financing works →</a></div></div>
+    </div>
+  </section>
 
-  <section class="section">
-    <div class="container boilers">
-      <h2>Steam and hot-water heat in greystones, two-flats and bungalows</h2>
+  <!-- BOILERS: editorial split with photo -->
+  <section class="nx-sec">
+    <div class="nx-wrap nx-split">
+      <figure class="nx-split-img"><Image src={photos.gaugeGlassClogged.src} alt={photos.gaugeGlassClogged.alt} widths={[480, 760]} sizes="(max-width: 900px) 100vw, 45vw" format="webp" quality={50} /></figure>
       <div>
+        <h2>Steam and hot-water heat in greystones, two-flats and bungalows</h2>
         <p>Much of Chicago still heats with boilers. We troubleshoot pressure, air in the lines, low-water cut-offs, zone valves and circulators, and keep old radiator systems running safely.</p>
-        <ul class="link-list">
-          <li><a href="/boiler-repair/">Boiler repair <Icon name="arrow" size={16} /></a></li>
-          <li><a href="/boiler-installation/">Boiler installation <Icon name="arrow" size={16} /></a></li>
-          <li><a href="/carbon-monoxide-safety/">Carbon monoxide safety <Icon name="arrow" size={16} /></a></li>
-          <li><a href="/chicago-hvac-homeowner-guide/">Chicago homeowner’s HVAC guide <Icon name="arrow" size={16} /></a></li>
+        <ul class="nx-links" role="list">
+          <li><a href="/boiler-repair/">Boiler repair <Icon name="arrow" size={18} /></a></li>
+          <li><a href="/boiler-installation/">Boiler installation <Icon name="arrow" size={18} /></a></li>
+          <li><a href="/carbon-monoxide-safety/">Carbon monoxide safety <Icon name="arrow" size={18} /></a></li>
+          <li><a href="/chicago-hvac-homeowner-guide/">Chicago homeowner’s HVAC guide <Icon name="arrow" size={18} /></a></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section section-dark crew">
-    <div class="container crew-grid">
-      <div>
-        <h2>A certified, owner-led crew, on call every day</h2>
-        <p>Every technician is NATE and EPA 608 certified. We know Chicago housing, from gangway condensers to rooftop units and basement boilers.</p>
-      </div>
-      <div>
-        <TrustBlock variant="credentials" />
-        <div class="brands">
-          <p>Brands we service</p>
-          <ul role="list">{business.brandsServiced.map((b) => <li class:list={{ dealer: b === business.dealerOf }}>{b}{b === business.dealerOf && <small>Authorized dealer</small>}</li>)}</ul>
-        </div>
-      </div>
+  <!-- CREW -->
+  <section class="nx-sec nx-crew section-dark">
+    <div class="nx-wrap">
+      <header class="nx-head light"><h2>A certified, owner-led crew, on call every day</h2>
+        <p>Every technician is NATE and EPA 608 certified. We know Chicago housing, from gangway condensers to rooftop units and basement boilers.</p></header>
+      <div class="nx-cred"><TrustBlock variant="credentials" /></div>
+      <div class="nx-brands"><p>Brands we service</p>
+        <ul role="list">{business.brandsServiced.map((b) => <li class:list={{ dealer: b === business.dealerOf }}>{b}{b === business.dealerOf && <small>Authorized dealer</small>}</li>)}</ul></div>
     </div>
   </section>
 
+  <section class="nx-sec nx-reviews"><div class="nx-wrap"><ReviewsBlock /></div></section>
 
-  <section class="section section-alt">
-    <div class="container"><ReviewsBlock /></div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>Chicago neighborhoods and nearby suburbs</h2>
-        <p><a href="/hvac-chicago/">HVAC service in Chicago</a> · <a href="/service-areas/">All service areas</a></p></div>
-      <div class="grid grid-4 areas">
+  <!-- AREAS -->
+  <section class="nx-sec">
+    <div class="nx-wrap">
+      <header class="nx-head"><h2>Chicago neighborhoods and nearby suburbs</h2>
+        <p><a href="/hvac-chicago/">HVAC service in Chicago</a> · <a href="/service-areas/">All service areas</a></p></header>
+      <div class="nx-areas">
         {[...areasByGroup()].map(([g, list]) => (
-          <div><h3>{g}</h3><ul role="list">{list.map((a) => <li>{a.page === false ? a.name : <a href={`/hvac-${a.slug}/`}>{a.name}</a>}</li>)}</ul></div>
+          <div><h3>{g}</h3><ul role="list" class="pills sm">{list.map((a) => <li>{a.page === false ? <span>{a.name}</span> : <a href={`/hvac-${a.slug}/`}>{a.name}</a>}</li>)}</ul></div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>{m >= 10 || m <= 1 ? 'Winter guides for Chicago homes' : 'Cooling guides for Chicago homes'}</h2>
-        <p><a href="/blog/">All {allPosts.length} HVAC guides <Icon name="arrow" size={16} /></a></p></div>
-      <div class="guides">
-        <a class="guide-feature" href="/chicago-hvac-homeowner-guide/">
+  <!-- GUIDES -->
+  <section class="nx-sec nx-sunk">
+    <div class="nx-wrap">
+      <header class="nx-head row"><h2>{m >= 10 || m <= 1 ? 'Winter guides for Chicago homes' : 'Cooling guides for Chicago homes'}</h2>
+        <p><a href="/blog/">All {allPosts.length} HVAC guides <Icon name="arrow" size={16} /></a></p></header>
+      <div class="nx-guides">
+        <a class="nx-guide-main" href="/chicago-hvac-homeowner-guide/">
           <strong>The Chicago Homeowner’s HVAC Guide</strong>
           <span>What to do when the heat goes out, how to prepare for a cold snap or heat wave, a month-by-month maintenance calendar and carbon monoxide safety.</span>
-          <span class="guide-go">Read the guide <Icon name="arrow" size={18} /></span>
+          <span class="go">Read the guide <Icon name="arrow" size={18} /></span>
         </a>
-        <ul class="home-posts" role="list">
-          {featuredPosts.map((p) => <li><a href={`/${p.id}/`}><span class="post-cat">{blogCategories[p.data.category].name}</span><strong>{p.data.title}</strong><Icon name="arrow" size={18} /></a></li>)}
-        </ul>
+        {featuredPosts.map((p) => <a class="nx-guide" href={`/${p.id}/`}><span class="cat">{blogCategories[p.data.category].name}</span><strong>{p.data.title}</strong><Icon name="arrow" size={18} /></a>)}
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container faq-wrap">
-      <div class="prose"><FaqSection faqs={faqs} /></div>
+  <!-- FAQ: sticky heading + accordion -->
+  <section class="nx-sec">
+    <div class="nx-wrap nx-faq">
+      <div class="nx-faq-side"><h2>Questions, answered</h2><p>Still not sure? Call or text us, day or night.</p><a class="btn btn-primary" href={`tel:${business.phoneE164}`} data-track="click_to_call" data-placement="home_faq"><Icon name="phone" size={18} /> {business.phoneDisplay}</a></div>
+      <div class="nx-faq-list"><FaqSection faqs={faqs} heading="Common questions" /></div>
     </div>
   </section>
+</div>
 </BaseLayout>
 
 <style>
-  /* Hero v2 (Chloe, Unslop redesign 2026-11-21): split editorial layout, real crew photo edge to edge, no floating card. */
-  .home-hero2 { display: grid; grid-template-columns: 1.1fr 0.9fr; background: var(--navy-900); color: #e8f0f8; min-height: min(640px, 82vh); }
-  .h2-copy { display: flex; align-items: center; justify-content: flex-end; padding: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5rem) 1rem; }
-  /* Owner 2026-12-27: American flag removed from behind the hero text (too busy). */
-  .h2-copy { position: relative; isolation: isolate; overflow: hidden; }
-  .h2-copy::after { content: ""; position: absolute; inset: 0; z-index: -1;
-    background: radial-gradient(120% 90% at 30% 50%, rgb(14 38 72 / 0.55) 0%, rgb(14 38 72 / 0.25) 70%, rgb(14 38 72 / 0.05) 100%); }
-  .h2-inner { max-width: 38rem; }
-  .home-hero2 h1 { color: #fff; font-size: clamp(2.3rem, 1.6rem + 3vw, 3.9rem); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 1rem; }
-  .h2-lead { font-size: var(--step-1); color: #c9d8e8; max-width: 32rem; margin-bottom: 1.6rem; }
-  .home-hero2 :global(.btn-secondary) { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.55); }
-  .home-hero2 :global(.btn-secondary:hover) { background: rgb(255 255 255 / 0.1); color: #fff; }
-  .h2-proof { margin: 1.4rem 0 0; font-size: 0.92rem; color: #a9bdd3; }
-  .h2-photo { position: relative; min-height: 320px; overflow: hidden; }
-  .h2-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 40%; }
-  /* Winter treatment (Nov–Feb), in the style of the GBP cover: navy blend from the text side, cool tint, light static snow. */
-  .h2-winter { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--navy-900) 0%, rgb(14 38 72 / 0.45) 18%, rgb(14 38 72 / 0) 45%); }
-  .h2-tag { position: absolute; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); margin: 0; padding: 0.75rem 1rem; max-width: calc(100% - 2rem);
-    display: flex; flex-direction: column; gap: 0.15rem; background: var(--navy-900); box-shadow: 0 6px 20px rgb(4 14 30 / 0.35); border-radius: var(--radius); color: #fff; }
-  .h2-tag strong { font-family: var(--font-heading); font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem); }
-  .h2-tag span { color: #c9d8e8; font-size: 0.92rem; }
-  @media (max-width: 600px) { .h2-tag { display: none; } }
-  @media (max-width: 900px) {
-    .home-hero2 { grid-template-columns: 1fr; min-height: 0; }
-    .h2-copy { justify-content: flex-start; padding: 2.2rem 1rem 2rem; }
-    .h2-photo { min-height: 0; aspect-ratio: 16 / 10; }
-    .h2-winter { background: linear-gradient(180deg, var(--navy-900) 0%, rgb(14 38 72 / 0) 30%); }
-    .h2-photo.is-winter { aspect-ratio: 4 / 3; }
+  /* ===== "North Shore" visual redesign (owner approved 2026-12-30: a 100% new look, same content, same brand colors) =====
+     Chloe Vance + Sophia Reynolds. 12-col grid · 8-pt spacing · modular type · semantic tokens · layered depth. */
+  .nx {
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px; --s16: 128px;
+    --ink: #0a1a33; --ink-2: #43536a; --canvas: #f5f2ec; --paper: #fffdf9; --line: #e2dcd0;
+    --navy: var(--navy-900); --act: var(--cta); --act-2: var(--cta-hover); --hot: var(--brand-red); --cool: var(--brand-blue); --sky: var(--brand-sky);
+    --e1: 0 1px 1px rgb(10 26 51 / 0.04), 0 6px 18px rgb(10 26 51 / 0.06);
+    --e2: 0 2px 4px rgb(10 26 51 / 0.05), 0 22px 50px rgb(10 26 51 / 0.12);
+    --e3: 0 6px 14px rgb(4 12 28 / 0.18), 0 40px 90px rgb(4 12 28 / 0.35);
+    --r1: 6px; --r2: 20px; --r3: 28px;
+    background: var(--canvas); color: var(--ink);
   }
+  .nx-wrap { width: min(1240px, 100% - 2 * var(--s3)); margin-inline: auto; }
+  .nx h1, .nx h2, .nx h3 { font-family: var(--font-heading); color: inherit; margin: 0; letter-spacing: -0.03em; }
+  .nx h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.25rem); line-height: 1.04; }
+  .nx p { margin: 0; line-height: 1.6; }
+  .nx-sec { padding-block: var(--s16); }
+  .nx-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); row-gap: var(--s2); margin-bottom: var(--s8); align-items: end; }
+  .nx-head h2 { grid-column: 1 / span 7; }
+  .nx-head p { grid-column: 9 / span 4; color: var(--ink-2); }
+  .nx-head.row p a, .nx-head p a { font-weight: 700; color: var(--ink); }
+  .nx-head.light p { color: #b9c9dc; }
 
-  /* Holiday lights over the winter scene (through Jan 5, 2027). Gentle twinkle, off for reduced motion. */
-  .h2-lights { position: absolute; top: 0; left: 0; width: 100%; height: clamp(40px, 7vw, 64px); pointer-events: none; }
-  .h2-lights .bulb { animation: twinkle 3.2s ease-in-out infinite; }
-  .h2-lights .b1 { animation-delay: -1.1s; } .h2-lights .b2 { animation-delay: -2.2s; }
-  @keyframes twinkle { 50% { opacity: 0.45; } }
-  .h2-tree { position: absolute; right: 3%; bottom: 3%; width: clamp(90px, 13vw, 150px); height: auto; pointer-events: none; filter: drop-shadow(0 4px 10px rgb(4 14 30 / 0.45)); }
-  @media (max-width: 900px) { .h2-tree { right: 5%; bottom: 2%; width: 84px; } }
-  @media (prefers-reduced-motion: reduce) { .h2-lights .bulb { animation: none; } }
-  .h2-proof a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-  .brands { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.18); }
-  .brands p { margin: 0 0 0.5rem; color: #c9d8e8; font-weight: 600; font-size: 0.95rem; }
-  .brands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; align-items: baseline; }
-  .brands li { font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; color: #dbe6f2; }
-  .brands li.dealer { color: #fff; }
-  .brands li small { margin-left: 0.4rem; font-family: var(--font); font-weight: 700; font-size: 0.72rem; color: #ffd9b8; text-transform: uppercase; letter-spacing: 0.04em; }
-  .finance { background: var(--navy-900); color: #e8f0f8; }
-  .finance-row { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem 2rem; flex-wrap: wrap; padding-block: clamp(1.75rem, 3vw, 2.5rem); }
-  .finance h2 { color: #fff; margin: 0 0 0.35rem; font-size: var(--step-2); }
-  .finance p { margin: 0; color: #c9d8e8; }
-  .finance-cta { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-  .finance-link { color: #fff; font-weight: 700; }
-  .quick { border-bottom: 1px solid var(--border); background: #fff; }
-  .quick-row { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2rem; align-items: center; padding-block: 1.1rem; }
-  .quick-title { margin: 0; font-family: var(--font-heading); font-weight: 800; color: var(--navy-900); }
-  .quick ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .quick li + li { border-left: 1px solid var(--border); }
-  .quick a { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0.4rem 1rem; font-weight: 700; color: var(--navy-900); text-decoration: none; }
-  .quick a span { color: var(--cta); transition: transform var(--dur-fast) var(--ease-out); }
-  .quick a:hover span { transform: translateX(3px); }
-  @media (max-width: 1000px) { .quick-row { grid-template-columns: 1fr; } .quick ul { grid-template-columns: 1fr 1fr; } .quick li:nth-child(3) { border-left: 0; } }
-  @media (max-width: 560px) { .quick ul { grid-template-columns: 1fr; } .quick li + li { border-left: 0; border-top: 1px solid var(--border); } .quick a { padding-inline: 0; } }
+  /* HERO */
+  .nx-hero { background: var(--navy); color: #fff; padding: var(--s12) 0 var(--s16); position: relative; overflow: hidden; isolation: isolate; }
+  .nx-hero::before { content: ""; position: absolute; inset: auto -10% -40% auto; width: 70vw; height: 70vw; border-radius: 50%; background: radial-gradient(closest-side, rgb(65 182 230 / 0.22), transparent); z-index: -1; }
+  .nx-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--sky) 0 33.3%, #fff 33.3% 66.6%, var(--sky) 66.6% 100%); opacity: 0.9; }
+  .nx-hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); align-items: center; }
+  .nx-hero-copy { grid-column: 1 / span 7; display: grid; gap: var(--s3); }
+  .nx-live { display: inline-flex; align-items: center; gap: var(--s1); width: fit-content; padding: var(--s1) var(--s2); border-radius: 999px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.9rem; font-weight: 600; color: #dbe7f4; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); animation: ping 2.4s var(--ease-out) infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.55); } 70%, 100% { box-shadow: 0 0 0 10px rgb(52 211 153 / 0); } }
+  .nx-pre { color: var(--brand-coral); font-weight: 700; font-size: var(--step-1); }
+  .nx-hero h1 { font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+  .nx-sub { font-size: var(--step-1); color: #c3d2e4; max-width: 34em; }
+  .nx-hero :global(.btn-secondary) { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.5); }
+  .nx-hero :global(.btn-secondary:hover) { background: rgb(255 255 255 / 0.1); color: #fff; }
+  .nx-hero :global(.btn) { transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .nx-hero :global(.btn:hover) { transform: translateY(-2px); }
+  .nx-hero :global(.btn:active) { transform: scale(0.98); }
+  .nx-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: var(--s3) 0 0; padding-top: var(--s3); border-top: 1px solid rgb(255 255 255 / 0.14); }
+  .nx-facts dt { font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .nx-facts dt a { color: #fff; text-decoration: none; }
+  .nx-facts dd { margin: 2px 0 0; font-size: 0.85rem; color: #a9bdd3; }
+  .nx-facts dd a { color: #fff; }
+  .nx-stack { grid-column: 9 / span 4; position: relative; height: 560px; }
+  .nx-stack figure { position: absolute; margin: 0; border-radius: var(--r2); overflow: hidden; box-shadow: var(--e3); border: 4px solid rgb(255 255 255 / 0.9); }
+  .nx-stack :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nx-s1 { inset: 0 18% 22% 0; transform: rotate(-2deg); z-index: 2; }
+  .nx-s2 { width: 52%; height: 42%; right: 0; top: 6%; transform: rotate(4deg); z-index: 1; }
+  .nx-s3 { width: 56%; height: 40%; right: 4%; bottom: 0; transform: rotate(-3deg); z-index: 3; }
 
-  .svc3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
-  .svc3-col { padding-top: 1.1rem; border-top: 3px solid var(--navy-900); }
-  .svc3-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); margin-bottom: 1rem; }
-  .svc3-photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
-  .svc3-col:hover .svc3-photo :global(img) { transform: scale(1.03); }
-  .svc3-col h3 { margin-bottom: 0.6rem; } .svc3-col h3 a { color: var(--navy-900); text-decoration: none; }
-  .svc3-col ul { list-style: none; margin: 0 0 1rem; padding: 0; columns: 2; column-gap: 1rem; }
-  .svc3-col li { break-inside: avoid; padding: 0.25rem 0; }
-  .svc3-col li a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
-  .svc3-col li a:hover { color: var(--brand-accent); text-decoration: underline; }
-  .svc3-all { font-weight: 800; text-decoration: none; }
-  @media (max-width: 900px) { .svc3 { grid-template-columns: 1fr; gap: 2rem; } .svc3-photo { aspect-ratio: 16 / 9; } }
+  /* TRIAGE */
+  .nx-triage { margin-top: calc(-1 * var(--s8)); position: relative; z-index: 2; }
+  .nx-label { font-family: var(--font-heading); font-weight: 800; color: #fff; margin-bottom: var(--s2); }
+  .nx-triage ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+  .nx-triage a { position: relative; display: grid; gap: var(--s1); align-content: start; min-height: 168px; padding: var(--s3); background: var(--paper); border-radius: var(--r2); box-shadow: var(--e2); color: var(--ink); text-decoration: none; transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+  .nx-triage a :global(svg) { color: var(--act); }
+  .nx-triage .n { font-size: 0.8rem; font-weight: 800; color: var(--ink-2); letter-spacing: 0.08em; }
+  .nx-triage strong { font-family: var(--font-heading); font-size: 1.15rem; line-height: 1.25; }
+  .nx-triage .go { position: absolute; right: var(--s3); bottom: var(--s3); font-size: 1.3rem; color: var(--act); transition: transform var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) { .nx-triage a:hover { transform: translateY(-4px); box-shadow: var(--e3); } .nx-triage a:hover .go { transform: translateX(4px); } }
 
-  /* Text-only sections (2026-11-28): photos moved to the one Recent work gallery. */
-  .boilers, .crew-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: start; }
-  .boilers h2, .crew-grid h2 { margin-top: 0; }
-  .process-h { max-width: 34rem; }
-  .steps-row { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-  .steps-row li { flex-direction: column; gap: 0.5rem; }
-  @media (max-width: 900px) {
-    .boilers, .crew-grid { grid-template-columns: 1fr; }
-    .steps-row { grid-template-columns: 1fr 1fr; }
+  /* BENTO */
+  .nx-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); }
+  .nx-tile { padding: var(--s5); border-radius: var(--r3); display: grid; gap: var(--s3); align-content: start; box-shadow: var(--e1); }
+  .nx-tile h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); }
+  .nx-tile h3 a { color: inherit; text-decoration: none; }
+  .t1 { grid-column: span 7; grid-row: span 2; background: linear-gradient(160deg, #2a0f12 0%, #5c1a17 100%); color: #fff; }
+  .t2 { grid-column: span 5; background: linear-gradient(160deg, #0c2a57 0%, #1565d0 100%); color: #fff; }
+  .t3 { grid-column: span 5; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .pills a, .pills span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .t1 .pills a, .t2 .pills a { background: rgb(255 255 255 / 0.1); color: #fff; border: 1px solid rgb(255 255 255 / 0.2); }
+  .t1 .pills a:hover, .t2 .pills a:hover { background: #fff; color: var(--ink); }
+  .t3 .pills a, .pills.sm a, .pills.sm span { background: var(--canvas); color: var(--ink); border: 1px solid var(--line); }
+  .t3 .pills a:hover, .pills.sm a:hover { background: var(--ink); color: #fff; }
+  .nx-more { display: inline-flex; align-items: center; gap: var(--s1); font-weight: 800; color: inherit; text-decoration: none; margin-top: var(--s2); }
+  .nx-more:hover :global(svg) { transform: translateX(4px); }
+  .nx-more :global(svg) { transition: transform var(--dur-fast) var(--ease-out); }
+
+  /* TIMELINE */
+  .nx-ink { background: var(--ink); color: #fff; }
+  .nx-proc-h { max-width: 16em; margin-bottom: var(--s10) !important; }
+  .nx-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); position: relative; }
+  .nx-timeline::before { content: ""; position: absolute; top: 28px; left: 28px; right: 28px; height: 2px; background: linear-gradient(90deg, var(--act), var(--sky)); opacity: 0.6; }
+  .nx-timeline li { display: grid; gap: var(--s2); position: relative; }
+  .nx-timeline .n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); border: 2px solid var(--act); font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; }
+  .nx-timeline strong { font-family: var(--font-heading); font-size: 1.25rem; }
+  .nx-timeline p { color: #b9c9dc; }
+
+  /* Recent work + Reviews (components) */
+  .nx-work :global(section) { background: var(--canvas) !important; padding-block: var(--s16) !important; }
+  .nx-work :global(img) { border-radius: var(--r2); }
+  .nx-reviews { background: var(--paper); }
+
+  /* FINANCE */
+  .nx-finance { padding-block: var(--s8); }
+  .nx-fin-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); row-gap: var(--s3); padding: var(--s8) var(--s6); background: linear-gradient(120deg, #9a3412 0%, var(--act) 100%); border-radius: var(--r3); color: #fff; box-shadow: var(--e2); }
+  .nx-fin-grid h2 { grid-column: 1 / span 6; }
+  .nx-fin-grid > div { grid-column: 8 / span 5; display: grid; gap: var(--s3); align-content: center; }
+  .nx-fin-grid p { color: #fff4ec; font-size: var(--step-1); }
+  .nx-fin-cta { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+  .nx-fin-cta :global(.btn) { background: #fff; color: var(--ink); border-color: #fff; }
+  .nx-link { color: #fff; font-weight: 800; }
+
+  /* SPLIT */
+  .nx-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); align-items: center; }
+  .nx-split-img { grid-column: 1 / span 6; margin: 0; border-radius: var(--r3); overflow: hidden; box-shadow: var(--e2); aspect-ratio: 4 / 5; }
+  .nx-split-img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nx-split > div { grid-column: 8 / span 5; display: grid; gap: var(--s3); }
+  .nx-split p { color: var(--ink-2); font-size: var(--step-1); }
+  .nx-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .nx-links li { border-bottom: 1px solid var(--line); }
+  .nx-links a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; font-weight: 800; color: var(--ink); text-decoration: none; transition: padding var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .nx-links a:hover { padding-left: var(--s1); color: var(--act); }
+
+  /* CREW */
+  .nx-crew { background: var(--navy); color: #fff; }
+  .nx-cred { background: rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--r3); padding: var(--s5); }
+  .nx-brands { margin-top: var(--s6); display: grid; gap: var(--s2); }
+  .nx-brands p { color: #a9bdd3; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+  .nx-brands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); align-items: baseline; }
+  .nx-brands li { font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.2rem, 1rem + 0.8vw, 1.75rem); color: #6f86a3; letter-spacing: -0.02em; }
+  .nx-brands li.dealer { color: #fff; }
+  .nx-brands small { margin-left: var(--s1); font-family: var(--font); font-size: 0.72rem; font-weight: 800; color: #ffd9b8; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* AREAS */
+  .nx-areas { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); }
+  .nx-areas > div { grid-column: span 4; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s4); display: grid; gap: var(--s2); align-content: start; }
+  .nx-areas h3 { font-size: 1.1rem; }
+
+  /* GUIDES */
+  .nx-sunk { background: #ebe6dc; }
+  .nx-head.row h2 { grid-column: 1 / span 8; }
+  .nx-head.row p { grid-column: 10 / span 3; text-align: right; }
+  .nx-guides { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); }
+  .nx-guide-main { grid-column: span 6; grid-row: span 2; display: grid; gap: var(--s2); align-content: end; min-height: 380px; padding: var(--s5); border-radius: var(--r3); background: var(--navy); color: #c9d8e8; text-decoration: none; box-shadow: var(--e2); }
+  .nx-guide-main strong { font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1.08; color: #fff; letter-spacing: -0.03em; }
+  .nx-guide-main .go, .nx-guide { display: inline-flex; align-items: center; gap: var(--s1); }
+  .nx-guide-main .go { color: #fff; font-weight: 800; }
+  .nx-guide { grid-column: span 3; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--s2); padding: var(--s3); border-radius: var(--r2); background: var(--paper); color: var(--ink); text-decoration: none; box-shadow: var(--e1); transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
+  .nx-guide .cat { font-size: 0.8rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.06em; }
+  .nx-guide strong { font-family: var(--font-heading); font-size: 1.1rem; line-height: 1.3; }
+  .nx-guide :global(svg) { color: var(--act); }
+  @media (hover: hover) { .nx-guide:hover, .nx-guide-main:hover { transform: translateY(-3px); box-shadow: var(--e2); } }
+
+  /* FAQ */
+  .nx-faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); align-items: start; }
+  .nx-faq-side { grid-column: 1 / span 4; position: sticky; top: 120px; display: grid; gap: var(--s2); justify-items: start; }
+  .nx-faq-side p { color: var(--ink-2); }
+  .nx-faq-list { grid-column: 6 / span 7; }
+  .nx-faq-list :global(h2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .nx-hero-copy { grid-column: 1 / span 12; }
+    .nx-stack { grid-column: 1 / span 12; height: 420px; margin-top: var(--s6); }
+    .nx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nx-triage ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .t1, .t2, .t3 { grid-column: 1 / -1; grid-row: auto; }
+    .nx-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s6); }
+    .nx-timeline::before { display: none; }
+    .nx-areas > div { grid-column: span 6; }
+    .nx-guide-main { grid-column: 1 / -1; min-height: 280px; }
+    .nx-guide { grid-column: span 6; }
+    .nx-head h2, .nx-head p, .nx-head.row h2, .nx-head.row p { grid-column: 1 / -1; text-align: left; }
   }
-  @media (max-width: 560px) { .steps-row { grid-template-columns: 1fr; } .steps-row li { flex-direction: row; gap: 1.1rem; } }
-  .steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.1rem; }
-  .steps li { display: flex; gap: 1.1rem; align-items: baseline; padding-top: 1rem; border-top: 1px solid var(--border); }
-  .step-num { font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; color: var(--cta); min-width: 2.4rem; line-height: 1; }
-  .h1-lead { display: block; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); font-weight: 700; letter-spacing: 0; color: #ffd9b8; margin-bottom: 0.5rem; }
-  .hero-kicker { color: #c9d8e8; font-weight: 600; margin: 0 0 0.6rem; }
-  .kicker { color: var(--muted); font-weight: 600; margin: 0 0 0.4rem; }
-  .steps strong { font-family: var(--font-heading); color: var(--navy-900); font-size: 1.05rem; }
-  .steps p { margin: 0.2rem 0 0; color: var(--muted); }
-  .link-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.5rem; }
-  .link-list a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 800; text-decoration: none; }
-  .crew p { color: #c9d6e6; }
-  .areas ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
-  .areas h3 { font-size: 1rem; }
-  /* Phones: neighborhoods wrap as compact chips instead of one long column per group (the footer repeats the list). */
-  @media (max-width: 600px) {
-    .areas { gap: 1.5rem; }
-    .areas ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .areas li a { display: inline-flex; align-items: center; min-height: 36px; padding: 0.2rem 0.75rem; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-size: 0.92rem; color: var(--navy-800); }
+  /* Mobile */
+  @media (max-width: 720px) {
+    .nx-sec { padding-block: var(--s10); }
+    .nx-hero { padding: var(--s6) 0 var(--s12); }
+    .nx-stack { height: 300px; }
+    .nx-triage { margin-top: calc(-1 * var(--s6)); }
+    .nx-triage ul { grid-template-columns: 1fr; }
+    .nx-triage a { min-height: 0; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s2); padding: var(--s2) var(--s3); }
+    .nx-triage .n { display: none; }
+    .nx-triage .go { position: static; }
+    .nx-triage a { grid-template-columns: auto 1fr auto; }
+    .nx-tile { padding: var(--s4) var(--s3); }
+    .nx-timeline { grid-template-columns: 1fr; }
+    .nx-fin-grid { padding: var(--s5) var(--s3); }
+    .nx-fin-grid h2, .nx-fin-grid > div, .nx-split-img, .nx-split > div, .nx-faq-side, .nx-faq-list { grid-column: 1 / -1; }
+    .nx-split { row-gap: var(--s5); }
+    .nx-split-img { aspect-ratio: 4 / 3; }
+    .nx-faq-side { position: static; margin-bottom: var(--s5); }
+    .nx-areas > div, .nx-guide { grid-column: 1 / -1; }
+    .nx-cred { padding: var(--s3); }
   }
-  /* Guides: one featured resource + a ruled list (no grid of same-size cards). */
-  .guides { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: stretch; }
-  .guide-feature { display: flex; flex-direction: column; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--navy-900); color: #c9d8e8; border-radius: var(--radius); text-decoration: none;
-    transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
-  .guide-feature strong { font-family: var(--font-heading); font-size: var(--step-2); line-height: 1.15; color: #fff; letter-spacing: -0.02em; }
-  .guide-go { margin-top: auto; display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; font-weight: 800; }
-  .guide-go :global(.icon) { transition: transform var(--dur-fast) var(--ease-out); }
-  .guide-feature:hover { color: #c9d8e8; box-shadow: var(--shadow-lift); }
-  .guide-feature:hover .guide-go :global(.icon) { transform: translateX(3px); }
-  .home-posts { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--border); }
-  .home-posts li { border-bottom: 1px solid var(--border); }
-  .home-posts a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.15rem 1rem; padding: 1.1rem 0.25rem; text-decoration: none; color: var(--text); }
-  .home-posts .post-cat { grid-column: 1; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
-  .home-posts strong { grid-column: 1; font-family: var(--font-heading); font-size: 1.1rem; color: var(--navy-900); line-height: 1.3; }
-  .home-posts :global(.icon) { grid-column: 2; grid-row: 1 / span 2; color: var(--cta); transition: transform var(--dur-fast) var(--ease-out); }
-  .home-posts a:hover strong { color: var(--brand-accent); }
-  .home-posts a:hover :global(.icon) { transform: translateX(3px); }
-  @media (max-width: 900px) { .guides { grid-template-columns: 1fr; } }
-  /* Below-the-fold sections skip style/layout/paint until they near the viewport (PageSpeed long tasks, 2026-11-28). */
-  main > :global(section:not(.home-hero2)) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
-  .faq-wrap { display: grid; justify-items: center; }
-  .faq-wrap .prose { width: 100%; }
-  .faq-wrap .prose :global(h2:first-child) { margin-top: 0; }
-  .nowrap { white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } .nx-triage a, .nx-guide, .nx-guide-main, .nx-hero :global(.btn) { transition: none; } }
 </style>
