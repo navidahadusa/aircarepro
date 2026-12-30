@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:34:08.364Z",
+  "generatedAt": "2026-12-30T20:07:27.639Z",
   "today": "2026-12-30",
   "errors": [],
   "profile": {
@@ -2479,6 +2479,12 @@
     {
       "date": "2026-12-30",
       "state": "PROCESSING",
+      "summary": "The house won't warm up, but the boiler is running? A homeowner in Edgewater called us with exactly that.\n\nThe radiators",
+      "cta": "https://aircareprohvac.com/radiator-not-heating-up/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
+      "date": "2026-12-30",
+      "state": "LIVE",
       "summary": "When did your boiler last have its burners out? Dust and rust flakes settle on them over the seasons, and a partly block",
       "cta": "https://aircareprohvac.com/projects/boiler-cleaning-check-chicago/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     },
@@ -2589,13 +2595,7 @@
       "state": "LIVE",
       "summary": "Boiler not heating, or the radiators stay cold? Here's what to check first.\n\nLook at the thermostat, the boiler's power ",
       "cta": "https://aircareprohvac.com/boiler-not-heating/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
-    },
-    {
-      "date": "2026-12-06",
-      "state": "LIVE",
-      "summary": "Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.\n\nForced-air heat dries a house ou",
-      "cta": "https://aircareprohvac.com/whole-home-humidifiers/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     }
   ],
-  "mediaCount": 201
+  "mediaCount": 202
 }
