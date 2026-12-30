@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-29)
+# Google Analytics 4 snapshot (2026-12-30)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 127 | 177 |
-| totalUsers | 103 | 126 |
-| newUsers | 103 | 128 |
-| engagedSessions | 39 | 70 |
-| screenPageViews | 170 | 357 |
+| sessions | 119 | 187 |
+| totalUsers | 94 | 136 |
+| newUsers | 94 | 138 |
+| engagedSessions | 40 | 70 |
+| screenPageViews | 162 | 367 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -31,22 +31,22 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Channel | Sessions | Key events |
 |---|---|---|
-| Direct | 74 | 0 |
-| Organic Search | 40 | 0 |
-| Paid Search | 6 | 0 |
+| Direct | 72 | 0 |
+| Organic Search | 39 | 0 |
 | Organic Social | 4 | 0 |
 | AI Assistant | 2 | 0 |
+| Paid Search | 1 | 0 |
 | Referral | 1 | 0 |
 
 ## Top landing pages
 
 | Landing page | Sessions | Key events |
 |---|---|---|
-| / | 72 | 0 |
+| / | 62 | 0 |
 | /instant-price | 8 | 0 |
+| /emergency-heat-not-working | 5 | 0 |
 | /no-heat-christmas-eve | 5 | 0 |
 | /boiler-losing-pressure | 4 | 0 |
-| /emergency-heat-not-working | 4 | 0 |
 | /how-to-clean-furnace-blower-wheel | 4 | 0 |
 | /furnace-repair-free-estimate | 3 | 0 |
 | /projects/boiler-repipe-lincolnwood | 3 | 0 |
@@ -68,16 +68,16 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | City | Sessions |
 |---|---|
 | Chicago | 35 |
-| (not set) | 16 |
 | Council Bluffs | 16 |
 | Warsaw | 10 |
+| (not set) | 9 |
 | Moses Lake | 3 |
 | New York | 3 |
 | Ashburn | 2 |
 | Dallas | 2 |
-| Delhi | 2 |
 | Lahore | 2 |
 | Mumbai | 2 |
+|  | 1 |
 | Ann Arbor | 1 |
 | Atlanta | 1 |
 | Austin | 1 |
@@ -88,6 +88,6 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | Device | Sessions |
 |---|---|
 | mobile | 68 |
-| desktop | 57 |
+| desktop | 49 |
 | tablet | 2 |
 

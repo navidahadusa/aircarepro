@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-29T20:12:55.803Z",
+  "generatedAt": "2026-12-30T19:46:19.861Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 127,
-      "totalUsers": 103,
-      "newUsers": 103,
-      "engagedSessions": 39,
-      "screenPageViews": 170,
+      "sessions": 119,
+      "totalUsers": 94,
+      "newUsers": 94,
+      "engagedSessions": 40,
+      "screenPageViews": 162,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 177,
-      "totalUsers": 126,
-      "newUsers": 128,
+      "sessions": 187,
+      "totalUsers": 136,
+      "newUsers": 138,
       "engagedSessions": 70,
-      "screenPageViews": 357,
+      "screenPageViews": 367,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        74,
+        72,
         0
       ]
     },
@@ -36,16 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        40,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "Paid Search"
-      ],
-      "vals": [
-        6,
+        39,
         0
       ]
     },
@@ -69,6 +60,15 @@
     },
     {
       "dims": [
+        "Paid Search"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
         "Referral"
       ],
       "vals": [
@@ -83,7 +83,7 @@
         "/"
       ],
       "vals": [
-        72,
+        62,
         0
       ]
     },
@@ -93,6 +93,15 @@
       ],
       "vals": [
         8,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "/emergency-heat-not-working"
+      ],
+      "vals": [
+        5,
         0
       ]
     },
@@ -108,15 +117,6 @@
     {
       "dims": [
         "/boiler-losing-pressure"
-      ],
-      "vals": [
-        4,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "/emergency-heat-not-working"
       ],
       "vals": [
         4,
@@ -270,14 +270,6 @@
     },
     {
       "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        16
-      ]
-    },
-    {
-      "dims": [
         "Council Bluffs"
       ],
       "vals": [
@@ -290,6 +282,14 @@
       ],
       "vals": [
         10
+      ]
+    },
+    {
+      "dims": [
+        "(not set)"
+      ],
+      "vals": [
+        9
       ]
     },
     {
@@ -326,14 +326,6 @@
     },
     {
       "dims": [
-        "Delhi"
-      ],
-      "vals": [
-        2
-      ]
-    },
-    {
-      "dims": [
         "Lahore"
       ],
       "vals": [
@@ -346,6 +338,14 @@
       ],
       "vals": [
         2
+      ]
+    },
+    {
+      "dims": [
+        ""
+      ],
+      "vals": [
+        1
       ]
     },
     {
@@ -395,7 +395,7 @@
         "desktop"
       ],
       "vals": [
-        57
+        49
       ]
     },
     {
