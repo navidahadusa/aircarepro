@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-30T19:46:19.861Z",
+  "generatedAt": "2026-12-31T20:01:11.392Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 119,
-      "totalUsers": 94,
-      "newUsers": 94,
-      "engagedSessions": 40,
-      "screenPageViews": 162,
+      "sessions": 122,
+      "totalUsers": 96,
+      "newUsers": 97,
+      "engagedSessions": 41,
+      "screenPageViews": 165,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 187,
-      "totalUsers": 136,
-      "newUsers": 138,
-      "engagedSessions": 70,
-      "screenPageViews": 367,
+      "sessions": 189,
+      "totalUsers": 137,
+      "newUsers": 139,
+      "engagedSessions": 71,
+      "screenPageViews": 371,
       "keyEvents": 0
     }
   },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        39,
+        42,
         0
       ]
     },
@@ -70,6 +70,15 @@
     {
       "dims": [
         "Referral"
+      ],
+      "vals": [
+        1,
+        0
+      ]
+    },
+    {
+      "dims": [
+        "Unassigned"
       ],
       "vals": [
         1,
@@ -147,6 +156,15 @@
       ],
       "vals": [
         3,
+        0
+      ]
+    },
+    {
+      "dims": [
+        ""
+      ],
+      "vals": [
+        2,
         0
       ]
     },
@@ -248,15 +266,6 @@
         1,
         0
       ]
-    },
-    {
-      "dims": [
-        "/contact"
-      ],
-      "vals": [
-        1,
-        0
-      ]
     }
   ],
   "cities": [
@@ -265,7 +274,7 @@
         "Chicago"
       ],
       "vals": [
-        35
+        36
       ]
     },
     {
@@ -278,6 +287,14 @@
     },
     {
       "dims": [
+        "(not set)"
+      ],
+      "vals": [
+        10
+      ]
+    },
+    {
+      "dims": [
         "Warsaw"
       ],
       "vals": [
@@ -286,10 +303,18 @@
     },
     {
       "dims": [
-        "(not set)"
+        "New York"
       ],
       "vals": [
-        9
+        4
+      ]
+    },
+    {
+      "dims": [
+        "Ashburn"
+      ],
+      "vals": [
+        3
       ]
     },
     {
@@ -298,22 +323,6 @@
       ],
       "vals": [
         3
-      ]
-    },
-    {
-      "dims": [
-        "New York"
-      ],
-      "vals": [
-        3
-      ]
-    },
-    {
-      "dims": [
-        "Ashburn"
-      ],
-      "vals": [
-        2
       ]
     },
     {
@@ -338,14 +347,6 @@
       ],
       "vals": [
         2
-      ]
-    },
-    {
-      "dims": [
-        ""
-      ],
-      "vals": [
-        1
       ]
     },
     {
@@ -379,6 +380,14 @@
       "vals": [
         1
       ]
+    },
+    {
+      "dims": [
+        "Berwyn"
+      ],
+      "vals": [
+        1
+      ]
     }
   ],
   "devices": [
@@ -387,7 +396,7 @@
         "mobile"
       ],
       "vals": [
-        68
+        67
       ]
     },
     {
@@ -395,7 +404,7 @@
         "desktop"
       ],
       "vals": [
-        49
+        53
       ]
     },
     {

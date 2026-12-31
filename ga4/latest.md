@@ -1,14 +1,14 @@
-# Google Analytics 4 snapshot (2026-12-30)
+# Google Analytics 4 snapshot (2026-12-31)
 
 Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
-| sessions | 119 | 187 |
-| totalUsers | 94 | 136 |
-| newUsers | 94 | 138 |
-| engagedSessions | 40 | 70 |
-| screenPageViews | 162 | 367 |
+| sessions | 122 | 189 |
+| totalUsers | 96 | 137 |
+| newUsers | 97 | 139 |
+| engagedSessions | 41 | 71 |
+| screenPageViews | 165 | 371 |
 | keyEvents | 0 | 0 |
 
 ## Lead events (calls, texts, bookings, reviews)
@@ -32,11 +32,12 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | Channel | Sessions | Key events |
 |---|---|---|
 | Direct | 72 | 0 |
-| Organic Search | 39 | 0 |
+| Organic Search | 42 | 0 |
 | Organic Social | 4 | 0 |
 | AI Assistant | 2 | 0 |
 | Paid Search | 1 | 0 |
 | Referral | 1 | 0 |
+| Unassigned | 1 | 0 |
 
 ## Top landing pages
 
@@ -50,6 +51,7 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | /how-to-clean-furnace-blower-wheel | 4 | 0 |
 | /furnace-repair-free-estimate | 3 | 0 |
 | /projects/boiler-repipe-lincolnwood | 3 | 0 |
+|  | 2 | 0 |
 | (not set) | 2 | 0 |
 | /about | 2 | 0 |
 | /boiler-leaking-water | 2 | 0 |
@@ -61,33 +63,32 @@ Property `564399214` (G-J25SG73ES5) · last 28 days vs previous 28 days
 | /boiler-repair | 1 | 0 |
 | /boiler-replacement-cost-chicago | 1 | 0 |
 | /condensate-pump-not-working | 1 | 0 |
-| /contact | 1 | 0 |
 
 ## Cities
 
 | City | Sessions |
 |---|---|
-| Chicago | 35 |
+| Chicago | 36 |
 | Council Bluffs | 16 |
+| (not set) | 10 |
 | Warsaw | 10 |
-| (not set) | 9 |
+| New York | 4 |
+| Ashburn | 3 |
 | Moses Lake | 3 |
-| New York | 3 |
-| Ashburn | 2 |
 | Dallas | 2 |
 | Lahore | 2 |
 | Mumbai | 2 |
-|  | 1 |
 | Ann Arbor | 1 |
 | Atlanta | 1 |
 | Austin | 1 |
 | Bengaluru | 1 |
+| Berwyn | 1 |
 
 ## Devices
 
 | Device | Sessions |
 |---|---|
-| mobile | 68 |
-| desktop | 49 |
+| mobile | 67 |
+| desktop | 53 |
 | tablet | 2 |
 
