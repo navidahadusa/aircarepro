@@ -1,8 +1,8 @@
 ---
-title: "Thermostat Says Heat On but No Heat? What to Check First"
-description: "Your thermostat says Heat On but the house is cold. The checks a homeowner can do in five minutes, what each result means, and when to call for repair."
+title: "Thermostat Says Heat On but No Heat? Check These First"
+description: "Thermostat says Heat On, but the house is cold and the vents blow cool air or nothing? Five-minute checks, what each result means, and when to call."
 pubDate: 2026-12-15
-updatedDate: 2026-12-15
+updatedDate: 2026-12-31
 category: heating
 intent: emergency
 quickAnswer: "Heat On on the thermostat only means it's asking for heat. If the furnace or boiler doesn't answer, the problem is usually one of five things: the thermostat isn't really calling (wrong mode, set point below room temperature, dead batteries), the furnace has no power (switch, breaker or the door safety switch), a clogged filter has tripped it on high temperature, a high-efficiency furnace has shut down on a blocked vent or backed-up drain, or a part in the ignition sequence has failed. Check the set point, batteries, furnace switch, breaker, door and filter. If the heat still won't come on, call for repair, and call right away if you smell gas."

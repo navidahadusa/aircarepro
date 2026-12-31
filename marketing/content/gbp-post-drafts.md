@@ -206,6 +206,32 @@ On a Lennox furnace we replaced the gas valve, the part that lets gas into the b
 
 The same no-flame symptom can come from an igniter, a flame sensor or a pressure switch, so we test the signal at the valve before replacing it. You get the price before any work starts. Furnace repair in Lincolnwood, Skokie, Niles and across Chicago, 24/7.
 
+## Post · Sun Jan 3 (replaces the removed Skokie water heater post, owner 2026-12-31) · Keywords: furnace limit switch keeps tripping, furnace repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/furnace-limit-switch/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-03b.jpg`
+Furnace lights, runs a few minutes, then the burners go out while the fan keeps blowing? The light code usually says "limit open."
+
+That's the high limit switch shutting the burners off because the furnace is running too hot inside. The switch is rarely what's broken. A clogged filter, closed vents, a blocked return, a dusty blower wheel or a weak blower motor keeps the heat from getting out.
+
+Check the filter and open every vent first. If it keeps shutting off, leave the rest for a technician, and please don't bypass the switch.
+
+Furnace repair in Lincolnwood, Skokie and across Chicago, 24/7. We find the cause first and give you the price before any work starts.
+
+## Post · Mon Jan 11 · Keywords: heat pump not heating in cold weather, heat pump repair Evanston · Button: Learn more → https://aircareprohvac.com/heat-pump-not-heating-when-cold/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-11.jpg`
+Heat pump blowing lukewarm air on the coldest days? Some of that is normal, and some of it isn't.
+
+When it's very cold outside, a heat pump makes less heat and runs longer, and the backup heat helps out. Frost on the outdoor unit is normal too, as long as it melts off during defrost. A unit covered in solid ice, a system that never shuts off, or cold air from the vents is a different story.
+
+Heat pump repair in Evanston, Wilmette, Skokie and across Chicago's North Side, 24/7. We find the cause first and give you the price before any work starts.
+
+## Post · Fri Jan 15 · Keywords: furnace short cycling, furnace repair Park Ridge · Button: Learn more → https://aircareprohvac.com/furnace-short-cycling/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
+Image: `marketing/gbp/posts/2027-01-15.jpg`
+Furnace starts, runs a couple of minutes, shuts off and starts again? That's short cycling, and it's hard on the furnace and the gas bill.
+
+The usual causes: a clogged filter or blocked return, a dirty flame sensor, a furnace that's too big for the house, or a thermostat in the wrong spot. A new filter is the first thing to try. If it keeps cycling, the flame sensor, the limit switch and the airflow need to be tested.
+
+Furnace repair in Park Ridge, Norridge, Des Plaines and across Chicago, 24/7. We find the cause first and give you the price before any work starts.
+
 ## Post · Thu Jan 7 · Keywords: furnace pressure switch error, furnace repair Evanston · Button: Learn more → https://aircareprohvac.com/furnace-pressure-switch-error/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2027-01-07.jpg`
 The small motor at the top of the furnace runs, but the burners never light? The light code points to the pressure switch.
