@@ -63,7 +63,7 @@ Quick wins (look only, done or in design pass 2):
 - This report, and the marketing and design skills installed and documented (`.claude/skills/README.md`).
 
 ## Owner to-do (in order)
-1. Search Console: request indexing for `/ac-repair-chicago/`.
+1. ~~Search Console: request indexing for `/ac-repair-chicago/`.~~ Done by the owner 2026-12-31.
 2. Bing Webmaster Tools: live-test the homepage. If it's blocked, ask Hostinger to allow verified Bingbot.
 3. GA4: create the three key events (`click_to_call`, `click_to_sms`, `click_book_online`).
 4. Keep asking every happy customer for a Google review (never for Yelp).

@@ -116,3 +116,4 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 |---|---|---|---|
 | /ac-repair-skokie/ | GSC: "ac capacitor replacement skokie il" pos 44 | Title "AC Repair & Capacitor Replacement in Skokie, IL"; removed "12 to 20 years old" and "most common call" claims; links to Skokie projects | 2027-01-13 |
 | /furnace-pressure-switch-error/ (new) | Autocomplete: furnace pressure switch error, did not close, has water in it, can it go bad | Daily article; linked from the Skokie inducer project and /furnace-clicking-but-not-turning-on/ | 2027-01-13 |
+| /ac-repair-chicago/ | GSC index status: "Excluded by noindex" (last crawl 2026-11-18); the live page has no noindex | Owner clicked Request indexing in Search Console (2026-12-31) | Owner / Elena | 2027-01-14: index status PASS, and impressions for "ac repair chicago" |
