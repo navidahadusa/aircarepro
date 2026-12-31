@@ -53,7 +53,7 @@ Older homes may have a plain steel tank up near the ceiling with no diaphragm. T
 The feed valve (also called the pressure-reducing or fill valve) connects the boiler to the city water line and tops the system up to its fill pressure. When its seat wears or scale builds up inside, it can keep letting water in past its setting, so the pressure creeps up a little more each day. A fast-fill lever left up after someone added water does the same thing quickly.
 
 ### 3. A leaking domestic hot water coil
-Some boilers also make the home's hot water with a coil inside the boiler (a "tankless coil"), or feed an indirect water heater. City water pressure is higher than boiler pressure. If that coil leaks, city water gets pushed into the heating system, and the pressure climbs even with the feed valve shut. If closing the feed valve doesn't stop the rise, this is a strong suspect.
+Some boilers also make the home's hot water with a coil inside the boiler (a "tankless coil"), or feed an indirect tank. City water pressure is higher than boiler pressure. If that coil leaks, city water gets pushed into the heating system, and the pressure climbs even with the feed valve shut. If closing the feed valve doesn't stop the rise, this is a strong suspect.
 
 ### 4. A worn relief valve
 If the gauge stays well under 30 psi and the valve still weeps, the valve itself may be the problem. Once a relief valve has opened a few times, sediment can keep it from sealing. A valve that's been dripping for a long time often grows a crust of white or green deposits. That one gets replaced, after the pressure problem behind it is fixed.

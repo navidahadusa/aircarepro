@@ -15,7 +15,7 @@
   "faqs": [
     {
       "q": "Can a boiler provide hot water too?",
-      "a": "Yes, through a combi boiler or an indirect water heater."
+      "a": "Yes, with a combi boiler or an indirect tank connected to the boiler."
     },
     {
       "q": "Is boiler heat healthier?",

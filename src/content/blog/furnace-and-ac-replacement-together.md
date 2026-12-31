@@ -52,7 +52,7 @@ ENERGY STAR puts it plainly: the only way to make sure a new air conditioner rea
 ## What changes the cost of a combined replacement
 
 - **Size and efficiency** of the furnace (80% vs 95%+) and the AC (SEER2 rating)
-- **Venting:** a high-efficiency furnace vents through PVC pipe and needs a condensate drain; leaving the chimney can mean a liner for the water heater
+- **Venting:** a high-efficiency furnace vents through PVC pipe and needs a condensate drain; leaving the chimney can mean a liner for another appliance still on it
 - **Refrigerant line set:** reused only if it's the right size and in good shape
 - **Ductwork** changes, returns and transitions
 - **Electrical:** the AC disconnect and wiring

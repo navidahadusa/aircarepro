@@ -80,14 +80,14 @@ ${glance('Chicago', [['Chicago has about 1.27 million housing units, from bungal
 <h3>Bungalows with finished attics</h3>
 <p>Bungalow attics finished into bedrooms are often hot in summer and cool in winter, because the original ductwork never reached them. Ductless mini-splits or added duct runs and returns are the usual fixes. Turning the basement furnace up rarely helps on its own: it overheats the main floor while the attic still lags. A ductless head on its own thermostat treats the attic as the separate space it is.</p>
 <h3>Condensing furnace venting</h3>
-<p>High-efficiency furnaces vent through PVC on an outside wall. Placement near walkways, gangways and windows, and protection from snow drifts, matter in tight city lots. Removing a chimney-vented furnace can also leave the water heater alone on an oversized chimney, so we check its venting on every replacement.</p>`,
+<p>High-efficiency furnaces vent through PVC on an outside wall. Placement near walkways, gangways and windows, and protection from snow drifts, matter in tight city lots. Removing a chimney-vented furnace can also leave another gas appliance alone on an oversized chimney, so we check its venting on every replacement.</p>`,
       },
       {
         h2: 'Furnace repair, furnace installation and AC repair in Chicago',
         html: `<p>Most calls we get in the city fall into three jobs. Each has its own page with what we check and the causes we see most in Chicago homes:</p>
 <ul>
 <li><a href="/furnace-repair-chicago/">Furnace repair in Chicago</a>: no heat, short-cycling, ignition and flame-sensor faults, blower and pressure-switch problems, day or night.</li>
-<li><a href="/furnace-installation-chicago/">Furnace installation in Chicago</a>: sized to the home with a load calculation, with the chimney and water heater venting checked on every replacement.</li>
+<li><a href="/furnace-installation-chicago/">Furnace installation in Chicago</a>: sized to the home with a load calculation, with the chimney venting checked on every replacement.</li>
 <li><a href="/ac-repair-chicago/">AC repair in Chicago</a>: central air, heat pumps and ductless systems, from capacitors and contactors to refrigerant leaks.</li>
 </ul>
 <p>For radiator heat, see <a href="/boiler-repair/">boiler repair</a> for hot-water and steam systems. Estimates on new systems are free.</p>`,
@@ -269,7 +269,7 @@ ${glance('Lincoln Park', [
       {
         h2: 'Furnace and boiler repair in Lincoln Square',
         html: `<p>Most Lincoln Square bungalows heat with a basement furnace, and many two-flats and courtyard buildings still run on a boiler. When the heat stops, we test the thermostat and controls, ignition and flame sensor, the blower or circulator, and the venting before recommending anything. You get the findings and your options with prices before any work starts. See <a href="/furnace-repair/">furnace repair</a> and <a href="/boiler-repair/">boiler repair</a>.</p>
-<p>Older furnaces here often share a chimney with the water heater. If a furnace is replaced with a high-efficiency model vented through the wall, the water heater can be left alone on a chimney that is now too big for it, so we check the venting on every replacement.</p>`,
+<p>Older furnaces here often share a chimney with another gas appliance. If a furnace is replaced with a high-efficiency model vented through the wall, that appliance can be left alone on a chimney that is now too big for it, so we check the venting on every replacement.</p>`,
       },
       {
         h2: 'Choosing between ductless and ducted for a Lincoln Square bungalow',
@@ -350,7 +350,7 @@ ${glance('Lincoln Park', [
       },
       {
         h2: 'Furnace installation in Ravenswood',
-        html: `<p>Not every Ravenswood home runs on radiators. Frame houses, rehabbed two-flats and the loft conversions often have forced-air furnaces, and many are on their second or third. When one is due for replacement, we size the new furnace to the home with a load calculation instead of copying the old unit, check the ductwork and returns, and look at the venting: moving to a high-efficiency furnace that vents through PVC can leave the water heater alone on the old chimney. Estimates are free. More on <a href="/furnace-installation-chicago/">furnace installation in Chicago</a> and <a href="/furnace-installation/">how we install furnaces</a>.</p>`,
+        html: `<p>Not every Ravenswood home runs on radiators. Frame houses, rehabbed two-flats and the loft conversions often have forced-air furnaces, and many are on their second or third. When one is due for replacement, we size the new furnace to the home with a load calculation instead of copying the old unit, check the ductwork and returns, and look at the venting: moving to a high-efficiency furnace that vents through PVC can leave another gas appliance alone on the old chimney. Estimates are free. More on <a href="/furnace-installation-chicago/">furnace installation in Chicago</a> and <a href="/furnace-installation/">how we install furnaces</a>.</p>`,
       },
       {
         h2: 'Start-of-season boiler checklist for Ravenswood homes',
@@ -436,10 +436,6 @@ ${glance('Lincoln Park', [
 <p>Homes that had central air added decades ago are reaching replacement age; we size new systems to the home rather than the old unit. A properly sized system runs longer, quieter cycles and removes more humidity.</p>`,
       },
       {
-        h2: 'Indirect water heaters for boiler homes',
-        html: `<p>If your home already has a hot-water boiler, an indirect water heater can use it to heat your domestic water, replacing a separate gas water heater. The tank has no burner of its own; the boiler heats a coil inside it. When a boiler is due for replacement, we also compare a combination boiler that makes heat and hot water in one unit. See <a href="/boiler-installation/">boiler installation</a>.</p>`,
-      },
-      {
         h2: '24-hour heating and AC service in Edgewater',
         html: `<p>We answer calls and texts 24 hours a day, every day, including nights and holidays, for Edgewater, Edgewater Glen, Lakewood Balmoral and Andersonville. The night calls we get here are mostly heating: a hot-water boiler that won’t fire, radiators gone cold on the top floor, a furnace that shuts off after a few minutes, or one unit of a two-flat with no heat.</p>
 <p>When you call, tell us what you have (boiler or furnace, steam or hot water), what it’s doing, and whether you smell gas. If you smell gas, leave the building and call 911 or Peoples Gas from outside first. See <a href="/emergency-hvac/">emergency HVAC service</a>, <a href="/boiler-repair/">boiler repair</a> and <a href="/furnace-repair/">furnace repair</a>.</p>`,
@@ -451,7 +447,6 @@ ${glance('Lincoln Park', [
     ],
     faqs: [
       { q: 'Why won’t my Edgewater house warm up when the boiler is running?', a: 'On hot-water systems, sludge and sediment in the radiators and piping are a common cause: the boiler makes heat but the water can’t carry it through the radiators. Air in the radiators and a failing circulator do the same. We check all three, and a flush clears a clogged system.' },
-      { q: 'Can a hot-water boiler also heat my water?', a: 'Yes, with an indirect water heater connected to the boiler. It can replace a separate water heater.' },
       { q: 'Why is the upstairs unit of my two-flat always warmer?', a: 'Heat rises and the upper unit gains heat from below. Separate thermostats or zoning by unit is usually the fix.' },
       { q: 'How do you add cooling to a large radiator-heated home?', a: 'With ductless mini-splits, or a high-velocity system that uses small ducts routed through closets and floor cavities. We assess the house first.' },
       { q: "My central air is decades old. Should the new one be the same size?", a: "Not necessarily. We size new systems to the home rather than the old unit. A properly sized system runs longer, quieter cycles and removes more humidity." },
@@ -528,7 +523,7 @@ ${glance('Lincoln Park', [
         html: `<h3>Adding or replacing central air</h3>
 <p>Homes whose ductwork was designed for heat only may need duct changes for good cooling airflow. We measure static pressure and check return capacity before sizing a new AC.</p>
 <h3>Mid-century furnace replacements</h3>
-<p>Replacing chimney-vented furnaces with high-efficiency models requires new PVC venting and attention to the remaining water heater’s venting. A water heater left alone on a large masonry chimney may not draft properly and may need a liner.</p>
+<p>Replacing chimney-vented furnaces with high-efficiency models requires new PVC venting and attention to the venting of anything still on the chimney. A gas appliance left alone on a large masonry chimney may not draft properly and may need a liner.</p>
 <h3>Raised ranch comfort</h3>
 <p>Raised ranches can have lower levels cooler than upper levels; balancing dampers and returns help. Seasonal damper settings, one for heating and one for cooling, are a simple adjustment worth trying first.</p>`,
       },
@@ -543,7 +538,7 @@ ${glance('Lincoln Park', [
     ],
     faqs: [
       { q: 'My ductwork is original. Will a new AC work well?', a: 'Often yes, but we check duct size and static pressure. Undersized returns are the most common limit.' },
-      { q: 'Do I need a chimney liner if I get a high-efficiency furnace?', a: 'Possibly. The new furnace vents through PVC, which can leave the water heater alone on the chimney. We check whether it will draft safely during the estimate.' },
+      { q: 'Do I need a chimney liner if I get a high-efficiency furnace?', a: 'Possibly. The new furnace vents through PVC, which can leave another gas appliance alone on the chimney. We check whether it will draft safely during the estimate.' },
       { q: 'Why is the lower level of my raised ranch always cooler?', a: 'Air takes the easiest path to the upper level. Balancing dampers and added returns usually even it out.' },
       emergencyFaq('West Ridge'),
     ],
@@ -573,8 +568,8 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
 <p>Two- and three-flats with a furnace per unit often have the equipment side by side in the basement, sharing chimneys or venting that must be checked when one furnace is replaced. Pulling one furnace off a shared chimney changes how the remaining appliances draft.</p>
 <h3>Garden units</h3>
 <p>Below-grade units tend to be cool and damp. Supply and return balance, and sometimes a dehumidifier, make them comfortable. A garden unit fed by leftover air from an upstairs system rarely gets enough; its own supply and return paths make the difference. See <a href="/whole-home-dehumidifiers/">whole-home dehumidifiers</a>.</p>
-<h3>Orphaned water heaters</h3>
-<p>Replacing a chimney-vented furnace with a high-efficiency model can leave a water heater alone on an oversized chimney, which can cause venting problems. We check this on every replacement.</p>`,
+<h3>Orphaned chimney appliances</h3>
+<p>Replacing a chimney-vented furnace with a high-efficiency model can leave another gas appliance alone on an oversized chimney, which can cause venting problems. We check this on every replacement.</p>`,
       },
       {
         h2: 'AC installation and maintenance in Logan Square',
@@ -774,20 +769,20 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
       {
         h2: 'Homes and HVAC systems in Jefferson Park',
         html: `<p>Jefferson Park has brick bungalows, Cape Cods and Georgians, many built in the 1920s through the 1950s, along with two-flats. Cape Cod upper floors and bungalow attics are common comfort problems.</p>
-<p>Homes of that age are often on their second or third furnace, usually still venting into the original chimney with the water heater. Each replacement is a chance to right-size the equipment and to fix the venting properly.</p>`,
+<p>Homes of that age are often on their second or third furnace, usually still venting into the original chimney. Each replacement is a chance to right-size the equipment and to fix the venting properly.</p>`,
       },
       {
         h2: 'Common heating and cooling issues in Jefferson Park',
         html: `<h3>Cape Cod upper floors</h3>
 <p>Knee-wall spaces and small duct runs make Cape Cod upstairs rooms uneven. Ductless heads or a small upstairs system usually work best. Ducts that run through unconditioned knee walls lose much of their heating and cooling before reaching the room.</p>
 <h3>Chimney and venting changes</h3>
-<p>Switching to a high-efficiency furnace changes chimney use; we check water heater venting every time.</p>
+<p>Switching to a high-efficiency furnace changes chimney use; we check the chimney venting every time.</p>
 <h3>Original equipment</h3>
 <p>Many homes are on their second or third furnace; we size replacements to the home’s actual load. Earlier replacements often copied the original size, and many older furnaces are oversized. An oversized furnace short-cycles, heats unevenly and wears out sooner.</p>`,
       },
       {
         h2: 'What happens to the chimney when you upgrade your furnace',
-        html: `<p>A high-efficiency furnace vents through PVC pipe out a side wall, not the chimney. If the water heater stays on the chimney by itself, the flue may now be too large for it to draft reliably, especially in a cold exterior chimney. The usual fix is a properly sized liner. We inspect this at the estimate and include it in the price, so it isn’t a surprise. See <a href="/furnace-installation/">furnace installation</a> and <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
+        html: `<p>A high-efficiency furnace vents through PVC pipe out a side wall, not the chimney. If another gas appliance stays on the chimney by itself, the flue may now be too large for it to draft reliably, especially in a cold exterior chimney. The usual fix is a properly sized liner. We inspect this at the estimate and include it in the price, so it isn’t a surprise. See <a href="/furnace-installation/">furnace installation</a> and <a href="/carbon-monoxide-safety/">carbon monoxide safety</a>.</p>`,
       },
       {
         h2: 'Utilities and rebates in Jefferson Park',
@@ -795,7 +790,7 @@ ${glance('Logan Square', [['Between 2013 and 2019, 224 two-to-four-unit building
       },
     ],
     faqs: [
-      { q: 'Do I need a chimney liner with a new furnace?', a: 'If the new furnace is high-efficiency, the water heater may be left alone on the chimney and may need a liner. We check during the estimate.' },
+      { q: 'Do I need a chimney liner with a new furnace?', a: 'If the new furnace is high-efficiency, another gas appliance may be left alone on the chimney and may need a liner. We check during the estimate.' },
       { q: 'How do I fix the upstairs of a Cape Cod?', a: 'Ductless heads or a small upstairs system usually work best, because knee-wall ducts lose too much heating and cooling on the way.' },
       { q: 'Should my new furnace be the same size as the old one?', a: 'Not necessarily. We size it to the home’s actual heating load. Many older furnaces are oversized.' },
       { q: "Can a bungalow attic in Jefferson Park be cooled without new ducts?", a: "Yes. A ductless mini-split cools and heats the attic on its own thermostat, without running new ducts from the basement." },
@@ -1520,7 +1515,7 @@ ${glance('Park Ridge', [['The median Park Ridge home was built in 1960, and abou
     sections: [
       {
         h2: 'What changes when you replace an older furnace',
-        html: `<p>Many older furnaces in Morton Grove vent up the chimney, often sharing it with the water heater. Moving to a 90%+ furnace changes that: the new furnace vents through plastic pipe, and the water heater can be left alone in a chimney that’s now too big for it. That “orphaned” water heater may need a chimney liner to draft safely. We check it on every quote, so it isn’t a surprise after the install.</p>
+        html: `<p>Many older furnaces in Morton Grove vent up the chimney, often sharing it with another gas appliance. Moving to a 90%+ furnace changes that: the new furnace vents through plastic pipe, and that appliance can be left alone in a chimney that’s now too big for it. That “orphaned” appliance may need a chimney liner to draft safely. We check it on every quote, so it isn’t a surprise after the install.</p>
 <p>A high-efficiency furnace also makes condensate, so it needs a drain, and in some basements a condensate pump. All of that belongs in the price you see. See <a href="/furnace-installation/">furnace installation</a> and <a href="/repair-or-replace-furnace/">repair or replace</a>.</p>`,
       },
       {
@@ -1534,7 +1529,7 @@ ${glance('Morton Grove', [['The median Morton Grove home was built in 1960 (ACS 
       },
     ],
     faqs: [
-      { q: 'Does my water heater need a chimney liner if I get a new furnace?', a: 'It can. When a high-efficiency furnace stops venting into the chimney, the water heater may be left in a chimney too large for it to draft properly. We check it during the estimate and include a liner in the quote if it’s needed.' },
+      { q: 'Does my chimney need a liner if I get a new furnace?', a: 'It can. When a high-efficiency furnace stops venting into the chimney, another gas appliance may be left in a chimney too large for it to draft properly. We check it during the estimate and include a liner in the quote if it’s needed.' },
       { q: 'Can I add central air to my Morton Grove home’s existing ducts?', a: 'Often, but older ducts were sized for heating. We measure airflow and returns first; sometimes a return or duct change is needed for the AC to work as rated.' },
       { q: 'Do you give free estimates for furnace and AC replacement?', a: `Yes, on new systems. Ask us about financing options.` },
       { q: 'My old furnace quit in Morton Grove. Can you fix it tonight and quote a new one later?', a: `Usually, yes. If the furnace can be repaired safely, we get the heat back first and quote a replacement separately, with no pressure. Call or text ${phone} 24/7.` },

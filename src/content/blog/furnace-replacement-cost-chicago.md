@@ -9,7 +9,7 @@ quickAnswer: "There's no honest single price for a new furnace, because the cost
 takeaways:
   - "Size and efficiency set the base price, the house sets the rest"
   - "Switching from 80% to 95%+ usually changes the venting and adds a drain"
-  - "An orphaned water heater on the old chimney can add a liner"
+  - "Another gas appliance left alone on the old chimney can add a liner"
   - "Attic and closet installs cost more labor than open basements"
   - "Compare quotes line by line: model, AFUE, capacity, venting, permit"
 faqs:
@@ -45,7 +45,7 @@ For Illinois, ENERGY STAR's [key criteria for gas furnaces](https://www.energyst
 
 Going from an 80% furnace to a 95% furnace means new venting: two PVC pipes run to an outside wall or up through the roof, plus a condensate drain and sometimes a small pump.
 
-There's a Chicago catch here. In many older homes, the gas water heater shares the chimney with the old furnace. Take the furnace off that chimney, and the water heater is left alone in a flue that's now too big for it. It may not draft properly. The usual fix is a **chimney liner** sized for the water heater. It's a real cost, and a quote that ignores it is incomplete.
+There's a Chicago catch here. In many older homes, another gas appliance shares the chimney with the old furnace. Take the furnace off that chimney, and that appliance is left alone in a flue that's now too big for it. It may not draft properly. The usual fix is a **chimney liner** sized for it. It's a real cost, and a quote that ignores it is incomplete.
 
 ## Where the furnace sits
 
@@ -78,7 +78,7 @@ Line them up and check that each one names:
 
 1. The **brand, model number, AFUE and capacity**
 2. Whether a **load calculation** was done
-3. **Venting** work, the **condensate drain**, and the **water heater liner** if needed
+3. **Venting** work, the **condensate drain**, and a **chimney liner** if needed
 4. **Permit**, removal and haul-away
 5. Any **duct, gas or electrical** changes
 6. **Warranty** terms and who registers them

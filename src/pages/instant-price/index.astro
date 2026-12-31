@@ -16,10 +16,6 @@ import f80Img from '../../assets/products/comfortmaker-80-furnace.png';
 import f96Img from '../../assets/products/comfortmaker-96-furnace.png';
 import f96vsImg from '../../assets/products/comfortmaker-96-variable-speed-furnace.png';
 import acImg from '../../assets/products/comfortmaker-n5a5s-ac.png';
-import wh40Img from '../../assets/products/aosmith-proline-40-atmospheric.jpg';
-import wh50Img from '../../assets/products/aosmith-proline-50-atmospheric.jpg';
-import wh40pvImg from '../../assets/products/aosmith-proline-xe-40-power-vent.jpg';
-import wh50pvImg from '../../assets/products/aosmith-proline-xe-50-power-vent.jpg';
 import aprBypassImg from '../../assets/products/aprilaire-bypass-humidifier.jpg';
 import aprPowerImg from '../../assets/products/aprilaire-power-humidifier.jpg';
 import nestImg from '../../assets/products/google-nest-thermostat.jpg';
@@ -29,15 +25,14 @@ import wrImg from '../../assets/products/standard-thermostat.jpg';
 import mediaImg from '../../assets/products/comfortmaker-ez-flex-filter-cabinet.jpg';
 import {
   acModel, acSizes, furnaceSizes, furnaceTiers, uvAddon, fromPrice, packageDiscount, RANGE_PCT, included, humidifiers,
-  airCleaner, thermostats, standardThermostat, waterHeaters, waterHeaterDiscount,
+  airCleaner, thermostats, standardThermostat,
 } from '../../data/pricing';
 
 const data = {
-  furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, humidifiers, airCleaner, thermostats, waterHeaters, whDisc: waterHeaterDiscount,
+  furnaceSizes, furnaceTiers, acSizes, uv: uvAddon, humidifiers, airCleaner, thermostats, waterHeaters: [], whDisc: 0,
   booking: business.bookingUrl, disc: packageDiscount, range: RANGE_PCT,
 };
 const tierImg: Record<string, ImageMetadata> = { basic: f80Img, basic2: f80Img, better: f96Img, best: f96vsImg };
-const whImg: Record<string, ImageMetadata> = { wh40: wh40Img, wh50: wh50Img, wh40pv: wh40pvImg, wh50pv: wh50pvImg };
 const addonImg: Record<string, ImageMetadata> = { hbypass: aprBypassImg, hpower: aprPowerImg, ecobee: ecobeeImg, nest: nestImg };
 const thumb = { widths: [72, 144], sizes: '72px', quality: 70, loading: 'lazy' as const };
 const money = (n: number) => '$' + n.toLocaleString('en-US');
@@ -50,7 +45,7 @@ const faqs = [
   { q: 'How much does a new central air conditioner cost?',
     a: `A ${acModel} costs ${money(a[0].price)} installed for ${a[0].label} and up to ${money(a[a.length - 1].price)} for ${a[a.length - 1].label}. The disconnect box, electrical whip, breaker, line set flush and the sheet metal for the new coil are included.` },
   { q: 'Do you give a discount for replacing the furnace and AC together?',
-    a: `Yes. A complete system (furnace and AC) is ${pct(packageDiscount.furnaceAc)} off, and ${pct(packageDiscount.furnaceAcUv)} off with the ${uvAddon.label}. With a complete system, a new A.O. Smith water heater is installed at ${pct(waterHeaterDiscount)} off.` },
+    a: `Yes. A complete system (furnace and AC) is ${pct(packageDiscount.furnaceAc)} off, and ${pct(packageDiscount.furnaceAcUv)} off with the ${uvAddon.label}.` },
   { q: 'Is the online price final?',
     a: 'It is a range. Where your price falls depends on your home: venting, ductwork, gas line and access. We confirm the exact price in writing after a free in-home visit, before any work starts.' },
   { q: 'Can I pay monthly?', a: 'Yes. Monthly payments are available, subject to approval.' },
@@ -65,7 +60,7 @@ const gallery = [
   { p: photos.humidifier, c: 'Whole-home humidifier on the furnace ductwork' },
 ];
 ---
-<BaseLayout title={`Furnace, AC & Water Heater Prices in Chicago: Instant Quote | ${business.displayName}`}
+<BaseLayout title={`Furnace & AC Prices in Chicago: Instant Quote | ${business.displayName}`}
   description={`Instant online quote for a new ${business.dealerOf} furnace, AC or complete system in Chicago, from ${money(fromPrice)} installed, permit and haul-away included.`}>
   <section class="iq-hero">
     <Breadcrumbs items={[{ name: 'Free Estimate', href: '/free-estimate/' }, { name: 'Instant quote', href: '/instant-price/' }]} />
@@ -75,7 +70,6 @@ const gallery = [
       <ul class="iq-facts">
         <li><strong>From {money(fromPrice)}</strong> installed</li>
         <li><strong>{pct(packageDiscount.furnaceAcUv)} off</strong> a complete system with UV</li>
-        <li><strong>{pct(waterHeaterDiscount)} off</strong> a water heater with a complete system</li>
         <li><strong>Payment plans</strong> available for new installations</li>
       </ul>
     </div>
@@ -145,16 +139,6 @@ const gallery = [
           </div>
         </fieldset>
 
-        <fieldset class="step">
-          <legend><span class="n">5</span> New water heater? <small>(optional)</small></legend>
-          <p class="wh-deal"><Icon name="droplets" size={18} /> <span>With a complete system (furnace + AC), the water heater is installed at <strong>{pct(waterHeaterDiscount)} off</strong>.</span></p>
-          <div class="ip-choices">
-            <label><input type="radio" name="wh" value="" checked /><span><strong>No water heater</strong>Keep the one I have</span></label>
-            {waterHeaters.map((w) => (
-              <label><input type="radio" name="wh" value={w.id} /><Image class="th" src={whImg[w.id]} alt={`${w.model} water heater`} {...thumb} /><span><strong>{w.label}</strong>{w.model}. {w.note}</span><em>{w.price != null ? `+${money(w.price)}` : `${pct(waterHeaterDiscount)} off with a complete system`}</em></label>
-            ))}
-          </div>
-        </fieldset>
       </form>
 
       <aside class="ip-result" id="ip-result" aria-live="polite">
@@ -223,7 +207,7 @@ const gallery = [
       const hum = d.humidifiers.find((h: Row) => h.id === fd.get('hum'));
       const tst = d.thermostats.find((t: Row) => t.id === fd.get('tstat'));
       const cleaner = fd.get('cleaner') ? d.airCleaner : null;
-      const wh: WH | undefined = d.waterHeaters.find((w: WH) => w.id === fd.get('wh'));
+      const wh = undefined as WH | undefined; // water heaters removed from the site (owner 2026-12-31)
       const extras = (hum?.price ?? 0) + (tst?.price ?? 0) + (cleaner?.price ?? 0);
       const tier = d.furnaceTiers.find((t: { id: string }) => t.id === tierId);
       const full = sys === 'both';

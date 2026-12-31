@@ -64,7 +64,7 @@ Ice can do the same thing without any drift. In very cold weather, moisture in t
 
 Give it a few minutes. You should hear the inducer, then the burner lighting, then the blower.
 
-While you're outside, look at the other things that vent through that wall: the dryer vent and, in some homes, a power-vented water heater. Your gas meter needs attention too. Brush snow off it gently and keep ice from building up on it and its regulator, which has a small vent of its own.
+While you're outside, look at the other things that vent through that wall: the dryer vent and any other appliance vents. Your gas meter needs attention too. Brush snow off it gently and keep ice from building up on it and its regulator, which has a small vent of its own.
 
 ## When to stop and call
 
