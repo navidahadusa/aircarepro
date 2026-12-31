@@ -116,3 +116,7 @@ Rules: `daily-data-playbook.md`. Every page fix triggered by Search Console or G
 |---|---|---|---|
 | /ac-repair-skokie/ | GSC: "ac capacitor replacement skokie il" pos 44 | Title "AC Repair & Capacitor Replacement in Skokie, IL"; removed "12 to 20 years old" and "most common call" claims; links to Skokie projects | 2027-01-13 |
 | /furnace-pressure-switch-error/ (new) | Autocomplete: furnace pressure switch error, did not close, has water in it, can it go bad | Daily article; linked from the Skokie inducer project and /furnace-clicking-but-not-turning-on/ | 2027-01-13 |
+| /ac-repair-chicago/ | GSC index status: "Excluded by noindex" (last crawl 2026-11-18); the live page has no noindex | Owner clicked Request indexing in Search Console (2026-12-31); Elena checks | 2027-01-14: index status PASS, and impressions for "ac repair chicago" |
+| /thermostat-says-heat-on-but-no-heat/ | GSC 28d: pos 9.3, 322 impr., 0 clicks | New title and meta in the reader's words ("Heat On", "house is cold", "vents blow cool air") | 2027-01-14: CTR and clicks |
+| /emergency-heat-not-working/ | GSC 28d: pos 7.6, 580 impr., 2 clicks | New title and meta: "Em Heat and still no warm air?", what emergency heat does | 2027-01-14: CTR and clicks |
+| /furnace-limit-switch/ (new) | Autocomplete: furnace high limit switch keeps tripping, limit switch open fix, limit switch replacement, limit vs rollout switch | Daily article; linked from /furnace-short-cycling/ | 2027-01-14: indexed and impressions |

@@ -102,3 +102,5 @@ Then MapQuest: claim the listing or wait for the Yelp update. Recheck the Google
 - Not possible on free Yelp: saved reply templates, a booking link on the button, keyword and spend detail for the ads.
 - **Reviews:** the 2 five-star reviews (Nov 23 and 24) are "not recommended" by Yelp's automatic software, so the page shows no rating. Nothing to do on Yelp: never ask for Yelp reviews. Real customers who find us on Yelp will add reviews over time.
 - Running from now on: leads every 15 min, reviews and report Mondays, refresh on the 1st (`marketing/citations/yelp-muse-prompts.md`).
+
+- **2026-12-31:** the Dec 16 GBP post about the Skokie water heater job was deleted at the owner's request (no water heater content anywhere). Checked: the API now returns "not found" for it. Hannah Carter.
