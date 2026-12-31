@@ -215,3 +215,20 @@ h2 { font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.6rem); line-height: 1.06; }
 .icon-tile { border-radius: 14px; background: var(--canvas); }
 .license-ribbon { background: var(--paper); }
 ::selection { background: #ffd9b8; color: var(--ink); }
+
+/* ---- Design pass 2 (2026-12-31, owner: "start the second design pass"): Chloe Vance ---- */
+/* One strip on phones: while the holiday strip runs, the red emergency strip hides on mobile (the header call button
+   and the sticky bar keep "Call 24/7" in reach), so the headline sits higher. Desktop keeps both. */
+@media (max-width: 760px) { .emergency-banner:has(~ .holiday-promo) { display: none; } }
+/* Hero proof line becomes a row of quiet chips */
+.hero .badge-row, .post-hero .badge-row { gap: 0.5rem; color: #dbe7f4; }
+.hero .badge-row li, .post-hero .badge-row li { padding: 0.35rem 0.8rem; border-radius: 999px; background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.16); font-weight: 600; }
+.hero .badge-row li:not(:last-child)::after, .post-hero .badge-row li:not(:last-child)::after { content: none; }
+/* Sidebar boxes on service and area pages: quieter fill, stronger heading rhythm */
+.side-box { background: var(--paper); border-radius: 20px; }
+/* Breadcrumb bar sits on the canvas, not a white strip */
+nav[aria-label="Breadcrumb"] { background: transparent; }
+/* Prose: comfortable measure and spacing for posts and long pages */
+.prose { font-size: 1.0625rem; }
+.prose h2 { margin-top: 3rem; }
+.prose img { border-radius: 16px; }
