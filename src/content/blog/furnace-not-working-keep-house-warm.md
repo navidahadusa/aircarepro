@@ -70,7 +70,6 @@ In a long outage on a sub-zero night, pipes on outside walls are the first to fr
 
 - **Open the cabinet doors** under kitchen and bathroom sinks on outside walls so room air reaches the pipes.
 - **Let a faucet drip** on the coldest lines. Moving water is slower to freeze.
-- **Don't shut off the water heater.**
 - If a pipe is already frozen, don't thaw it with an open flame.
 
 ## When it's an emergency

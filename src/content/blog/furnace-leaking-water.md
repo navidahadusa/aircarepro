@@ -71,7 +71,7 @@ If the puddle only shows up in summer, the furnace isn't the cause. Your air con
 
 - **Whole-home humidifier.** A humidifier mounted on the ductwork has a water valve and a drain line. A valve that sticks open or a clogged drain sends water down the duct and into the furnace.
 - **Vent pipe or chimney.** Rain coming down a vent with a missing cap, or condensation running back down a metal flue into an oversized chimney, can drip into the top of the furnace. Rust on top of the cabinet is the clue.
-- **Something else nearby.** Water heaters, laundry drains and floor drains sit next to furnaces in a lot of Chicago basements. Before blaming the furnace, follow the water uphill to where it starts.
+- **Something else nearby.** Laundry drains, floor drains and other plumbing sit next to furnaces in a lot of Chicago basements. Before blaming the furnace, follow the water uphill to where it starts.
 
 ## What you can check yourself
 

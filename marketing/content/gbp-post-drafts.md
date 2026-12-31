@@ -198,14 +198,6 @@ On this Norridge job we installed HVAC zoning: a zone panel wired to the home's 
 
 Fighting over the thermostat every night? We check your ductwork and furnace first and give you options and prices before any work. HVAC zoning and smart thermostat installation in Norridge and across Chicago.
 
-## Post · Sun Jan 3 · Project page (owner rule 2026-12-15) · Keywords: water heater leaking, water heater repair Skokie · Button: Learn more → https://aircareprohvac.com/projects/water-heater-leak-repair-skokie/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
-Image: `marketing/gbp/posts/2027-01-03.jpg`
-Water around your water heater? It doesn't always mean a new tank.
-
-On this Skokie job the water was coming from the connections on top. The copper at the hot outlet was corroded and the old fittings were rusted, with stains down the tank top. We replaced them with new stainless steel flexible connectors, fittings and unions, and the tank stayed in service.
-
-Found water near your water heater? Turn off its water supply and get it checked. We find where the leak really is and give you options and prices before any work. Water heater repair in Skokie, Evanston and across the north suburbs.
-
 ## Post · Tue Jan 5 · Project page (owner rule 2026-12-15) · Keywords: furnace gas valve replacement, furnace repair Lincolnwood · Button: Learn more → https://aircareprohvac.com/projects/furnace-gas-valve-replacement-lincolnwood/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post
 Image: `marketing/gbp/posts/2027-01-05.jpg`
 Inducer runs, igniter glows, but the furnace never lights? Here's one we fixed in Lincolnwood.

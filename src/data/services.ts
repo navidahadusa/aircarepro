@@ -275,7 +275,7 @@ export const services: Service[] = [
 <ul>
 <li><strong>Efficiency.</strong> High-efficiency condensing furnaces (about 95% AFUE and up) use less gas and vent with PVC pipe. Mid-efficiency furnaces (around 80% AFUE) vent into a chimney and can make sense where PVC venting is impractical.</li>
 <li><strong>Blower and burner.</strong> Single-stage, two-stage or modulating burners, with variable-speed blowers, change how evenly the house heats and how quietly the furnace runs.</li>
-<li><strong>Venting.</strong> Switching to a condensing furnace often means new PVC intake and exhaust, a condensate drain, and sometimes a chimney liner for a water heater left alone on the old flue.</li>
+<li><strong>Venting.</strong> Switching to a condensing furnace often means new PVC intake and exhaust, a condensate drain, and sometimes a chimney liner for another appliance left alone on the old flue.</li>
 </ul>`,
       },
       {
@@ -291,7 +291,7 @@ export const services: Service[] = [
       },
       {
         h2: 'Chicago homes: venting, chimneys and two-flats',
-        html: `<p>Chicago’s older housing makes venting the part of a furnace replacement that most often needs thought. When a bungalow or two-flat moves from a chimney-vented furnace to a condensing model, the water heater can be left alone on a chimney sized for two appliances. That “orphaned” water heater may not draft properly, so we check it and tell you if a liner is needed. Side-wall PVC terminals also have to be placed with snow, walkways and windows in mind. In buildings with a furnace per unit, we look at each unit’s ductwork and returns separately; one undersized return can make a new furnace short-cycle just like the old one. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a> for why venting matters, and our guide to <a href="/furnace-replacement-cost-chicago/">furnace replacement cost in Chicago</a> for everything that changes the price.</p>`,
+        html: `<p>Chicago’s older housing makes venting the part of a furnace replacement that most often needs thought. When a bungalow or two-flat moves from a chimney-vented furnace to a condensing model, another gas appliance can be left alone on a chimney sized for two. That “orphaned” appliance may not draft properly, so we check it and tell you if a liner is needed. Side-wall PVC terminals also have to be placed with snow, walkways and windows in mind. In buildings with a furnace per unit, we look at each unit’s ductwork and returns separately; one undersized return can make a new furnace short-cycle just like the old one. See <a href="/carbon-monoxide-safety/">carbon monoxide safety</a> for why venting matters, and our guide to <a href="/furnace-replacement-cost-chicago/">furnace replacement cost in Chicago</a> for everything that changes the price.</p>`,
       },
       {
         h2: 'Brands',
@@ -460,7 +460,7 @@ export const services: Service[] = [
 <h3>For steam systems</h3>
 <p>Steam boilers are sized by measuring every radiator in the building (the connected load), plus a piping allowance. Correct near-boiler piping matters as much as the boiler itself: it is what keeps steam dry and the system quiet. A steam boiler sized off the old nameplate, or piped with shortcuts, is a common reason a new system still bangs. See <a href="/steam-heat-banging-pipes/">steam heat banging pipes</a>.</p>
 <h3>Indirect water heating</h3>
-<p>A hot-water boiler can also heat domestic water through an indirect tank, which can replace a separate water heater.</p>`,
+<p>A hot-water boiler can also heat domestic water through an indirect tank connected to it.</p>`,
       },
       {
         h2: 'What installation includes',
@@ -1282,9 +1282,9 @@ export const services: Service[] = [
     slug: 'carbon-monoxide-safety', name: 'Carbon Monoxide Safety', category: 'Air Quality', funnel: 'emergency',
     title: 'Carbon Monoxide Safety Check Chicago',
     card: 'CO testing and alarms',
-    meta: 'Carbon monoxide safety checks in Chicago: furnace, boiler and water heater combustion and venting testing. If a CO alarm sounds, leave and call 911.',
-    intro: 'If a carbon monoxide alarm is sounding, leave the home now and call 911 or your gas utility from outside. Once responders have cleared the home, Chicago Aircare Pro can do a carbon monoxide safety check to find the source. Every gas furnace, boiler and water heater can produce carbon monoxide (CO) if venting or combustion goes wrong, so we test combustion and venting and check that your CO alarms are where they should be.',
-    signs: ['CO alarm sounding or chirping', 'Headaches or nausea that ease when you leave home', 'Soot or rust around the furnace, boiler or vent', 'Yellow or flickering burner flames', 'A water heater left on the old chimney after a high-efficiency furnace install'],
+    meta: 'Carbon monoxide safety checks in Chicago: furnace and boiler combustion and venting testing. If a CO alarm sounds, leave and call 911.',
+    intro: 'If a carbon monoxide alarm is sounding, leave the home now and call 911 or your gas utility from outside. Once responders have cleared the home, Chicago Aircare Pro can do a carbon monoxide safety check to find the source. Every gas furnace and boiler can produce carbon monoxide (CO) if venting or combustion goes wrong, so we test combustion and venting and check that your CO alarms are where they should be.',
+    signs: ['CO alarm sounding or chirping', 'Headaches or nausea that ease when you leave home', 'Soot or rust around the furnace, boiler or vent', 'Yellow or flickering burner flames', 'Another gas appliance left on the old chimney after a high-efficiency furnace install'],
     included: ['CO readings in the living space and near appliances', 'Combustion analysis of furnace or boiler flue gases', 'Venting, chimney draft and liner inspection where visible', 'Heat exchanger inspection where accessible', 'Backdraft test with exhaust fans running', 'CO alarm placement advice'],
     sections: [
       {
@@ -1296,7 +1296,7 @@ export const services: Service[] = [
         html: `<ul>
 <li>A cracked furnace heat exchanger (see <a href="/cracked-heat-exchanger-signs/">cracked heat exchanger signs</a>)</li>
 <li>Blocked or disconnected flue pipes, or a chimney blocked by debris or a collapsed liner</li>
-<li>An orphaned water heater left alone on an oversized chimney after a furnace was replaced with a high-efficiency model</li>
+<li>An orphaned gas appliance left alone on an oversized chimney after a furnace was replaced with a high-efficiency model</li>
 <li>Burner problems causing incomplete combustion</li>
 <li>Backdrafting when exhaust fans pull air from the same space as a gas appliance</li>
 <li>Vehicles or generators running in an attached garage</li>
@@ -1337,7 +1337,7 @@ export const services: Service[] = [
       { q: 'My CO alarm chirps but isn’t alarming. What does that mean?', a: 'A periodic chirp usually means a low battery or an end-of-life alarm. Check its label. A continuous alarm pattern means leave and call 911.' },
       { q: 'How often should gas appliances be checked?', a: 'Once a year, before heating season. It’s part of our furnace tune-up and boiler service.' },
       { q: 'Where should CO alarms go?', a: 'Illinois law requires them within 15 feet of every sleeping room in most homes with fuel-burning appliances or an attached garage. Follow the alarm maker’s instructions too.' },
-      { q: 'Can a high-efficiency furnace cause CO problems?', a: 'Any gas appliance can if combustion or venting goes wrong. A common related issue is a water heater left alone on an oversized chimney after a high-efficiency furnace install, which may not draft properly.' },
+      { q: 'Can a high-efficiency furnace cause CO problems?', a: 'Any gas appliance can if combustion or venting goes wrong. A common related issue is another gas appliance left alone on an oversized chimney after a high-efficiency furnace install, which may not draft properly.' },
     ],
     related: ['furnace-repair', 'boiler-repair', 'furnace-tune-up'],
   },

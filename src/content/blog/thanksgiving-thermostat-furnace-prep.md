@@ -34,9 +34,9 @@ Thanksgiving is the one day a year many Chicago homes run their heating system t
 
 **Change the furnace filter.** A clogged filter makes the furnace work harder and can make it shut itself off on a long run. If you can't remember the last change, it's probably time. Our guide on [how often to change a furnace filter](/how-often-change-furnace-filter/) explains what to look for.
 
-**Test the carbon monoxide alarms.** With the furnace, the water heater and a gas oven and stove all running for hours, this is the week to press the test button on every CO alarm and replace any past its expiration date. See [carbon monoxide safety](/carbon-monoxide-safety/).
+**Test the carbon monoxide alarms.** With the furnace and a gas oven and stove all running for hours, this is the week to press the test button on every CO alarm and replace any past its expiration date. See [carbon monoxide safety](/carbon-monoxide-safety/).
 
-**Clear around the furnace and the vents.** No coats, boxes or folding chairs piled against the furnace or the water heater. Outside, make sure the furnace's PVC vent pipes are clear if it has snowed (see [furnace vent blocked by snow](/furnace-vent-blocked-by-snow/)).
+**Clear around the furnace and the vents.** No coats, boxes or folding chairs piled against the furnace. Outside, make sure the furnace's PVC vent pipes are clear if it has snowed (see [furnace vent blocked by snow](/furnace-vent-blocked-by-snow/)).
 
 If something sounds off (a burner that clicks without lighting, a furnace that starts and stops every few minutes, a boiler that won't fire), that's worth a service call before the holiday, not after. A [furnace tune-up](/furnace-tune-up/) covers the safety checks and cleaning in one visit.
 

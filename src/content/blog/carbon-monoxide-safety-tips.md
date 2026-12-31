@@ -24,7 +24,7 @@
     },
     {
       "q": "Where should carbon monoxide alarms go?",
-      "a": "On every level of the home, including the basement, and in the hallway outside each sleeping area. Follow the height and placement in the alarm's instructions, and keep it several feet away from the furnace, water heater and stove so normal start-up doesn't trigger false alarms."
+      "a": "On every level of the home, including the basement, and in the hallway outside each sleeping area. Follow the height and placement in the alarm's instructions, and keep it several feet away from the furnace, boiler and stove so normal start-up doesn't trigger false alarms."
     },
     {
       "q": "What are the symptoms of carbon monoxide poisoning?",
@@ -51,7 +51,7 @@
 }
 ---
 
-<p>Carbon monoxide (CO) is a gas you can't see, smell or taste. It's produced whenever fuel burns: furnaces, boilers, water heaters, gas stoves, fireplaces, generators and cars. In a healthy system the CO goes up the flue and outside. When a burner runs poorly or a vent is blocked, cracked or disconnected, it can collect inside the home instead. Chicago winters raise the risk: houses are closed up, heating runs for months, and snow and ice can block vents.</p>
+<p>Carbon monoxide (CO) is a gas you can't see, smell or taste. It's produced whenever fuel burns: furnaces, boilers, gas stoves, fireplaces, generators and cars. In a healthy system the CO goes up the flue and outside. When a burner runs poorly or a vent is blocked, cracked or disconnected, it can collect inside the home instead. Chicago winters raise the risk: houses are closed up, heating runs for months, and snow and ice can block vents.</p>
 
 <p>This guide covers what Illinois requires, where alarms belong, the warning signs, what to do when an alarm goes off, and the maintenance that prevents most CO problems.</p>
 
@@ -68,7 +68,7 @@
 <ul>
 <li><strong>Every level</strong> of the home, including the basement where the furnace or boiler usually sits.</li>
 <li><strong>Outside each sleeping area</strong>, in the hallway, within 15 feet of the bedroom doors. In a two-flat, each unit needs its own.</li>
-<li><strong>Not right next to fuel-burning appliances.</strong> Keep alarms several feet from the furnace, water heater and stove, and away from bathrooms and drafty windows. Follow the height in the instructions.</li>
+<li><strong>Not right next to fuel-burning appliances.</strong> Keep alarms several feet from the furnace, boiler and stove, and away from bathrooms and drafty windows. Follow the height in the instructions.</li>
 <li><strong>Attached garage:</strong> put an alarm in the room that shares a wall or door with it.</li>
 </ul>
 <p>Test every alarm monthly with its test button, change batteries per the manual, and look at the date on the back. CO alarms wear out; replace them when they reach the date printed on the unit. A combination smoke and CO alarm works too, but a smoke-only alarm does not detect CO, so check the label.</p>
@@ -81,7 +81,7 @@
 </ul>
 <p>Signs on the equipment itself can show a venting or combustion problem before anyone feels sick:</p>
 <ul>
-<li>Soot or scorch marks around the furnace, boiler or water heater.</li>
+<li>Soot or scorch marks around the furnace or boiler.</li>
 <li>A yellow, orange or flickering burner flame instead of a steady blue one.</li>
 <li>Rusted, sagging or disconnected vent pipes (like the corroded flue section pictured above, removed during a repair).</li>
 <li>Heavy condensation on windows near the appliances, or a stale, burning smell when the heat runs.</li>
@@ -93,12 +93,12 @@
 <li><strong>Get everyone outside</strong> into fresh air, including pets. Don't stop to open windows or look for the source.</li>
 <li><strong>Call 911 from outside</strong>, especially if anyone has symptoms. You can also call your gas utility's emergency line: Peoples Gas in Chicago, North Shore Gas or Nicor Gas in the suburbs.</li>
 <li><strong>Stay out</strong> until the fire department or utility says it's safe to go back in.</li>
-<li><strong>Don't restart the equipment</strong> until it has been inspected. The source might be the furnace, boiler, water heater, stove, a fireplace or a blocked vent, and the appliance that was shut off shouldn't run again until the cause is found and fixed.</li>
+<li><strong>Don't restart the equipment</strong> until it has been inspected. The source might be the furnace, boiler, stove, a fireplace or a blocked vent, and the appliance that was shut off shouldn't run again until the cause is found and fixed.</li>
 </ol>
 <p>After responders clear the house, we can test each gas appliance, inspect the venting and explain what caused the alarm. We answer calls and texts 24/7, including nights and holidays.</p>
 
 <h2>Where carbon monoxide comes from in Chicago homes</h2>
-<p><strong>Old masonry chimneys.</strong> Many Chicago furnaces, boilers and water heaters vent into brick chimneys. Liners deteriorate with age and freeze-thaw cycles. When an old furnace is replaced with a high-efficiency model that vents through PVC, the water heater may be left alone in a chimney sized for two appliances and not draft well, which can spill exhaust into the basement. Checking draft on every gas appliance, not just the furnace, catches this.</p>
+<p><strong>Old masonry chimneys.</strong> Many Chicago furnaces and boilers vent into brick chimneys. Liners deteriorate with age and freeze-thaw cycles. When an old furnace is replaced with a high-efficiency model that vents through PVC, another gas appliance may be left alone in a chimney sized for two appliances and not draft well, which can spill exhaust into the basement. Checking draft on every gas appliance, not just the furnace, catches this.</p>
 <p><strong>Snow-blocked vents.</strong> High-efficiency furnaces and many boilers vent through PVC pipes in a side wall. Drifting snow or ice can cover them. Most furnaces shut down when the vent is blocked, but the vent should be cleared right away. See <a href="/furnace-vent-blocked-by-snow/">furnace vent blocked by snow</a>.</p>
 <p><strong>Cracked heat exchangers.</strong> In a furnace, the heat exchanger keeps combustion gases separate from the air blown through the house. Cracks develop with age and overheating. Learn the <a href="/cracked-heat-exchanger-signs/">signs of a cracked heat exchanger</a>.</p>
 <p><strong>Things that should never run indoors.</strong> Generators, charcoal or gas grills, outdoor propane heaters and gas-powered tools belong outside, away from windows and doors. Never warm up a car in an attached garage, even with the door open, and never use a gas oven or stove to heat the house. Unvented gas space heaters and gas logs need the manufacturer's clearances and service.</p>

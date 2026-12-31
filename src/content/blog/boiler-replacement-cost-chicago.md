@@ -54,7 +54,7 @@ Look at the boiler. A **steam** boiler has a sight glass with water in it on the
 
 ## Costs that apply to both
 
-- **Venting and chimney.** If the boiler leaves the chimney, a water heater on the same chimney may need a liner.
+- **Venting and chimney.** If the boiler leaves the chimney, another appliance on the same chimney may need a liner.
 - **Removal** of the old boiler. Old cast iron boilers are heavy and come out in sections.
 - **Gas line and electrical** checks and changes.
 - **Permit and inspection**, required in Chicago and most suburbs.

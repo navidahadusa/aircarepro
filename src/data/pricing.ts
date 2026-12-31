@@ -51,17 +51,7 @@ export const thermostats = [
   { id: 'nest', label: 'Google Nest Thermostat', note: 'Control it from your phone.', price: 430 },
 ];
 
-/** Water heaters (owner 2026-12-16; prices removed from the site 2026-12-21 at the owner's request: only the 50% complete-system discount is shown): A.O. Smith gas tank, installed. 50% off when added to a complete system (furnace + AC).
- *  Models: A.O. Smith ProLine line (hotwater.com). price null = not priced yet: the site says "priced at your free visit"
- *  and leaves it out of the total. The owner's 2026-12-18 prices are no longer published. */
-export interface WaterHeater { id: string; label: string; model: string; note: string; price: number | null }
-export const waterHeaters: WaterHeater[] = [
-  { id: 'wh40', label: '40-gallon gas', model: 'A.O. Smith ProLine 40-gallon, chimney vent', note: 'Vents into the chimney.', price: null },
-  { id: 'wh50', label: '50-gallon gas', model: 'A.O. Smith ProLine 50-gallon, chimney vent', note: 'More hot water for bigger households, same chimney venting.', price: null },
-  { id: 'wh40pv', label: '40-gallon gas, power vent', model: 'A.O. Smith ProLine XE 40-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: null },
-  { id: 'wh50pv', label: '50-gallon gas, power vent', model: 'A.O. Smith ProLine XE 50-gallon power vent', note: 'Vents out the wall with PVC pipe, for homes where the chimney is no longer used.', price: null },
-];
-export const waterHeaterDiscount = 0.5;
+/** Water heaters: removed from the site (owner 2026-12-31: no water heater mentions anywhere on the site). */
 
 export const packageDiscount = { furnaceAc: 0.05, furnaceAcUv: 0.10 };
 export const RANGE_PCT = 0.10;
@@ -80,13 +70,10 @@ export const included: { text: string; when: IncludedWhen }[] = [
   { text: 'New flue pipe to the chimney', when: 'f80' },
   { text: 'New PVC exhaust and fresh-air pipes for the furnace', when: 'f96' },
   { text: 'Condensate drain line', when: 'f96' },
-  { text: 'Water heater venting updated when the chimney setup changes', when: 'f96' },
+  { text: 'Chimney venting checked for any appliance still on it', when: 'f96' },
   { text: 'New outdoor disconnect box, electrical whip and breaker', when: 'ac' },
   { text: 'Refrigerant line set flushed and conditioned', when: 'ac' },
   { text: 'Custom sheet metal for the new coil', when: 'ac' },
-  { text: 'New gas and water connections for the water heater', when: 'wh' },
-  { text: 'Water heater vent connected to the chimney', when: 'whAtm' },
-  { text: 'New PVC vent pipe for the power-vent water heater', when: 'whPv' },
   { text: 'New non-programmable thermostat (or upgrade to a smart one)', when: 'all' },
   { text: 'Permit', when: 'all' },
   { text: '10-year manufacturer parts warranty on the Comfortmaker equipment', when: 'all' },
