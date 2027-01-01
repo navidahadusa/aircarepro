@@ -2,7 +2,7 @@
 title: "Furnace Flame Sensor: Clean It or Replace It?"
 description: "Furnace lights, then shuts off a few seconds later? How to tell a dirty flame sensor from a bad one, and why a new sensor sometimes doesn't fix it."
 pubDate: 2026-12-21
-updatedDate: 2026-12-21
+updatedDate: 2027-01-01
 category: heating
 intent: emergency
 quickAnswer: "If your furnace lights and the burners go out a few seconds later, the control board isn't detecting the flame. A dirty flame sensor is the most common reason, and cleaning it often fixes it. Replace the sensor when the porcelain is cracked, the rod is badly pitted or bent, or the problem comes back soon after cleaning. If a new sensor doesn't help, the cause is usually somewhere else: reversed polarity or a poor ground at the furnace, a loose sensor wire, dirty or rusty burners, low gas pressure or the control board. A technician confirms it by measuring the flame signal in microamps."
@@ -15,6 +15,8 @@ takeaways:
 faqs:
   - q: "What are the symptoms of a bad furnace flame sensor?"
     a: "The furnace starts, the ignitor glows, the burners light, and then the flame goes out after a few seconds. The furnace tries again, usually a few times, then locks out. The control board's light often blinks a flame-related code. You may get heat for a moment, then cold air or nothing."
+  - q: "Can a flame sensor go bad?"
+    a: "Yes. A flame sensor can go bad when the porcelain cracks, the rod is badly pitted or bent, or the problem comes back soon after cleaning. Many sensors only need cleaning. If cleaning doesn't last, the sensor is replaced with one that matches the furnace."
   - q: "Can a furnace flame sensor be cleaned?"
     a: "Yes. Over time the metal rod gets a coating from combustion that weakens the flame signal, and cleaning it gently often brings the furnace back. Carrier advises against chemical cleaners or lubricants on the rod. If the problem returns soon after cleaning, or the porcelain is cracked, replace the sensor."
   - q: "Are all furnace flame sensors the same?"

@@ -2,7 +2,7 @@
 title: "Thermostat Says Heat On but No Heat? Check These First"
 description: "Thermostat says Heat On, but the house is cold and the vents blow cool air or nothing? Five-minute checks, what each result means, and when to call."
 pubDate: 2026-12-15
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 category: heating
 intent: emergency
 quickAnswer: "Heat On on the thermostat only means it's asking for heat. If the furnace or boiler doesn't answer, the problem is usually one of five things: the thermostat isn't really calling (wrong mode, set point below room temperature, dead batteries), the furnace has no power (switch, breaker or the door safety switch), a clogged filter has tripped it on high temperature, a high-efficiency furnace has shut down on a blocked vent or backed-up drain, or a part in the ignition sequence has failed. Check the set point, batteries, furnace switch, breaker, door and filter. If the heat still won't come on, call for repair, and call right away if you smell gas."
@@ -17,6 +17,8 @@ faqs:
     a: "The thermostat is sending the call for heat, but the furnace or boiler isn't answering it, or it's answering and then shutting down. Common causes are power to the furnace (switch, breaker, door safety switch), a dirty filter, a blocked vent or backed-up condensate drain on a high-efficiency furnace, or a failed igniter, flame sensor or inducer. Less often it's the thermostat wiring itself."
   - q: "My thermostat says heat on and the fan is running but the air is cold. What does that mean?"
     a: "The blower is getting the signal but the burners aren't lighting or staying lit. On a gas furnace that usually points to the ignition sequence: the inducer, the pressure switch, the igniter or the flame sensor. On a heat pump it can also mean the thermostat is set up for the wrong system type. See our guide to a furnace blowing cold air for the details."
+  - q: "Can a bad thermostat cause no heat?"
+    a: "Yes. Dead batteries, the wrong mode, a set point below room temperature or a wiring problem can keep the thermostat from calling for heat, so the furnace or boiler never starts. Check the mode, the set point and the batteries first. If the thermostat is calling and nothing happens, the problem is usually at the furnace: power, the filter, a blocked vent or drain, or a part in the ignition sequence."
   - q: "Can a new smart thermostat cause no heat?"
     a: "Yes. Many smart thermostats need a common (C) wire for steady power. Without one, some of them steal power from the heating circuit and the furnace can short-cycle or not come on at all. A wrong system-type setting (gas furnace, boiler or heat pump) can cause the same symptom. We check the wiring and the settings before blaming the furnace."
   - q: "Is no heat with the thermostat on an emergency?"

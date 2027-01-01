@@ -3,7 +3,7 @@
   "title": "Boiler Pressure Too High or Too Low? What to Know",
   "description": "What normal boiler pressure is, why it drops or climbs, and what Chicago homeowners with hot water radiators should do when the boiler gauge looks wrong.",
   "pubDate": "2026-11-15",
-  "updatedDate": "2026-12-14",
+  "updatedDate": "2027-01-01",
   "category": "heating",
   "quickAnswer": "Many residential hot water boilers run around 12 to 15 psi when cold and somewhat higher when hot, though the right number depends on your building's height. Low pressure often means a leak or air. High pressure usually means a failed expansion tank or fill valve. A dripping relief valve is a sign pressure is too high.",
   "takeaways": [
@@ -24,6 +24,10 @@
     {
       "q": "Why do I keep having to add water to my boiler?",
       "a": "There's likely a leak somewhere in the system or at the relief valve."
+    },
+    {
+      "q": "Why does my boiler pressure go too high, then too low?",
+      "a": "The usual cause is the expansion tank. When it's waterlogged or has lost its air charge, it can't absorb the water's expansion, so pressure climbs as the boiler heats, the relief valve may let water out, and pressure drops again when the system cools. A fill valve that adds too much water can do the same. A technician checks the tank's air charge and the fill valve."
     }
   ],
   "related": [
