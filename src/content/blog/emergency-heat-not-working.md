@@ -2,7 +2,7 @@
 title: "Emergency Heat Not Working? Why the House Stays Cold on Em Heat"
 description: "Switched to Em Heat and still no warm air? What emergency heat does on a heat pump, six safe checks, and when cool air from the vents means a repair."
 pubDate: 2026-12-08
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 category: heating
 intent: emergency
 quickAnswer: "Emergency Heat (Em Heat) turns off the outdoor heat pump and runs only the backup heat: electric heat strips in an air handler, or a gas furnace in a dual-fuel system. If you switch to Em Heat and the house stays cold, check that the thermostat really shows Em Heat and is set above room temperature, that it has fresh batteries or power, and that the breakers for the air handler and heat strips (often a separate large double breaker) are on. A furnace in a dual-fuel system needs its switch on and a clean filter. If the blower runs but the air is cool, or nothing runs at all, the heat strips, a sequencer, a limit switch, the thermostat wiring or its setup needs a technician."
@@ -15,6 +15,8 @@ takeaways:
 faqs:
   - q: "What does emergency heat do on a thermostat?"
     a: "It shuts off the outdoor heat pump and runs only the backup heat source, usually electric heat strips in the air handler or a gas furnace in a dual-fuel system. It's meant for when the heat pump itself has failed or is damaged."
+  - q: "Why is my emergency heat not coming on?"
+    a: "Check that the thermostat really shows Em Heat and is set above room temperature, that it has fresh batteries or power, and that the breakers for the air handler and heat strips are on. If they are, a tripped or burned-out heat strip, a failed sequencer or relay, an open limit switch, or thermostat wiring that doesn't call for backup heat are the usual causes. Those need a technician."
   - q: "Why is my emergency heat blowing cold air?"
     a: "If the blower runs but the air isn't warm, the backup heat isn't coming on. Common causes are a tripped heat strip breaker, burned-out heat strips, a failed sequencer or relay, an open limit switch, or thermostat wiring or setup that doesn't call for backup heat. Most of these need a technician with a meter."
   - q: "Is it bad to run emergency heat all the time?"
