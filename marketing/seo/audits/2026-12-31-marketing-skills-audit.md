@@ -67,3 +67,6 @@ Quick wins (look only, done or in design pass 2):
 2. Bing Webmaster Tools: live-test the homepage. If it's blocked, ask Hostinger to allow verified Bingbot.
 3. GA4: create the three key events (`click_to_call`, `click_to_sms`, `click_book_online`).
 4. Keep asking every happy customer for a Google review (never for Yelp).
+
+## Update 2027-01-01: Bingbot 403 closed
+The owner checked Bing Webmaster Tools. URL Inspection for `https://aircareprohvac.com/` shows **Indexed successfully, no SEO/GEO issues, JSON-LD found**; indexing requested again. Bing search performance (about 6 weeks): 43 impressions, 0 clicks. The 403 in our probe came from a spoofed Bingbot user agent, not from real Bingbot. Bing's one recommendation: not enough inbound links from high-quality domains (same gap as Google; citations and local links plan).
