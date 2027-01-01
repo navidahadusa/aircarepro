@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T20:27:30.463Z",
-  "today": "2026-12-31",
+  "generatedAt": "2027-01-01T20:43:44.165Z",
+  "today": "2027-01-01",
   "errors": [],
   "profile": {
     "name": "locations/14232411561730265405",
@@ -2477,6 +2477,12 @@
   ],
   "posts": [
     {
+      "date": "2027-01-01",
+      "state": "PROCESSING",
+      "summary": "New furnace in a Lincoln Park laundry closet, installed this month.\n\nIt's an 80% single-stage gas furnace, 40,000 BTU. T",
+      "cta": "https://aircareprohvac.com/instant-price/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
+    },
+    {
       "date": "2026-12-30",
       "state": "LIVE",
       "summary": "The house won't warm up, but the boiler is running? A homeowner in Edgewater called us with exactly that.\n\nThe radiators",
@@ -2589,13 +2595,7 @@
       "state": "LIVE",
       "summary": "Boiler not heating, or the radiators stay cold? Here's what to check first.\n\nLook at the thermostat, the boiler's power ",
       "cta": "https://aircareprohvac.com/boiler-not-heating/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
-    },
-    {
-      "date": "2026-12-06",
-      "state": "LIVE",
-      "summary": "Static shocks, dry skin and cracked woodwork? That's dry winter air in a Chicago home.\n\nForced-air heat dries a house ou",
-      "cta": "https://aircareprohvac.com/whole-home-humidifiers/?utm_source=google&utm_medium=organic&utm_campaign=gbp_post"
     }
   ],
-  "mediaCount": 203
+  "mediaCount": 206
 }
