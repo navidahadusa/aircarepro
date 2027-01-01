@@ -28,3 +28,10 @@ Each third-party `SKILL.md` has a short project note under its frontmatter. To u
 | `frontend-design/`, `theme-factory/` | github.com/anthropics/skills @ 719bc4d | See each folder's license | `SKILL.md` + themes | `theme-showcase.pdf`. Theme Factory themes slides and documents, not the website: don't use it to restyle the site (the brand colors stay). |
 
 Project rules still win: no skill changes the facts, the service area or the services (owner 2026-12-30).
+
+## Google Cloud skills added 2027-01-01 (owner request, from a reel shared 2026-12-31)
+| Skill folder | Source | License | Installed | Left out on purpose |
+|---|---|---|---|---|
+| `firebase-basics/`, `cloud-run-basics/`, `gemini-api/` | github.com/google/skills @ 6b178b3 (`skills/cloud/`) | Apache-2.0 (`gemini-api/LICENSE-google-skills`) | `SKILL.md` + `references/` (instructions only: no scripts, hooks or binaries) | The rest of the library. Copied from the official repository rather than through `npx skills add`, because that command downloads and runs a third-party npm CLI; the files are identical. |
+
+Rule (owner 2027-01-01): no Google Cloud project, billing, data migration or deploy without the owner's explicit OK. Assessment: `apps/crm/GOOGLE-CLOUD-ASSESSMENT.md`.
