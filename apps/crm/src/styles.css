@@ -591,3 +591,32 @@ a[href^="tel:"], a[href^="sms:"] { font-weight: 700; }
 .list .d-acts a.d-act { display: flex; grid-template-columns: none; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--d-act); font-weight: 800; }
 .list .d-acts a.d-act + a.d-act { border-left: 1px solid var(--d-line); }
 .col h2 span { background: var(--c-lead); color: #fff; font-size: var(--t4); line-height: 24px; padding: 0 8px; }
+
+/* ===== v6b (owner 2027-01-01: "only the dashboard looks new, fix the other pages"): the dashboard's look on every screen =====
+   A slim navy title band (title + the page's buttons, no decoration) and dashboard-style cards in every list. */
+main > section > .bar:first-child, main > div > section > .bar:first-child, main > section > .bar:first-of-type {
+  margin: -16px -16px 24px; padding: 24px 16px; color: #fff;
+  background: linear-gradient(135deg, #0e2648 0%, #13315c 60%, #3a2314 100%); position: relative; overflow: hidden; }
+main > section > .bar:first-child::after { content: ""; position: absolute; right: -60px; top: -90px; width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(240 106 29 / 0.3), transparent); pointer-events: none; }
+main > section > .bar:first-child > * { position: relative; z-index: 1; }
+main > section > .bar:first-child h1 { color: #fff; }
+main > section > .bar:first-child .hint, main > section > .bar:first-child span { color: #dbe6f2; }
+main > section > .bar:first-child .pill { background: rgb(255 255 255 / 0.16); color: #fff; }
+main > section > .bar:first-child button, main > section > .bar:first-child .btn { background: #fff !important; color: #0e2648 !important; border-color: #fff !important; }
+main > section > .bar:first-child .ghost, main > section > .bar:first-child button.ghost, main > section > .bar:first-child .btn.ghost { background: rgb(255 255 255 / 0.10) !important; color: #fff !important; border-color: rgb(255 255 255 / 0.35) !important; }
+main > section > .bar:first-child .danger-btn { background: rgb(255 255 255 / 0.10) !important; color: #ffb4ae !important; border-color: #ffb4ae !important; }
+main > section > .bar:first-child select { background: rgb(255 255 255 / 0.95) !important; color: #0e2648 !important; }
+@media (min-width: 900px) { main > section > .bar:first-child { padding: 32px; margin-inline: -16px; border-radius: 0 0 24px 24px; } }
+
+/* Lists look like the dashboard cards */
+.list a strong { font-size: var(--t2); font-weight: 800; line-height: 1.25; }
+.list a span { font-size: var(--t3) !important; color: var(--muted); }
+.list a { gap: 4px 16px; }
+.list a:has(.pill.s-completed), .list a:has(.pill.i-paid), .list a:has(.pill.e-approved), .list a:has(.pill.p-paid), .list a:has(.pill.pl-active) { border-left-color: var(--c-done); }
+.list a:has(.pill.s-unscheduled), .list a:has(.pill.online) { border-left-color: var(--c-lead); }
+.list a:has(.pill.i-overdue), .list a:has(.pill.s-canceled), .list a:has(.pill.e-declined) { border-left-color: var(--c-owed); }
+.list li.cardrow a strong { font-size: var(--t2); }
+.card > h2:first-child { display: flex; align-items: center; gap: 8px; }
+.stat b { color: var(--ink); }
+.stat.good b { color: var(--c-done); }
