@@ -79,6 +79,12 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
     if (j.scheduled_start && j.status === 'unscheduled') j.status = 'scheduled';
     const wasDone = job?.status === 'completed';
     if (j.status === 'completed' && !j.completed_at) j.completed_at = new Date().toISOString();
+    // A payment can land while this page is open (QuickBooks online payment, the office). Never save an older
+    // "unpaid" over a newer "paid" (owner 2027-01-01); the database also guards this (migration v22).
+    if (j.id && j.payment_status !== 'paid') {
+      const cur = await get<Job>('jobs', j.id).catch(() => null);
+      if (cur?.payment_status === 'paid') { j.payment_status = 'paid'; j.paid_at = cur.paid_at; }
+    }
     const out = await save('jobs', j);
     if (j.status === 'completed' && !wasDone && j.plan_id) await advancePlan(j.plan_id).catch(() => {});
     for (const rid of removed) await remove('job_items', rid);
