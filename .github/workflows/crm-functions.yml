@@ -1,4 +1,4 @@
-name: CRM functions (QuickBooks, push)
+name: CRM functions (QuickBooks, push, AI)
 
 # Deploys apps/crm/supabase/functions/* to the CRM's Supabase project and sets the QuickBooks keys as function secrets.
 # Needs GitHub repository secrets (Settings → Secrets and variables → Actions):
@@ -69,3 +69,19 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy push --project-ref "$PROJECT_REF" --no-verify-jwt
+      # AI helpers (owner OK 2027-01-01). Needs the GitHub secret GEMINI_API_KEY (Google AI Studio → Get API key).
+      # Without it the function still deploys and answers "AI is not set up yet".
+      - name: Set Gemini secret
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/crm
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then supabase secrets set --project-ref "$PROJECT_REF" GEMINI_API_KEY="$GEMINI_API_KEY"; else echo "::notice::GEMINI_API_KEY not set yet: AI buttons will say AI is not set up."; fi
+      - name: Deploy ai function
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/crm
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy ai --project-ref "$PROJECT_REF" --no-verify-jwt

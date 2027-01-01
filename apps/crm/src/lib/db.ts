@@ -489,3 +489,25 @@ export async function markViewed(kind: 'estimate' | 'invoice' | 'portal', token:
     demoSave(d);
   } catch { /* never block the customer page */ }
 }
+
+/* ---------- AI helpers (Supabase Edge Function "ai", Gemini; owner OK 2027-01-01). Results are suggestions: a person reviews before saving. ---------- */
+export const AI_READY = !!supabase;
+export async function ai<T = Record<string, unknown>>(action: 'nameplate' | 'tidy', body: Record<string, unknown>): Promise<T> {
+  if (!supabase) throw new Error('AI works with the live CRM only (not in demo mode).');
+  const { data, error } = await supabase.functions.invoke('ai', { body: { action, ...body } });
+  if (error) {
+    let msg = error.message;
+    try { const ctx = (error as { context?: Response }).context; if (ctx && typeof ctx.json === 'function') { const j = await ctx.json(); msg = j.error ?? msg; } } catch { /* keep message */ }
+    if (/Failed to send|not found|404/i.test(msg)) msg = 'AI is not set up yet (the server function is not deployed).';
+    throw new Error(msg);
+  }
+  return data as T;
+}
+/** Shrink a photo to a JPEG (max 1600 px) and return base64 without the data: prefix. */
+export async function photoToBase64(file: File, max = 1600): Promise<string> {
+  const img = await createImageBitmap(file);
+  const s = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+}

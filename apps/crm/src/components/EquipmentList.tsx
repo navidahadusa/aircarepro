@@ -1,12 +1,24 @@
 import { useEffect, useState } from 'react';
-import { list, remove, save, type Equipment } from '../lib/db';
+import { ai, AI_READY, list, photoToBase64, remove, save, type Equipment } from '../lib/db';
 
 const KINDS = ['furnace', 'AC condenser', 'evaporator coil', 'boiler', 'heat pump', 'mini-split', 'water heater', 'humidifier', 'air purifier / UV', 'thermostat', 'other'];
+const AI_KIND: Record<string, string> = { furnace: 'furnace', boiler: 'boiler', 'air conditioner': 'AC condenser', 'heat pump': 'heat pump', 'mini-split': 'mini-split', thermostat: 'thermostat' };
 const blank = (customer_id: string): Partial<Equipment> => ({ customer_id, kind: 'furnace', brand: '', model: '', serial: '', install_year: '', location: '', notes: '' });
 
 /** Customer's equipment with model and serial numbers. Optional select mode for linking a job to one unit. */
 export default function EquipmentList({ customerId, selectedId, onSelect }: { customerId: string; selectedId?: string | null; onSelect?: (id: string | null) => void }) {
   const [items, setItems] = useState<Equipment[]>([]);
+  const [reading, setReading] = useState(false);
+  const [aiMsg, setAiMsg] = useState('');
+  const readPlate = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]; e.target.value = ''; if (!f || !edit) return;
+    setReading(true); setAiMsg('');
+    try {
+      const r = await ai<{ brand: string; model: string; serial: string; kind: string; install_year: string }>('nameplate', { image: await photoToBase64(f), mime: 'image/jpeg' });
+      setEdit((x) => x && ({ ...x, brand: r.brand || x.brand, model: r.model || x.model, serial: r.serial || x.serial, install_year: r.install_year || x.install_year, kind: AI_KIND[r.kind] ?? x.kind }));
+      setAiMsg(r.model || r.serial ? 'Filled in from the photo. Check every number against the plate before saving.' : 'Could not read the plate clearly. Try a closer photo, or type the numbers.');
+    } catch (x) { setAiMsg((x as Error).message); } finally { setReading(false); }
+  };
   const [edit, setEdit] = useState<Partial<Equipment> | null>(null);
   const [err, setErr] = useState('');
   const load = () => list<Equipment>('equipment', { eq: ['customer_id', customerId], order: 'created_at', ascending: true }).then(setItems).catch((e) => setErr(e.message));
@@ -38,6 +50,14 @@ export default function EquipmentList({ customerId, selectedId, onSelect }: { cu
       {!items.length && !edit && <p className="empty">No equipment saved yet.</p>}
       {edit ? (
         <form className="grid sub" onSubmit={submit}>
+          {AI_READY && (
+            <div className="wide ai-box">
+              <label className="btn ghost file">{reading ? 'Reading the nameplate…' : 'Read nameplate photo'}
+                <input type="file" accept="image/*" capture="environment" disabled={reading} onChange={readPlate} />
+              </label>
+              <span className="hint">{aiMsg || 'Take a clear photo of the rating plate. Brand, model and serial fill in below; check them before saving.'}</span>
+            </div>
+          )}
           <label>Equipment<select value={edit.kind} onChange={set('kind')}>{KINDS.map((k) => <option key={k}>{k}</option>)}</select></label>
           <label>Brand<input placeholder="Carrier, Lennox, Weil-McLain…" value={edit.brand} onChange={set('brand')} /></label>
           <label>Model number<input value={edit.model} onChange={set('model')} autoCapitalize="characters" /></label>

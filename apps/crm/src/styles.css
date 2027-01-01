@@ -577,7 +577,7 @@ a[href^="tel:"], a[href^="sms:"] { font-weight: 700; }
 .unit span, .picked span, .match span { font-size: var(--t4); }
 
 /* Header bar and tab bar keep the brand navy, with more room */
-.top { padding: 8px 16px; box-shadow: 0 4px 16px rgb(4 12 28 / 0.18); }
+.top { padding: calc(8px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); z-index: 40; box-shadow: 0 4px 16px rgb(4 12 28 / 0.18); }
 .tabbar { box-shadow: 0 -4px 16px rgb(4 12 28 / 0.2); }
 
 /* Login: full-bleed brand header (second place a hero is used) */
@@ -620,3 +620,8 @@ main > section > .bar:first-child select { background: rgb(255 255 255 / 0.95) !
 .card > h2:first-child { display: flex; align-items: center; gap: 8px; }
 .stat b { color: var(--ink); }
 .stat.good b { color: var(--c-done); }
+/* AI helpers (nameplate photo, tidy wording) */
+.ai-box { display: grid; gap: 8px; }
+.ai-box .file { justify-self: start; }
+.ai-suggest { display: grid; gap: 8px; padding: 16px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--c-sched); }
+.ai-suggest p { margin: 0; white-space: pre-wrap; }

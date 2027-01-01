@@ -26,5 +26,8 @@ Nothing was created, enabled, migrated or deployed. The skills `firebase-basics`
 - **Firebase or Cloud Run:** a full move. The database, the logins of every staff member, photo storage, the two server functions, the QuickBooks connection and the customer links would all have to be rebuilt and tested. High risk, no gain. **Not recommended.**
 - **Gemini:** nothing moves. One new Edge Function, one button per feature in the CRM, and the API key stored as a Supabase secret. Customer card data is never sent to it, and no text goes to a customer without a person approving it.
 
+## Update 2027-01-01
+The owner approved the two AI helpers ("use it, and let it tidy the sentences"). Built: the `ai` Edge Function (Gemini API through a Google AI Studio key, no Cloud project), a "Read nameplate photo" button in the equipment form, and "Tidy up wording" on the technician notes. Both only suggest: a person checks before anything is saved. Live once the owner adds the GitHub secret `GEMINI_API_KEY`.
+
 ## Recommendation
 Keep the current stack (Supabase + Hostinger): it already does the job. If the owner wants AI help in the CRM, start with the **nameplate photo → model and serial** feature through Gemini (or the Claude API, which the team already knows), after the owner approves the API key and billing.
