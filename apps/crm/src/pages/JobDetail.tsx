@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  createInvoice, customerName, fill, get, getSettings, invoiceTotal, JOB_STATUSES, jobTotal, list, mailLink, money, photoUrl, remove, save, smsLink, uploadPhoto,
+  ai, AI_READY, createInvoice, customerName, fill, get, getSettings, invoiceTotal, JOB_STATUSES, jobTotal, list, mailLink, money, photoUrl, remove, save, smsLink, uploadPhoto,
   type Customer, type Estimate, type Invoice, type Job, type JobItem, type JobPhoto, type PriceItem, type Settings, type Signature, type Staff,
 } from '../lib/db';
 import type { GpsState } from '../lib/gps';
@@ -23,6 +23,7 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
   const me = useMe();
   const isMgr = isManager(me);
   const [job, setJob] = useState<Job | null>(null);
+  const [tidy, setTidy] = useState<{ busy?: boolean; text?: string; err?: string }>({});
   const [cust, setCust] = useState<Customer | null>(null);
   const [staff, setStaff] = useState<Staff[]>([]);
   const [prices, setPrices] = useState<PriceItem[]>([]);
@@ -226,6 +227,25 @@ export default function JobDetail({ id, gps }: { id: string; gps: GpsState }) {
         <label>Address<input value={addr} onChange={set('address')} disabled={!mgr} /></label>
         <label className="wide">What the customer reported<textarea rows={2} value={job.description} onChange={set('description')} disabled={!mgr} /></label>
         <label className="wide">Technician notes: what you found, parts used, work done<textarea rows={4} value={job.work_notes} onChange={set('work_notes')} /></label>
+        {AI_READY && (
+          <div className="wide ai-box">
+            <button type="button" className="ghost small" disabled={tidy.busy || !job.work_notes?.trim()} onClick={async () => {
+              setTidy({ busy: true });
+              try { const r = await ai<{ text: string }>('tidy', { text: job.work_notes }); setTidy({ text: r.text }); } catch (x) { setTidy({ err: (x as Error).message }); }
+            }}>{tidy.busy ? 'Tidying…' : 'Tidy up wording'}</button>
+            {tidy.err && <span className="err">{tidy.err}</span>}
+            {tidy.text && (
+              <div className="ai-suggest">
+                <p className="hint">Suggested wording. Check that every fact is right before using it.</p>
+                <p>{tidy.text}</p>
+                <div className="row">
+                  <button type="button" className="small" onClick={() => { setJob({ ...job, work_notes: tidy.text! }); setTidy({}); }}>Use this</button>
+                  <button type="button" className="ghost small" onClick={() => setTidy({})}>Keep mine</button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
         <div className="wide">
           <h2>Services and parts</h2>
           <Help>Type to add items from the price book. Change quantity or price if needed. The customer signs this list.</Help>

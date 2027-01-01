@@ -620,3 +620,8 @@ main > section > .bar:first-child select { background: rgb(255 255 255 / 0.95) !
 .card > h2:first-child { display: flex; align-items: center; gap: 8px; }
 .stat b { color: var(--ink); }
 .stat.good b { color: var(--c-done); }
+/* AI helpers (nameplate photo, tidy wording) */
+.ai-box { display: grid; gap: 8px; }
+.ai-box .file { justify-self: start; }
+.ai-suggest { display: grid; gap: 8px; padding: 16px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--c-sched); }
+.ai-suggest p { margin: 0; white-space: pre-wrap; }
