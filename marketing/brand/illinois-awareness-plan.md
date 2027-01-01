@@ -56,7 +56,7 @@ We do jobs in Chicago and the north and northwest suburbs (`business.ts` service
 | 2 | Cold-snap safety press pitch to 3 local outlets (owner approves the text) | Natalie |
 | 3 | 4 short job-tip videos captioned for Reels/Shorts/TikTok (owner films) | Ava, Maya |
 | 3 | Van magnet and shirt files ready to print (owner orders) | Chloe |
-| 4 | First monthly brand report: KPIs vs baseline, what worked, next month | Olivia |
+| 4 | First monthly brand report: KPIs vs baseline, what worked, next month (✍ 2027-01-01: `monthly-brand-report-2026-12.md`) | Olivia |
 
 ## Owner actions needed
 1. Create Instagram, YouTube, TikTok and Nextdoor business accounts (or tell us which ones you want).

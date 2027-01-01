@@ -2,7 +2,7 @@
 title: "Boiler Making Noise When Firing Up? Popping, Gurgling, Banging and Humming"
 description: "What a noisy hot-water boiler is telling you: popping or rumbling when it fires (kettling), gurgling, banging, humming. What you can check and when to call."
 pubDate: 2026-12-24
-updatedDate: 2026-12-24
+updatedDate: 2027-01-01
 category: heating
 intent: emergency
 quickAnswer: "Most boiler noises point to one of four things. Popping or rumbling when the burner fires, like a kettle, is usually kettling: scale or sludge on the heat exchanger, or too little water moving through it. Gurgling is air in the system. Banging or knocking in a hot-water system is often kettling too; in a steam system it's water in the pipes. Humming usually comes from the circulator pump or a vibrating pipe. Gurgling you can often fix by bleeding radiators and checking the pressure. Kettling, banging that keeps getting worse, a boiler that shuts off, water on the floor or a gas smell need a technician."
@@ -17,6 +17,8 @@ faqs:
     a: "Usually because of kettling. Scale or sludge on the heat exchanger traps a little water against the hot metal, it boils into steam bubbles, and the bubbles pop and rumble, like a kettle. Low water flow through the boiler, from a weak circulator pump or a closed valve, can do the same."
   - q: "Is a noisy boiler dangerous?"
     a: "The noise itself usually isn't, but the cause can shorten the boiler's life, and some causes need attention soon. Call if the noise keeps getting louder, the boiler shuts off or the pressure keeps climbing, or there's water around it. If you smell gas or a carbon monoxide alarm sounds, leave the house and call from outside."
+  - q: "Why does my boiler make a banging noise when it fires up?"
+    a: "In a hot-water boiler, a bang or loud knock right as the burner lights is often kettling that has gotten worse: scale or sludge on the heat exchanger makes water flash into steam. Low water flow from a weak circulator or a stuck zone valve makes it worse. A bang when a zone valve opens or the pump starts is more often water hammer or a pipe moving against a joist. If the banging keeps getting louder, have it checked before the heat exchanger is damaged. In a steam system, banging pipes mean water is sitting where only steam should be."
   - q: "Why is my boiler gurgling?"
     a: "Gurgling usually means air in the system. Bleed the radiators, starting on the lowest floor, then check the pressure gauge and top up if your boiler has a manual fill. If the gurgling comes back quickly, something is letting air in or the air vents aren't working."
   - q: "Why does my boiler hum or vibrate?"
