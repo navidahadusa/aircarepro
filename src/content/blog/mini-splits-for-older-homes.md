@@ -31,6 +31,7 @@
     "ac-leaking-water",
     "ac-not-cooling",
     "mini-split-installation",
+    "mini-split-installation-cost-chicago",
     "mini-split-repair",
     "mini-split-vs-central-air",
     "prepare-ac-for-summer",
