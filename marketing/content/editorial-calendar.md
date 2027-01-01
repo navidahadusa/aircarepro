@@ -111,3 +111,5 @@ Owner: "Topics must be real, the ones that bring leads and customers." Every top
 | Later | Job story | Zone Damper Not Working: Replacing a Honeywell Damper Actuator | zone damper not working · hvac zone damper motor replacement | /thermostat-installation/, /hvac-zoning-explained/ | Honeywell Home product page | **O** (town, symptom the customer had) |
 | Later | Job story | Installing a UV Air Treatment System on a Furnace | uv light for hvac system · apco-x uv light | /uv-air-sanitizers/ | manufacturer page; EPA UV guidance | **O** (town, why the customer wanted it) |
 | Later | Job story | Furnace replacement in a Chicago bungalow | furnace replacement chicago | /furnace-installation/ | | **O** (photos, area, findings) |
+
+> **Feb 1, 2027 (owner 2027-01-01): prices +10%.** Instant price, Comfort Club and the CRM price book switch by themselves (site rebuild by deploy cron 06:15 UTC, CRM by pg_cron 06:20 UTC). That day's run updates the one hard-coded price line in `src/content/blog/furnace-replacement-cost-chicago.md` (FAQ: $3,150 → $3,465, $4,980 → $5,480) and checks /instant-price/ and /maintenance-plan/ ($219). Service call fee unchanged.

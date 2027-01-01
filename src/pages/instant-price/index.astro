@@ -41,7 +41,7 @@ const f = furnaceSizes, a = acSizes;
 
 const faqs = [
   { q: 'How much does a new furnace cost in Chicago?',
-    a: `With ${business.displayName}, a ${business.dealerOf} 80% furnace costs ${money(f[0].price)} installed for a ${f[0].label} furnace and up to ${money(f[f.length - 1].price)} for ${f[f.length - 1].label}. A two-stage 80% furnace adds $200, a 96% high-efficiency furnace adds 10%, and a 96% two-stage variable-speed furnace adds 20%. Removal of the old furnace, the permit and the new plenum, filter base, gas connection and venting are included.` },
+    a: `With ${business.displayName}, a ${business.dealerOf} 80% furnace costs ${money(f[0].price)} installed for a ${f[0].label} furnace and up to ${money(f[f.length - 1].price)} for ${f[f.length - 1].label}. A two-stage 80% furnace adds ${money(furnaceTiers[1].add)}, a 96% high-efficiency furnace adds 10%, and a 96% two-stage variable-speed furnace adds 20%. Removal of the old furnace, the permit and the new plenum, filter base, gas connection and venting are included.` },
   { q: 'How much does a new central air conditioner cost?',
     a: `A ${acModel} costs ${money(a[0].price)} installed for ${a[0].label} and up to ${money(a[a.length - 1].price)} for ${a[a.length - 1].label}. The disconnect box, electrical whip, breaker, line set flush and the sheet metal for the new coil are included.` },
   { q: 'Do you give a discount for replacing the furnace and AC together?',

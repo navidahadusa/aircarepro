@@ -1,5 +1,6 @@
 import { categories, servicesIn } from './services';
 import { PHONE_DISPLAY, PHONE_E164 } from './contact';
+import { raise } from './pricing';
 
 /**
  * SINGLE SOURCE OF TRUTH for NAP (Name, Address, Phone) and location data.
@@ -254,7 +255,7 @@ export const business: Business = {
   dealerOf: 'Comfortmaker',
   // foundingYear removed 2026-11-25: 2026 is the rebrand year, not the founding year. TODO(owner): the year the company started.
   maintenancePlanName: 'Comfort Club',
-  maintenancePlanPrice: '$199 a year, regular filter included free', // owner 2026-12-28
+  maintenancePlanPrice: `$${raise(199)} a year, regular filter included free`, // owner 2026-12-28 ($199); +10% from Feb 1, 2027 (owner 2027-01-01)
   serviceCategories,
   services: serviceCategories.flatMap((c) => c.services.map((s) => s.name)),
 };
