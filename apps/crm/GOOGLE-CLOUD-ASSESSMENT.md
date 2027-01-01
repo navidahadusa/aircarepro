@@ -27,7 +27,7 @@ Nothing was created, enabled, migrated or deployed. The skills `firebase-basics`
 - **Gemini:** nothing moves. One new Edge Function, one button per feature in the CRM, and the API key stored as a Supabase secret. Customer card data is never sent to it, and no text goes to a customer without a person approving it.
 
 ## Update 2027-01-01
-The owner approved the two AI helpers ("use it, and let it tidy the sentences"). Built: the `ai` Edge Function (Gemini API through a Google AI Studio key, no Cloud project), a "Read nameplate photo" button in the equipment form, and "Tidy up wording" on the technician notes. Both only suggest: a person checks before anything is saved. Live once the owner adds the GitHub secret `GEMINI_API_KEY`.
+The owner approved the two AI helpers ("use it, and let it tidy the sentences"). Built: the `ai` Edge Function (Gemini API through a Google AI Studio key, no Cloud project), a "Read nameplate photo" button in the equipment form, and "Tidy up wording" on the technician notes. Both only suggest: a person checks before anything is saved. The `ai` function is deployed to Supabase (2027-01-01; it refuses anyone who isn't signed-in staff). It turns on once the owner adds the secret `GEMINI_API_KEY` in Supabase → Edge Functions → Secrets (the GitHub deploy workflow is not in use yet: its secrets are not set).
 
 ## Recommendation
 Keep the current stack (Supabase + Hostinger): it already does the job. If the owner wants AI help in the CRM, start with the **nameplate photo → model and serial** feature through Gemini (or the Claude API, which the team already knows), after the owner approves the API key and billing.
