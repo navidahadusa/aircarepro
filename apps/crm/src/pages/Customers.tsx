@@ -1,4 +1,5 @@
 import { Help } from '../components/Help';
+import { QuickActions } from '../components/QuickActions';
 import { useEffect, useState } from 'react';
 import { customerName, list, save, type Customer, type Staff } from '../lib/db';
 import { go, isManager, useMe } from '../App';
@@ -46,11 +47,11 @@ export default function Customers() {
       )}
       <ul className="list">
         {shown.map((c) => (
-          <li key={c.id}><a href={`#/customer/${c.id}`}>
+          <li key={c.id} className="cardrow"><a href={`#/customer/${c.id}`}>
             <strong>{customerName(c)}</strong>
             <span>{[c.street, c.unit, c.city].filter(Boolean).join(', ')}{(c.tags ?? []).length ? ' · ' + (c.tags ?? []).join(', ') : ''}{mgr && c.created_by && c.created_by !== me?.id ? ` · added by ${staffName(c.created_by)}` : ''}</span>
             <small>{c.phone}</small>
-          </a></li>
+          </a><QuickActions phone={c.phone} address={[c.street, c.unit, c.city].filter(Boolean).join(', ')} /></li>
         ))}
         {!shown.length && <li className="empty">No customers yet.</li>}
       </ul>

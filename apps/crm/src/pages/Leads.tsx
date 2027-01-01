@@ -1,4 +1,5 @@
 import { Help } from '../components/Help';
+import { QuickActions } from '../components/QuickActions';
 import { useEffect, useState } from 'react';
 import { LEAD_SOURCES, LEAD_STATUSES, list, save, type Customer, type Job, type Lead, type LeadStatus } from '../lib/db';
 import { go } from '../App';
@@ -61,6 +62,7 @@ export default function Leads() {
                   <span>{l.service || 'No service noted'}{l.city ? ` · ${l.city}` : ''}</span>
                   <small>{LEAD_SOURCES[l.source]} · {new Date(l.created_at).toLocaleDateString()}</small>
                   {l.phone && <a href={`tel:${l.phone}`}>{l.phone}</a>}
+                  <QuickActions compact phone={l.phone} address={[l.address, l.city].filter(Boolean).join(', ')} />
                   <div className="row">
                     <select aria-label="Move to" value={l.status} onChange={(e) => move(l, e.target.value as LeadStatus)}>
                       {LEAD_STATUSES.map((x) => <option key={x} value={x}>{label[x]}</option>)}

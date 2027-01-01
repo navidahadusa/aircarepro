@@ -120,6 +120,7 @@ export default function CustomerDetail({ id }: { id: string }) {
           <button>Save</button>
           {c.phone && <a className="btn ghost" href={`tel:${c.phone}`}>Call</a>}
           {c.phone && <a className="btn ghost" href={`sms:${c.phone}`}>Text</a>}
+          {(c.street || c.city) && <a className="btn ghost" href={`https://maps.google.com/?q=${encodeURIComponent([c.street, c.unit, c.city, c.state, c.zip].filter(Boolean).join(', '))}`} target="_blank" rel="noopener">Directions</a>}
           <span className="ok" aria-live="polite">{saved}</span>
         </div>
       </form>

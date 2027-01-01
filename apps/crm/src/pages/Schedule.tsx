@@ -1,4 +1,5 @@
 import { Help } from '../components/Help';
+import { QuickActions } from '../components/QuickActions';
 import { useEffect, useMemo, useState } from 'react';
 import { customerName, list, save, type Customer, type Job, type Staff } from '../lib/db';
 import { isManager, useMe } from '../App';
@@ -59,6 +60,7 @@ export default function Schedule() {
           <span>{j.title}</span>
           <small>{customerName(customers[j.customer_id])}{customers[j.customer_id]?.city ? ` · ${customers[j.customer_id].city}` : ''}</small>
         </a>
+        <QuickActions compact phone={customers[j.customer_id]?.phone} address={j.address} />
         {withTechSelect && mgr && (
           <select aria-label="Technician" value={j.tech_id ?? ''} onChange={(e) => reassign(j, e.target.value)}>
             <option value="">Unassigned</option>{techs.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}
