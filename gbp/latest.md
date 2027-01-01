@@ -1,9 +1,9 @@
-# Google Business Profile snapshot (2026-12-31)
+# Google Business Profile snapshot (2027-01-01)
 
 Profile: **CHICAGO AIRCARE PRO** · category: HVAC contractor · phone: (773) 644-8227 · website: https://aircareprohvac.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp
 Maps link: https://maps.google.com/maps?cid=18088581127472759753 · review link: https://search.google.com/local/writereview?placeid=ChIJe2HT0Kg5rQsRyUPZsbKMB_s
 
-Period 2026-11-30 → 2026-12-28 vs previous 28 days
+Period 2026-12-1 → 2026-12-29 vs previous 28 days
 
 | Metric | Current 28d | Previous 28d |
 |---|---|---|
@@ -12,10 +12,10 @@ Period 2026-11-30 → 2026-12-28 vs previous 28 days
 | Direction requests | 0 | 0 |
 | Messages | 0 | 0 |
 | Bookings | 0 | 0 |
-| Views: mobile Search | 34 | 82 |
-| Views: desktop Search | 50 | 38 |
-| Views: mobile Maps | 13 | 16 |
-| Views: desktop Maps | 48 | 32 |
+| Views: mobile Search | 33 | 80 |
+| Views: desktop Search | 43 | 44 |
+| Views: mobile Maps | 12 | 17 |
+| Views: desktop Maps | 48 | 29 |
 
 ## Search keywords that showed the profile
 

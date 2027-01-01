@@ -1,23 +1,23 @@
 {
   "property": "564399214",
   "measurementId": "G-J25SG73ES5",
-  "generatedAt": "2026-12-31T20:01:11.392Z",
+  "generatedAt": "2027-01-01T20:08:00.374Z",
   "errors": [],
   "totals": {
     "current": {
-      "sessions": 122,
-      "totalUsers": 96,
-      "newUsers": 97,
+      "sessions": 115,
+      "totalUsers": 89,
+      "newUsers": 90,
       "engagedSessions": 41,
-      "screenPageViews": 165,
+      "screenPageViews": 160,
       "keyEvents": 0
     },
     "previous": {
-      "sessions": 189,
-      "totalUsers": 137,
-      "newUsers": 139,
-      "engagedSessions": 71,
-      "screenPageViews": 371,
+      "sessions": 199,
+      "totalUsers": 146,
+      "newUsers": 148,
+      "engagedSessions": 74,
+      "screenPageViews": 381,
       "keyEvents": 0
     }
   },
@@ -27,7 +27,7 @@
         "Direct"
       ],
       "vals": [
-        72,
+        68,
         0
       ]
     },
@@ -36,7 +36,7 @@
         "Organic Search"
       ],
       "vals": [
-        42,
+        40,
         0
       ]
     },
@@ -60,25 +60,7 @@
     },
     {
       "dims": [
-        "Paid Search"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
         "Referral"
-      ],
-      "vals": [
-        1,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "Unassigned"
       ],
       "vals": [
         1,
@@ -92,7 +74,7 @@
         "/"
       ],
       "vals": [
-        62,
+        57,
         0
       ]
     },
@@ -134,10 +116,10 @@
     },
     {
       "dims": [
-        "/how-to-clean-furnace-blower-wheel"
+        "(not set)"
       ],
       "vals": [
-        4,
+        3,
         0
       ]
     },
@@ -152,7 +134,7 @@
     },
     {
       "dims": [
-        "/projects/boiler-repipe-lincolnwood"
+        "/how-to-clean-furnace-blower-wheel"
       ],
       "vals": [
         3,
@@ -161,19 +143,10 @@
     },
     {
       "dims": [
-        ""
+        "/projects/boiler-repipe-lincolnwood"
       ],
       "vals": [
-        2,
-        0
-      ]
-    },
-    {
-      "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        2,
+        3,
         0
       ]
     },
@@ -266,6 +239,15 @@
         1,
         0
       ]
+    },
+    {
+      "dims": [
+        "/contact"
+      ],
+      "vals": [
+        1,
+        0
+      ]
     }
   ],
   "cities": [
@@ -274,7 +256,7 @@
         "Chicago"
       ],
       "vals": [
-        36
+        35
       ]
     },
     {
@@ -282,15 +264,7 @@
         "Council Bluffs"
       ],
       "vals": [
-        16
-      ]
-    },
-    {
-      "dims": [
-        "(not set)"
-      ],
-      "vals": [
-        10
+        15
       ]
     },
     {
@@ -299,6 +273,14 @@
       ],
       "vals": [
         10
+      ]
+    },
+    {
+      "dims": [
+        "(not set)"
+      ],
+      "vals": [
+        9
       ]
     },
     {
@@ -351,6 +333,22 @@
     },
     {
       "dims": [
+        ""
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
+        "59189"
+      ],
+      "vals": [
+        1
+      ]
+    },
+    {
+      "dims": [
         "Ann Arbor"
       ],
       "vals": [
@@ -372,22 +370,6 @@
       "vals": [
         1
       ]
-    },
-    {
-      "dims": [
-        "Bengaluru"
-      ],
-      "vals": [
-        1
-      ]
-    },
-    {
-      "dims": [
-        "Berwyn"
-      ],
-      "vals": [
-        1
-      ]
     }
   ],
   "devices": [
@@ -404,7 +386,7 @@
         "desktop"
       ],
       "vals": [
-        53
+        47
       ]
     },
     {
@@ -412,7 +394,7 @@
         "tablet"
       ],
       "vals": [
-        2
+        1
       ]
     }
   ],
