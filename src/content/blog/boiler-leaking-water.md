@@ -1,8 +1,8 @@
 ---
 title: "Boiler Leaking Water: What It Means and How It's Fixed"
-description: "Boiler leaking water from the bottom, the relief valve or a pipe? What each leak means, whether it's an emergency, what to do right now, and how it's repaired."
+description: "Boiler leaking water from the bottom, the relief valve or a pipe? A spot-by-spot guide: what each leak means, whether it can wait, and what to do right now."
 pubDate: 2026-12-12
-updatedDate: 2026-12-13
+updatedDate: 2027-01-01
 category: heating
 intent: emergency
 quickAnswer: "Where the water comes from tells you most of the story. A drip from the pressure relief valve (the pipe that runs down the side of the boiler) usually means the pressure is getting too high, most often from a waterlogged expansion tank or a fill valve that keeps feeding water. A leak at a pipe, fitting, pump or valve is usually a worn seal or corrosion and is a straightforward repair. Water coming from inside or under the boiler itself can mean a cracked section or heat exchanger, which is serious. Turn the boiler off if water is near the burner or wiring, put a bucket under the leak, write down the pressure gauge reading, and call for repair."
@@ -29,6 +29,8 @@ draft: false
 ---
 
 You go down to the basement and there's a puddle by the boiler, or a slow drip from a pipe you never noticed before. A boiler leaking water can be a five-minute fix or the end of the boiler, and where the water is coming from tells you which. Here's how to read it, what to do right now, and how it gets fixed.
+
+Below: a spot-by-spot guide (relief valve, a pipe or fitting, the pump, under the boiler) with what each leak usually means and whether it can wait until morning.
 
 ## First: is it an emergency?
 

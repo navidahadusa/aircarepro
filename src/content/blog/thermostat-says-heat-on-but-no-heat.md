@@ -32,7 +32,7 @@ draft: false
 
 It's cold in the house. You walk over to the thermostat and it says **Heat On**, set a few degrees above the room. But nothing is coming out of the vents, or the radiators are cold. That's one of the most common calls we get in December, and it doesn't always mean the furnace is broken.
 
-Here's how we'd walk you through it on the phone.
+Here's how we'd walk you through it on the phone: five checks in the order we'd ask you to do them, what each result means (no air at all, cold air, a boiler that stays quiet), and the signs that mean stop and call.
 
 ## What "Heat On" really means
 

@@ -2,7 +2,7 @@
 title: "Furnace Ignitor Not Glowing? Causes, Fixes and Replacement"
 description: "No orange glow in the furnace window and no heat? Why a hot surface ignitor stops glowing, what to check first, and when it's the ignitor or something else."
 pubDate: 2026-12-19
-updatedDate: 2026-12-19
+updatedDate: 2027-01-01
 category: heating
 intent: emergency
 quickAnswer: "If you can't see the orange glow through the furnace's sight window and the burners never light, either the ignitor has failed or the furnace never got far enough in its start-up to power it. The furnace only heats the ignitor after the inducer motor runs and the pressure switch proves the vent is clear, so a blocked vent, a bad pressure switch, an open limit switch or a control board problem can all look like a dead ignitor. A cracked ignitor is common and is replaced, not repaired. Check the thermostat, the furnace switch and the filter, then call for a diagnosis before buying parts."
@@ -30,7 +30,7 @@ draft: false
 
 The thermostat is calling for heat. You hear the furnace start up, a small motor runs, and then nothing: no whoosh of the burners, no heat. You look through the little window on the furnace door and there's no orange glow. Sometimes it clicks and tries again a few times, then gives up.
 
-That's a classic no-ignition call. The ignitor is the usual suspect, but not the only one.
+That's a classic no-ignition call. The ignitor is the usual suspect, but not the only one. Below: the furnace's start-up steps in order, so you can see where yours stops, the checks you can safely do yourself, and how we tell a cracked ignitor from a pressure switch, limit or control board problem.
 
 ## How a modern furnace lights
 
