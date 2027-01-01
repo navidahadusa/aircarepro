@@ -404,3 +404,80 @@ table.lines .desc, .lines small.desc { display: block; color: var(--muted); font
 .public .finance { border-left: 4px solid var(--brand, #12305a); }
 .public .finance h2 { margin-top: 0; }
 .public .fin-note { margin: -.25rem 0 .5rem; color: var(--brand, #12305a); font-weight: 600; }
+
+/* ===== Dashboard redesign (owner brief 2027-01-01, visual only). Sophia Reynolds + Chloe Vance =====
+   8-point spacing · four type sizes (28 / 20 / 16 / 13) · glass cards over a soft ambient background · light and dark.
+   Status colors: new lead = orange, scheduled = blue, done = green, unpaid/overdue = red. */
+.dash {
+  --d-bg: radial-gradient(120% 60% at 0% 0%, #e6eef8 0%, #f4f6f9 55%, #f7f3ee 100%);
+  --d-card: rgb(255 255 255 / 0.78); --d-card-solid: #fff; --d-line: rgb(14 38 72 / 0.10);
+  --d-ink: #0e1d33; --d-muted: #4e5d72; --d-act: #c2410c; --d-act-ink: #fff;
+  --c-lead: #c2410c; --c-sched: #1565d0; --c-done: #1e7f4f; --c-owed: #c0231b;
+  --d-shadow: 0 1px 2px rgb(14 38 72 / 0.06), 0 8px 24px rgb(14 38 72 / 0.08);
+  --t1: 28px; --t2: 20px; --t3: 16px; --t4: 13px;
+  margin: -16px; padding: 0 16px 96px; min-height: calc(100vh - 56px); background: var(--d-bg); color: var(--d-ink);
+  font-size: var(--t3);
+}
+@media (prefers-color-scheme: dark) {
+  .dash {
+    --d-bg: radial-gradient(120% 60% at 0% 0%, #17325a 0%, #0b1628 55%, #120f0c 100%);
+    --d-card: rgb(20 34 56 / 0.72); --d-card-solid: #14223a; --d-line: rgb(255 255 255 / 0.10);
+    --d-ink: #eef3fa; --d-muted: #a9b8cc; --d-act: #f06a1d; --d-act-ink: #1a0b02;
+    --c-lead: #ff8a3d; --c-sched: #6aa8ff; --c-done: #4cc38a; --c-owed: #ff6b62;
+    --d-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+}
+.dash h1, .dash h2 { font-family: inherit; letter-spacing: -0.01em; }
+
+/* Full-bleed header: dashboard only */
+.d-hero { margin: 0 -16px 24px; padding: 24px 16px 32px; color: #fff; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0e2648 0%, #13315c 55%, #3a2314 100%); }
+.d-hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(240 106 29 / 0.35), transparent); pointer-events: none; }
+.d-date { margin: 0 0 8px; font-size: var(--t4); color: #c9d8e8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.d-hero h1 { margin: 0; font-size: var(--t1); line-height: 1.15; font-weight: 800; max-width: 720px; position: relative; z-index: 1; }
+.d-hero-sub { display: block; margin-top: 8px; font-size: var(--t3); font-weight: 500; color: #dbe6f2; }
+.d-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; position: relative; z-index: 1; }
+.d-kpis a { display: grid; gap: 0; min-height: 56px; padding: 8px 16px; border-radius: 16px; text-decoration: none; color: #fff;
+  background: rgb(255 255 255 / 0.10); border: 1px solid rgb(255 255 255 / 0.18); backdrop-filter: blur(8px); }
+.d-kpis b { font-size: var(--t2); font-weight: 800; line-height: 1.2; }
+.d-kpis span { font-size: var(--t4); color: #dbe6f2; }
+
+.d-h { display: flex; align-items: center; gap: 8px; margin: 32px 0 16px; font-size: var(--t2); font-weight: 800; color: var(--d-ink); }
+.d-h.sub { font-size: var(--t3); margin-top: 24px; color: var(--d-muted); }
+.d-count { font-size: var(--t4); font-weight: 800; padding: 0 8px; line-height: 24px; border-radius: 999px; color: #fff; }
+.d-count.lead { background: var(--c-lead); } .d-count.owed { background: var(--c-owed); }
+
+.d-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.d-card { background: var(--d-card); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--d-line); border-radius: 16px; box-shadow: var(--d-shadow); overflow: hidden; border-left: 4px solid var(--c-sched); }
+.d-card.st-completed { border-left-color: var(--c-done); } .d-card.st-unscheduled { border-left-color: var(--c-lead); }
+.d-card.is-lead { border-left-color: var(--c-lead); } .d-card.is-owed { border-left-color: var(--c-owed); }
+@supports not (backdrop-filter: blur(1px)) { .d-card { background: var(--d-card-solid); } }
+.d-main { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 16px; text-decoration: none; color: var(--d-ink); }
+.d-time { grid-column: 1; font-size: var(--t4); font-weight: 700; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.d-title { grid-column: 1; font-size: var(--t2); font-weight: 800; line-height: 1.25; margin-top: 4px; }
+.d-sub { grid-column: 1; font-size: var(--t3); color: var(--d-muted); margin-top: 4px; }
+.d-pill, .d-amount { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.d-pill { font-size: var(--t4); font-weight: 800; padding: 0 8px; line-height: 24px; border-radius: 999px; color: #fff; background: var(--c-sched); text-transform: capitalize; white-space: nowrap; }
+.d-pill.st-completed { background: var(--c-done); } .d-pill.st-canceled { background: var(--d-muted); }
+.d-pill.st-lead { background: var(--c-lead); } .d-pill.st-overdue { background: var(--c-owed); }
+.d-pill.st-unscheduled { background: var(--c-lead); }
+.d-amount { font-size: var(--t2); font-weight: 800; color: var(--c-owed); }
+.d-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--d-line); }
+.d-act { display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: var(--t3); font-weight: 800; text-decoration: none; color: var(--d-act); }
+.d-act + .d-act { border-left: 1px solid var(--d-line); }
+.d-act:active { background: rgb(194 65 12 / 0.08); }
+.d-empty { padding: 24px 16px; border-radius: 16px; border: 1px dashed var(--d-line); color: var(--d-muted); font-size: var(--t3); }
+
+.d-money { display: grid; gap: 0; margin-top: 32px; padding: 24px; border-radius: 16px; text-decoration: none; color: var(--d-ink);
+  background: var(--d-card); border: 1px solid var(--d-line); box-shadow: var(--d-shadow); backdrop-filter: blur(14px); }
+.d-money span { font-size: var(--t4); font-weight: 700; color: var(--d-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.d-money b { font-size: var(--t1); font-weight: 800; color: var(--c-done); }
+.d-money small { font-size: var(--t4); color: var(--d-act); font-weight: 700; }
+.d-note { display: grid; gap: 4px; margin-top: 16px; padding: 16px; border-radius: 16px; text-decoration: none; color: var(--d-ink);
+  background: var(--d-card); border: 1px solid var(--d-line); border-left: 4px solid var(--d-act); }
+.d-note b { font-size: var(--t3); } .d-note span { font-size: var(--t4); color: var(--d-muted); }
+.dash .err { font-size: var(--t3); }
+@media (min-width: 900px) { .d-hero { padding: 32px 32px 40px; } .dash { padding-inline: 32px; margin-inline: -16px; } .d-hero { margin-inline: -32px; } }
+@media (prefers-reduced-motion: reduce) { .dash * { transition: none !important; } }
